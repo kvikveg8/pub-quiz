@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="../../manifest.json">
-<meta name="theme-color" content="#c9a227">
+<meta name="theme-color" content="#241508">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pub Quiz">
-<link rel="apple-touch-icon" href="../../icon.svg">
+<link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
 <title>OI medalje po državama — Pub Quiz</title>
 <style>
 :root {
@@ -40,7 +40,7 @@ header { background: var(--surface); border-bottom: 2px solid var(--gold); paddi
 .main { padding: 24px; max-width: 960px; margin: 0 auto; }
 .results-count { color: var(--text2); font-size: 13px; margin-bottom: 16px; }
 
-.note { font-size: 11px; color: var(--text2); margin-bottom: 14px; padding: 8px 12px; border: 1px dashed var(--border); border-radius: 4px; line-height: 1.5; }
+.note { font-size: 12px; color: var(--text2); margin-bottom: 14px; padding: 8px 12px; border: 1px dashed var(--border); border-radius: 4px; line-height: 1.5; }
 
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
 thead tr { background: var(--surface); border-bottom: 2px solid var(--gold); }
@@ -60,7 +60,7 @@ td { padding: 10px 12px; vertical-align: middle; }
 .td-silver { color: #c0c8d8; font-size: 15px; font-weight: bold; }
 .td-bronze { color: #d0905a; font-size: 15px; font-weight: bold; }
 .td-total { color: var(--text); font-size: 15px; font-weight: bold; }
-.td-note { color: var(--text2); font-size: 11px; font-style: italic; }
+.td-note { color: var(--text2); font-size: 12px; font-style: italic; }
 
 .highlight { background: #1e1800 !important; }
 
@@ -81,6 +81,19 @@ td { padding: 10px 12px; vertical-align: middle; }
   table { display: none; }
   .card-list { display: flex; }
 }
+
+/* ── ZAJEDNIČKO: zaglavlje na telefonu, fokus ── */
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
+.header-title h1 { font-weight: normal; letter-spacing: 1px; }
+@media (max-width: 600px) {
+  header { padding: 10px 14px; gap: 12px; }
+  header .header-back { flex-shrink: 0; font-size: 14px; padding: 9px 12px; }
+  header .header-title { text-align: left; min-width: 0; }
+  header .header-title h1 { font-size: 18px; line-height: 1.2; }
+  header .header-title p { font-size: 13px; line-height: 1.3; letter-spacing: 0; text-transform: none; }
+  header .header-spacer, header .header-title ~ span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -113,7 +126,7 @@ td { padding: 10px 12px; vertical-align: middle; }
 </div>
 
 <div class="main">
-  <p class="note" id="noteText">&#9432; Podaci su kumulativni za sve letnje OI 1896&ndash;2024. Neke dr&#382;ave uklju&#269;uju istorijske entitete (npr. Nema&#269;ka = ZRN+DDR+ujedinjena). Jugoslavija i Srbija su posebni unosi.</p>
+  <p class="note" id="noteText">&#9432; Letnje OI 1896&ndash;2024, po zvaničnim oznakama zemalja: DDR, Zapadna Nemačka, SSSR, Jugoslavija i Srbija vode se odvojeno.</p>
   <div class="results-count" id="resultsCount"></div>
   <div id="tableWrap"></div>
   <div class="card-list" id="cardList"></div>
@@ -121,76 +134,87 @@ td { padding: 10px 12px; vertical-align: middle; }
 
 <script>
 var LETNJE = [
-  {country:"SAD",            flag:"\ud83c\uddfa\ud83c\uddf8", reg:"AM", g:1061, s:830,  b:736,  note:"Najuspe\u0161nija zemlja u istoriji OI"},
-  {country:"SSSR",           flag:"\ud83c\uddf7\ud83c\uddfa", reg:"EU", g:395,  s:319,  b:296,  note:"1952\u20131988, uklju\u010duje sve sov. republike"},
-  {country:"Velika Britanija",flag:"\ud83c\uddec\ud83c\udde7",reg:"EU", g:285,  s:314,  b:315,  note:""},
-  {country:"Nema\u010dka",   flag:"\ud83c\udde9\ud83c\uddea", reg:"EU", g:275,  s:313,  b:305,  note:"ZRN + DDR + ujedinjena Nema\u010dka"},
-  {country:"Kina",           flag:"\ud83c\udde8\ud83c\uddf3", reg:"AS", g:263,  s:199,  b:172,  note:"U\u010destvovala od 1984."},
-  {country:"Francuska",      flag:"\ud83c\uddeb\ud83c\uddf7", reg:"EU", g:230,  s:251,  b:281,  note:""},
-  {country:"Italija",        flag:"\ud83c\uddee\ud83c\uddf9", reg:"EU", g:215,  s:192,  b:218,  note:""},
-  {country:"Ma\u0111arska",  flag:"\ud83c\udded\ud83c\uddfa", reg:"EU", g:179,  s:153,  b:176,  note:"Dominantna u ma\u010devanju i kanuistici"},
-  {country:"Australija",     flag:"\ud83c\udde6\ud83c\uddfa", reg:"OC", g:164,  s:173,  b:211,  note:"Dva doma\u0107instva (1956, 2000)"},
-  {country:"Japan",          flag:"\ud83c\uddef\ud83c\uddf5", reg:"AS", g:170,  s:162,  b:189,  note:"Skokovit rast nakon 1964."},
-  {country:"Rusija",         flag:"\ud83c\uddf7\ud83c\uddfa", reg:"EU", g:148,  s:125,  b:152,  note:"1992\u2013 (Zajedni\u010dka ekipa + RF)"},
-  {country:"\u0160vedska",   flag:"\ud83c\uddf8\ud83c\uddea", reg:"EU", g:148,  s:170,  b:177,  note:""},
-  {country:"Isto\u010dna Nema\u010dka (DDR)", flag:"\ud83c\udde9\ud83c\uddea", reg:"EU", g:153, s:129, b:127, note:"1956\u20131988, kontroverzni dopinški program"},
-  {country:"Holandija",      flag:"\ud83c\uddf3\ud83c\uddf1", reg:"EU", g:100,  s:98,   b:122,  note:""},
-  {country:"Finska",         flag:"\ud83c\uddeb\ud83c\uddee", reg:"EU", g:101,  s:83,   b:117,  note:"Paavo Nurmi \u2014 9 zlatnih"},
-  {country:"Kanada",         flag:"\ud83c\udde8\ud83c\udde6", reg:"AM", g:73,   s:104,  b:139,  note:""},
-  {country:"Koreja (Jug.)",  flag:"\ud83c\uddf0\ud83c\uddf7", reg:"AS", g:96,   s:88,   b:89,   note:"Dominantna u streljaštvuu i taekwondou"},
-  {country:"Rumunija",       flag:"\ud83c\uddf7\ud83c\uddf4", reg:"EU", g:89,   s:95,   b:121,  note:"Nadia Comaneci \u2014 savr\u0161ena desetka 1976."},
-  {country:"Poljska",        flag:"\ud83c\uddf5\ud83c\uddf1", reg:"EU", g:69,   s:82,   b:132,  note:""},
-  {country:"Kuba",           flag:"\ud83c\udde8\ud83c\uddfa", reg:"AM", g:82,   s:68,   b:80,   note:"Dominantna u boksu i atletici"},
-  {country:"Bugarska",       flag:"\ud83c\udde7\ud83c\uddec", reg:"EU", g:57,   s:85,   b:78,   note:""},
-  {country:"Brazil",         flag:"\ud83c\udde7\ud83c\uddf7", reg:"AM", g:39,   s:47,   b:76,   note:""},
-  {country:"Gr\u010dka",     flag:"\ud83c\uddec\ud83c\uddf7", reg:"EU", g:37,   s:44,   b:40,   note:"Doma\u0107in 1896. i 2004."},
-  {country:"Novi Zeland",    flag:"\ud83c\uddf3\ud83c\uddff", reg:"OC", g:45,   s:19,   b:47,   note:""},
-  {country:"\u0160panija",   flag:"\ud83c\uddea\ud83c\uddf8", reg:"EU", g:47,   s:71,   b:70,   note:""},
-  {country:"Kenija",         flag:"\ud83c\uddf0\ud83c\uddea", reg:"AF", g:36,   s:41,   b:38,   note:"Dominantna u du\u017einama tr\u010danjem"},
-  {country:"Etiopija",       flag:"\ud83c\uddea\ud83c\uddf9", reg:"AF", g:24,   s:13,   b:31,   note:"Abebe Bikila \u2014 maraton 1960. bos"},
-  {country:"Norve\u0161ka",  flag:"\ud83c\uddf3\ud83c\uddf4", reg:"EU", g:60,   s:49,   b:46,   note:"Vi\u0161e medalja na zimskim OI"},
-  {country:"Danska",         flag:"\ud83c\udde9\ud83c\uddf0", reg:"EU", g:46,   s:73,   b:75,   note:""},
-  {country:"\u0160vajcarska", flag:"\ud83c\udde8\ud83c\udded", reg:"EU", g:50,   s:75,   b:67,   note:""},
-  {country:"Jugoslavija",    flag:"\ud83c\uddfe\ud83c\uddfa", reg:"EU", g:37,   s:40,   b:50,   note:"1920\u20131992; vaterpolo, ko\u0161arka, rukomet", highlight:true},
-  {country:"Srbija",         flag:"\ud83c\uddf7\ud83c\uddf8", reg:"EU", g:5,    s:4,    b:4,    note:"2008\u20132024; \u0110okovi\u0107, Mandi\u0107, Prekovi\u0107", highlight:true},
-  {country:"Turska",         flag:"\ud83c\uddf9\ud83c\uddf7", reg:"AS", g:40,   s:27,   b:28,   note:"Rvanje i di\u017eanje tegova"},
-  {country:"Argentina",      flag:"\ud83c\udde6\ud83c\uddf7", reg:"AM", g:23,   s:25,   b:28,   note:""},
-  {country:"Jamajka",        flag:"\ud83c\uddef\ud83c\uddf2", reg:"AM", g:27,   s:36,   b:23,   note:"Usain Bolt \u2014 najbrži čovek ikad"},
-  {country:"Ukrajina",       flag:"\ud83c\uddfa\ud83c\udde6", reg:"EU", g:44,   s:51,   b:56,   note:"1996\u2013 (pre kao deo SSSR-a)"},
-  {country:"Bela Rusija",    flag:"\ud83c\udde7\ud83c\uddfe", reg:"EU", g:24,   s:28,   b:36,   note:""},
-  {country:"Maroko",         flag:"\ud83c\uddf2\ud83c\udde6", reg:"AF", g:23,   s:5,    b:12,   note:""},
-  {country:"Ju\u017ena Afrika",flag:"\ud83c\uddff\ud83c\udde6",reg:"AF", g:26,  s:28,   b:30,   note:"Isklju\u010dena 1964\u20131988 zbog apartheida"},
+  {country:"SAD", flag:"🇺🇸", reg:"AM", g:1106, s:880, b:788, note:"Najuspešnija zemlja u istoriji OI"},
+  {country:"SSSR", flag:"🚩", reg:"EU", g:395, s:319, b:296, note:"1952–1988, sve sovjetske republike zajedno"},
+  {country:"Velika Britanija", flag:"🇬🇧", reg:"EU", g:303, s:340, b:343, note:"Jedina sa zlatom na svim letnjim igrama"},
+  {country:"Kina", flag:"🇨🇳", reg:"AS", g:303, s:226, b:198, note:"Prvo zlato tek 1984."},
+  {country:"Francuska", flag:"🇫🇷", reg:"EU", g:243, s:279, b:302, note:"Domaćin 1900, 1924. i 2024."},
+  {country:"Italija", flag:"🇮🇹", reg:"EU", g:229, s:201, b:228, note:"Najviše zlata u mačevanju"},
+  {country:"Nemačka", flag:"🇩🇪", reg:"EU", g:214, s:219, b:254, note:"Bez medalja DDR-a, Zapadne Nemačke i zajedničkog tima 1956–64."},
+  {country:"Japan", flag:"🇯🇵", reg:"AS", g:189, s:162, b:191, note:"Domaćin 1964. i 2020; kolevka džudoa"},
+  {country:"Mađarska", flag:"🇭🇺", reg:"EU", g:187, s:161, b:182, note:"Mačevanje, kajak i vaterpolo"},
+  {country:"Australija", flag:"🇦🇺", reg:"OC", g:180, s:189, b:225, note:"Domaćin 1956. i 2000."},
+  {country:"Istočna Nemačka (DDR)", flag:"🇩🇪", reg:"EU", g:153, s:129, b:127, note:"1968–1988, državni doping program"},
+  {country:"Švedska", flag:"🇸🇪", reg:"EU", g:151, s:181, b:182, note:""},
+  {country:"Rusija", flag:"🇷🇺", reg:"EU", g:147, s:124, b:150, note:"1996–2016, bez nastupa pod oznakom ROC 2020."},
+  {country:"Holandija", flag:"🇳🇱", reg:"EU", g:111, s:112, b:134, note:""},
+  {country:"Južna Koreja", flag:"🇰🇷", reg:"AS", g:109, s:100, b:111, note:"Dominantna u streličarstvu"},
+  {country:"Finska", flag:"🇫🇮", reg:"EU", g:101, s:85, b:119, note:"Pavo Nurmi — 9 zlatnih"},
+  {country:"Rumunija", flag:"🇷🇴", reg:"EU", g:93, s:101, b:123, note:"Nađa Komaneči — prva desetka 1976."},
+  {country:"Kuba", flag:"🇨🇺", reg:"AM", g:86, s:70, b:88, note:"Boks i atletika"},
+  {country:"Kanada", flag:"🇨🇦", reg:"AM", g:79, s:117, b:155, note:""},
+  {country:"Poljska", flag:"🇵🇱", reg:"EU", g:73, s:93, b:142, note:""},
+  {country:"Norveška", flag:"🇳🇴", reg:"EU", g:63, s:53, b:53, note:"Mnogo jača na zimskim igrama"},
+  {country:"Novi Zeland", flag:"🇳🇿", reg:"OC", g:63, s:40, b:54, note:"Veslanje i ragbi"},
+  {country:"Bugarska", flag:"🇧🇬", reg:"EU", g:57, s:89, b:85, note:"Dizanje tegova i rvanje"},
+  {country:"Zapadna Nemačka", flag:"🇩🇪", reg:"EU", g:56, s:67, b:81, note:"1968–1988."},
+  {country:"Španija", flag:"🇪🇸", reg:"EU", g:53, s:76, b:58, note:""},
+  {country:"Švajcarska", flag:"🇨🇭", reg:"EU", g:53, s:82, b:77, note:""},
+  {country:"Danska", flag:"🇩🇰", reg:"EU", g:50, s:80, b:84, note:""},
+  {country:"Turska", flag:"🇹🇷", reg:"AS", g:41, s:29, b:41, note:"Rvanje i dizanje tegova"},
+  {country:"Brazil", flag:"🇧🇷", reg:"AM", g:40, s:49, b:81, note:""},
+  {country:"Kenija", flag:"🇰🇪", reg:"AF", g:39, s:45, b:40, note:"Trčanje na srednje i duge staze"},
+  {country:"Ukrajina", flag:"🇺🇦", reg:"EU", g:38, s:41, b:72, note:"Od 1996."},
+  {country:"Grčka", flag:"🇬🇷", reg:"EU", g:36, s:46, b:47, note:"Domaćin 1896. i 2004."},
+  {country:"Južna Afrika", flag:"🇿🇦", reg:"AF", g:28, s:36, b:31, note:"Isključena 1964–1988. zbog aparthejda"},
+  {country:"Jamajka", flag:"🇯🇲", reg:"AM", g:27, s:39, b:28, note:"Jusein Bolt — 8 zlatnih"},
+  {country:"Jugoslavija", flag:"🇾🇺", reg:"EU", g:26, s:29, b:28, note:"1920–1988; posle toga SRJ još 2 zlata (1996, 2000)", highlight:true},
+  {country:"Etiopija", flag:"🇪🇹", reg:"AF", g:24, s:16, b:22, note:"Abebe Bikila — maraton 1960. bos"},
+  {country:"Argentina", flag:"🇦🇷", reg:"AM", g:22, s:27, b:31, note:""},
+  {country:"Češka", flag:"🇨🇿", reg:"EU", g:22, s:22, b:28, note:"Od 1996."},
+  {country:"Hrvatska", flag:"🇭🇷", reg:"EU", g:16, s:15, b:18, note:"Od 1992."},
+  {country:"Belorusija", flag:"🇧🇾", reg:"EU", g:13, s:30, b:42, note:"Od 1996."},
+  {country:"Slovenija", flag:"🇸🇮", reg:"EU", g:10, s:10, b:11, note:"Od 1992."},
+  {country:"Srbija", flag:"🇷🇸", reg:"EU", g:9, s:8, b:11, note:"Od 2008; vaterpolisti tri zlata zaredom 2016–2024.", highlight:true},
+  {country:"Maroko", flag:"🇲🇦", reg:"AF", g:8, s:5, b:13, note:"Atletika — Hišam el Geruž"},
 ];
 
 var ZIMSKE = [
-  {country:"Norve\u0161ka",   flag:"\ud83c\uddf3\ud83c\uddf4", reg:"EU", g:148, s:133, b:124, note:"Najve\u0107a zimska sila svih vremena \u2014 405 ukupno"},
-  {country:"SAD",             flag:"\ud83c\uddfa\ud83c\uddf8", reg:"AM", g:109, s:112, b:88,  note:"Dominacija u klizanju, alpskom skijanju, snowboardu"},
-  {country:"Nema\u010dka",    flag:"\ud83c\udde9\ud83c\uddea", reg:"EU", g:92,  s:88,  b:60,  note:"ZRN + DDR + ujedinjena Nema\u010dka"},
-  {country:"Austrija",        flag:"\ud83c\udde6\ud83c\uddf9", reg:"EU", g:70,  s:81,  b:71,  note:"Alpsko skijanje \u2014 tradicionlna sila"},
-  {country:"SSSR",            flag:"\ud83c\uddf7\ud83c\uddfa", reg:"EU", g:78,  s:57,  b:59,  note:"1956\u20131988; hokej na ledu, klizanje"},
-  {country:"Kanada",          flag:"\ud83c\udde8\ud83c\udde6", reg:"AM", g:73,  s:64,  b:62,  note:"Hokej na ledu \u2014 nacionalni sport; rekord 14 zlatnih 2010."},
-  {country:"Rusija",          flag:"\ud83c\uddf7\ud83c\uddfa", reg:"EU", g:47,  s:39,  b:35,  note:"1992\u2013 (Zajedni\u010dka ekipa + RF); dopinški skandali"},
-  {country:"\u0160vajcarska",  flag:"\ud83c\udde8\ud83c\udded", reg:"EU", g:56,  s:46,  b:52,  note:"Alpsko skijanje, bobin"},
-  {country:"Finska",          flag:"\ud83c\uddeb\ud83c\uddee", reg:"EU", g:43,  s:63,  b:61,  note:"Nordijsko skijanje, hokej"},
-  {country:"\u0160vedska",    flag:"\ud83c\uddf8\ud83c\uddea", reg:"EU", g:50,  s:40,  b:54,  note:"Nordijsko skijanje, hokej na ledu"},
-  {country:"Holandija",       flag:"\ud83c\uddf3\ud83c\uddf1", reg:"EU", g:45,  s:44,  b:41,  note:"Apsolutna dominacija u brzom klizanju"},
-  {country:"Italija",         flag:"\ud83c\uddee\ud83c\uddf9", reg:"EU", g:40,  s:36,  b:48,  note:"Dva doma\u0107instva (1956, 2006); alpsko skijanje"},
-  {country:"Francuska",       flag:"\ud83c\uddeb\ud83c\uddf7", reg:"EU", g:36,  s:35,  b:52,  note:"Tri doma\u0107instva (1924, 1968, 1992)"},
-  {country:"Ist. Nema\u010dka (DDR)",flag:"\ud83c\udde9\ud83c\uddea",reg:"EU", g:39, s:36, b:35, note:"1956\u20131988; saonice, klizanje, skijanje"},
-  {country:"Ju\u017ena Koreja", flag:"\ud83c\uddf0\ud83c\uddf7", reg:"AS", g:32,  s:31,  b:28,  note:"Kratka staza \u2014 apsolutna dominacija"},
-  {country:"Kina",            flag:"\ud83c\udde8\ud83c\uddf3", reg:"AS", g:13,  s:28,  b:21,  note:"Kratka staza, umetni\u010dko klizanje"},
-  {country:"Japan",           flag:"\ud83c\uddef\ud83c\uddf5", reg:"AS", g:14,  s:22,  b:22,  note:"Ski skokovi, klizanje, kratka staza"},
-  {country:"Velika Britanija", flag:"\ud83c\uddec\ud83c\udde7", reg:"EU", g:11,  s:4,   b:12,  note:"Curling, skeleton, bobin"},
-  {country:"\u010ce\u0161ka/\u010cehoslovačka",flag:"\ud83c\udde8\ud83c\uddff",reg:"EU", g:10, s:17, b:20, note:"Hokej na ledu, umetni\u010dko klizanje"},
-  {country:"Jugoslavija",     flag:"\ud83c\uddfe\ud83c\uddfa", reg:"EU", g:0,   s:1,   b:0,   note:"Jure Franko \u2014 srebro, veleslalom, 1984. Sarajevo", highlight:true},
-  {country:"Srbija",          flag:"\ud83c\uddf7\ud83c\uddf8", reg:"EU", g:0,   s:0,   b:0,   note:"Bez zimskih medalja do danas", highlight:true},
+  {country:"Norveška", flag:"🇳🇴", reg:"EU", g:166, s:146, b:135, note:"Rekordnih 18 zlatnih 2026."},
+  {country:"SAD", flag:"🇺🇸", reg:"AM", g:126, s:133, b:104, note:""},
+  {country:"Nemačka", flag:"🇩🇪", reg:"EU", g:113, s:107, b:73, note:"Bez DDR-a i Zapadne Nemačke"},
+  {country:"Kanada", flag:"🇨🇦", reg:"AM", g:82, s:79, b:85, note:"14 zlatnih kod kuće 2010."},
+  {country:"SSSR", flag:"🚩", reg:"EU", g:78, s:57, b:59, note:"1956–1988."},
+  {country:"Austrija", flag:"🇦🇹", reg:"EU", g:76, s:97, b:96, note:"Alpsko skijanje"},
+  {country:"Švedska", flag:"🇸🇪", reg:"EU", g:73, s:57, b:65, note:""},
+  {country:"Švajcarska", flag:"🇨🇭", reg:"EU", g:69, s:56, b:66, note:"Alpsko skijanje i bob"},
+  {country:"Holandija", flag:"🇳🇱", reg:"EU", g:63, s:56, b:48, note:"Brzo klizanje"},
+  {country:"Italija", flag:"🇮🇹", reg:"EU", g:52, s:49, b:70, note:"Domaćin 1956, 2006. i 2026."},
+  {country:"Francuska", flag:"🇫🇷", reg:"EU", g:50, s:50, b:61, note:"Domaćin 1924, 1968. i 1992; ponovo 2030."},
+  {country:"Finska", flag:"🇫🇮", reg:"EU", g:45, s:66, b:70, note:"Nordijsko skijanje"},
+  {country:"Rusija", flag:"🇷🇺", reg:"EU", g:45, s:39, b:34, note:"Bez nastupa pod oznakama OAR i ROC"},
+  {country:"Istočna Nemačka (DDR)", flag:"🇩🇪", reg:"EU", g:39, s:36, b:35, note:"1968–1988."},
+  {country:"Južna Koreja", flag:"🇰🇷", reg:"AS", g:36, s:34, b:19, note:"Kratka staza (short track)"},
+  {country:"Kina", flag:"🇨🇳", reg:"AS", g:27, s:36, b:29, note:""},
+  {country:"Japan", flag:"🇯🇵", reg:"AS", g:22, s:36, b:42, note:""},
+  {country:"Velika Britanija", flag:"🇬🇧", reg:"EU", g:15, s:6, b:18, note:""},
+  {country:"Češka", flag:"🇨🇿", reg:"EU", g:12, s:13, b:14, note:"Hokejaško zlato Nagano 1998."},
+  {country:"Zapadna Nemačka", flag:"🇩🇪", reg:"EU", g:11, s:15, b:13, note:"1968–1988."},
+  {country:"Australija", flag:"🇦🇺", reg:"OC", g:9, s:9, b:7, note:""},
+  {country:"Poljska", flag:"🇵🇱", reg:"EU", g:7, s:10, b:10, note:"Kamil Stoh — 3 zlata u skokovima"},
+  {country:"Slovenija", flag:"🇸🇮", reg:"EU", g:6, s:9, b:13, note:""},
+  {country:"Hrvatska", flag:"🇭🇷", reg:"EU", g:4, s:6, b:1, note:"Janica Kostelić — 4 zlata"},
+  {country:"Čehoslovačka", flag:"🇨🇿", reg:"EU", g:2, s:8, b:15, note:""},
+  {country:"Brazil", flag:"🇧🇷", reg:"AM", g:1, s:0, b:0, note:"Prvo zimsko zlato Južne Amerike, 2026."},
+  {country:"Jugoslavija", flag:"🇾🇺", reg:"EU", g:0, s:3, b:1, note:"Jure Franko, Mateja Svet i skakači iz Slovenije", highlight:true},
+  {country:"Srbija", flag:"🇷🇸", reg:"EU", g:0, s:0, b:0, note:"Još čeka prvu zimsku medalju", highlight:true},
 ];
 
 var state = { season: "letnje", reg: "all", search: "", sortCol: "g", sortDir: -1 };
 
 var NOTES = {
-  letnje: "&#9432; Podaci su kumulativni za sve letnje OI 1896&ndash;2024. Neke dr&#382;ave uklju&#269;uju istorijske entitete. Jugoslavija i Srbija su posebni unosi.",
-  zimske: "&#9432; Podaci su kumulativni za sve zimske OI 1924&ndash;2022. Norve&#353;ka je ubedljivo najuspe&#353;nija zimska nacija. Jure Franko 1984. jedina jugo/srpska zimska medalja."
+  letnje: "&#9432; Letnje OI 1896&ndash;2024, po zvaničnim oznakama zemalja: DDR, Zapadna Nemačka, SSSR, Jugoslavija i Srbija vode se odvojeno.",
+  zimske: "&#9432; Zimske OI 1924&ndash;2026, zaključno sa Milanom i Kortinom. Norveška je ubedljivo najuspešnija zimska nacija."
 };
 
 function getData() {
@@ -207,14 +231,14 @@ function getRows() {
   rows.sort(function(a, b){
     var av = state.sortCol === "total" ? a.g+a.s+a.b : a[state.sortCol];
     var bv = state.sortCol === "total" ? b.g+b.s+b.b : b[state.sortCol];
-    return state.sortDir * (bv - av);
+    return state.sortDir * (av - bv) || b.g - a.g || b.s - a.s || b.b - a.b;
   });
   return rows;
 }
 
 var SUBTITLES = {
   letnje: "Sve vreme \u2014 Letnje olimpijske igre 1896\u20132024",
-  zimske: "Sve vreme \u2014 Zimske olimpijske igre 1924\u20132022"
+  zimske: "Sve vreme \u2014 Zimske olimpijske igre 1924\u20132026"
 };
 
 function render() {
@@ -257,7 +281,7 @@ function render() {
     cards += "<div class=\"m-info\">";
     cards += "<div class=\"m-name\">" + r.flag + " " + r.country + "</div>";
     cards += "<div class=\"m-medals\">\ud83e\udd47 " + r.g + " &nbsp; \ud83e\udd48 " + r.s + " &nbsp; \ud83e\udd49 " + r.b + " &nbsp;&mdash;&nbsp; Ukupno: " + total + "</div>";
-    if (r.note) cards += "<div style=\"font-size:11px;color:var(--text2);margin-top:2px\">" + r.note + "</div>";
+    if (r.note) cards += "<div style=\"font-size:12px;color:var(--text2);margin-top:2px\">" + r.note + "</div>";
     cards += "</div></div>";
   }
   html += "</tbody></table>";

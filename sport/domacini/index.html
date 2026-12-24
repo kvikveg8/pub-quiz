@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="../../manifest.json">
-<meta name="theme-color" content="#c9a227">
+<meta name="theme-color" content="#241508">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pub Quiz">
-<link rel="apple-touch-icon" href="../../icon.svg">
+<link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
 <title>Domaćini OI — Pub Quiz</title>
 <style>
 :root {
@@ -84,7 +84,7 @@ header {
 .card-country { font-size: 13px; color: var(--text2); margin-bottom: 10px; }
 .card-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
 .tag {
-  font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  font-size: 12px; padding: 2px 8px; border-radius: 3px;
   text-transform: uppercase; letter-spacing: 0.5px;
 }
 .tag-eu  { background: #1a2040; color: #80a0e0; border: 1px solid #2a3060; }
@@ -96,7 +96,7 @@ header {
 .tag-let { background: #201408; color: #e08848; border: 1px solid #402010; }
 .tag-zim { background: #04121e; color: #60b0e0; border: 1px solid #103050; }
 .card-fact { font-size: 12px; color: var(--text2); line-height: 1.5; }
-.card-athletes { font-size: 11px; color: var(--text2); margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+.card-athletes { font-size: 12px; color: var(--text2); margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
 
 .no-results { text-align: center; color: var(--text2); padding: 60px 20px; font-size: 16px; }
 
@@ -106,6 +106,19 @@ header {
   .header-title h1 { font-size: 18px; }
   .grid { grid-template-columns: 1fr; }
 }
+
+/* ── ZAJEDNIČKO: zaglavlje na telefonu, fokus ── */
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
+.header-title h1 { font-weight: normal; letter-spacing: 1px; }
+@media (max-width: 600px) {
+  header { padding: 10px 14px; gap: 12px; }
+  header .header-back { flex-shrink: 0; font-size: 14px; padding: 9px 12px; }
+  header .header-title { text-align: left; min-width: 0; }
+  header .header-title h1 { font-size: 18px; line-height: 1.2; }
+  header .header-title p { font-size: 13px; line-height: 1.3; letter-spacing: 0; text-transform: none; }
+  header .header-spacer, header .header-title ~ span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -208,8 +221,8 @@ var ZIMSKE = [
   {year:2010, city:"Vankuver", country:"Kanada", cat:"AM", athletes:2566, sports:15, fact:"Kanada rekordnih 14 zlatnih medalja! Sidney Crosby — zlatni gol u produ\u017eetku u finalnom hokeju!"},
   {year:2014, city:"So\u010di", country:"Rusija", cat:"EU", athletes:2873, sports:15, fact:"Najskuplje OI ikad — procena 51 milijarda $. Rusija 13 zlatnih. Po\u010detak dugog dopinškog skandala."},
   {year:2018, city:"Pjong\u010dang", country:"Ju\u017ena Koreja", cat:"AS", athletes:2922, sports:15, fact:"Zajedni\u010dka korejska ekipa u hokeju. Marit Bj\u00f8rgen — rekordnih 8 zimskih zlatnih medalja u karijeri."},
-  {year:2022, city:"Peking", country:"Kina", cat:"AS", athletes:2871, sports:15, fact:"Kina jedina zemlja doma\u0107in i letnjim (2008) i zimskim OI. Norve\u0161ka rekordnih 16 zlatnih."},
-  {year:2026, city:"Milano-Kortina", country:"Italija", cat:"EU", athletes:0, sports:0, fact:"Dvostruko doma\u0107instvo — Milano i Kortina d'Ampeco. Italija tre\u0107i put doma\u0107in zimskih OI.", future:true},
+  {year:2022, city:"Peking", country:"Kina", cat:"AS", athletes:2871, sports:15, fact:"Kina jedina zemlja doma\u0107in i letnjim (2008) i zimskim OI. Norve\u0161ka 16 zlatnih — tada rekord."},
+  {year:2026, city:"Milano-Kortina", country:"Italija", cat:"EU", athletes:2900, sports:16, fact:"Prve igre sa dva zvanična domaćina. Norveška 18 zlatnih — novi rekord zimskih igara. Brazil osvojio prvo zimsko zlato Južne Amerike. Debi turnog skijanja."},
   {year:2030, city:"Francuske Alpe", country:"Francuska", cat:"EU", athletes:0, sports:0, fact:"Tre\u0107e zimsko doma\u0107instvo Francuske. Niovo, Brian\u00e7on i Albervilj kao mesta odr\u017eavanja.", future:true},
   {year:2034, city:"Solt Lejk Siti", country:"SAD", cat:"AM", athletes:0, sports:0, fact:"Povratak u Solt Lejk Siti — 32 godine posle prvog doma\u0107instva 2002.", future:true}
 ];

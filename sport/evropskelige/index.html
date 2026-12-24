@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="../../manifest.json">
-<meta name="theme-color" content="#c9a227">
+<meta name="theme-color" content="#241508">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pub Quiz">
-<link rel="apple-touch-icon" href="../../icon.svg">
+<link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
 <title>Evropske fudbalske lige — Pub Quiz</title>
 <style>
 :root {
@@ -46,7 +46,7 @@ header { background: var(--surface); border-bottom: 2px solid var(--gold); paddi
 /* Stat cards */
 .stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-bottom: 24px; }
 .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px; text-align: center; }
-.stat-card .stat-label { font-size: 11px; color: var(--text2); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+.stat-card .stat-label { font-size: 12px; color: var(--text2); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
 .stat-card .stat-value { font-size: 22px; color: var(--gold2); font-weight: bold; margin-bottom: 4px; }
 .stat-card .stat-sub { font-size: 12px; color: var(--text2); }
 
@@ -55,7 +55,7 @@ header { background: var(--surface); border-bottom: 2px solid var(--gold); paddi
 .record-flag { font-size: 36px; min-width: 50px; text-align: center; margin-top: 2px; }
 .record-info h3 { font-size: 16px; color: var(--gold2); margin-bottom: 4px; }
 .record-info p { font-size: 13px; color: var(--text); line-height: 1.5; }
-.record-badge { background: var(--gold); color: var(--bg); font-size: 11px; font-weight: bold; padding: 2px 8px; border-radius: 3px; text-transform: uppercase; margin-bottom: 6px; display: inline-block; }
+.record-badge { background: var(--gold); color: var(--bg); font-size: 12px; font-weight: bold; padding: 2px 8px; border-radius: 3px; text-transform: uppercase; margin-bottom: 6px; display: inline-block; }
 
 /* Clubs grid */
 .section-title { font-size: 16px; color: var(--gold); letter-spacing: 1px; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
@@ -76,7 +76,7 @@ header { background: var(--surface); border-bottom: 2px solid var(--gold); paddi
 /* Champions table */
 .champ-table-wrap { overflow-x: auto; margin-bottom: 24px; }
 .champ-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-.champ-table th { background: var(--surface3); color: var(--gold); font-weight: normal; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; padding: 10px 12px; text-align: left; border-bottom: 2px solid var(--gold); white-space: nowrap; }
+.champ-table th { background: var(--surface3); color: var(--gold); font-weight: normal; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; padding: 10px 12px; text-align: left; border-bottom: 2px solid var(--gold); white-space: nowrap; }
 .champ-table td { padding: 8px 12px; border-bottom: 1px solid var(--border); color: var(--text); vertical-align: middle; }
 .champ-table tr:hover td { background: var(--hover); }
 .champ-table tr.highlight td { background: #1e1800; }
@@ -91,12 +91,25 @@ header { background: var(--surface); border-bottom: 2px solid var(--gold); paddi
   .tab-btn { padding: 12px 12px; font-size: 13px; }
   .stat-grid { grid-template-columns: 1fr 1fr; }
 }
+
+/* ── ZAJEDNIČKO: zaglavlje na telefonu, fokus ── */
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
+.header-title h1 { font-weight: normal; letter-spacing: 1px; }
+@media (max-width: 600px) {
+  header { padding: 10px 14px; gap: 12px; }
+  header .header-back { flex-shrink: 0; font-size: 14px; padding: 9px 12px; }
+  header .header-title { text-align: left; min-width: 0; }
+  header .header-title h1 { font-size: 18px; line-height: 1.2; }
+  header .header-title p { font-size: 13px; line-height: 1.3; letter-spacing: 0; text-transform: none; }
+  header .header-spacer, header .header-title ~ span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
 
 <header>
-  <a href="../../" class="header-back">← Nazad</a>
+  <a href="../../index.html" class="header-back">← Pub Quiz</a>
   <div class="header-title">
     <h1>⚽ EVROPSKE FUDBALSKE LIGE</h1>
     <p>5 najvećih liga — istorija, rekordi, legende</p>
@@ -127,11 +140,11 @@ header { background: var(--surface); border-bottom: 2px solid var(--gold); paddi
   <div class="stat-grid">
     <div class="stat-card"><div class="stat-label">Sezona</div><div class="stat-value">1888</div><div class="stat-sub">prva Football League sezona</div></div>
     <div class="stat-card"><div class="stat-label">Premier League od</div><div class="stat-value">1992</div><div class="stat-sub">22 osnivačka kluba</div></div>
-    <div class="stat-card"><div class="stat-label">Rekorder titula (PL)</div><div class="stat-value">14</div><div class="stat-sub">Manchester United (PL era)</div></div>
-    <div class="stat-card"><div class="stat-label">Gol rekord (sezona)</div><div class="stat-value">34</div><div class="stat-sub">Andrew Cole & Alan Shearer</div></div>
+    <div class="stat-card"><div class="stat-label">Rekorder titula (PL)</div><div class="stat-value">13</div><div class="stat-sub">Manchester United (PL era)</div></div>
+    <div class="stat-card"><div class="stat-label">Gol rekord (sezona)</div><div class="stat-value">36</div><div class="stat-sub">Erling Haaland, 2022/23</div></div>
   </div>
 
-  <div class="section-title">🏆 REKORDER UKUPNO — Manchester United</div>
+  <div class="section-title">🏆 REKORDERI UKUPNO — Manchester United i Liverpool (po 20)</div>
   <div class="record-card">
     <div class="record-flag">😈</div>
     <div class="record-info">
@@ -149,23 +162,23 @@ header { background: var(--surface); border-bottom: 2px solid var(--gold); paddi
     </div>
     <div class="club-card notable">
       <div class="club-icon">🔵</div>
-      <div class="club-info"><div class="club-name">Manchester City</div><div class="club-detail">10 PL titula · Treble 2023 · Guardiola era · "115 charges"</div></div>
+      <div class="club-info"><div class="club-name">Manchester City</div><div class="club-detail">10 titula ukupno (8 u PL eri) · Treble 2023 · Guardiola era · "115 charges"</div></div>
     </div>
     <div class="club-card notable">
       <div class="club-icon">🔴</div>
-      <div class="club-info"><div class="club-name">Liverpool FC</div><div class="club-detail">19 titula ukupno · 6 Liga šampiona · Anfield atmosfera</div></div>
+      <div class="club-info"><div class="club-name">Liverpool FC</div><div class="club-detail">20 titula ukupno · prvak 2025. · 6 Liga šampiona · Anfield atmosfera</div></div>
     </div>
     <div class="club-card">
       <div class="club-icon">🔵</div>
-      <div class="club-info"><div class="club-name">Chelsea FC</div><div class="club-detail">6 PL titula · Roman Abramovič era 2003–2022 · 2× LŠ</div></div>
+      <div class="club-info"><div class="club-name">Chelsea FC</div><div class="club-detail">6 titula ukupno · Roman Abramovič era 2003–2022 · 2× LŠ</div></div>
     </div>
     <div class="club-card">
       <div class="club-icon">🔴</div>
-      <div class="club-info"><div class="club-name">Arsenal FC</div><div class="club-detail">"Invincibles" 2003/04 — cela sezona bez poraza · 49 utakmica</div></div>
+      <div class="club-info"><div class="club-name">Arsenal FC</div><div class="club-detail">14 titula · prvak 2026. posle 22 godine · "Invincibles" 2003/04 bez poraza</div></div>
     </div>
     <div class="club-card">
       <div class="club-icon">🕊️</div>
-      <div class="club-info"><div class="club-name">Tottenham Hotspur</div><div class="club-detail">Bez PL titule · 2× uzastopnih LŠ finala nije dostiglo</div></div>
+      <div class="club-info"><div class="club-name">Tottenham Hotspur</div><div class="club-detail">2 titule (1951, 1961) · finale LŠ 2019 · Liga Evrope 2025</div></div>
     </div>
     <div class="club-card">
       <div class="club-icon">🦁</div>
@@ -183,13 +196,13 @@ header { background: var(--surface); border-bottom: 2px solid var(--gold); paddi
       <thead><tr><th>#</th><th>Igrač</th><th>Zastava</th><th>Klubovi</th><th>Golovi</th></tr></thead>
       <tbody>
         <tr class="highlight"><td class="rank-1">1</td><td>Alan Shearer</td><td>🏴󠁧󠁢󠁥󠁮󠁧󠁿</td><td>Blackburn, Newcastle</td><td>260</td></tr>
-        <tr><td class="rank-2">2</td><td>Wayne Rooney</td><td>🏴󠁧󠁢󠁥󠁮󠁧󠁿</td><td>Everton, Man Utd</td><td>208</td></tr>
-        <tr><td class="rank-3">3</td><td>Andrew Cole</td><td>🏴󠁧󠁢󠁥󠁮󠁧󠁿</td><td>Newcastle, Man Utd...</td><td>187</td></tr>
-        <tr><td>4</td><td>Frank Lampard</td><td>🏴󠁧󠁢󠁥󠁮󠁧󠁿</td><td>West Ham, Chelsea, Man City</td><td>177</td></tr>
-        <tr><td>5</td><td>Thierry Henry</td><td>🇫🇷</td><td>Arsenal</td><td>175</td></tr>
-        <tr><td>6</td><td>Robbie Fowler</td><td>🏴󠁧󠁢󠁥󠁮󠁧󠁿</td><td>Liverpool, Leeds...</td><td>163</td></tr>
-        <tr><td>7</td><td>Michael Owen</td><td>🏴󠁧󠁢󠁥󠁮󠁧󠁿</td><td>Liverpool, Real, Newcastle...</td><td>150</td></tr>
-        <tr><td>8</td><td>Sergio Agüero</td><td>🇦🇷</td><td>Manchester City</td><td>184</td></tr>
+        <tr><td class="rank-2">2</td><td>Harry Kane</td><td>🏴󠁧󠁢󠁥󠁮󠁧󠁿</td><td>Tottenham, Norwich</td><td>213</td></tr>
+        <tr><td class="rank-3">3</td><td>Wayne Rooney</td><td>🏴󠁧󠁢󠁥󠁮󠁧󠁿</td><td>Everton, Man Utd</td><td>208</td></tr>
+        <tr><td>4</td><td>Mohamed Salah</td><td>🇪🇬</td><td>Chelsea, Liverpool</td><td>193</td></tr>
+        <tr><td>5</td><td>Andrew Cole</td><td>🏴󠁧󠁢󠁥󠁮󠁧󠁿</td><td>Newcastle, Man Utd...</td><td>187</td></tr>
+        <tr><td>6</td><td>Sergio Agüero</td><td>🇦🇷</td><td>Manchester City</td><td>184</td></tr>
+        <tr><td>7</td><td>Frank Lampard</td><td>🏴󠁧󠁢󠁥󠁮󠁧󠁿</td><td>West Ham, Chelsea, Man City</td><td>177</td></tr>
+        <tr><td>8</td><td>Thierry Henry</td><td>🇫🇷</td><td>Arsenal</td><td>175</td></tr>
       </tbody>
     </table>
   </div>
@@ -199,9 +212,9 @@ header { background: var(--surface); border-bottom: 2px solid var(--gold); paddi
     <div class="fact-item gold">Arsenal "Invincibles" 2003/04 — 38 utakmica, 26 pobeda, 12 remija, 0 poraza. Rekord koji još nije oboren.</div>
     <div class="fact-item">Manchester City postigao gol u 93:20 u finišu sezone 2011/12 (Agüero gol vs QPR) i uzeo titulu od United-a razlikom golova.</div>
     <div class="fact-item star">Leicester City 2015/16 — klub koji je prethodne sezone skoro ispao, pobednik PL po kursu 5000:1!</div>
-    <div class="fact-item">Rekord publike 83,260 na Old Trafford. Tottenham-ov novi stadion drži rekord za klupski stadion: 62,850.</div>
-    <div class="fact-item">Erling Haaland, sezona 2022/23: 36 golova u PL — oborio rekord koji je stajao 26 godina.</div>
-    <div class="fact-item gold">Klop (Liverpool) i Guardiola (City) — rivalstvo 2010-ih smatra se jednim od najvećih menadžerskih rivalstava u istoriji fudbala.</div>
+    <div class="fact-item">Rekord posete u Premijer ligi: 83.222 gledaoca na Vembliju, Totenhem — Arsenal u februaru 2018.</div>
+    <div class="fact-item">Erling Haaland, sezona 2022/23: 36 golova u PL — oborio rekord koji je stajao 28 godina.</div>
+    <div class="fact-item gold">Klop (Liverpool) i Gvardiola (City) — njihovo rivalstvo smatra se jednim od najvećih menadžerskih rivalstava u istoriji fudbala.</div>
   </div>
 </section>
 
@@ -229,7 +242,7 @@ header { background: var(--surface); border-bottom: 2px solid var(--gold); paddi
     <div class="record-info">
       <div class="record-badge">Rekorder titula</div>
       <h3>Real Madrid — 36 titula La Lige</h3>
-      <p>Najpopularniji klub na svetu sa navijačima u 91 zemlji. Jedanaest puta pobednik Kupa/Lige šampiona. Galácticos era (Zidane, Ronaldo, Beckham, Figo), potom Real za Mourinhom, pa Zidaneova tripleta. Bernabéu — hram fudbala.</p>
+      <p>Najpopularniji klub na svetu sa navijačima u 91 zemlji. Petnaest puta pobednik Kupa/Lige šampiona. Galácticos era (Zidane, Ronaldo, Beckham, Figo), potom Real za Mourinhom, pa Zidaneova tripleta. Bernabéu — hram fudbala.</p>
     </div>
   </div>
 
@@ -241,7 +254,7 @@ header { background: var(--surface); border-bottom: 2px solid var(--gold); paddi
     </div>
     <div class="club-card notable">
       <div class="club-icon">🔵🔴</div>
-      <div class="club-info"><div class="club-name">FC Barcelona</div><div class="club-detail">27 La Liga · Tiki-taka · Messi 17 god. · "Més que un club"</div></div>
+      <div class="club-info"><div class="club-name">FC Barcelona</div><div class="club-detail">29 La Liga · prvak 2025. i 2026. · Tiki-taka · Messi 17 god. · "Més que un club"</div></div>
     </div>
     <div class="club-card">
       <div class="club-icon">🔴⚪</div>
@@ -298,7 +311,7 @@ header { background: var(--surface); border-bottom: 2px solid var(--gold); paddi
 
   <div class="stat-grid">
     <div class="stat-card"><div class="stat-label">Prva sezona</div><div class="stat-value">1963</div><div class="stat-sub">Prethodno regionalne lige</div></div>
-    <div class="stat-card"><div class="stat-label">Rekorder titula</div><div class="stat-value">33</div><div class="stat-sub">Bayern München</div></div>
+    <div class="stat-card"><div class="stat-label">Rekorder titula</div><div class="stat-value">35</div><div class="stat-sub">Bayern München</div></div>
     <div class="stat-card"><div class="stat-label">Prosečna poseta</div><div class="stat-value">43k</div><div class="stat-sub">#1 liga na svetu po poseti</div></div>
     <div class="stat-card"><div class="stat-label">Gol rekord (sezona)</div><div class="stat-value">41</div><div class="stat-sub">Robert Lewandowski, 2020/21</div></div>
   </div>
@@ -317,7 +330,7 @@ header { background: var(--surface); border-bottom: 2px solid var(--gold); paddi
   <div class="clubs-grid">
     <div class="club-card notable">
       <div class="club-icon">🦁</div>
-      <div class="club-info"><div class="club-name">Bayern München</div><div class="club-detail">33 Bundesliga · 6 LŠ · 11 uzastopnih titula · Allianz Arena</div></div>
+      <div class="club-info"><div class="club-name">Bayern München</div><div class="club-detail">35 titula · prvak 2025. i 2026. · 6 LŠ · 11 uzastopnih titula · Allianz Arena</div></div>
     </div>
     <div class="club-card notable">
       <div class="club-icon">🟡⚫</div>
@@ -337,7 +350,7 @@ header { background: var(--surface); border-bottom: 2px solid var(--gold); paddi
     </div>
     <div class="club-card">
       <div class="club-icon">⚫⚪</div>
-      <div class="club-info"><div class="club-name">Hamburger SV</div><div class="club-detail">Jedini klub koji nikad nije ispao do 2018! Tada ispao.</div></div>
+      <div class="club-info"><div class="club-name">Hamburger SV</div><div class="club-detail">Do 2018. jedini klub koji nikad nije ispao · povratak u elitu 2025.</div></div>
     </div>
   </div>
 
@@ -358,7 +371,7 @@ header { background: var(--surface); border-bottom: 2px solid var(--gold); paddi
   <div class="section-title">⚡ ZANIMLJIVOSTI</div>
   <div class="facts-list">
     <div class="fact-item gold">Robert Lewandowski, 2020/21: 41 gol u jednoj sezoni — oborio 49-godišnji rekord Gerda Müllera (40 golova, 1971/72)!</div>
-    <div class="fact-item">Signal Iduna Park (Dortmund) — gostujući sektor koji prima 9,000 navijača je najveći u Evropi. "Žuti zid" je fenomen.</div>
+    <div class="fact-item">Signal Iduna Park (Dortmund) — južna tribina prima oko 25.000 ljudi na stajanju, najviše u Evropi. Zato je zovu "Žuti zid".</div>
     <div class="fact-item star">Bayer Leverkusen 2023/24: Prva titula u 119-godišnjoj istoriji kluba, uz to cela sezona bez poraza u ligi — 34/34 utakmica!</div>
     <div class="fact-item">Bundesliga ima 50+1 pravilo: navijači moraju posedovati više od 50% glasačkih prava u klubu. Izuzeci: Leverkusen (Bayer), Leipzig (RB), Wolfsburg (VW).</div>
     <div class="fact-item">Cene karata u Bundesligi su daleko najniže u top-5 ligama. Prosečna karta košta ~15€ (u PL prosek je ~55€).</div>
@@ -401,7 +414,7 @@ header { background: var(--surface); border-bottom: 2px solid var(--gold); paddi
     </div>
     <div class="club-card notable">
       <div class="club-icon">⚫🔵</div>
-      <div class="club-info"><div class="club-name">Inter Milan</div><div class="club-detail">20 titula · Treble 2010 (Mourinho) · "Grande Inter" 60-ih</div></div>
+      <div class="club-info"><div class="club-name">Inter Milan</div><div class="club-detail">21 titula · prvak 2026. · Treble 2010 (Mourinho) · "Grande Inter" 60-ih</div></div>
     </div>
     <div class="club-card notable">
       <div class="club-icon">🔴⚫</div>
@@ -413,7 +426,7 @@ header { background: var(--surface); border-bottom: 2px solid var(--gold); paddi
     </div>
     <div class="club-card">
       <div class="club-icon">🔵⚪</div>
-      <div class="club-info"><div class="club-name">SSC Napoli</div><div class="club-detail">Maradona era (1987, 1990) · Titula 2023 — treća u istoriji</div></div>
+      <div class="club-info"><div class="club-name">SSC Napoli</div><div class="club-detail">Maradona era (1987, 1990) · Titule 2023. i 2025. — ukupno 4</div></div>
     </div>
     <div class="club-card">
       <div class="club-icon">🟣⚪</div>
@@ -452,15 +465,15 @@ header { background: var(--surface); border-bottom: 2px solid var(--gold); paddi
     <div class="league-info">
       <h2>Ligue 1</h2>
       <div class="league-founded">Osnovana 1932 · Francuska · 18 klubova (od 2023)</div>
-      <div class="league-desc">Francusko fudbalsko prvenstvo, u poslednjih deceniju dominira Paris Saint-Germain sa katarskim vlasnicima. Liga je poznata po razvoju talentovanih igrača (Henry, Zidane, Mbappé) i istorijskim klubovima poput Olimpik Marselja, jedinog francuskog pobednika Lige šampiona.</div>
+      <div class="league-desc">Francusko fudbalsko prvenstvo, u poslednjih deceniju dominira Paris Saint-Germain sa katarskim vlasnicima. Liga je poznata po razvoju talentovanih igrača (Henry, Zidane, Mbappé) i istorijskim klubovima poput Olimpik Marselja, prvog francuskog pobednika Lige šampiona.</div>
     </div>
   </div>
 
   <div class="stat-grid">
     <div class="stat-card"><div class="stat-label">Prva sezona</div><div class="stat-value">1932</div><div class="stat-sub">Division 1, mod. Ligue 1 od 2002.</div></div>
-    <div class="stat-card"><div class="stat-label">Rekorder titula</div><div class="stat-value">12</div><div class="stat-sub">Paris Saint-Germain</div></div>
-    <div class="stat-card"><div class="stat-label">Uzastopnih titula</div><div class="stat-value">10</div><div class="stat-sub">PSG, 2013–2023 (osim 2016/17)</div></div>
-    <div class="stat-card"><div class="stat-label">LŠ titula (Fr. klubovi)</div><div class="stat-value">1</div><div class="stat-sub">Olympique Marseille, 1993</div></div>
+    <div class="stat-card"><div class="stat-label">Rekorder titula</div><div class="stat-value">14</div><div class="stat-sub">Paris Saint-Germain</div></div>
+    <div class="stat-card"><div class="stat-label">Uzastopnih titula</div><div class="stat-value">7</div><div class="stat-sub">Olympique Lyonnais, 2002–2008</div></div>
+    <div class="stat-card"><div class="stat-label">LŠ titula (Fr. klubovi)</div><div class="stat-value">3</div><div class="stat-sub">Marseille 1993 · PSG 2025, 2026</div></div>
   </div>
 
   <div class="section-title">🏆 REKORDER — Paris Saint-Germain</div>
@@ -469,7 +482,7 @@ header { background: var(--surface); border-bottom: 2px solid var(--gold); paddi
     <div class="record-info">
       <div class="record-badge">Rekorder titula · Katarski vlasnici od 2011</div>
       <h3>Paris Saint-Germain — 12 titula Ligue 1</h3>
-      <p>Pre katarskog preuzimanja 2011, PSG je bio osrednji klub. Posle: Ibrahimović, Beckham, Neymar (222M€ 2017 — rekord transfera), Mbappé, Messi, Cavani. Dominacija ligom uz konstantna razočaranja u LŠ — cilj koji im se otimao. Liga šampiona finale 2020.</p>
+      <p>Pre katarskog preuzimanja 2011, PSG je bio osrednji klub. Posle: Ibrahimović, Beckham, Neymar (222M€ 2017 — rekord transfera), Mbappé, Messi, Cavani. Liga šampiona im je dugo izmicala (izgubljeno finale 2020), a onda su je, bez velikih zvezda, uzeli dvaput zaredom: 2025. i 2026.</p>
     </div>
   </div>
 
@@ -477,11 +490,11 @@ header { background: var(--surface); border-bottom: 2px solid var(--gold); paddi
   <div class="clubs-grid">
     <div class="club-card notable">
       <div class="club-icon">🗼</div>
-      <div class="club-info"><div class="club-name">Paris Saint-Germain</div><div class="club-detail">12 titula · QSI vlasnici · Neymar 222M€ · Mbappé era</div></div>
+      <div class="club-info"><div class="club-name">Paris Saint-Germain</div><div class="club-detail">14 titula · Liga šampiona 2025. i 2026. · QSI vlasnici · Neymar 222M€ · Mbappé era</div></div>
     </div>
     <div class="club-card notable">
       <div class="club-icon">⚪🔵</div>
-      <div class="club-info"><div class="club-name">Olympique Marseille</div><div class="club-detail">9 titula · JEDINI fr. LŠ pobednik 1993 · Vatrena navijačnica</div></div>
+      <div class="club-info"><div class="club-name">Olympique Marseille</div><div class="club-detail">9 titula · prvi francuski pobednik LŠ 1993 · Vatrena navijačnica</div></div>
     </div>
     <div class="club-card">
       <div class="club-icon">🔴⚪</div>
@@ -489,7 +502,7 @@ header { background: var(--surface); border-bottom: 2px solid var(--gold); paddi
     </div>
     <div class="club-card">
       <div class="club-icon">🟢⚪</div>
-      <div class="club-info"><div class="club-name">AS Saint-Étienne</div><div class="club-detail">10 titula — rekord (stari sistem) · "Les Verts" legendarni</div></div>
+      <div class="club-info"><div class="club-name">AS Saint-Étienne</div><div class="club-detail">10 titula — rekord sve do 2022 · "Les Verts" legendarni</div></div>
     </div>
     <div class="club-card">
       <div class="club-icon">🔴⚫</div>
@@ -506,21 +519,23 @@ header { background: var(--surface); border-bottom: 2px solid var(--gold); paddi
     <table class="champ-table">
       <thead><tr><th>#</th><th>Igrač</th><th>Zastava</th><th>Klub</th><th>Golovi</th></tr></thead>
       <tbody>
-        <tr class="highlight"><td class="rank-1">1</td><td>Delio Onnis</td><td>🇦🇷</td><td>Monaco, Tours, Strasbourg...</td><td>299</td></tr>
-        <tr><td class="rank-2">2</td><td>Hervé Revelli</td><td>🇫🇷</td><td>Saint-Étienne</td><td>256</td></tr>
-        <tr><td class="rank-3">3</td><td>Carlos Bianchi</td><td>🇦🇷</td><td>Reims, PSG...</td><td>210</td></tr>
-        <tr><td>4</td><td>Edinson Cavani</td><td>🇺🇾</td><td>Paris Saint-Germain</td><td>200</td></tr>
-        <tr><td>5</td><td>Kylian Mbappé</td><td>🇫🇷</td><td>Monaco, PSG</td><td>197</td></tr>
+        <tr class="highlight"><td class="rank-1">1</td><td>Delio Onnis</td><td>🇦🇷</td><td>Reims, Monaco, Tours, Toulon</td><td>299</td></tr>
+        <tr><td class="rank-2">2</td><td>Bernard Lacombe</td><td>🇫🇷</td><td>Lyon, Saint-Étienne, Bordeaux</td><td>255</td></tr>
+        <tr><td class="rank-3">3</td><td>Hervé Revelli</td><td>🇫🇷</td><td>Saint-Étienne, Nice</td><td>216</td></tr>
+        <tr><td>4</td><td>Roger Courtois</td><td>🇫🇷</td><td>Sochaux, Troyes</td><td>210</td></tr>
+        <tr><td>5</td><td>Thadée Cisowski</td><td>🇫🇷</td><td>Metz, Racing, Valenciennes</td><td>206</td></tr>
+        <tr><td>6</td><td>Roger Piantoni</td><td>🇫🇷</td><td>Nancy, Reims, Nice</td><td>203</td></tr>
+        <tr><td>7</td><td>Kylian Mbappé</td><td>🇫🇷</td><td>Monaco, PSG</td><td>191</td></tr>
       </tbody>
     </table>
   </div>
 
   <div class="section-title">⚡ ZANIMLJIVOSTI</div>
   <div class="facts-list">
-    <div class="fact-item gold">Olympique Marseille 1993 — jedini francuski klub koji je pobedio Ligu šampiona. Naredne godine bio bi isključen zbog finansijskog skandala (VA-OM afera).</div>
+    <div class="fact-item gold">Olympique Marseille 1993 — prvi francuski klub koji je osvojio Ligu šampiona. Usledila je kazna zbog finansijskog skandala (VA-OM afera).</div>
     <div class="fact-item">Neymar transfer PSG 2017: 222 miliona evra — svetski rekord koji stoji i danas. Prethodni rekord bio je Pogba za 105M€.</div>
     <div class="fact-item star">Monaco 2016/17: 17-godišnji Mbappé pomogao Monaku da osvoji titulu i stigne do LŠ polufinala, eliminišući Manchester City. PSG ga je kupio za 180M€.</div>
-    <div class="fact-item">AS Saint-Étienne ima rekord od 10 titula po starom sistemu, ali PSG lidera u modernoj eri. "Les Verts" iz 70-ih jedan su od simbola evropskog fudbala.</div>
+    <div class="fact-item">AS Saint-Étienne je sa 10 titula bio rekorder sve dok ga PSG nije prestigao 2023. "Les Verts" iz 70-ih jedan su od simbola evropskog fudbala.</div>
     <div class="fact-item">Kylian Mbappé je postigao gol na SP 2018 sa 19 godina — drugi tinejdžer posle Peléa koji je to uradio u finalu SP!</div>
   </div>
 </section>

@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="../../manifest.json">
-<meta name="theme-color" content="#c9a227">
+<meta name="theme-color" content="#241508">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pub Quiz">
-<link rel="apple-touch-icon" href="../../icon.svg">
+<link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
 <title>UEFA Liga šampiona — Pub Quiz</title>
 <style>
 :root {
@@ -36,7 +36,7 @@ header { background: var(--surface); border-bottom: 2px solid var(--gold); paddi
 .filter-btn.active { background: var(--gold); color: var(--bg); border-color: var(--gold); font-weight: bold; }
 .main { padding: 24px; max-width: 1000px; margin: 0 auto; }
 .results-count { color: var(--text2); font-size: 13px; margin-bottom: 16px; }
-.note { font-size: 11px; color: var(--text2); margin-bottom: 14px; padding: 8px 12px; border: 1px dashed var(--border); border-radius: 4px; }
+.note { font-size: 12px; color: var(--text2); margin-bottom: 14px; padding: 8px 12px; border: 1px dashed var(--border); border-radius: 4px; }
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
 thead tr { background: var(--surface); border-bottom: 2px solid var(--gold); }
 th { padding: 10px 12px; text-align: left; color: var(--gold); font-weight: normal; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; white-space: nowrap; }
@@ -60,7 +60,7 @@ td { padding: 8px 12px; vertical-align: top; }
 .m-winner { font-size: 15px; color: var(--text); font-weight: bold; margin: 4px 0 2px; }
 .m-score { font-size: 13px; color: var(--gold2); }
 .m-runner { font-size: 12px; color: var(--text2); }
-.m-fact { font-size: 11px; color: var(--text2); margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border); line-height: 1.4; }
+.m-fact { font-size: 12px; color: var(--text2); margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border); line-height: 1.4; }
 .no-results { text-align: center; color: var(--text2); padding: 60px 20px; font-size: 16px; }
 @media (max-width: 700px) {
   .main { padding: 14px; }
@@ -69,6 +69,19 @@ td { padding: 8px 12px; vertical-align: top; }
   table { display: none; }
   .card-list { display: flex; }
 }
+
+/* ── ZAJEDNIČKO: zaglavlje na telefonu, fokus ── */
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
+.header-title h1 { font-weight: normal; letter-spacing: 1px; }
+@media (max-width: 600px) {
+  header { padding: 10px 14px; gap: 12px; }
+  header .header-back { flex-shrink: 0; font-size: 14px; padding: 9px 12px; }
+  header .header-title { text-align: left; min-width: 0; }
+  header .header-title h1 { font-size: 18px; line-height: 1.2; }
+  header .header-title p { font-size: 13px; line-height: 1.3; letter-spacing: 0; text-transform: none; }
+  header .header-spacer, header .header-title ~ span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -76,7 +89,7 @@ td { padding: 8px 12px; vertical-align: top; }
   <a href="../../index.html" class="header-back">&larr; Pub Quiz</a>
   <div class="header-title">
     <h1>&#9917; UEFA LIGA &#352;AMPIONA</h1>
-    <p>Svi pobednici Kupa evropskih šampiona / UCL 1956&ndash;2024</p>
+    <p>Svi pobednici Kupa evropskih šampiona / UCL 1956&ndash;2026</p>
   </div>
   <span style="font-size:28px">&#127942;</span>
 </header>
@@ -128,38 +141,38 @@ var DATA = [
   {s:"1981/82", winner:"Aston Villa",         wflag:"🏴󠁧󠁢󠁥󠁮󠁧󠁿",wc:"Engleska", runner:"Bayern Munich",      rflag:"🇩🇪",  score:"1–0",        venue:"Rotterdam",     fact:"Neočekivani pobednik. Peter Vihe gol u finalu."},
   {s:"1982/83", winner:"Hamburg",             wflag:"🇩🇪",wc:"Nemačka",  runner:"Juventus",            rflag:"🇮🇹",  score:"1–0",        venue:"Atina",         fact:"Magath jedini gol. Hamburg jedina nemačka ekipa van Bajerna sa naslovom."},
   {s:"1983/84", winner:"Liverpool",           wflag:"🏴󠁧󠁢󠁥󠁮󠁧󠁿",wc:"Engleska", runner:"AS Roma",            rflag:"🇮🇹",  score:"1–1 (pen.)", venue:"Rim",           fact:"Finale u Rimu — domaćin. Liverpool pravi čudo. Graeme Souness kapiten."},
-  {s:"1984/85", winner:"Juventus",            wflag:"🇮🇹",wc:"Italija",  runner:"Liverpool",           rflag:"🏴󠁧󠁢󠁥󠁮󠁧󠁿",  score:"1–0",        venue:"Brisel",        fact:"Hejselska tragedija — 39 poginulih. Penali Platinija. Engleski klubovi zabranjeni 5 godina."},
+  {s:"1984/85", winner:"Juventus",            wflag:"🇮🇹",wc:"Italija",  runner:"Liverpool",           rflag:"🏴󠁧󠁢󠁥󠁮󠁧󠁿",  score:"1–0",        venue:"Brisel",        fact:"Hejselska tragedija — 39 poginulih pre utakmice. Platini pogodio iz penala. Engleski klubovi izbačeni iz Evrope na 5 godina."},
   {s:"1985/86", winner:"Steaua București",    wflag:"🇷🇴",wc:"Ostalo",   runner:"Barcelona",           rflag:"🇪🇸",  score:"0–0 (pen.)", venue:"Sevilja",       fact:"Steaua — prvi klub iz Istočne Evrope! Golman Duckadam odbio 4 penala Barselone."},
-  {s:"1986/87", winner:"Porto",               wflag:"🇵🇹",wc:"Ostalo",   runner:"Bayern Munich",       rflag:"🇩🇪",  score:"2–1",        venue:"Beč",           fact:"Žoze Murinjov početak na portovom klupi? Ne, ali rani Porto zlatni era."},
+  {s:"1986/87", winner:"Porto",               wflag:"🇵🇹",wc:"Ostalo",   runner:"Bayern Munich",       rflag:"🇩🇪",  score:"2–1",        venue:"Beč",           fact:"Porto preokrenuo protiv Bajerna: Madžerov gol petom i Žuarijev za prvu evropsku titulu."},
   {s:"1987/88", winner:"PSV Eindhoven",       wflag:"🇳🇱",wc:"Ostalo",   runner:"Benfica",             rflag:"🇵🇹",  score:"0–0 (pen.)", venue:"Stuttgart",     fact:"PSV — holandska iznenađenje dekade."},
   {s:"1988/89", winner:"AC Milan",            wflag:"🇮🇹",wc:"Italija",  runner:"Steaua București",    rflag:"🇷🇴",  score:"4–0",        venue:"Barselona",     fact:"Gullit i van Basten — Grande Milan! 4:0 vs. Steaua."},
-  {s:"1989/90", winner:"AC Milan",            wflag:"🇮🇹",wc:"Italija",  runner:"Benfica",             rflag:"🇵🇹",  score:"1–0",        venue:"Beč",           fact:"Milan odbranio trofej. Klaudijevo jedini gol."},
+  {s:"1989/90", winner:"AC Milan",            wflag:"🇮🇹",wc:"Italija",  runner:"Benfica",             rflag:"🇵🇹",  score:"1–0",        venue:"Beč",           fact:"Milan odbranio trofej golom Franka Rajkarda."},
   {s:"1990/91", winner:"Crvena Zvezda",       wflag:"🇾🇺",wc:"Ostalo",   runner:"Marseille",           rflag:"🇫🇷",  score:"0–0 (pen.)", venue:"Bari",          fact:"NAŠI! Crvena Zvezda Beograd — jedini srpski/jugoslovenski prvak Evrope! Darko Pančev i legendarni penali.", nasi:true, highlight:true},
-  {s:"1991/92", winner:"Barcelona",           wflag:"🇪🇸",wc:"Španija",  runner:"Sampdoria",           rflag:"🇮🇹",  score:"1–0 (prod.)",venue:"Wembli",        fact:"Kreif's Barcelona — Sanja Laporta era."},
+  {s:"1991/92", winner:"Barcelona",           wflag:"🇪🇸",wc:"Španija",  runner:"Sampdoria",           rflag:"🇮🇹",  score:"1–0 (prod.)",venue:"Wembli",        fact:"Krojfov \"Drim tim\": Kuman iz slobodnjaka u produžetku doneo Barseloni prvu titulu."},
   {s:"1992/93", winner:"Marseille",           wflag:"🇫🇷",wc:"Ostalo",   runner:"AC Milan",            rflag:"🇮🇹",  score:"1–0",        venue:"Minhen",        fact:"Marseille — jedini, ali posle skandala (podmićivanje) kažnjeni ispadanjem iz Ligue 1."},
-  {s:"1993/94", winner:"AC Milan",            wflag:"🇮🇹",wc:"Italija",  runner:"Barcelona",           rflag:"🇪🇸",  score:"4–0",        venue:"Atina",         fact:"Grande Milan 4:0 Barseloni! Šuker jednog od favorita ikad."},
-  {s:"1994/95", winner:"Ajax",                wflag:"🇳🇱",wc:"Ostalo",   runner:"AC Milan",            rflag:"🇮🇹",  score:"1–0",        venue:"Beč",           fact:"Mladi Ajax — Kluivert, Davids, Sijera. Poslednji put Ajax prvak Evrope."},
-  {s:"1995/96", winner:"Juventus",            wflag:"🇮🇹",wc:"Italija",  runner:"Ajax",                rflag:"🇳🇱",  score:"1–1 (pen.)", venue:"Rim",           fact:"Delpiero i Del Piero era. Juventus posle 12 godina."},
-  {s:"1996/97", winner:"Borussia Dortmund",   wflag:"🇩🇪",wc:"Nemačka",  runner:"Juventus",            rflag:"🇮🇹",  score:"3–1",        venue:"Minhen",        fact:"Rih i Moler 2:0 u 20 minuta. Dortmund iznenađenje."},
+  {s:"1993/94", winner:"AC Milan",            wflag:"🇮🇹",wc:"Italija",  runner:"Barcelona",           rflag:"🇪🇸",  score:"4–0",        venue:"Atina",         fact:"Milan razbio favorizovanu Barselonu 4:0. Dejan Savićević dao lob-gol za istoriju."},
+  {s:"1994/95", winner:"Ajax",                wflag:"🇳🇱",wc:"Ostalo",   runner:"AC Milan",            rflag:"🇮🇹",  score:"1–0",        venue:"Beč",           fact:"Mladi Ajaks: osamnaestogodišnji Klajvert ušao s klupe i postigao jedini gol."},
+  {s:"1995/96", winner:"Juventus",            wflag:"🇮🇹",wc:"Italija",  runner:"Ajax",                rflag:"🇳🇱",  score:"1–1 (pen.)", venue:"Rim",           fact:"Juventus na penale do druge titule. Vladimir Jugović postigao odlučujući penal."},
+  {s:"1996/97", winner:"Borussia Dortmund",   wflag:"🇩🇪",wc:"Nemačka",  runner:"Juventus",            rflag:"🇮🇹",  score:"3–1",        venue:"Minhen",        fact:"Ridle dva gola, a Riken sa 20 godina loptom prebacio golmana čim je ušao u igru."},
   {s:"1997/98", winner:"Real Madrid",         wflag:"🇪🇸",wc:"Španija",  runner:"Juventus",            rflag:"🇮🇹",  score:"1–0",        venue:"Amsterdam",     fact:"Predrag Mijatović! Jedini gol u finalu. Srpski igrač daje gol koji vratio Real na vrh Evrope.", nasi:true, highlight:true},
   {s:"1998/99", winner:"Man. United",         wflag:"🏴󠁧󠁢󠁥󠁮󠁧󠁿",wc:"Engleska", runner:"Bayern Munich",      rflag:"🇩🇪",  score:"2–1",        venue:"Barselona",     fact:"'Treble' u Barseloni. United 1:0 do 90+1 minuta, pa dva gola u nadoknadi. Ferguson čudo."},
   {s:"1999/00", winner:"Real Madrid",         wflag:"🇪🇸",wc:"Španija",  runner:"Valencia",            rflag:"🇪🇸",  score:"3–0",        venue:"Pariz",         fact:"Raul i Morientes. Spanjolski finale."},
   {s:"2000/01", winner:"Bayern Munich",       wflag:"🇩🇪",wc:"Nemačka",  runner:"Valencia",            rflag:"🇪🇸",  score:"1–1 (pen.)", venue:"Milano",        fact:"Efenberg kapiten. Oliver Kahn heroj na penalima."},
   {s:"2001/02", winner:"Real Madrid",         wflag:"🇪🇸",wc:"Španija",  runner:"Bayer Leverkusen",   rflag:"🇩🇪",  score:"2–1",        venue:"Glasgow",       fact:"Zidane volej — jedan od najlepših golova u istoriji! 'Taj gol' iz 45. minuta."},
-  {s:"2002/03", winner:"AC Milan",            wflag:"🇮🇹",wc:"Italija",  runner:"Juventus",            rflag:"🇮🇹",  score:"0–0 (pen.)", venue:"Manchester",    fact:"Italijanski finale. Šesić odbio penale. Milan posle 30 godina."},
-  {s:"2003/04", winner:"Porto",               wflag:"🇵🇹",wc:"Ostalo",   runner:"Monaco",              rflag:"🇲🇨",  score:"3–0",        venue:"Gelzenkirhen",  fact:"Žoze Murinjou — treće finale u 3 finala, 100% uspešnost. 'Special One' na scenu."},
+  {s:"2002/03", winner:"AC Milan",            wflag:"🇮🇹",wc:"Italija",  runner:"Juventus",            rflag:"🇮🇹",  score:"0–0 (pen.)", venue:"Manchester",    fact:"Prvo italijansko finale. Dida odbranio tri penala, Ševčenko postigao odlučujući."},
+  {s:"2003/04", winner:"Porto",               wflag:"🇵🇹",wc:"Ostalo",   runner:"Monaco",              rflag:"🇲🇨",  score:"3–0",        venue:"Gelzenkirhen",  fact:"Murinjov Porto šokirao Evropu; posle finala odlazi u Čelsi i postaje \"Special One\"."},
   {s:"2004/05", winner:"Liverpool",           wflag:"🏴󠁧󠁢󠁥󠁮󠁧󠁿",wc:"Engleska", runner:"AC Milan",           rflag:"🇮🇹",  score:"3–3 (pen.)", venue:"Istanbul",      fact:"'Istanbul čudo' — Liverpool 0:3 u poluvremenu, pa preokret na penale. Rafael Benites čudo.", highlight:true},
   {s:"2005/06", winner:"Barcelona",           wflag:"🇪🇸",wc:"Španija",  runner:"Arsenal",             rflag:"🏴󠁧󠁢󠁥󠁮󠁧󠁿",  score:"2–1",        venue:"Pariz",         fact:"Ronaldinho era. Larson gol Arsenal pa Barsa preokret."},
   {s:"2006/07", winner:"AC Milan",            wflag:"🇮🇹",wc:"Italija",  runner:"Liverpool",           rflag:"🏴󠁧󠁢󠁥󠁮󠁧󠁿",  score:"2–1",        venue:"Atina",         fact:"Milan revanš za Istanbul! Inzagi 2 gola u finalu."},
   {s:"2007/08", winner:"Man. United",         wflag:"🏴󠁧󠁢󠁥󠁮󠁧󠁿",wc:"Engleska", runner:"Chelsea",            rflag:"🏴󠁧󠁢󠁥󠁮󠁧󠁿",  score:"1–1 (pen.)", venue:"Moskva",        fact:"Ronaldo pogodio u finalu. Džon Teri promašio penal. Englesko finale."},
   {s:"2008/09", winner:"Barcelona",           wflag:"🇪🇸",wc:"Španija",  runner:"Man. United",         rflag:"🏴󠁧󠁢󠁥󠁮󠁧󠁿",  score:"2–0",        venue:"Rim",           fact:"Gvardiola tiki-taka. Messi i Eto'o. Treble sezone."},
   {s:"2009/10", winner:"Inter Milan",         wflag:"🇮🇹",wc:"Italija",  runner:"Bayern Munich",       rflag:"🇩🇪",  score:"2–0",        venue:"Madrid",        fact:"Murinjou i Inter — Treble! Milito 2 gola u finalu. 'Special One' odlazi ka Realu."},
-  {s:"2010/11", winner:"Barcelona",           wflag:"🇪🇸",wc:"Španija",  runner:"Man. United",         rflag:"🏴󠁧󠁢󠁥󠁮󠁧󠁿",  score:"3–1",        venue:"Wembli",        fact:"Messi na Wembliju — Best 1968 rekord obarao. Gvardiola tiki-taka vrhunac."},
+  {s:"2010/11", winner:"Barcelona",           wflag:"🇪🇸",wc:"Španija",  runner:"Man. United",         rflag:"🏴󠁧󠁢󠁥󠁮󠁧󠁿",  score:"3–1",        venue:"Wembli",        fact:"Pedro, Mesi i Vilja na Vembliju — vrhunac Gvardioline tiki-take."},
   {s:"2011/12", winner:"Chelsea",             wflag:"🏴󠁧󠁢󠁥󠁮󠁧󠁿",wc:"Engleska", runner:"Bayern Munich",      rflag:"🇩🇪",  score:"1–1 (pen.)", venue:"Minhen",        fact:"Chelsea u Bajernovoj areni — penali. Drogba jedini gol u finalu. Robić propustio penal."},
   {s:"2012/13", winner:"Bayern Munich",       wflag:"🇩🇪",wc:"Nemačka",  runner:"Borussia Dortmund",  rflag:"🇩🇪",  score:"2–1",        venue:"Wembli",        fact:"Nemačko finale! Mandžukić i Arjin. Bayern treble."},
   {s:"2013/14", winner:"Real Madrid",         wflag:"🇪🇸",wc:"Španija",  runner:"Atlético Madrid",    rflag:"🇪🇸",  score:"4–1 (prod.)",venue:"Lisabon",       fact:"'La Décima' — 10. trofej Reala! 93. minut Ramos izjednačio, pa produžetak i 4:1.", highlight:true},
   {s:"2014/15", winner:"Barcelona",           wflag:"🇪🇸",wc:"Španija",  runner:"Juventus",            rflag:"🇮🇹",  score:"3–1",        venue:"Berlin",        fact:"MSN trident — Messi, Suarez, Neymar. Barsa Treble."},
-  {s:"2015/16", winner:"Real Madrid",         wflag:"🇪🇸",wc:"Španija",  runner:"Atlético Madrid",    rflag:"🇪🇸",  score:"1–1 (pen.)", venue:"Milano",        fact:"Ronaldo odbio poslednji penal. Još jedno Real-Atletico finale."},
+  {s:"2015/16", winner:"Real Madrid",         wflag:"🇪🇸",wc:"Španija",  runner:"Atlético Madrid",    rflag:"🇪🇸",  score:"1–1 (pen.)", venue:"Milano",        fact:"Ronaldo postigao odlučujući penal u drugom madridskom finalu za tri godine."},
   {s:"2016/17", winner:"Real Madrid",         wflag:"🇪🇸",wc:"Španija",  runner:"Juventus",            rflag:"🇮🇹",  score:"4–1",        venue:"Cardiff",       fact:"Real odbranio trofej! Ronaldo 2 gola. Zidane — prvi koji je odbranio UCL kao menadžer."},
   {s:"2017/18", winner:"Real Madrid",         wflag:"🇪🇸",wc:"Španija",  runner:"Liverpool",           rflag:"🏴󠁧󠁢󠁥󠁮󠁧󠁿",  score:"3–1",        venue:"Kijev",         fact:"Treći uzastopni! Ronaldo 2 gola. Karius katastrofalne greške. Bale volej iz vazduha.", highlight:true},
   {s:"2018/19", winner:"Liverpool",           wflag:"🏴󠁧󠁢󠁥󠁮󠁧󠁿",wc:"Engleska", runner:"Tottenham",          rflag:"🏴󠁧󠁢󠁥󠁮󠁧󠁿",  score:"2–0",        venue:"Madrid",        fact:"Englesko finale. Salah penal, Origi potvrdio. Klopp napokon uzeo UCL."},
@@ -168,6 +181,8 @@ var DATA = [
   {s:"2021/22", winner:"Real Madrid",         wflag:"🇪🇸",wc:"Španija",  runner:"Liverpool",           rflag:"🏴󠁧󠁢󠁥󠁮󠁧󠁿",  score:"1–0",        venue:"Pariz",         fact:"Real opet! Vinicius Jr. gol. Kortua legendarno poluvreme vs. Man. City u četvrtfinalu."},
   {s:"2022/23", winner:"Man. City",           wflag:"🏴󠁧󠁢󠁥󠁮󠁧󠁿",wc:"Engleska", runner:"Inter Milan",        rflag:"🇮🇹",  score:"1–0",        venue:"Istanbul",      fact:"Gvardiola napokon UCL sa Sitijem! Rodri gol. Treble sezona. Haaland rekorder."},
   {s:"2023/24", winner:"Real Madrid",         wflag:"🇪🇸",wc:"Španija",  runner:"Borussia Dortmund",  rflag:"🇩🇪",  score:"2–0",        venue:"London",        fact:"15. trofej Reala! Karvajal i Vinicius Jr. Real dominantan u nokaut fazi.", highlight:true},
+  {s:"2024/25", winner:"Paris Saint-Germain", wflag:"🇫🇷",wc:"Ostalo",   runner:"Inter Milan",        rflag:"🇮🇹",  score:"5–0",        venue:"Minhen",        fact:"Najubedljivije finale u istoriji takmičenja. Tinejdžer Dezire Due dva gola i asistencija — prva titula PSG-a.", highlight:true},
+  {s:"2025/26", winner:"Paris Saint-Germain", wflag:"🇫🇷",wc:"Ostalo",   runner:"Arsenal",            rflag:"🏴󠁧󠁢󠁥󠁮󠁧󠁿",  score:"1–1 (pen.)", venue:"Budimpešta",    fact:"PSG prvi odbranio trofej posle Reala iz 2018. Haverc poveo u 6. minutu, Dembele izjednačio iz penala, Arsenal pao u penal-seriji.", highlight:true},
 ];
 
 var state = { country: "all", search: "" };

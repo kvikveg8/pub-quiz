@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="../../manifest.json">
-<meta name="theme-color" content="#c9a227">
+<meta name="theme-color" content="#241508">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pub Quiz">
-<link rel="apple-touch-icon" href="../../icon.svg">
+<link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
 <title>FIBA takmičenja — Pub Quiz</title>
 <style>
 :root {
@@ -46,12 +46,12 @@ header { background: var(--surface); border-bottom: 2px solid var(--gold); paddi
 .stats-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
 .mini-stat { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 10px 16px; text-align: center; flex: 1; min-width: 120px; }
 .mini-stat .ms-val { font-size: 20px; color: var(--gold2); font-weight: bold; }
-.mini-stat .ms-lbl { font-size: 11px; color: var(--text2); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.5px; }
+.mini-stat .ms-lbl { font-size: 12px; color: var(--text2); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.5px; }
 
 /* Table */
 .table-wrap { overflow-x: auto; margin-bottom: 24px; }
 table { width: 100%; border-collapse: collapse; font-size: 13px; }
-th { background: var(--surface3); color: var(--gold); font-weight: normal; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; padding: 10px 12px; text-align: left; border-bottom: 2px solid var(--gold); white-space: nowrap; }
+th { background: var(--surface3); color: var(--gold); font-weight: normal; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; padding: 10px 12px; text-align: left; border-bottom: 2px solid var(--gold); white-space: nowrap; }
 td { padding: 8px 12px; border-bottom: 1px solid var(--border); color: var(--text); vertical-align: middle; }
 tr:hover td { background: var(--hover); }
 tr.highlight td { background: #1e1800; }
@@ -59,24 +59,21 @@ tr.nasi td { border-left: 3px solid var(--nasi-border); background: rgba(74,26,1
 tr.nasi:hover td { background: rgba(74,26,106,0.25); }
 tr.cancelled td { color: var(--text2); font-style: italic; }
 .flag-cell { font-size: 18px; }
-.nasi-badge { background: var(--nasi); color: var(--nasi-border); font-size: 10px; padding: 2px 6px; border-radius: 3px; border: 1px solid var(--nasi-border); white-space: nowrap; }
-.gold-badge { background: #1e1800; color: var(--gold); font-size: 10px; padding: 2px 6px; border-radius: 3px; border: 1px solid var(--gold); white-space: nowrap; }
+.nasi-badge { background: var(--nasi); color: var(--nasi-border); font-size: 12px; padding: 2px 6px; border-radius: 3px; border: 1px solid var(--nasi-border); white-space: nowrap; }
+.gold-badge { background: #1e1800; color: var(--gold); font-size: 12px; padding: 2px 6px; border-radius: 3px; border: 1px solid var(--gold); white-space: nowrap; }
 
-/* Winners summary */
-.winners-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-bottom: 24px; }
+/* Titule */
+.winners-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-bottom: 24px; }
 .winner-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; text-align: center; }
 .winner-card.top { border-color: var(--gold); background: var(--surface2); }
 .winner-card.nasi-card { border-color: var(--nasi-border); background: rgba(74,26,106,0.2); }
 .wc-flag { font-size: 28px; margin-bottom: 6px; }
 .wc-name { font-size: 13px; color: var(--gold2); font-weight: bold; margin-bottom: 3px; }
 .wc-count { font-size: 22px; color: var(--gold); font-weight: bold; }
-.wc-years { font-size: 11px; color: var(--text2); margin-top: 3px; line-height: 1.4; }
+.wc-years { font-size: 12px; color: var(--text2); margin-top: 3px; line-height: 1.4; }
 
-.legend { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; font-size: 12px; color: var(--text2); }
-.legend span { display: flex; align-items: center; gap: 6px; }
-.leg-box { width: 12px; height: 12px; border-radius: 2px; flex-shrink: 0; }
-.leg-nasi { background: rgba(74,26,106,0.4); border: 1px solid var(--nasi-border); }
-.leg-hl { background: #1e1800; border: 1px solid var(--gold); }
+
+.section-title { font-size: 14px; color: var(--gold); margin: 24px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
 
 /* Mobile cards */
 @media (max-width: 700px) {
@@ -98,219 +95,191 @@ tr.cancelled td { color: var(--text2); font-style: italic; }
   .section-intro { flex-direction: column; text-align: center; }
   .stats-row { gap: 8px; }
 }
+
+/* ── ZAJEDNIČKO: zaglavlje na telefonu, fokus ── */
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
+.header-title h1 { font-weight: normal; letter-spacing: 1px; }
+@media (max-width: 600px) {
+  header { padding: 10px 14px; gap: 12px; }
+  header .header-back { flex-shrink: 0; font-size: 14px; padding: 9px 12px; }
+  header .header-title { text-align: left; min-width: 0; }
+  header .header-title h1 { font-size: 18px; line-height: 1.2; }
+  header .header-title p { font-size: 13px; line-height: 1.3; letter-spacing: 0; text-transform: none; }
+  header .header-spacer, header .header-title ~ span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
 
 <header>
-  <a href="../../" class="header-back">← Nazad</a>
+  <a href="../../index.html" class="header-back">← Pub Quiz</a>
   <div class="header-title">
     <h1>🏀 FIBA TAKMIČENJA</h1>
-    <p>Svetsko košarkaško prvenastvo · EuroBasket · Jugoslovenske legende</p>
+    <p>Svetsko košarkaško prvenstvo · EuroBasket · Jugoslovenske legende</p>
   </div>
 </header>
 
 <div class="controls">
   <div class="filter-group" id="secFilter">
-    <span class="filter-label">Takmičenje:</span>
-    <button class="filter-btn active" data-sec="svetsko">🌍 Svetsko (1950–2023)</button>
-    <button class="filter-btn" data-sec="eurobasket">🇪🇺 EuroBasket (1935–2022)</button>
+    <button class="filter-btn active" data-sec="svetsko">🌍 Svetsko prvenstvo</button>
+    <button class="filter-btn" data-sec="eurobasket">🇪🇺 EuroBasket</button>
+  </div>
+  <div class="filter-group" id="nasiFilter">
+    <button class="filter-btn active" data-n="all">Sva prvenstva</button>
+    <button class="filter-btn" data-n="nasi">Samo naši u finalu</button>
   </div>
 </div>
 
 <div class="main">
-
-<!-- ============ SVETSKO KOŠARKAŠKO ============ -->
-<div class="section-block active" id="blk-svetsko">
-
   <div class="section-intro">
-    <div class="intro-icon">🌍🏆</div>
     <div class="intro-info">
-      <h2>FIBA Svetsko košarkaško prvenstvo</h2>
-      <p>Organizuje se svake 4 godine od 1950. (od 2019. svake 4 god. — prethodno svake 4). SAD dominiraju sa NBA zvezdama od 1994. ("Dream Team" era). Pre toga, <strong>Jugoslavija je bila supersila</strong> — 3× svetski prvak (1970, 1978, 1990), višestruki finalista. Srbija nastavlja nasleđe.</p>
+      <h2 id="introTitle"></h2>
+      <p id="introText"></p>
     </div>
   </div>
-
-  <div class="stats-row">
-    <div class="mini-stat"><div class="ms-val">19</div><div class="ms-lbl">turnira (1950–2023)</div></div>
-    <div class="mini-stat"><div class="ms-val">6×</div><div class="ms-lbl">SAD — rekorder</div></div>
-    <div class="mini-stat"><div class="ms-val">3×</div><div class="ms-lbl">Jugoslavija — prvak</div></div>
-    <div class="mini-stat"><div class="ms-val">1×</div><div class="ms-lbl">Srbija — srebro 2002, 2014</div></div>
-  </div>
-
-  <div class="section-title" style="font-size:14px;color:var(--gold);letter-spacing:1px;margin-bottom:12px;padding-bottom:6px;border-bottom:1px solid var(--border);">🏅 POBEDNICI PO BROJU TITULA</div>
-  <div class="winners-grid">
-    <div class="winner-card top"><div class="wc-flag">🇺🇸</div><div class="wc-name">SAD</div><div class="wc-count">6×</div><div class="wc-years">1954, 1986, 1994, 1998, 2010, 2014</div></div>
-    <div class="winner-card nasi-card"><div class="wc-flag">🇾🇺</div><div class="wc-name">Jugoslavija</div><div class="wc-count">3×</div><div class="wc-years">1970, 1978, 1990</div></div>
-    <div class="winner-card"><div class="wc-flag">🇧🇷</div><div class="wc-name">Brazil</div><div class="wc-count">2×</div><div class="wc-years">1959, 1963</div></div>
-    <div class="winner-card"><div class="wc-flag">🇷🇺</div><div class="wc-name">SSSR/Rusija</div><div class="wc-count">2×</div><div class="wc-years">1967, 1974</div></div>
-    <div class="winner-card"><div class="wc-flag">🇦🇷</div><div class="wc-name">Argentina</div><div class="wc-count">1×</div><div class="wc-years">2002</div></div>
-    <div class="winner-card"><div class="wc-flag">🇩🇪</div><div class="wc-name">Nemačka</div><div class="wc-count">1×</div><div class="wc-years">2023</div></div>
-    <div class="winner-card"><div class="wc-flag">🇪🇸</div><div class="wc-name">Španija</div><div class="wc-count">1×</div><div class="wc-years">2006, 2019</div></div>
-    <div class="winner-card"><div class="wc-flag">🇷🇸</div><div class="wc-name">Srbija</div><div class="wc-count">—</div><div class="wc-years">Srebro 2002*, 2014</div></div>
-  </div>
-
-  <div class="legend">
-    <span><div class="leg-box leg-nasi"></div> Naši (Jugoslavija/Srbija)</span>
-    <span><div class="leg-box leg-hl"></div> Ključni turniri</span>
-  </div>
-
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr><th>Godina</th><th>Domaćin</th><th>Pobednik</th><th></th><th>Finalista</th><th></th><th>Rezultat</th><th>Zanimljivost</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>1950</td><td>🇦🇷 Argentina</td><td>Argentina</td><td class="flag-cell">🇦🇷</td><td>SAD</td><td class="flag-cell">🇺🇸</td><td>—</td><td>Prvi svetski kup košarke; SAD nisu učestvovale!</td></tr>
-        <tr><td>1954</td><td>🇧🇷 Brazil</td><td>SAD</td><td class="flag-cell">🇺🇸</td><td>Brazil</td><td class="flag-cell">🇧🇷</td><td>—</td><td>Prva američka titula — amaterska selekcija</td></tr>
-        <tr><td>1959</td><td>🇨🇱 Čile</td><td>Brazil</td><td class="flag-cell">🇧🇷</td><td>SAD</td><td class="flag-cell">🇺🇸</td><td>—</td><td>Brazil postaje sila svetske košarke</td></tr>
-        <tr><td>1963</td><td>🇧🇷 Brazil</td><td>Brazil</td><td class="flag-cell">🇧🇷</td><td>Jugoslavija</td><td class="flag-cell">🇾🇺</td><td>—</td><td>Jug. srebro — početak jugoslovenske ere</td></tr>
-        <tr><td>1967</td><td>🇺🇾 Urugvaj</td><td>SSSR</td><td class="flag-cell">🇷🇺</td><td>Jugoslavija</td><td class="flag-cell">🇾🇺</td><td>—</td><td>Jugoslav. ponovo srebro — 2 uzastopna</td></tr>
-        <tr class="nasi highlight"><td>1970</td><td>🇾🇺 Jugoslavija</td><td>Jugoslavija</td><td class="flag-cell">🇾🇺</td><td>Brazil</td><td class="flag-cell">🇧🇷</td><td>—</td><td><span class="nasi-badge">🇷🇸 NAŠI</span> PRVO SVETSKO ZLATO! Domaćin i prvak!</td></tr>
-        <tr><td>1974</td><td>🇵🇷 Porto Riko</td><td>SSSR</td><td class="flag-cell">🇷🇺</td><td>Jugoslavija</td><td class="flag-cell">🇾🇺</td><td>—</td><td>Jug. treće uzastopno srebro</td></tr>
-        <tr><td>1978</td><td>🇵🇭 Filipini</td><td>Jugoslavija</td><td class="flag-cell">🇾🇺</td><td>SSSR</td><td class="flag-cell">🇷🇺</td><td>—</td><td><span class="nasi-badge">🇷🇸 NAŠI</span> Drugo jugoslav. zlato — Kićanović, Dalipagić</td></tr>
-        <tr><td>1982</td><td>🇨🇴 Kolumbija</td><td>SSSR</td><td class="flag-cell">🇷🇺</td><td>SAD</td><td class="flag-cell">🇺🇸</td><td>—</td><td>Poslednja SSSR titula</td></tr>
-        <tr class="highlight"><td>1986</td><td>🇪🇸 Španija</td><td>SAD</td><td class="flag-cell">🇺🇸</td><td>SSSR</td><td class="flag-cell">🇷🇺</td><td>—</td><td>SAD počinju dominaciju — college zvezde</td></tr>
-        <tr class="nasi highlight"><td>1990</td><td>🇦🇷 Argentina</td><td>Jugoslavija</td><td class="flag-cell">🇾🇺</td><td>SSSR</td><td class="flag-cell">🇷🇺</td><td>—</td><td><span class="nasi-badge">🇷🇸 NAŠI</span> TREĆE ZLATO! Petrović, Divac, Kukoč, Đorđević!</td></tr>
-        <tr class="highlight"><td>1994</td><td>🇨🇦 Kanada</td><td>SAD</td><td class="flag-cell">🇺🇸</td><td>Rusija</td><td class="flag-cell">🇷🇺</td><td>—</td><td>Dream Team II — Shaq, Ewing, Stockton, Pippen</td></tr>
-        <tr><td>1998</td><td>🇬🇷 Grčka</td><td>Jugoslavija</td><td class="flag-cell">🇾🇺</td><td>Rusija</td><td class="flag-cell">🇷🇺</td><td>—</td><td><span class="nasi-badge">🇷🇸 NAŠI</span> SAD bojkot (NBA lockout) — Jug. uzima zlato!</td></tr>
-        <tr class="nasi highlight"><td>2002</td><td>🇺🇸 SAD</td><td>Argentina</td><td class="flag-cell">🇦🇷</td><td>Jugoslavija</td><td class="flag-cell">🇾🇺</td><td>84:77</td><td><span class="nasi-badge">🇷🇸 NAŠI</span> Srbija finale! Argentina šok pobeda nad SAD!</td></tr>
-        <tr class="highlight"><td>2006</td><td>🇯🇵 Japan</td><td>Španija</td><td class="flag-cell">🇪🇸</td><td>Grčka</td><td class="flag-cell">🇬🇷</td><td>70:47</td><td>Španija dominira — Gasol, Navarro, Reyes. SAD brončani.</td></tr>
-        <tr><td>2010</td><td>🇬🇷 Turska</td><td>SAD</td><td class="flag-cell">🇺🇸</td><td>Turska</td><td class="flag-cell">🇹🇷</td><td>81:64</td><td>Durant MVP — nova generacija NBA zvezdama</td></tr>
-        <tr class="nasi highlight"><td>2014</td><td>🇪🇸 Španija</td><td>SAD</td><td class="flag-cell">🇺🇸</td><td>Srbija</td><td class="flag-cell">🇷🇸</td><td>129:92</td><td><span class="nasi-badge">🇷🇸 NAŠI</span> Srbija finale! Jokić debituje — počinje nova era!</td></tr>
-        <tr><td>2019</td><td>🇨🇳 Kina</td><td>Španija</td><td class="flag-cell">🇪🇸</td><td>Argentina</td><td class="flag-cell">🇦🇷</td><td>95:75</td><td>SAD eliminisane u četvrtfinalu! Španija majstori</td></tr>
-        <tr class="nasi"><td>2023</td><td>🇵🇭🇯🇵🇮🇩 Azija</td><td>Nemačka</td><td class="flag-cell">🇩🇪</td><td>Srbija</td><td class="flag-cell">🇷🇸</td><td>83:77</td><td><span class="nasi-badge">🇷🇸 NAŠI</span> <span class="gold-badge">JOKIĆ!</span> Srbija finale — Nikola Jokić MVP turnira!</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <!-- Mobile cards -->
-  <div class="mob-cards">
-    <div class="mob-card nasi highlight"><div class="mob-year">🏆 1970 — Beograd</div><div class="mob-winner">🇾🇺 Jugoslavija</div><div class="mob-detail">Finalista: 🇧🇷 Brazil</div><div class="mob-fact">PRVO SVETSKO ZLATO! Domaćin i prvak!</div></div>
-    <div class="mob-card nasi"><div class="mob-year">🥇 1978 — Filipini</div><div class="mob-winner">🇾🇺 Jugoslavija</div><div class="mob-detail">Finalista: 🇷🇺 SSSR</div><div class="mob-fact">Drugo jugoslav. zlato — Kićanović, Dalipagić</div></div>
-    <div class="mob-card nasi highlight"><div class="mob-year">🥇 1990 — Argentina</div><div class="mob-winner">🇾🇺 Jugoslavija</div><div class="mob-detail">Finalista: 🇷🇺 SSSR</div><div class="mob-fact">TREĆE ZLATO! Petrović, Divac, Kukoč, Đorđević!</div></div>
-    <div class="mob-card highlight"><div class="mob-year">🏆 1994 — Kanada</div><div class="mob-winner">🇺🇸 SAD</div><div class="mob-detail">Finalista: 🇷🇺 Rusija</div><div class="mob-fact">Dream Team II — Shaq, Ewing, Stockton, Pippen</div></div>
-    <div class="mob-card nasi"><div class="mob-year">🥈 2002 — SAD</div><div class="mob-winner">🇦🇷 Argentina (pobednik)</div><div class="mob-detail">🇾🇺 Jugoslavija: srebro · 84:77</div><div class="mob-fact">Srbija finale! Argentina šok pobeda nad SAD!</div></div>
-    <div class="mob-card nasi highlight"><div class="mob-year">🥈 2014 — Španija</div><div class="mob-winner">🇺🇸 SAD (pobednik)</div><div class="mob-detail">🇷🇸 Srbija: srebro · 129:92</div><div class="mob-fact">Jokić debituje — počinje nova era srpske košarke!</div></div>
-    <div class="mob-card nasi"><div class="mob-year">🥈 2023 — Azija</div><div class="mob-winner">🇩🇪 Nemačka (pobednik)</div><div class="mob-detail">🇷🇸 Srbija: srebro · 83:77</div><div class="mob-fact">Nikola Jokić — MVP turnira!</div></div>
-  </div>
-
-</div><!-- blk-svetsko -->
-
-<!-- ============ EUROBASKET ============ -->
-<div class="section-block" id="blk-eurobasket">
-
-  <div class="section-intro">
-    <div class="intro-icon">🇪🇺🏆</div>
-    <div class="intro-info">
-      <h2>EuroBasket — Evropsko košarkaško prvenstvo</h2>
-      <p>Organizuje se svake 2 godine (od 2017). Najstarije kontinentalno košarkaško takmičenje na svetu — od 1935. <strong>Jugoslavija je apsolutni rekorder sa 14 titula!</strong> SSSR 14, Španija 4, Litvanija 3. Srbija nastavlja tradiciju. Petrović, Divac, Kukoč — legende Eurobasketa.</p>
-    </div>
-  </div>
-
-  <div class="stats-row">
-    <div class="mini-stat"><div class="ms-val">40+</div><div class="ms-lbl">turnira od 1935.</div></div>
-    <div class="mini-stat"><div class="ms-val">14×</div><div class="ms-lbl">Jugoslavija — rekorder</div></div>
-    <div class="mini-stat"><div class="ms-val">14×</div><div class="ms-lbl">SSSR — rekorder</div></div>
-    <div class="mini-stat"><div class="ms-val">4×</div><div class="ms-lbl">Španija — moderna sila</div></div>
-  </div>
-
-  <div class="section-title" style="font-size:14px;color:var(--gold);letter-spacing:1px;margin-bottom:12px;padding-bottom:6px;border-bottom:1px solid var(--border);">🏅 POBEDNICI PO BROJU TITULA</div>
-  <div class="winners-grid">
-    <div class="winner-card nasi-card"><div class="wc-flag">🇾🇺</div><div class="wc-name">Jugoslavija</div><div class="wc-count">14×</div><div class="wc-years">1963, 75, 77, 81, 83, 89, 91, 95, 97, 99, 01... (Srbija: 1995–2001)</div></div>
-    <div class="winner-card top"><div class="wc-flag">🇷🇺</div><div class="wc-name">SSSR/Rusija</div><div class="wc-count">14×</div><div class="wc-years">1951–1985 (dominacija hladnog rata)</div></div>
-    <div class="winner-card"><div class="wc-flag">🇪🇸</div><div class="wc-name">Španija</div><div class="wc-count">4×</div><div class="wc-years">2009, 2011, 2015, 2022</div></div>
-    <div class="winner-card"><div class="wc-flag">🇱🇹</div><div class="wc-name">Litvanija</div><div class="wc-count">3×</div><div class="wc-years">2003, 2011... Sabonis era</div></div>
-    <div class="winner-card"><div class="wc-flag">🇬🇷</div><div class="wc-name">Grčka</div><div class="wc-count">2×</div><div class="wc-years">1987, 2005 · Galis, Spanoulis</div></div>
-    <div class="winner-card"><div class="wc-flag">🇫🇷</div><div class="wc-name">Francuska</div><div class="wc-count">1×</div><div class="wc-years">2013 · Tony Parker MVP</div></div>
-    <div class="winner-card"><div class="wc-flag">🇩🇪</div><div class="wc-name">Nemačka</div><div class="wc-count">1×</div><div class="wc-years">1993 · Reunification era</div></div>
-    <div class="winner-card nasi-card"><div class="wc-flag">🇷🇸</div><div class="wc-name">Srbija</div><div class="wc-count">3×</div><div class="wc-years">2017, 2022 finale · moderna era</div></div>
-  </div>
-
-  <div class="legend">
-    <span><div class="leg-box leg-nasi"></div> Naši (Jugoslavija/Srbija)</span>
-    <span><div class="leg-box leg-hl"></div> Ključni turniri</span>
-  </div>
-
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr><th>Godina</th><th>Domaćin</th><th>Pobednik</th><th></th><th>Finalista</th><th></th><th>Zanimljivost</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>1935</td><td>🇨🇭 Švajcarska</td><td>Letonija</td><td class="flag-cell">🇱🇻</td><td>Španija</td><td class="flag-cell">🇪🇸</td><td>Prvo Evropsko — 10 timova, Letonija senzacija</td></tr>
-        <tr><td>1937</td><td>🇱🇹 Litvanija</td><td>Litvanija</td><td class="flag-cell">🇱🇹</td><td>Italija</td><td class="flag-cell">🇮🇹</td><td>Domaćin i prvak</td></tr>
-        <tr><td>1939</td><td>🇱🇻 Letonija</td><td>Litvanija</td><td class="flag-cell">🇱🇹</td><td>Letonija</td><td class="flag-cell">🇱🇻</td><td>Pred WWII — balkanske države ne učestvuju</td></tr>
-        <tr><td>1946</td><td>🇨🇿 Čehoslovačka</td><td>Čehoslovačka</td><td class="flag-cell">🇨🇿</td><td>Italija</td><td class="flag-cell">🇮🇹</td><td>Posle pauze zbog rata</td></tr>
-        <tr><td>1947</td><td>🇨🇿 Čehoslovačka</td><td>SSSR</td><td class="flag-cell">🇷🇺</td><td>Čehoslovačka</td><td class="flag-cell">🇨🇿</td><td>Debi SSSR-a — odmah prvak! Počinje dominacija.</td></tr>
-        <tr><td>1949</td><td>🇪🇬 Egipat</td><td>Egipat</td><td class="flag-cell">🇪🇬</td><td>Francuska</td><td class="flag-cell">🇫🇷</td><td>Jedini put van Evrope — EuroBasket u Africi</td></tr>
-        <tr><td>1951</td><td>🇫🇷 Francuska</td><td>SSSR</td><td class="flag-cell">🇷🇺</td><td>Čehoslovačka</td><td class="flag-cell">🇨🇿</td><td>SSSR počinje eru dominacije</td></tr>
-        <tr><td>1953</td><td>🇧🇷 Brazil</td><td>SSSR</td><td class="flag-cell">🇷🇺</td><td>Brazil</td><td class="flag-cell">🇧🇷</td><td>Van Evrope ponovo — vanredna okolnost</td></tr>
-        <tr><td>1955</td><td>🇭🇺 Mađarska</td><td>Mađarska</td><td class="flag-cell">🇭🇺</td><td>Čehoslovačka</td><td class="flag-cell">🇨🇿</td><td>Jedina mađarska titula</td></tr>
-        <tr><td>1957</td><td>🇧🇺 Bugarska</td><td>SSSR</td><td class="flag-cell">🇷🇺</td><td>Bugarska</td><td class="flag-cell">🇧🇬</td><td>SSSR treća titula</td></tr>
-        <tr><td>1959</td><td>🇮🇸 Island</td><td>SSSR</td><td class="flag-cell">🇷🇺</td><td>Čehoslovačka</td><td class="flag-cell">🇨🇿</td><td>—</td></tr>
-        <tr><td>1961</td><td>🇷🇸 Jugoslavija</td><td>SSSR</td><td class="flag-cell">🇷🇺</td><td>Jugoslavija</td><td class="flag-cell">🇾🇺</td><td>Jug. domaćin, srebro — raste jugosloven. košarka</td></tr>
-        <tr class="nasi highlight"><td>1963</td><td>🇷🇸 Jugoslavija</td><td>Jugoslavija</td><td class="flag-cell">🇾🇺</td><td>SSSR</td><td class="flag-cell">🇷🇺</td><td><span class="nasi-badge">🇷🇸 NAŠI</span> PRVO EVROPSKO ZLATO! Beograd domaćin!</td></tr>
-        <tr><td>1965</td><td>🇸🇴 SSSR</td><td>SSSR</td><td class="flag-cell">🇷🇺</td><td>Jugoslavija</td><td class="flag-cell">🇾🇺</td><td>Jug. srebro</td></tr>
-        <tr><td>1967</td><td>🇫🇮 Finska</td><td>SSSR</td><td class="flag-cell">🇷🇺</td><td>Jugoslavija</td><td class="flag-cell">🇾🇺</td><td>—</td></tr>
-        <tr><td>1969</td><td>🇮🇹 Italija</td><td>SSSR</td><td class="flag-cell">🇷🇺</td><td>Jugoslavija</td><td class="flag-cell">🇾🇺</td><td>Jug. bronca</td></tr>
-        <tr><td>1971</td><td>🇩🇪 Nemačka</td><td>SSSR</td><td class="flag-cell">🇷🇺</td><td>Jugoslavija</td><td class="flag-cell">🇾🇺</td><td>—</td></tr>
-        <tr><td>1973</td><td>🇪🇸 Španija</td><td>Jugoslavija</td><td class="flag-cell">🇾🇺</td><td>SSSR</td><td class="flag-cell">🇷🇺</td><td><span class="nasi-badge">🇷🇸 NAŠI</span> Jugoslav. povratak na vrh</td></tr>
-        <tr class="nasi"><td>1975</td><td>🇷🇸 Jugoslavija</td><td>Jugoslavija</td><td class="flag-cell">🇾🇺</td><td>SSSR</td><td class="flag-cell">🇷🇺</td><td><span class="nasi-badge">🇷🇸 NAŠI</span> Domaćin i prvak ponovo!</td></tr>
-        <tr class="nasi"><td>1977</td><td>🇧🇪 Belgija</td><td>Jugoslavija</td><td class="flag-cell">🇾🇺</td><td>SSSR</td><td class="flag-cell">🇷🇺</td><td><span class="nasi-badge">🇷🇸 NAŠI</span> Treće uzastopno — Jug. era počinje</td></tr>
-        <tr><td>1979</td><td>🇮🇹 Italija</td><td>SSSR</td><td class="flag-cell">🇷🇺</td><td>Italija</td><td class="flag-cell">🇮🇹</td><td>SSSR povratak</td></tr>
-        <tr class="nasi"><td>1981</td><td>🇨🇿 Čehoslovačka</td><td>Jugoslavija</td><td class="flag-cell">🇾🇺</td><td>SSSR</td><td class="flag-cell">🇷🇺</td><td><span class="nasi-badge">🇷🇸 NAŠI</span> Dalipagić, Kićanović — zlatna generacija</td></tr>
-        <tr class="nasi"><td>1983</td><td>🇫🇷 Francuska</td><td>Jugoslavija</td><td class="flag-cell">🇾🇺</td><td>SSSR</td><td class="flag-cell">🇷🇺</td><td><span class="nasi-badge">🇷🇸 NAŠI</span> Peto evropsko zlato!</td></tr>
-        <tr><td>1985</td><td>🇩🇪 Nemačka</td><td>SSSR</td><td class="flag-cell">🇷🇺</td><td>Čehoslovačka</td><td class="flag-cell">🇨🇿</td><td>Poslednja SSSR titula</td></tr>
-        <tr><td>1987</td><td>🇬🇷 Grčka</td><td>Grčka</td><td class="flag-cell">🇬🇷</td><td>SSSR</td><td class="flag-cell">🇷🇺</td><td>Galis era — Grčka senzacija domaćina!</td></tr>
-        <tr class="nasi highlight"><td>1989</td><td>🇷🇸 Jugoslavija</td><td>Jugoslavija</td><td class="flag-cell">🇾🇺</td><td>Grčka</td><td class="flag-cell">🇬🇷</td><td><span class="nasi-badge">🇷🇸 NAŠI</span> Petrović, Divac, Kukoč — zlatna generacija!</td></tr>
-        <tr class="nasi highlight"><td>1991</td><td>🇮🇹 Italija</td><td>Jugoslavija</td><td class="flag-cell">🇾🇺</td><td>Italija</td><td class="flag-cell">🇮🇹</td><td><span class="nasi-badge">🇷🇸 NAŠI</span> Poslednji nastup Jug. — raspad države. Zlatni završetak!</td></tr>
-        <tr><td>1993</td><td>🇩🇪 Nemačka</td><td>Nemačka</td><td class="flag-cell">🇩🇪</td><td>Rusija</td><td class="flag-cell">🇷🇺</td><td>Reunifikacija Nemačke — titula za proslavu</td></tr>
-        <tr class="nasi highlight"><td>1995</td><td>🇬🇷 Grčka</td><td>Jugoslavija</td><td class="flag-cell">🇾🇺</td><td>Litvanija</td><td class="flag-cell">🇱🇹</td><td><span class="nasi-badge">🇷🇸 NAŠI</span> Pod embargom UN — Srbija/Crna Gora nastupa kao "Jug."</td></tr>
-        <tr class="nasi"><td>1997</td><td>🇪🇸 Španija</td><td>Jugoslavija</td><td class="flag-cell">🇾🇺</td><td>Rusija</td><td class="flag-cell">🇷🇺</td><td><span class="nasi-badge">🇷🇸 NAŠI</span> Dejan Bodiroga MVP</td></tr>
-        <tr class="nasi"><td>1999</td><td>🇫🇷 Francuska</td><td>Jugoslavija</td><td class="flag-cell">🇾🇺</td><td>Italija</td><td class="flag-cell">🇮🇹</td><td><span class="nasi-badge">🇷🇸 NAŠI</span> Đorđević, Bodiroga, Rebrača, Jaric — sjajni tim</td></tr>
-        <tr class="nasi"><td>2001</td><td>🇹🇷 Turska</td><td>Jugoslavija</td><td class="flag-cell">🇾🇺</td><td>Turska</td><td class="flag-cell">🇹🇷</td><td><span class="nasi-badge">🇷🇸 NAŠI</span> Poslednja titula kao Jug. — 4 uzastopne!</td></tr>
-        <tr><td>2003</td><td>🇸🇪 Švedska</td><td>Litvanija</td><td class="flag-cell">🇱🇹</td><td>Španija</td><td class="flag-cell">🇪🇸</td><td>Srbija i CG sada — bronca. Litvanija senzacija!</td></tr>
-        <tr><td>2005</td><td>🇷🇸 Srbija</td><td>Grčka</td><td class="flag-cell">🇬🇷</td><td>Nemačka</td><td class="flag-cell">🇩🇪</td><td>Spanoulis — Srbija domaćin, bronca</td></tr>
-        <tr><td>2007</td><td>🇪🇸 Španija</td><td>Rusija</td><td class="flag-cell">🇷🇺</td><td>Španija</td><td class="flag-cell">🇪🇸</td><td>Kirilenko MVP</td></tr>
-        <tr class="highlight"><td>2009</td><td>🇵🇱 Poljska</td><td>Španija</td><td class="flag-cell">🇪🇸</td><td>Srbija</td><td class="flag-cell">🇷🇸</td><td><span class="nasi-badge">🇷🇸 NAŠI</span> Srbija finale! Španija (Gasol, Navarro) pobednik</td></tr>
-        <tr><td>2011</td><td>🇱🇹 Litvanija</td><td>Španija</td><td class="flag-cell">🇪🇸</td><td>Francuska</td><td class="flag-cell">🇫🇷</td><td>Španija 2× uzastopno</td></tr>
-        <tr><td>2013</td><td>🇸🇮 Slovenija</td><td>Francuska</td><td class="flag-cell">🇫🇷</td><td>Litvanija</td><td class="flag-cell">🇱🇹</td><td>Tony Parker MVP — karijerno dostignuće</td></tr>
-        <tr><td>2015</td><td>🇫🇷 Francuska</td><td>Španija</td><td class="flag-cell">🇪🇸</td><td>Litvanija</td><td class="flag-cell">🇱🇹</td><td>Španija treća titula</td></tr>
-        <tr class="nasi highlight"><td>2017</td><td>🇮🇱 Izrael/Fin.</td><td>Slovenija</td><td class="flag-cell">🇸🇮</td><td>Srbija</td><td class="flag-cell">🇷🇸</td><td><span class="nasi-badge">🇷🇸 NAŠI</span> Srbija finale — Dončić (Slov.) senzacija; Bogdan MVP</td></tr>
-        <tr class="nasi"><td>2022</td><td>🇩🇪🇨🇿 Više zem.</td><td>Španija</td><td class="flag-cell">🇪🇸</td><td>Francuska</td><td class="flag-cell">🇫🇷</td><td>Srbija bronca — Jokić, Bogdanović, Micić sjajni</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <!-- Mobile cards highlights -->
-  <div class="mob-cards">
-    <div class="mob-card nasi highlight"><div class="mob-year">🥇 1963 — Beograd</div><div class="mob-winner">🇾🇺 Jugoslavija</div><div class="mob-detail">Finalista: 🇷🇺 SSSR</div><div class="mob-fact">PRVO EVROPSKO ZLATO! Beograd domaćin!</div></div>
-    <div class="mob-card nasi"><div class="mob-year">🥇 1975–1977–1981–1983</div><div class="mob-winner">🇾🇺 Jugoslavija (4 titule)</div><div class="mob-detail">Zlatna generacija — Dalipagić, Kićanović</div><div class="mob-fact">Dominacija Evrope kroz 70-te i 80-te</div></div>
-    <div class="mob-card nasi highlight"><div class="mob-year">🥇 1989 — Beograd</div><div class="mob-winner">🇾🇺 Jugoslavija</div><div class="mob-detail">Finalista: 🇬🇷 Grčka</div><div class="mob-fact">Petrović, Divac, Kukoč — zlatna generacija!</div></div>
-    <div class="mob-card nasi highlight"><div class="mob-year">🥇 1991 — Italija</div><div class="mob-winner">🇾🇺 Jugoslavija</div><div class="mob-detail">Finalista: 🇮🇹 Italija</div><div class="mob-fact">Poslednji nastup Jug. — raspad države. Zlatni završetak!</div></div>
-    <div class="mob-card nasi"><div class="mob-year">🥇 1995–1997–1999–2001</div><div class="mob-winner">🇾🇺 Jug. / Srbija (4 titule)</div><div class="mob-detail">Pod embargom, pa kao Srbija i Crna Gora</div><div class="mob-fact">4 uzastopne titule — nezapamćena dominacija!</div></div>
-    <div class="mob-card nasi highlight"><div class="mob-year">🥈 2009 — Poljska</div><div class="mob-winner">🇷🇸 Srbija (srebro)</div><div class="mob-detail">Pobednik: 🇪🇸 Španija</div><div class="mob-fact">Srbija finale — Španija (Gasol, Navarro) pobednik</div></div>
-    <div class="mob-card nasi highlight"><div class="mob-year">🥈 2017 — Izrael</div><div class="mob-winner">🇷🇸 Srbija (srebro)</div><div class="mob-detail">Pobednik: 🇸🇮 Slovenija (Dončić)</div><div class="mob-fact">Bogdan Bogdanović — MVP turnira!</div></div>
-  </div>
-
-</div><!-- blk-eurobasket -->
-
-</div><!-- main -->
+  <div class="section-title">Titule po zemljama</div>
+  <div class="winners-grid" id="winners"></div>
+  <div class="section-title" id="listTitle"></div>
+  <div class="table-wrap" id="tableWrap"></div>
+  <div class="mob-cards" id="cards"></div>
+</div>
 
 <script>
-document.getElementById('secFilter').addEventListener('click', function(e) {
-  const btn = e.target.closest('.filter-btn');
-  if (!btn) return;
-  const sec = btn.dataset.sec;
+var FLAGS = {"Argentina": "🇦🇷", "SAD": "🇺🇸", "Brazil": "🇧🇷", "SSSR": "🚩", "Jugoslavija": "🇾🇺", "SR Jugoslavija": "🇾🇺", "Rusija": "🇷🇺", "Španija": "🇪🇸", "Grčka": "🇬🇷", "Turska": "🇹🇷", "Srbija": "🇷🇸", "Nemačka": "🇩🇪", "Letonija": "🇱🇻", "Litvanija": "🇱🇹", "Italija": "🇮🇹", "Čehoslovačka": "🇨🇿", "Egipat": "🇪🇬", "Francuska": "🇫🇷", "Mađarska": "🇭🇺", "Bugarska": "🇧🇬", "Poljska": "🇵🇱", "Izrael": "🇮🇱", "Slovenija": "🇸🇮"};
 
-  this.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
+var DATA = {
+  svetsko: {
+    title: "Svetsko prvenstvo u košarci",
+    text: "Igra se od 1950, danas na svake četiri godine. Jugoslavija i SR Jugoslavija zajedno imaju <strong>pet titula</strong>, koliko i SAD — niko nema više. Srbija je igrala finale 2014. i 2023. Sledeće prvenstvo je 2027. u Kataru.",
+    rows: [
+  {y:2023, h:"Filipini, Japan, Indonezija", w:"Nemačka", r:"Srbija", s:"83:77", f:"Srebro bez Jokića, sa Bogdanovićem kao vođom. Denis Šreder najbolji igrač."},
+  {y:2019, h:"Kina", w:"Španija", r:"Argentina", s:"95:75", f:"SAD ispale u četvrtfinalu. Riki Rubio najbolji igrač."},
+  {y:2014, h:"Španija", w:"SAD", r:"Srbija", s:"129:92", f:"Prva svetska medalja samostalne Srbije, sa Đorđevićem na klupi."},
+  {y:2010, h:"Turska", w:"SAD", r:"Turska", s:"81:64", f:"Kevin Durent najbolji igrač. Turci u polufinalu za poen izbacili Srbiju."},
+  {y:2006, h:"Japan", w:"Španija", r:"Grčka", s:"70:47", f:"Grci u polufinalu srušili Amerikance. Pau Gasol najbolji igrač."},
+  {y:2002, h:"SAD", w:"SR Jugoslavija", r:"Argentina", s:"84:77 (prod.)", f:"Usred Indijanapolisa pobeđene SAD, pa Argentina u produžetku. Peđa, Bodiroga, Divac — titula odbranjena."},
+  {y:1998, h:"Grčka", w:"SR Jugoslavija", r:"Rusija", s:"64:62", f:"Dejan Bodiroga najbolji igrač. Amerikanci došli bez NBA zvezda zbog štrajka."},
+  {y:1994, h:"Kanada", w:"SAD", r:"Rusija", s:"137:91", f:"Prvo prvenstvo sa NBA igračima. Šakil O’Nil najbolji igrač. Jugoslavija pod sankcijama."},
+  {y:1990, h:"Argentina", w:"Jugoslavija", r:"SSSR", s:"92:75", f:"Petrović, Divac, Kukoč, Paspalj. Poslednja svetska titula velike Jugoslavije."},
+  {y:1986, h:"Španija", w:"SAD", r:"SSSR", s:"87:85", f:"Amerika osvojila zlato sa studentima. Jugoslavija bronza."},
+  {y:1982, h:"Kolumbija", w:"SSSR", r:"SAD", s:"95:94", f:"Jugoslavija bronza."},
+  {y:1978, h:"Filipini", w:"Jugoslavija", r:"SSSR", s:"82:81 (prod.)", f:"Dalipagić, Kićanović, Ćosić, Delibašić — zlato posle produžetka u Manili."},
+  {y:1974, h:"Portoriko", w:"SSSR", r:"Jugoslavija", s:"—", f:"Odlučivala završna grupa, bez finala."},
+  {y:1970, h:"Jugoslavija", w:"Jugoslavija", r:"Brazil", s:"—", f:"Prvo svetsko zlato, u ljubljanskom Tivoliju. Krešimir Ćosić i Ivo Daneu."},
+  {y:1967, h:"Urugvaj", w:"SSSR", r:"Jugoslavija", s:"—", f:"Drugo srebro zaredom."},
+  {y:1963, h:"Brazil", w:"Brazil", r:"Jugoslavija", s:"—", f:"Prva velika medalja jugoslovenske košarke na svetskoj sceni."},
+  {y:1959, h:"Čile", w:"Brazil", r:"SAD", s:"—", f:"Početak zlatne ere Brazila."},
+  {y:1954, h:"Brazil", w:"SAD", r:"Brazil", s:"—", f:"Prva američka titula."},
+  {y:1950, h:"Argentina", w:"Argentina", r:"SAD", s:"—", f:"Prvo prvenstvo, domaćin odmah prvak."},
+]
+  },
+  eurobasket: {
+    title: "EuroBasket — prvenstvo Evrope",
+    text: "Najstarije kontinentalno prvenstvo u košarci, od 1935. SSSR je rekorder sa 14 titula, a Jugoslavija i SR Jugoslavija zajedno imaju <strong>osam</strong>. Srbija je bila druga 2009. i 2017.",
+    rows: [
+  {y:2025, h:"Letonija, Finska, Poljska, Kipar", w:"Nemačka", r:"Turska", s:"88:83", f:"Nemci i svetski i evropski prvaci. Denis Šreder najbolji igrač. Srbija ispala već u osmini finala od Finske."},
+  {y:2022, h:"Nemačka, Češka, Gruzija, Italija", w:"Španija", r:"Francuska", s:"88:76", f:""},
+  {y:2017, h:"Turska, Finska, Izrael, Rumunija", w:"Slovenija", r:"Srbija", s:"93:85", f:"Goran Dragić 35 poena u finalu, uz osamnaestogodišnjeg Luku Dončića."},
+  {y:2015, h:"Francuska, Hrvatska, Nemačka, Letonija", w:"Španija", r:"Litvanija", s:"80:63", f:"Pau Gasol najbolji igrač."},
+  {y:2013, h:"Slovenija", w:"Francuska", r:"Litvanija", s:"80:66", f:"Prva francuska titula. Toni Parker najbolji igrač."},
+  {y:2011, h:"Litvanija", w:"Španija", r:"Francuska", s:"98:85", f:""},
+  {y:2009, h:"Poljska", w:"Španija", r:"Srbija", s:"85:63", f:"Mlada ekipa Dušana Ivkovića do prvog srebra za Srbiju."},
+  {y:2007, h:"Španija", w:"Rusija", r:"Španija", s:"60:59", f:"Kirilenko najbolji igrač."},
+  {y:2005, h:"Srbija i Crna Gora", w:"Grčka", r:"Nemačka", s:"78:62", f:"Beograd domaćin, ali „drim tim“ Srbije i Crne Gore ostao bez medalje."},
+  {y:2003, h:"Švedska", w:"Litvanija", r:"Španija", s:"93:84", f:""},
+  {y:2001, h:"Turska", w:"SR Jugoslavija", r:"Turska", s:"78:69", f:"Peđa Stojaković najbolji igrač."},
+  {y:1999, h:"Francuska", w:"Italija", r:"Španija", s:"64:56", f:"SR Jugoslavija bronza."},
+  {y:1997, h:"Španija", w:"SR Jugoslavija", r:"Italija", s:"61:49", f:"Đorđevićeva trojka protiv Hrvatske u grupi ušla u legendu."},
+  {y:1995, h:"Grčka", w:"SR Jugoslavija", r:"Litvanija", s:"96:90", f:"Povratak posle sankcija. Aleksandar Đorđević 41 poen u finalu."},
+  {y:1993, h:"Nemačka", w:"Nemačka", r:"Rusija", s:"71:70", f:"Jugoslavija nije smela da igra zbog sankcija."},
+  {y:1991, h:"Italija", w:"Jugoslavija", r:"Italija", s:"88:73", f:"Poslednje zlato velike Jugoslavije — zemlja se raspadala dok su igrali. Toni Kukoč najbolji igrač."},
+  {y:1989, h:"Jugoslavija", w:"Jugoslavija", r:"Grčka", s:"98:77", f:"Zagreb. Dražen Petrović najbolji igrač."},
+  {y:1987, h:"Grčka", w:"Grčka", r:"SSSR", s:"103:101 (prod.)", f:"Nikos Galis i ludilo u Atini. Jugoslavija bronza."},
+  {y:1985, h:"Zapadna Nemačka", w:"SSSR", r:"Čehoslovačka", s:"120:89", f:"Poslednja sovjetska titula."},
+  {y:1983, h:"Francuska", w:"Italija", r:"Španija", s:"105:96", f:"Prva italijanska titula."},
+  {y:1981, h:"Čehoslovačka", w:"SSSR", r:"Jugoslavija", s:"84:67", f:""},
+  {y:1979, h:"Italija", w:"SSSR", r:"Izrael", s:"98:76", f:"Jugoslavija bronza."},
+  {y:1977, h:"Belgija", w:"Jugoslavija", r:"SSSR", s:"74:61", f:"Treće zlato zaredom!"},
+  {y:1975, h:"Jugoslavija", w:"Jugoslavija", r:"SSSR", s:"—", f:"Beograd domaćin, zlato odbranjeno."},
+  {y:1973, h:"Španija", w:"Jugoslavija", r:"Španija", s:"78:67", f:"Prvo evropsko zlato i kraj sovjetskog niza od osam titula."},
+  {y:1971, h:"Zapadna Nemačka", w:"SSSR", r:"Jugoslavija", s:"69:64", f:""},
+  {y:1969, h:"Italija", w:"SSSR", r:"Jugoslavija", s:"81:72", f:""},
+  {y:1967, h:"Finska", w:"SSSR", r:"Čehoslovačka", s:"89:77", f:""},
+  {y:1965, h:"SSSR", w:"SSSR", r:"Jugoslavija", s:"58:49", f:""},
+  {y:1963, h:"Poljska", w:"SSSR", r:"Poljska", s:"61:45", f:"Jugoslavija bronza."},
+  {y:1961, h:"Jugoslavija", w:"SSSR", r:"Jugoslavija", s:"60:53", f:"Beograd domaćin i prva jugoslovenska medalja."},
+  {y:1959, h:"Turska", w:"SSSR", r:"Čehoslovačka", s:"—", f:""},
+  {y:1957, h:"Bugarska", w:"SSSR", r:"Bugarska", s:"—", f:""},
+  {y:1955, h:"Mađarska", w:"Mađarska", r:"Čehoslovačka", s:"—", f:"Jedina mađarska titula."},
+  {y:1953, h:"SSSR", w:"SSSR", r:"Mađarska", s:"—", f:""},
+  {y:1951, h:"Francuska", w:"SSSR", r:"Čehoslovačka", s:"45:44", f:""},
+  {y:1949, h:"Egipat", w:"Egipat", r:"Francuska", s:"—", f:"Prvenstvo Evrope održano u Kairu."},
+  {y:1947, h:"Čehoslovačka", w:"SSSR", r:"Čehoslovačka", s:"56:37", f:""},
+  {y:1946, h:"Švajcarska", w:"Čehoslovačka", r:"Italija", s:"34:32", f:""},
+  {y:1939, h:"Litvanija", w:"Litvanija", r:"Letonija", s:"—", f:""},
+  {y:1937, h:"Letonija", w:"Litvanija", r:"Italija", s:"24:23", f:""},
+  {y:1935, h:"Švajcarska", w:"Letonija", r:"Španija", s:"24:18", f:"Prvo prvenstvo Evrope."},
+]
+  }
+};
 
-  document.querySelectorAll('.section-block').forEach(b => {
-    b.classList.toggle('active', b.id === 'blk-' + sec);
+var state = { sec: "svetsko", nasi: "all" };
+
+// FIBA titule Jugoslavije i SR Jugoslavije vodi zajedno
+function zemlja(n) { return n === "SR Jugoslavija" ? "Jugoslavija" : n; }
+function jeNasi(n) { return n === "Jugoslavija" || n === "SR Jugoslavija" || n === "Srbija"; }
+function ime(n) { return FLAGS[n] + " " + n; }
+
+function render() {
+  var d = DATA[state.sec];
+  document.getElementById("introTitle").textContent = d.title;
+  document.getElementById("introText").innerHTML = d.text;
+
+  var titule = {};
+  d.rows.slice().reverse().forEach(function(r) {
+    var z = zemlja(r.w);
+    (titule[z] = titule[z] || []).push(r.y);
   });
-});
+  document.getElementById("winners").innerHTML = Object.keys(titule).sort(function(a, b) {
+    return titule[b].length - titule[a].length;
+  }).map(function(z) {
+    return '<div class="winner-card' + (jeNasi(z) ? ' nasi-card' : '') + '">' +
+      '<div class="wc-name">' + ime(z) + '</div><div class="wc-count">' + titule[z].length + '</div>' +
+      '<div class="wc-years">' + titule[z].join(", ") + '</div></div>';
+  }).join("");
+
+  var rows = d.rows.filter(function(r) { return state.nasi === "all" || jeNasi(r.w) || jeNasi(r.r); });
+  document.getElementById("listTitle").textContent = rows.length + " prvenstava, od najnovijeg";
+  document.getElementById("tableWrap").innerHTML =
+    "<table><thead><tr><th>Godina</th><th>Domaćin</th><th>Prvak</th><th>Drugi</th><th>Rezultat</th><th>Zanimljivost</th></tr></thead><tbody>" +
+    rows.map(function(r) {
+      return "<tr" + (jeNasi(r.w) || jeNasi(r.r) ? ' class="nasi"' : "") + "><td>" + r.y + "</td><td>" + r.h + "</td><td>" + ime(r.w) +
+        "</td><td>" + ime(r.r) + "</td><td>" + r.s + "</td><td>" + r.f + "</td></tr>";
+    }).join("") + "</tbody></table>";
+  document.getElementById("cards").innerHTML = rows.map(function(r) {
+    return '<div class="mob-card' + (jeNasi(r.w) || jeNasi(r.r) ? ' nasi' : '') + '"><div class="mob-year">' + r.y + '</div>' +
+      '<div class="mob-winner">' + ime(r.w) + '</div>' +
+      '<div class="mob-detail">Drugi: ' + ime(r.r) + (r.s !== "—" ? ' · ' + r.s : '') + '</div>' +
+      '<div class="mob-detail">Domaćin: ' + r.h + '</div>' +
+      (r.f ? '<div class="mob-fact">' + r.f + '</div>' : '') + '</div>';
+  }).join("");
+}
+
+function filter(id, attr, key) {
+  var box = document.getElementById(id);
+  box.addEventListener("click", function(e) {
+    var btn = e.target.closest(".filter-btn");
+    if (!btn) return;
+    box.querySelectorAll(".filter-btn").forEach(function(b) { b.classList.remove("active"); });
+    btn.classList.add("active");
+    state[key] = btn.getAttribute(attr);
+    render();
+  });
+}
+filter("secFilter", "data-sec", "sec");
+filter("nasiFilter", "data-n", "nasi");
+render();
 </script>
 </body>
 </html>
