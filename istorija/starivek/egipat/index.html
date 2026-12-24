@@ -104,7 +104,7 @@ header {
 .event.open .event-arrow { transform: rotate(90deg); color: var(--era-color); }
 .event-body { display: none; padding: 0 16px 16px; border-top: 1px solid var(--border); }
 .event.open .event-body { display: block; }
-.event-img { width: 100%; max-height: 220px; object-fit: cover; border-radius: 6px; margin-top: 14px; margin-bottom: 12px; opacity: 0.88; }
+.event-img { width: 100%; max-height: 220px; object-fit: cover; border-radius: 6px; margin-top: 14px; margin-bottom: 12px; opacity: 0.88; object-position: center 25%; }
 .event-img-caption { font-size: 12px; color: var(--gold-dim); text-align: center; margin-top: -8px; margin-bottom: 12px; font-style: italic; }
 .event-desc { font-size: 13.5px; color: var(--muted); line-height: 1.75; margin-top: 12px; margin-bottom: 12px; }
 .event-meta-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin-bottom: 10px; }
@@ -229,10 +229,12 @@ var EVENTS = [
   {
     displayYear: '1323 p.n.e.',
     title: 'Tutankamon — zaboravljeni dečak faraon',
-    desc: 'Tutankamon je bio beznačajan faraon koji je umro sa oko 18 godina, vladajući svega 9 godina tokom kojih nije uradio ništa posebno zapaženo. Istorija ga je zaboravila na 3000 godina. Onda je, 1922. godine, Howard Carter pronašao njegovu grobnicu u Dolini kraljeva — jedinu faraonsku grobnicu koja nije bila opljačkana. Unutra: 5398 predmeta, zlatna pogrebna maska teška 10 kilograma, zlatni sarkofag, drvene figure, nakit, čak i hranu. Tutankamon je postao najpoznatiji faraon u istoriji isključivo zahvaljujući tome što je niko nije primetio i nije opljačkao.',
+    img: '../../../assets/img/egipat/tutankamon-maska.jpg',
+    imgCaption: 'Zlatna posmrtna maska Tutankamona. Foto: Roland Unger, CC BY-SA 3.0, Wikimedia Commons',
+    desc: 'Tutankamon je bio beznačajan faraon koji je umro sa oko 18 godina, vladajući svega 9 godina tokom kojih nije uradio ništa posebno zapaženo. Istorija ga je zaboravila na 3000 godina. Onda je, 1922. godine, Howard Carter pronašao njegovu grobnicu u Dolini kraljeva — skoro netaknutu, iako su pljačkaši u nju ulazili još u antici. Unutra: 5398 predmeta, zlatna pogrebna maska teška 10 kilograma, zlatni sarkofag, drvene figure, nakit, čak i hranu. Tutankamon je postao najpoznatiji faraon u istoriji isključivo zahvaljujući tome što su mu grobnicu svi zaboravili.',
     place: 'Dolina kraljeva, Teba, Egipat',
     figures: 'Tutankamon, Howard Carter',
-    fact: 'U grobnici je pronađen i pramen kose — za koga su istraživači dugo mislili da pripada Tutankamonovoj baki. DNK analiza je pokazala da je to kosa njegove majke Kije, i da je Tutankamon bio sin Akhenatonove. Bio je, zapravo, produkt incesta — što objašnjava zdravstvene probleme koji su verovatno doveli do njegove rane smrti.'
+    fact: 'U grobnici je bio i pramen kose u minijaturnom kovčegu. Pramen se slaže sa mumijom za koju je DNK analiza 2010. pokazala da je njegova baka, kraljica Tija. Ista analiza kaže da su mu roditelji bili rođeni brat i sestra. Majci i dan-danas ne znamo ime: arheolozi je zovu samo "Mlađa dama".'
   },
   {
     displayYear: '196 p.n.e.',
