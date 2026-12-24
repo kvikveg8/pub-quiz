@@ -114,7 +114,7 @@ header {
 .event-fact {
   margin-top: 4px; padding: 10px 14px;
   background: rgba(212,148,58,0.07); border: 1px solid rgba(212,148,58,0.2);
-  border-radius: 6px; font-size: 12.5px; color: #a07030;
+  border-radius: 6px; font-size: 14px; color: var(--text);
   font-style: italic; line-height: 1.6;
 }
 .event-fact::before { content: '\2605\00A0\00A0'; color: var(--era-color); }
@@ -158,7 +158,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 </header>
 
 <div class="intro-wrap">
-  <p class="intro-text">Tri hiljade godina jedna zemlja je izgledala gotovo isto — isti bogovi, isti faraoni, iste piramide. Dok su se carstva rađala i propadala oko Nila, Egipat je bio nepokolebljiv kao kamen od kog je gradio. Sve što znamo o njemu — hijeroglife, mumije, piramide — tek je vrh ledenog brega jedne od najdugotrajnijih civilizacija u istoriji čovečanstva.</p>
+  <p class="intro-text">Tri hiljade godina Egipat je spolja izgledao gotovo isto: isti Nil, isti bogovi, isti način da se nacrta faraon. Dok su se carstva rađala i propadala oko Nila, Egipat je bio nepokolebljiv kao kamen od kog je gradio. Sve što znamo o njemu — hijeroglife, mumije, piramide — tek je vrh ledenog brega jedne od najdugotrajnijih civilizacija u istoriji čovečanstva.</p>
 </div>
 
 <div class="map-wrap">
@@ -184,77 +184,77 @@ var EVENTS = [
     displayYear: '~3100 p.n.e.',
     title: 'Narmer ujedinjuje Egipat',
     img: '../../../assets/img/egipat/mapa.svg',
-    imgCaption: 'Mapa Starog Egipta — Gornji i Donji Egipat pre ujedinjenja',
-    desc: 'Pre Narmera, Egipat su bile dve odvojene zemlje: Gornji Egipat na jugu, uz reku, i Donji Egipat na severu, u delti. Narmer — ili možda Menes, istoričari se i dan danas svađaju oko toga — obukao je dve krune najednom i spojio ih u jednu. To je bio trenutak u kom nije nastao samo novi faraon, nego i pojam države kakvu do tada svet nije video: centralizovana vlast, jedna administracija, jedan sistem pisanja, jedna vojska. Sve što zovemo "Stari Egipat" počelo je tim jednim gestom.',
+    imgCaption: 'Mapa starog Egipta — Gornji Egipat je na jugu, Donji na severu, u delti',
+    desc: 'Pre ujedinjenja Egipat su bile dve zemlje: Gornji Egipat na jugu, uz reku, i Donji Egipat na severu, u delti. Oko 3100. p.n.e. spojio ih je vladar koga zovemo Narmer. Kasniji spiskovi kao prvog kralja navode Menesa, i verovatno je to isti čovek, ali sigurni nismo. Nastala je jedna od prvih velikih država u istoriji, sa jednim kraljem, činovnicima, porezima i pismom. Faraoni su dvostruku krunu, belu i crvenu, nosili naredne tri hiljade godina, kao podsetnik na taj trenutak.',
     place: 'Gornji i Donji Egipat, dolina Nila',
     figures: 'Narmer (Menes)',
-    fact: 'Narmerjeva paleta — kamena ploča sa prikazom ujedinjenja — pronađena je 1898. i jedna je od prvih političkih propagandnih artefakata u istoriji. Faraon je prikazan krupniji od svih ostalih, što je konvencija koja će se koristiti 3000 godina bez izmena.'
+    fact: 'Narmerova paleta, ploča nađena 1898, prikazuje kralja kako zamahuje buzdovanom nad zarobljenikom. Ta poza je postala logo vlasti: faraoni su se tako prikazivali sve do rimskog doba, tri hiljade godina kasnije.'
   },
   {
     displayYear: '~2560 p.n.e.',
     title: 'Keopsova piramida — jedino sačuvano čudo starog sveta',
     img: '../../../assets/img/egipat/piramide.jpg',
-    imgCaption: 'Keopsova piramida u Gizi — jedino od sedam čuda starog sveta koje još uvek stoji',
-    desc: 'Kada su Grci pravili listu sedam čuda sveta, Keopsova piramida je bila na njoj kao najstarija građevina. Svih ostalih šest danas nema — piramida i dalje stoji. Sagrađena je za manje od 20 godina, korišćenjem oko 2,3 miliona kamenih blokova, prosečne težine 2,5 tone. Fascinantno je da su je izgradili plaćeni radnici, ne robovi — to nam govore papirusi pronađeni 2013. koji beleže plate, obroke i čak bolovanja. Bila je najviša građevina na svetu 3800 godina — sve do izgradnje katedrale u Linkolnu 1311. godine.',
+    imgCaption: 'Keopsova piramida u Gizi — jedino od sedam svetskih čuda koje još stoji',
+    desc: 'Od sedam svetskih čuda Keopsova piramida je bila najstarija, i jedina je preživela. Građena je dvadesetak godina, od oko 2,3 miliona blokova, prosečno teških dve i po tone. Nisu je gradili robovi iz filmova: pored piramida je nađeno naselje radnika sa pekarama i pivarama, a mrtvi su sahranjeni sa počastima, nadomak kraljeve grobnice. Imamo čak i dnevnik jednog predradnika, Merera, koji je brodom dovozio krečnjak sa druge obale Nila. Najviša građevina na svetu bila je oko 3.800 godina, do katedrale u Linkolnu 1311.',
     place: 'Giza, danas predgrađe Kaira, Egipat',
-    figures: 'Faraon Keops (Kufu), arhitekt Hemiun',
-    fact: 'Piramida je prvobitno bila obložena poliranim belim krečnjakom koji je sijao na suncu i bila je vidljiva sa stotine kilometara udaljenosti. Obloga je skidana vekovima za gradnju kuća u Kairu. Ono što vidimo danas je samo unutrašnja konstrukcija.'
+    figures: 'Faraon Keops (Kufu), graditelj Hemijunu, predradnik Merer',
+    fact: 'Piramida je bila obložena glatkim belim krečnjakom koji se sijao na suncu. Veći deo obloge je u srednjem veku odnet za gradnju Kaira. Ono što danas gledamo je unutrašnjost koja nije bila predviđena za gledanje.'
   },
   {
     displayYear: '~1479 p.n.e.',
-    title: 'Hatšepsut — faraon žena koja je vladala kao muškarac',
+    title: 'Hatšepsut — žena na prestolu faraona',
     img: '../../../assets/img/egipat/hatsepsut.jpg',
-    imgCaption: 'Kip Hatšepsut sa lažnom bradom — Metropoliten muzej umetnosti, Njujork',
-    desc: 'Hatšepsut je bila žena koja je bila regentkinja za svog malog pastorka Tutmozisa III — i odlučila da ne čeka da odraste. Proglasila se faraonkom i vladala Egiptom pune dve decenije, oblačeći se u faraonsku odeću, noseći lažnu zlatnu bradu na ceremonijama, i naređujući da bude prikazivana kao muškarac na svim zvaničnim prikazima. Pod njenom vladavinom Egipat je procvetao: organizovala je trgovačke ekspedicije u legendarne zemlje, gradila je hramove, uključujući i veličanstveni Deir el-Bahari. Bila je jedan od najuspešnijih faraona, ali je njen naslednik pokušao da izbriše svaki trag njenog postojanja.',
+    imgCaption: 'Hram kraljice Hatšepsut u Deir el-Bahariju, kod Luksora',
+    desc: 'Hatšepsut je vladala u ime malog pastorka Tutmozisa III, a posle nekoliko godina i sebe proglasila faraonom. Na početku su je prikazivali kao ženu, a kasnije sve češće kao muškarca, sa kraljevskom bradom, jer je tako izgledala slika faraona. Vladala je oko dvadeset godina, uglavnom mirnih i bogatih. Poslala je čuvenu ekspediciju u zemlju Punt, odakle su doneli tamjan i živa stabla smirne, i podigla jedan od najlepših hramova u Egiptu. Tutmozis je sačekao svoj red i postao veliki osvajač.',
     place: 'Teba (danas Luksor), Egipat',
     figures: 'Hatšepsut, Tutmozis III',
-    fact: 'Tutmozis III je posle njene smrti naredio da se njeno ime i likovi uklone sa svih zidova i statua. Uspeo je toliko dobro da je Hatšepsut bila praktično zaboravljena 3000 godina — sve dok je egipatolog Howard Carter nije otkrio krajem 19. veka. Čak i tada, njenu mumiju su identifikovali tek 2007. — po zubu koji se podudarao sa kutijom sa natpisom njenog imena.'
+    fact: 'Dvadesetak godina posle njene smrti ime i lik su joj sklesani sa zidova, a kipovi razbijeni. Odala ju je gramatika: Šampolion se u 19. veku čudio zašto natpisi o bradatom kralju koriste ženski rod.'
   },
   {
     displayYear: '~1353 p.n.e.',
-    title: 'Akhenaton — faraon koji je izumeo monoteizam',
-    desc: 'Amenhotep IV je uradi nešto što nijedan faraon pre njega nije smeo: otpustio je sve bogove. Promenio je ime u Akhenaton, zatvorio hramove, raspustio sveštenstvo i proglasio da postoji samo jedan bog — Aton, disk sunca. Premestio je prestonicu u potpuno novi grad koji je sagradio za 8 godina — Akhetaton (danas Amarna). Njegova žena bila je legendarna Nefertiti. Posle njegove smrti, Egipat se hitro vratio starim bogovima i pokušao da izbriše "jeretičkog faraona" iz istorije — zbog čega je i zaboravljen do modernih istraživanja.',
-    place: 'Akhetaton (Amarna), Egipat',
-    figures: 'Akhenaton, Nefertiti',
-    fact: 'Mnogi istoričari smatraju da je Akhenatona monoteizam mogao da utiče na hebrejski jednoboštvo — Jevreji su živeli u Egiptu upravo u to vreme. Nije potvrđena direktna veza, ali paralele između Atonovih himni i Psalma 104 su toliko upečatljive da ih niko ne može ignorisati.'
+    title: 'Ehnaton — faraon jednog boga',
+    desc: 'Amenhotep IV je uradio nešto što nijedan faraon pre njega nije: stavio je jednog boga iznad svih ostalih, pa ostale odbacio. Bio je to Aton, sunčev disk. Faraon je promenio ime u Ehnaton, zatvorio hramove boga Amona i u pustinji podigao novu prestonicu, Ahetaton, današnju Amarnu. Uz njega je bila kraljica Nefertiti. Posle njegove smrti stari bogovi su se brzo vratili, grad je napušten, a ime „jeretika“ brisano sa spomenika. Da li je to bio prvi monoteizam, istoričari se i danas spore.',
+    place: 'Ahetaton (Amarna), Egipat',
+    figures: 'Ehnaton, Nefertiti',
+    fact: 'Čuvena bista Nefertiti nađena je 1912. u radionici vajara Tutmozisa, među ostavljenim modelima. Kad se dvor odselio, majstor je izgleda nije ni poneo. Danas je u Berlinu, a Egipat je traži nazad.'
   },
   {
     displayYear: '~1274 p.n.e.',
-    title: 'Bitka kod Kadeša — prvi mirovni ugovor u istoriji',
-    desc: 'Ramzes II je bio majstor propagande. Bitku kod Kadeša, u kojoj su se Egipćani i Hetiti sukobili u Siriji, Ramzes je proglasio velikom pobjedom i uklesao na sve hramove — ali u stvarnosti je bila neodlučna. Obe strane su pretrpele gubitke, niko nije zauzeo ništa. Ono što je zaista važno: umesto da se bore do iscrpljenosti, Ramzes i hetitski kralj Hatušili III su 13 godina nakon bitke potpisali mirovni sporazum. Taj sporazum — uklesan na srebrenim pločama i na hramskim zidovima — najstariji je međunarodni mirovni ugovor čiji tekst posedujemo. Kopija stoji u sedištu UN u Njujorku.',
-    place: 'Kadiš (danas Sirija)',
+    title: 'Bitka kod Kadeša — i mir koji je iz nje nastao',
+    desc: 'Ramzes II je bio majstor propagande. Kod Kadeša u Siriji upao je u hetitsku zasedu i jedva izvukao živu glavu, a onda dao da se na hramovima širom Egipta ukleše kako je pobedio skoro sam. U stvarnosti je bilo nerešeno, a Kadeš je ostao Hetitima. Zanimljivije je ono što je došlo posle: oko 1259. p.n.e. Ramzes i hetitski kralj Hatušili III sklopili su mir. Obećali su da se neće napadati i da će jedan drugom pomoći ako ih napadne neko treći. Sačuvane su obe verzije tog ugovora, egipatska i hetitska, a kopija visi u zgradi UN u Njujorku.',
+    place: 'Kadeš, danas Sirija',
     figures: 'Ramzes II, Hatušili III',
-    fact: 'Ramzes II je vladao 66 godina i imao je preko 100 dece. Toliko dugo je živeo da je nekoliko generacija Egipćana odraslo misleći da je on večan i da bogovi ne dozvoljavaju da umre. Kada je konačno preminuo, niko nije znao kako se sahranjuje faraon — procedura je bila zaboravljena.'
+    fact: 'Ramzes II je vladao 66 godina i imao oko sto dece. Karijeru je nastavio i posle smrti: kada je njegova mumija 1976. stigla u Pariz na lečenje od gljivica, na aerodromu su je dočekali vojnim počastima.'
   },
   {
-    displayYear: '1323 p.n.e.',
+    displayYear: '~1323 p.n.e.',
     title: 'Tutankamon — zaboravljeni dečak faraon',
     img: '../../../assets/img/egipat/tutankamon-maska.jpg',
     imgCaption: 'Zlatna posmrtna maska Tutankamona. Foto: Roland Unger, CC BY-SA 3.0, Wikimedia Commons',
-    desc: 'Tutankamon je bio beznačajan faraon koji je umro sa oko 18 godina, vladajući svega 9 godina tokom kojih nije uradio ništa posebno zapaženo. Istorija ga je zaboravila na 3000 godina. Onda je, 1922. godine, Howard Carter pronašao njegovu grobnicu u Dolini kraljeva — skoro netaknutu, iako su pljačkaši u nju ulazili još u antici. Unutra: 5398 predmeta, zlatna pogrebna maska teška 10 kilograma, zlatni sarkofag, drvene figure, nakit, čak i hranu. Tutankamon je postao najpoznatiji faraon u istoriji isključivo zahvaljujući tome što su mu grobnicu svi zaboravili.',
+    desc: 'Tutankamon je na presto došao kao dete, a umro sa oko 19 godina. U njegovo ime su vraćeni stari bogovi koje je Ehnaton ukinuo, ali je kasnije izbačen sa spiskova vladara i zaboravljen. Onda je 1922. Hauard Karter u Dolini kraljeva našao njegovu grobnicu, skoro netaknutu, iako su pljačkaši u nju ulazili još u starom veku. Unutra je bilo više od 5.000 predmeta: zlatna maska teška oko 10 kilograma, kovčeg od čistog zlata, kola, nakit, pa čak i hrana. Mali kralj je postao najpoznatiji baš zato što su mu grob zaboravili.',
     place: 'Dolina kraljeva, Teba, Egipat',
-    figures: 'Tutankamon, Howard Carter',
+    figures: 'Tutankamon, Hauard Karter',
     fact: 'U grobnici je bio i pramen kose u minijaturnom kovčegu. Pramen se slaže sa mumijom za koju je DNK analiza 2010. pokazala da je njegova baka, kraljica Tija. Ista analiza kaže da su mu roditelji bili rođeni brat i sestra. Majci i dan-danas ne znamo ime: arheolozi je zovu samo "Mlađa dama".'
   },
   {
     displayYear: '196 p.n.e.',
-    title: 'Rozetanska ploča — ključ za dešifrovanje staroegipatskog',
+    title: 'Kamen iz Rozete — ključ za hijeroglife',
     img: '../../../assets/img/egipat/rozeta.jpg',
-    imgCaption: 'Rozetanska ploča — Britanski muzej, London',
-    desc: 'Rozetanska ploča je kamen sa dekretom faraona Ptolemeja V, uklesanim na tri jezika: hieroglifima, egipatskim demotičkim pismom i grčkim. Nije bila ništa posebno u svoje vreme — rutinski kraljevski proglas. Ali kada su je Napoleonovi vojnici pronašli u Egiptu 1799. i shvatili da sadrži isti tekst na tri pisma, postalo je jasno: ovaj kamen je ključ za dešifrovanje hijeroglifa, koji nisu bili čitani 1400 godina. Tome Jang i Žan-Fransoa Šampolion su 1822. konačno dešifrovali pismo, otvorivši put za čitanje celokupne egipatske istorije.',
-    place: 'Roseta (Rašid), Egipat',
-    figures: 'Žan-Fransoa Šampolion, Tome Jang',
-    fact: 'Britanci su uzeli Rozetansku ploču od Francuza nakon poraza Napoleona 1801. Egipat i Francuska i danas traže da im se vrati iz Britanskog muzeja. Britanski muzej je odbio svaki zahtev — kamen je jedna od tri najposećenije atrakcije muzeja, odmah posle mramornih friza Partenona i mumija.'
+    imgCaption: 'Kamen iz Rozete — Britanski muzej, London',
+    desc: 'Na kamenu je dekret sveštenika u čast Ptolemeja V, ispisan na dva jezika i tri pisma: hijeroglifima, demotskim pismom i grčkim. U svoje vreme ništa posebno, obično saopštenje. Ali kada su ga Napoleonovi vojnici našli 1799. i shvatili da je triput isti tekst, dobili su rečnik za pismo koje niko nije čitao oko 1.400 godina. Englez Tomas Jang je napravio prve korake, a Francuz Žan-Fransoa Šampolion 1822. objavio rešenje. Odjednom je tri hiljade godina egipatske istorije progovorilo.',
+    place: 'Rozeta (Rašid), Egipat',
+    figures: 'Žan-Fransoa Šampolion, Tomas Jang',
+    fact: 'Francuzi su kamen našli, ali su ga Britanci uzeli kad su ih 1801. potukli u Egiptu. Od 1802. je u Britanskom muzeju, a Egipćani ga traže nazad. Na boku i danas piše, na engleskom: „Zarobila u Egiptu britanska vojska“.'
   },
   {
     displayYear: '51–30 p.n.e.',
-    title: 'Kleopatra — poslednji faraon i kraj egipatske civilizacije',
+    title: 'Kleopatra — poslednja vladarka faraonskog Egipta',
     img: '../../../assets/img/egipat/kleopatra.jpg',
-    imgCaption: 'Kleopatra VII — reljef iz hrama u Denderahu, Egipat',
-    desc: 'Kleopatra VII je bila jedina od ptolemejske dinastije koja je naučila egipatski jezik — svi pre nje vladali su Egiptom govoreći isključivo grčki. Bila je politički genije koji je uspevao da balansira između dve supersile starog sveta — Julija Cezara i Marka Antonija — koristeći ih oba kao saveznice u pokušaju da zadrži nezavisnost Egipta. Njen brak sa Markom Antonijem doveo je do rata sa Rimom i Oktavijanom. Posle poraza, i Antonije i Kleopatra su se ubili 30. p.n.e. Oktavijan je anektirao Egipat kao rimsku provinciju — kraj tri milenijuma faraonske civilizacije.',
+    imgCaption: 'Bista za koju se smatra da prikazuje Kleopatru VII — Altes muzej, Berlin',
+    desc: 'Kleopatra VII je, prema Plutarhu, bila prva iz svoje dinastije koja je naučila egipatski, iako su Ptolemeji zemljom vladali skoro tri veka. Egipat je tada bio bogat, ali mnogo slabiji od Rima, pa je opstanak tražila u savezima: prvo sa Julijem Cezarom, zatim sa Markom Antonijem. Sa obojicom je imala decu. Oktavijan je savez sa Antonijem iskoristio kao povod za rat i 31. p.n.e. ih porazio kod Akcijuma. Sledeće godine oboje su se ubili, a Egipat je postao rimska provincija. Tako se završilo tri hiljade godina faraona.',
     place: 'Aleksandrija, Egipat',
     figures: 'Kleopatra VII, Julije Cezar, Marko Antonije, Oktavijan',
-    fact: 'Kleopatra nije bila egipatskog porekla — bila je Grkinja iz makedonske loza Ptolemeja, koji su vladali Egiptom od Aleksandrovog osvajanja 332. p.n.e. Takođe, ona verovatno nije bila ni posebno lepa prema antičkim standardima — istoričari kažu da je njena privlačnost bila pre svega u inteligenciji, obrazovanju i glasu.'
+    fact: 'Kleopatra je po vremenu bliža sletanju na Mesec nego gradnji Keopsove piramide. Kad je ona vladala, piramida je već bila stara 2.500 godina. A poreklom nije bila Egipćanka, nego iz makedonske loze Aleksandrovog generala Ptolemeja.'
   }
 ];
 

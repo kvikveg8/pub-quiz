@@ -341,16 +341,16 @@ document.getElementById('eventCount').textContent = EVENTS.length;
 2. **fact** field = jedan zapanjujući detalj koji menja perspektivu
    - Počinje sa "Niko vam nije rekao..." ili iznenađujućim kontrastom
    - Ne sme biti ono što bi svako pretpostavio
-3. Svi datumi su precizni. Sva imena su tačna. Sve činjenice proverene.
+3. Svi datumi su precizni. Sva imena su tačna. Sve činjenice proverene u izvoru, ne po sećanju. Legendu nazovi legendom, a spornu tvrdnju spornom.
 4. Ton je za odrasle, nije udžbenik, nije Wikipedia.
 
 ### Primer dobrog desc-a (Hamurabijev zakonik)
 
-> "Hamurabi je shvatio da carevina bez pravila nije carevina — to je samo puno naoružanih ljudi koji se svađaju. Pa je usekao 282 zakona u bazaltnu stelu visoku skoro 2 metra i postavio je na trgu: nema izgovora da nisi znao. Sistem je bio brutalno jasan — zakon broj 229 kaže da ako graditelj napravi kuću koja se sruši i ubije vlasnika, graditelja pogube. Ali i bogati i siromašni su bili podjednako odgovorni pred istim zakonom — što je za 1754. p.n.e. bila revolucionarna ideja."
+> "Hamurabi je shvatio da carstvo bez pravila nije carstvo, nego samo puno naoružanih ljudi koji se svađaju. Zato je dao da se 282 odredbe uklešu u kamenu stelu visoku preko dva metra. Zakoni su konkretni do detalja: ako graditelj napravi kuću koja se sruši i ubije vlasnika, graditelja čeka smrt. Pred tim zakonom ljudi nisu bili jednaki. Ko slobodnom čoveku izbije oko, ostaje bez svog oka, a za oko čoveka nižeg staleža plaća se samo kazna u srebru. Ali ideja da kralj javno napiše pravila kojih se svi drže traje do danas."
 
 ### Primer dobrog fact-a
 
-> "Stela sa zakonima danas stoji u Luvru u Parizu. Pronašli su je Francuzi 1901. u Iranu — Elamiti su je odavno odneli kao ratni trofej. 3800 godina putujući zakonik."
+> "Stela je danas u Luvru, a nađena je u Iranu, 1901. godine. Elamiti su je u 12. veku p.n.e. odneli iz Mesopotamije kao ratni plen. A nije ni najstariji zakonik: onaj kralja Ur-Namua stariji je više od 300 godina."
 
 ---
 
