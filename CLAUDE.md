@@ -34,6 +34,8 @@ pub-quiz/
 │
 ├── assets/
 │   └── img/
+│       ├── icon-180/192/512.png  # PWA icons, rendered from icon.svg
+│       ├── egipat/ grcka/ rim/ kina/
 │       └── mesopotamija/         # Locally hosted images (avoid Wikimedia hotlinking)
 │           ├── mapa.svg
 │           ├── klinasto.jpg
@@ -55,10 +57,12 @@ pub-quiz/
 │   └── suncevSistem/index.html   # Solar system data
 │
 ├── knjizevnost/
-│   └── nobelovci/index.html      # Nobel literature prize winners
+│   ├── nobelovci/ nin/           # Nobel and NIN prize winners
+│   └── stilskeFigure/ glasovnePromene/
 │
 ├── istorija/
 │   ├── nemanjici/                # Nemanjić dynasty tree
+│   ├── jugoslavija/ wwii/        # Savremeno
 │   ├── praistorija/
 │   │   ├── paleolitik/index.html
 │   │   ├── mezolitik/index.html
@@ -66,10 +70,10 @@ pub-quiz/
 │   │   └── bronzano/index.html
 │   └── starivek/
 │       ├── mesopotamija/index.html   ✅ implemented
-│       ├── egipat/index.html         🔜 pending
-│       ├── grcka/index.html          🔜 pending
-│       ├── rim/index.html            🔜 pending
-│       ├── kina/index.html           🔜 pending
+│       ├── egipat/index.html         ✅ implemented
+│       ├── grcka/index.html          ✅ implemented
+│       ├── rim/index.html            ✅ implemented
+│       ├── kina/index.html           ✅ implemented
 │       └── indija/index.html         🔜 pending
 │
 └── sport/
@@ -93,9 +97,9 @@ All pages use this palette. Always use variables, never hardcode hex:
   --surface2: #261c0a;  /* slightly lighter surface */
   --gold: #c9a227;      /* primary accent */
   --gold2: #e8c84a;     /* bright gold / headings */
-  --gold-dim: #7a6015;  /* muted gold */
+  --gold-dim: #a58a3c;  /* muted gold */
   --text: #f0e6d0;      /* main body text */
-  --muted: #9a8060;     /* secondary text */
+  --muted: #b39b78;     /* secondary text */
   --border: #2a1e08;    /* subtle border */
   --border2: #3a2a0c;   /* stronger border */
 }
@@ -144,9 +148,17 @@ The home page (`index.html`) uses **filter bars** to show/hide topic cards withi
 
 ### Topic Card with Filter Attribute
 
+Topic cards are real links. A topic that does not exist yet is a `<div class="topic-card disabled">` with the note "Uskoro."
+
 ```html
-<div class="topic-card" data-sc="praistorija" onclick="window.location='istorija/praistorija/paleolitik/index.html'">
+<a href="istorija/praistorija/paleolitik/index.html" class="topic-card" data-sc="praistorija">
 ```
+
+### Search, rounds and the daily question
+
+- Search reads the topic cards from the page, so a new card is searchable without extra work. It ignores diacritics.
+- Rounds open by hash: `index.html#sport`, `#istorija`...
+- The daily question and its streak are kept in `localStorage` under `pq-dan`.
 
 ### Filter JS (identical pattern for Sport and Istorija)
 
@@ -167,6 +179,25 @@ The home page (`index.html`) uses **filter bars** to show/hide topic cards withi
   });
 })();
 ```
+
+---
+
+## Kviz
+
+`kviz/index.html` holds all questions in `var QB`, one list per round:
+`film`, `geografija`, `knjizevnost`, `svastara1`, `sport`, `istorija`, `muzika`, `svastara2`.
+
+```js
+{q: 'Pitanje?', a: 'Tačan odgovor', w: ['Netačan 1', 'Netačan 2', 'Netačan 3']}
+```
+
+- Exactly one answer may be correct, and all four must differ.
+- `kviz/index.html?k=sport` opens with that round selected.
+- Best results are kept in `localStorage` under `pq-najbolji`.
+
+## Service Worker
+
+When you add a page, add it to `PRECACHE` in `sw.js` and raise the version in `CACHE`. All paths are relative, because the site lives under `/pub-quiz/`. Images are cache-first: a changed image needs a version bump too.
 
 ---
 
@@ -372,13 +403,19 @@ Dugme uvek glasi: **`← Pub Quiz`** (ne "← Istorija", ne "← Sport")
 | # | Civilizacija | Fajl | Status |
 |---|---|---|---|
 | 1 | Mesopotamija | `istorija/starivek/mesopotamija/index.html` | ✅ done |
-| 2 | Stari Egipat | `istorija/starivek/egipat/index.html` | 🔜 |
-| 3 | Stara Grčka | `istorija/starivek/grcka/index.html` | 🔜 |
-| 4 | Rimsko carstvo | `istorija/starivek/rim/index.html` | 🔜 |
-| 5 | Stara Kina | `istorija/starivek/kina/index.html` | 🔜 |
+| 2 | Stari Egipat | `istorija/starivek/egipat/index.html` | ✅ done |
+| 3 | Stara Grčka | `istorija/starivek/grcka/index.html` | ✅ done |
+| 4 | Rimsko carstvo | `istorija/starivek/rim/index.html` | ✅ done |
+| 5 | Stara Kina | `istorija/starivek/kina/index.html` | ✅ done |
 | 6 | Stara Indija | `istorija/starivek/indija/index.html` | 🔜 |
 
 Za svaku: ~10–13 događaja, lokalno hostovane slike, mapa na vrhu, "pametan prijatelj" ton.
+
+---
+
+## Podaci koji zastarevaju
+
+Proveriti jednom godišnje: NBA, Liga šampiona, evropske lige, FIBA, Nobel, NIN, Oskari, olimpijske medalje (`medalje`, `nasi`), broj meseca u `suncevSistem`. Poslednja provera: decembar 2026. Rezultate uvek potvrditi u izvoru, nikad po sećanju.
 
 ---
 

@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="../../manifest.json">
-<meta name="theme-color" content="#c9a227">
+<meta name="theme-color" content="#241508">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pub Quiz">
-<link rel="apple-touch-icon" href="../../icon.svg">
+<link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
 <title>NIN nagrada — Pub Quiz</title>
 <style>
 :root {
@@ -75,6 +75,19 @@ td.notes { color: var(--text2); font-size: 12px; max-width: 260px; line-height: 
   table { display: none; }
   .card-list { display: flex; }
 }
+
+/* ── ZAJEDNIČKO: zaglavlje na telefonu, fokus ── */
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
+.header-title h1 { font-weight: normal; letter-spacing: 1px; }
+@media (max-width: 600px) {
+  header { padding: 10px 14px; gap: 12px; }
+  header .header-back { flex-shrink: 0; font-size: 14px; padding: 9px 12px; }
+  header .header-title { text-align: left; min-width: 0; }
+  header .header-title h1 { font-size: 18px; line-height: 1.2; }
+  header .header-title p { font-size: 13px; line-height: 1.3; letter-spacing: 0; text-transform: none; }
+  header .header-spacer, header .header-title ~ span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -128,7 +141,7 @@ var DATA = [
   {year:1968, winner:"Slobodan Novak", roman:"Mirisi, zlato i tamjan", poreklo:"🇭🇷 Hrvatska", highlight:false, notes:"Dalmatinska proza; lirski roman."},
   {year:1969, winner:"Bora Ćosić", roman:"Uloge moje porodice u svetskoj revoluciji", poreklo:"🇷🇸 Srbija", highlight:false, notes:"Avangardna proza; satira na socijalizam."},
   {year:1970, winner:"Borislav Pekić", roman:"Hodočašće Arsenija Njegovana", poreklo:"🇷🇸 Srbija", highlight:true, notes:"Modernistički roman. Pekić — stub srpske moderne proze."},
-  {year:1971, winner:"Miloš Crnjanski", roman:"Roman o Londonu", poreklo:"🇷🇸 Srbija", highlight:true, notes:"Završnica trilogije Seobe. Crnjanski — jedan od najvećih srpskih pisaca."},
+  {year:1971, winner:"Miloš Crnjanski", roman:"Roman o Londonu", poreklo:"🇷🇸 Srbija", highlight:true, notes:"Roman o ruskom emigrantu Rjepninu u Londonu. Crnjanski — jedan od najvećih srpskih pisaca."},
   {year:1972, winner:"Danilo Kiš", roman:"Peščanik", poreklo:"🇷🇸 Srbija", highlight:true, notes:"Treća knjiga porodičnog ciklusa. Kiš — jedan od najvažnijih srpskih pisaca 20. veka."},
   {year:1973, winner:"Mihailo Lalić", roman:"Ratna sreća", poreklo:"🇲🇪 Crna Gora", highlight:false, notes:"Crnogorski romansijer partizanskog ratnog iskustva."},
   {year:1974, winner:"Jure Franičević-Pločar", roman:"Vir", poreklo:"🇭🇷 Hrvatska", highlight:false, notes:"Hrvatska proza."},
@@ -153,7 +166,7 @@ var DATA = [
   {year:1993, winner:"Radoslav Petković", roman:"Sudbina i komentari", poreklo:"🇷🇸 Srbija", highlight:false, notes:"Istorijski roman; barokna proza."},
   {year:1994, winner:"Vladimir Arsenijević", roman:"U potpalublju", poreklo:"🇷🇸 Srbija", highlight:true, notes:"Glas generacije 90-ih. Roman droge, rata i deziluzije. Kultni status."},
   {year:1995, winner:"Svetlana Velmar-Janković", roman:"Bezdno", poreklo:"🇷🇸 Srbija", highlight:false, notes:"Istaknuta srpska književnica; istorijska proza."},
-  {year:1996, winner:"David Albahari", roman:"Mamac", poreklo:"🇷🇸 Srbija", highlight:false, notes:"Dijaspora i identitet. Albahari živi u Kanadi."},
+  {year:1996, winner:"David Albahari", roman:"Mamac", poreklo:"🇷🇸 Srbija", highlight:false, notes:"Dijaspora i identitet. Albahari je roman napisao u Kanadi."},
   {year:1997, winner:"Milovan Danojlić", roman:"Oslobodioci i izdajnici", poreklo:"🇷🇸 Srbija", highlight:false, notes:"Esejista i pesnik."},
   {year:1998, winner:"Danilo Nikolić", roman:"Fajront u Grgetegu", poreklo:"🇷🇸 Srbija", highlight:false, notes:""},
   {year:1999, winner:"Maksimilijan Erenrajh-Ostojić", roman:"Karakteristika", poreklo:"🇷🇸 Srbija", highlight:false, notes:""},
@@ -180,7 +193,7 @@ var DATA = [
   {year:2020, winner:"Svetislav Basara", roman:"Kontraendorfin", poreklo:"🇷🇸 Srbija", highlight:false, notes:"Drugi dobitak."},
   {year:2021, winner:"Milena Marković", roman:"Deca", poreklo:"🇷🇸 Srbija", highlight:false, notes:"Poznata dramska spisateljica."},
   {year:2022, winner:"Danica Vukićević", roman:"Unutrašnje more", poreklo:"🇷🇸 Srbija", highlight:false, notes:""},
-  {year:2023, winner:"Stevo Grabovac", roman:"Poslije zabave", poreklo:"🇷🇸 Srbija", highlight:false, notes:""},
+  {year:2023, winner:"Stevo Grabovac", roman:"Poslije zabave", poreklo:"🇧🇦 BiH", highlight:false, notes:""},
   {year:2024, winner:"Marinko Arsić Ivkov", roman:"NGDL", poreklo:"🇷🇸 Srbija", highlight:false, notes:""},
   {year:2025, winner:"Darko Tuševljaković", roman:"Karota", poreklo:"🇷🇸 Srbija", highlight:false, notes:"Najnoviji dobitnik."}
 ];

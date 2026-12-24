@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="../../manifest.json">
-<meta name="theme-color" content="#c9a227">
+<meta name="theme-color" content="#241508">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pub Quiz">
-<link rel="apple-touch-icon" href="../../icon.svg">
+<link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
 <title>Fudbalske legende — Pub Quiz</title>
 <style>
 :root {
@@ -46,12 +46,12 @@ header { background: var(--surface); border-bottom: 2px solid var(--gold); paddi
 .card-name { font-size: 17px; color: var(--gold2); font-weight: bold; }
 .card-sub { font-size: 12px; color: var(--text2); margin-top: 3px; }
 .card-tags { display: flex; gap: 6px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
-.pos-tag { font-size: 10px; padding: 3px 8px; border-radius: 3px; text-transform: uppercase; letter-spacing: 0.5px; }
+.pos-tag { font-size: 12px; padding: 3px 8px; border-radius: 3px; text-transform: uppercase; letter-spacing: 0.5px; }
 .pos-napadac  { background: #1e0808; color: #e07070; border: 1px solid #401010; }
 .pos-vezni    { background: #08121e; color: #70a0e0; border: 1px solid #103050; }
 .pos-odbrana  { background: #081808; color: #70c080; border: 1px solid #103010; }
 .pos-golman   { background: #1a1600; color: #c0a030; border: 1px solid #3a3000; }
-.era-tag { font-size: 10px; padding: 3px 8px; border-radius: 3px; }
+.era-tag { font-size: 12px; padding: 3px 8px; border-radius: 3px; }
 .era-klasicna { background: #1a1008; color: #c09050; border: 1px solid #3a2010; }
 .era-moderna  { background: #080e20; color: #6080c0; border: 1px solid #102040; }
 .arrow-toggle { color: var(--text2); font-size: 14px; transition: transform 0.3s; margin-left: 6px; }
@@ -64,7 +64,7 @@ header { background: var(--surface); border-bottom: 2px solid var(--gold); paddi
 .fact-row { display: flex; gap: 8px; font-size: 13px; }
 .fact-label { color: var(--text2); min-width: 120px; flex-shrink: 0; }
 .fact-val { color: var(--text); }
-.goat-badge { display: inline-block; font-size: 10px; padding: 2px 8px; border-radius: 3px; background: linear-gradient(135deg, #2a1a00, #3a2a00); color: var(--gold2); border: 1px solid var(--gold); margin-left: 8px; vertical-align: middle; }
+.goat-badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 3px; background: linear-gradient(135deg, #2a1a00, #3a2a00); color: var(--gold2); border: 1px solid var(--gold); margin-left: 8px; vertical-align: middle; }
 .no-results { text-align: center; color: var(--text2); padding: 60px 20px; font-size: 16px; }
 @media (max-width: 600px) {
   .main { padding: 14px; }
@@ -72,6 +72,19 @@ header { background: var(--surface); border-bottom: 2px solid var(--gold); paddi
   .header-title h1 { font-size: 18px; }
   .grid { grid-template-columns: 1fr; }
 }
+
+/* ── ZAJEDNIČKO: zaglavlje na telefonu, fokus ── */
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
+.header-title h1 { font-weight: normal; letter-spacing: 1px; }
+@media (max-width: 600px) {
+  header { padding: 10px 14px; gap: 12px; }
+  header .header-back { flex-shrink: 0; font-size: 14px; padding: 9px 12px; }
+  header .header-title { text-align: left; min-width: 0; }
+  header .header-title h1 { font-size: 18px; line-height: 1.2; }
+  header .header-title p { font-size: 13px; line-height: 1.3; letter-spacing: 0; text-transform: none; }
+  header .header-spacer, header .header-title ~ span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -117,10 +130,10 @@ var DATA = [
   {name:"Lionel Messi", flag:"🇦🇷", country:"Argentina", pos:"napadac", era:"moderna", goat:true,
    sub:"Napadač · 2004–danas · Barcelona, PSG, Inter Miami",
    desc:"8 puta dobitnik Zlatne lopte (rekord). Osvajač Svetskog kupa 2022. i Copa Americe 2021. — kompletirao karijeru. Rekorder La Lige po golovima.",
-   facts:[{l:"Zlatna lopta",v:"8 puta (rekord): 2009–12, 2015, 2019, 2021, 2023"},{l:"Svetski kup",v:"Zlato 2022. Katar (MVP turnira)"},{l:"La Liga golovi",v:"474 gola — apsolutni rekord"},{l:"UCL",v:"4 titule sa Barselonom"},{l:"Posebno",v:"Proglašen najboljim na SP 2022. sa 35 godina"}]},
+   facts:[{l:"Zlatna lopta",v:"8 puta (rekord): 2009–12, 2015, 2019, 2021, 2023"},{l:"Svetski kup",v:"Zlato 2022. (najbolji igrač turnira), finale 2014. i 2026."},{l:"La Liga golovi",v:"474 gola — apsolutni rekord"},{l:"UCL",v:"4 titule sa Barselonom"},{l:"Posebno",v:"Proglašen najboljim na SP 2022. sa 35 godina"}]},
   {name:"Cristiano Ronaldo", flag:"🇵🇹", country:"Portugalija", pos:"napadac", era:"moderna",
    sub:"Napadač · 2002–danas · Man Utd, Real Madrid, Juventus, Al Nassr",
-   desc:"5 puta dobitnik Zlatne lopte, 5 puta prvak Evrope sa Realom. Rekorder po golovima u istoriji fudbala. Profesionalizam i discipline kao uzor.",
+   desc:"5 puta dobitnik Zlatne lopte, 5 puta osvajač Lige šampiona. Rekorder po golovima u istoriji fudbala. Profesionalizam i discipline kao uzor.",
    facts:[{l:"Zlatna lopta",v:"5 puta: 2008, 2013–14, 2016–17"},{l:"Svetski kup",v:"Nikad zlatni — polufinale 2006."},{l:"EURO",v:"Zlato 2016. sa Portugalom"},{l:"UCL",v:"5 titula (1× Man Utd, 4× Real Madrid)"},{l:"Golovi",v:"~900 zvaničnih — rekorder svih vremena"}]},
   {name:"Zinedine Zidane", flag:"🇫🇷", country:"Francuska", pos:"vezni", era:"moderna",
    sub:"Vezni · 1988–2006 · Juventus, Real Madrid",
@@ -132,7 +145,7 @@ var DATA = [
    facts:[{l:"Svetski kup",v:"Zlato 1994, 2002; finalist 1998 (bolest pred finale)"},{l:"MVP SP",v:"1998. i 2002."},{l:"Ballon d'Or",v:"1997, 2002."},{l:"FIFA igrač godine",v:"3 puta (1996, 1997, 2002)"},{l:"Posebno",v:"8 golova na SP 2002 — rekord koji je trajao 12 godina"}]},
   {name:"Franz Beckenbauer", flag:"🇩🇪", country:"Nemačka", pos:"odbrana", era:"klasicna",
    sub:"Libero/Levi bek · 1964–1983 · Bayern, NY Cosmos, Hamburg",
-   desc:"'Der Kaiser' — redefinisao ulogu odbrambenog igrača. Jedini koji je SP osvajao i kao kapiten (1974) i kao menadžer (1990).",
+   desc:"'Der Kaiser' — redefinisao ulogu odbrambenog igrača. Svetski prvak i kao kapiten (1974) i kao selektor (1990).",
    facts:[{l:"Svetski kup",v:"Zlato 1974. (kapiten), Zlato 1990. (menadžer)"},{l:"Bayern",v:"3 uzastopne UCL titule (1974–76)"},{l:"Ballon d'Or",v:"1972, 1976."},{l:"Posebno",v:"Igrao polufinale SP 1970. sa povredom ramena — ruka vezana"}]},
   {name:"Johan Cruyff", flag:"🇳🇱", country:"Holandija", pos:"napadac", era:"klasicna",
    sub:"Napadač/Vezni · 1964–1984 · Ajax, Barcelona",
@@ -144,8 +157,8 @@ var DATA = [
    facts:[{l:"Svetski kup",v:"Zlato 1974; 10 golova 1970. (rekord u to vreme)"},{l:"Bundesliga",v:"365 golova — rekord koji je stajao 49 godina"},{l:"Ballon d'Or",v:"1970."},{l:"Posebno",v:"Gol u finalu SP 1974 — Nemačka 2-1 Holandija"}]},
   {name:"Miroslav Klose", flag:"🇩🇪", country:"Nemačka", pos:"napadac", era:"moderna",
    sub:"Napadač · 1999–2016 · Kaiserslautern, Werder, Bayern, Lazio",
-   desc:"Rekorder po golovima na Svetskim kupovima — 16 golova na 4 SP. Tihi, profesionalni, pouzdan. Fair play ikona.",
-   facts:[{l:"SP golovi",v:"16 — apsolutni rekord"},{l:"Svetski kup",v:"Zlato 2014, srebro 2002, bronza 2006, 2010"},{l:"SP 2014",v:"Srušio Ronaldov rekord od 15 golova"},{l:"Fair play",v:"Jednom vratio autogol na koji sudija nije reagovao"}]},
+   desc:"16 golova na četiri Svetska prvenstva, dugo rekord takmičenja. Tihi, profesionalni, pouzdan. Fair play ikona.",
+   facts:[{l:"SP golovi",v:"16 — rekord do 2026, kada su ga prestigli Mbape i Mesi"},{l:"Svetski kup",v:"Zlato 2014, srebro 2002, bronza 2006, 2010"},{l:"SP 2014",v:"Srušio Ronaldov rekord od 15 golova"},{l:"Fair play",v:"Jednom vratio autogol na koji sudija nije reagovao"}]},
   {name:"Eusébio", flag:"🇵🇹", country:"Portugalija", pos:"napadac", era:"klasicna",
    sub:"Napadač · 1960–1979 · Benfica",
    desc:"'Pantera Negra' iz Mozambika — Benfica legenda. 4. mesto na SP 1966. u Engleskoj; 9 golova za šampiona strelaca.",

@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="../../manifest.json">
-<meta name="theme-color" content="#c9a227">
+<meta name="theme-color" content="#241508">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pub Quiz">
-<link rel="apple-touch-icon" href="../../icon.svg">
+<link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
 <title>Košarkaške legende — Pub Quiz</title>
 <style>
 :root {
@@ -48,15 +48,15 @@ header { background: var(--surface); border-bottom: 2px solid var(--gold); paddi
 .card-name { font-size: 17px; color: var(--gold2); font-weight: bold; }
 .card-sub { font-size: 12px; color: var(--text2); margin-top: 3px; }
 .card-tags { display: flex; gap: 6px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
-.pos-tag { font-size: 10px; padding: 3px 8px; border-radius: 3px; text-transform: uppercase; }
+.pos-tag { font-size: 12px; padding: 3px 8px; border-radius: 3px; text-transform: uppercase; }
 .pos-bek    { background: #08121e; color: #70a0e0; border: 1px solid #103050; }
 .pos-krilo  { background: #081808; color: #70c080; border: 1px solid #103010; }
 .pos-centar { background: #1e0808; color: #e07070; border: 1px solid #401010; }
-.era-tag { font-size: 10px; padding: 3px 8px; border-radius: 3px; }
+.era-tag { font-size: 12px; padding: 3px 8px; border-radius: 3px; }
 .era-klasicna { background: #1a1008; color: #c09050; border: 1px solid #3a2010; }
 .era-moderna  { background: #080e20; color: #6080c0; border: 1px solid #102040; }
-.nasi-badge { font-size: 10px; padding: 2px 7px; border-radius: 3px; background: #2a1a00; color: var(--gold2); border: 1px solid var(--gold); }
-.goat-badge { display: inline-block; font-size: 10px; padding: 2px 8px; border-radius: 3px; background: linear-gradient(135deg, #2a1a00, #3a2a00); color: var(--gold2); border: 1px solid var(--gold); margin-left: 8px; vertical-align: middle; }
+.nasi-badge { font-size: 12px; padding: 2px 7px; border-radius: 3px; background: #2a1a00; color: var(--gold2); border: 1px solid var(--gold); }
+.goat-badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 3px; background: linear-gradient(135deg, #2a1a00, #3a2a00); color: var(--gold2); border: 1px solid var(--gold); margin-left: 8px; vertical-align: middle; }
 .arrow-toggle { color: var(--text2); font-size: 14px; transition: transform 0.3s; margin-left: 6px; }
 .leg-card.open .arrow-toggle { transform: rotate(180deg); }
 .card-expand { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
@@ -74,6 +74,19 @@ header { background: var(--surface); border-bottom: 2px solid var(--gold); paddi
   .header-title h1 { font-size: 18px; }
   .grid { grid-template-columns: 1fr; }
 }
+
+/* ── ZAJEDNIČKO: zaglavlje na telefonu, fokus ── */
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
+.header-title h1 { font-weight: normal; letter-spacing: 1px; }
+@media (max-width: 600px) {
+  header { padding: 10px 14px; gap: 12px; }
+  header .header-back { flex-shrink: 0; font-size: 14px; padding: 9px 12px; }
+  header .header-title { text-align: left; min-width: 0; }
+  header .header-title h1 { font-size: 18px; line-height: 1.2; }
+  header .header-title p { font-size: 13px; line-height: 1.3; letter-spacing: 0; text-transform: none; }
+  header .header-spacer, header .header-title ~ span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -117,9 +130,9 @@ var DATA = [
    desc:"'His Airness' — 6 NBA titula, 6 puta MVP finala (100% uspešnost). Nije izgubio nijednu finalnu seriju. Stvorio Air Jordan marku i modernu NBA.",
    facts:[{l:"NBA prstenovi",v:"6 (1991–93, 1996–98)"},{l:"MVP finala",v:"6 — rekord (nikad nije izgubio finale)"},{l:"Regularni sezon MVP",v:"5 puta"},{l:"Poeni po utakmici",v:"30.1 — rekord NBA karijere"},{l:"Posebno",v:"'The Shot', 'The Flu Game', 'The Last Dance' — legendarni momenti"}]},
   {name:"LeBron James", flag:"🇺🇸", country:"SAD", pos:"krilo", era:"moderna", goat:true, nasi:false,
-   sub:"Small Forward · 2003–danas · Cavaliers, Heat, Lakers",
-   desc:"'King James' — 4 NBA titule sa 3 različita tima. Rekorder NBA-e po poenima (38.652+). Najsvestraniji igrač u istoriji.",
-   facts:[{l:"NBA prstenovi",v:"4 (2012, 2013, 2016, 2020)"},{l:"Poeni",v:"38.652+ — apsolutni rekorder NBA"},{l:"MVP finala",v:"4 puta"},{l:"MVP sezone",v:"4 puta"},{l:"Posebno",v:"2016 — doveo Klivlend do titule iz 1:3 zaostatka, prvo u istoriji NBA"}]},
+   sub:"Small Forward · 2003–danas · Cavaliers, Heat, Lakers, 76ers",
+   desc:"'King James' — 4 NBA titule sa 3 različita tima. Rekorder NBA-e po poenima (preko 43.000). Najsvestraniji igrač u istoriji.",
+   facts:[{l:"NBA prstenovi",v:"4 (2012, 2013, 2016, 2020)"},{l:"Poeni",v:"43.000+ — prvi u istoriji"},{l:"MVP finala",v:"4 puta"},{l:"MVP sezone",v:"4 puta"},{l:"Posebno",v:"2016 — doveo Klivlend do titule iz 1:3 zaostatka, prvo u istoriji NBA"}]},
   {name:"Kobe Bryant", flag:"🇺🇸", country:"SAD", pos:"bek", era:"moderna", nasi:false,
    sub:"Shooting Guard · 1996–2016 · Los Angeles Lakers",
    desc:"'Black Mamba' — mentalitet koji je postao legenda. 5 NBA titula, 81 poen u jednoj utakmici. Karijeru proveo samo u Lakersima.",
@@ -151,7 +164,7 @@ var DATA = [
   {name:"Nikola Jokić", flag:"🇷🇸", country:"Srbija", pos:"centar", era:"moderna", nasi:true,
    sub:"Centar · 2015–danas · Denver Nuggets",
    desc:"'The Joker' iz Sombora — 3 puta MVP NBA, šampion 2023. Revolutionisao poziciju centra vizijom i pasovima koji prevazilaze sve bekove.",
-   facts:[{l:"NBA prvak",v:"2023 — Denver Nuggets (prvi u istoriji kluba)"},{l:"MVP finala",v:"2023."},{l:"MVP sezone",v:"3 puta (2021, 2022, 2024)"},{l:"Tačnost pasa",v:"9.0 asistencija po utakmici — rekord za centre"},{l:"Posebno",v:"Izabran u 41. rundi drafta 2014 — najuspešnija kasna selekcija ikad"}]},
+   facts:[{l:"NBA prvak",v:"2023 — Denver Nuggets (prvi u istoriji kluba)"},{l:"MVP finala",v:"2023."},{l:"MVP sezone",v:"3 puta (2021, 2022, 2024)"},{l:"Tačnost pasa",v:"9.0 asistencija po utakmici — rekord za centre"},{l:"Posebno",v:"Izabran tek kao 41. na draftu 2014 — najuspešniji kasni izbor ikad"}]},
   {name:"Dražen Petrović", flag:"🇭🇷", country:"Hrvatska/Jugoslavija", pos:"bek", era:"klasicna", nasi:true,
    sub:"Shooting Guard · 1983–1993 · Real Madrid, Portland, New Jersey Nets",
    desc:"'Peta Brzina' — pionir evropske košarke u NBA. Tragično poginuo 1993. na vrhuncu karijere. Uveden u Kuću slavnih NBA i FIBA.",
@@ -159,15 +172,15 @@ var DATA = [
   {name:"Vlade Divac", flag:"🇷🇸", country:"Srbija/Jugoslavija", pos:"centar", era:"klasicna", nasi:true,
    sub:"Centar · 1989–2005 · LA Lakers, Sacramento Kings, Charlotte",
    desc:"Pionir NBA-e iz Srbije. Elegantni centar sa vizijom plejšmejkera. Uveden u FIBA Kuću slavnih. Kasnije generalni menadžer Kingsa.",
-   facts:[{l:"NBA",v:"16 sezona; 7 asistencija centara"},{l:"Lakers",v:"Prvak 2000. (veteran na klupi)"},{l:"Jug./Srbija",v:"Olimpijsko zlato 1988, srebro 1996"},{l:"FIBA",v:"Uveden u Kuću slavnih 2010."},{l:"Posebno",v:"Poznat po 'Divac krivici' — scena iz 2002 playoff-a vs. Lakers"}]},
+   facts:[{l:"NBA",v:"16 sezona; Ol-star 2001."},{l:"Lakers",v:"Finale NBA 1991. protiv Džordanovih Bulsa"},{l:"Jug./Srbija",v:"Svetski prvak 1990. i 2002; olimpijsko srebro 1988. i 1996."},{l:"FIBA",v:"Kuća slavnih FIBA (2010) i Nejsmit (2019)"},{l:"Posebno",v:"Poznat po 'Divac krivici' — scena iz 2002 playoff-a vs. Lakers"}]},
   {name:"Aleksandar Đorđević", flag:"🇷🇸", country:"Srbija/Jugoslavija", pos:"bek", era:"klasicna", nasi:true,
    sub:"Point Guard · 1987–2007 · Partizan, Olimpija, Roma, Portland...",
-   desc:"Kapiten 'Bele košarke' — Jugoslo./Srbija legendarna generacija. Svetski prvak, Evropski prvak. Defanzivni playmaker koji je upravljao sve.",
-   facts:[{l:"Titule",v:"Svetski prvak 1998, 2002; Evropski prvak 1995, 1997, 2001"},{l:"Olimpijada",v:"Srebro 1996. Atlanta"},{l:"Partizan",v:"UCL (Euroliga) titula 1992."},{l:"Posebno",v:"Najuspešniji evropski plej svog vremena"},{l:"Sada",v:"Selektor košarkaške reprezentacije Srbije"}]},
+   desc:"Kapiten 'Bele košarke' — Jugoslo./Srbija legendarna generacija. Svetski prvak, Evropski prvak. Plejmejker za velike trenutke: 41 poen u finalu EP 1995.",
+   facts:[{l:"Titule",v:"Svetski prvak 1998; evropski prvak 1991, 1995, 1997."},{l:"Olimpijada",v:"Srebro 1996. Atlanta"},{l:"Partizan",v:"Trojkom u poslednjoj sekundi doneo titulu prvaka Evrope 1992."},{l:"Posebno",v:"Najuspešniji evropski plej svog vremena"},{l:"Sada",v:"Kao selektor vodio Srbiju do srebra na SP 2014, OI 2016. i EP 2017."}]},
   {name:"Dejan Bodiroga", flag:"🇷🇸", country:"Srbija/Jugoslavija", pos:"krilo", era:"moderna", nasi:true,
-   sub:"Small Forward/SG · 1990–2006 · Partizan, Barcelona, Virtus Bologna...",
+   sub:"Small Forward/SG · 1990–2006 · Trst, Milano, Real Madrid, Panatinaikos, Barselona, Roma",
    desc:"'Bogi' — smatran najboljim evropskim košarkašem svog doba. Višestruki Euroliga šampion, Svetski i Evropski prvak sa Jugoslo./Srbijom.",
-   facts:[{l:"Euroliga",v:"Prvak 1997 (Barselona), 1998, 2002 (Virtus Bologna)"},{l:"Svetski kup",v:"Zlato 1998, 2002 (Srbija/Jug.)"},{l:"FIBA MVP",v:"Svetskog kupa 2002."},{l:"Posebno",v:"Smatran najboljim Evropljaninom koji nikad nije igrao NBA"},{l:"Sada",v:"Predsednik KK Crvena Zvezda"}]},
+   facts:[{l:"Euroliga",v:"Prvak 2000. i 2002. (Panatinaikos), 2003. (Barselona)"},{l:"Svetski kup",v:"Zlato 1998, 2002 (Srbija/Jug.)"},{l:"FIBA MVP",v:"Najbolji igrač Svetskog prvenstva 1998."},{l:"Posebno",v:"Smatran najboljim Evropljaninom koji nikad nije igrao NBA"},{l:"Sada",v:"Predsednik Evrolige od 2022."}]},
 ];
 
 var state = { pos: "all", era: "all", reg: "all", search: "" };

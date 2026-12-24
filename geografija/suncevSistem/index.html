@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="../../manifest.json">
-<meta name="theme-color" content="#c9a227">
+<meta name="theme-color" content="#241508">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pub Quiz">
-<link rel="apple-touch-icon" href="../../icon.svg">
-<title>Sun\u010dev Sistem</title>
+<link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
+<title>Sunčev sistem</title>
 <style>
 :root {
   --pub-bg: #1a0f05;
@@ -183,7 +183,7 @@ header {
 .sun-wrap .planet-label { color: #ffd700; font-size: 13px; }
 
 .planet-dist {
-  font-size: 10px;
+  font-size: 12px;
   color: rgba(150,170,220,0.5);
   margin-bottom: 8px;
   text-align: center;
@@ -216,7 +216,7 @@ header {
 .belt-dots span:nth-child(odd) { margin-left: 4px; }
 .belt-dots span:nth-child(3n) { margin-right: 6px; }
 .belt-label {
-  font-size: 9px;
+  font-size: 12px;
   color: #888;
   writing-mode: vertical-rl;
   letter-spacing: 1px;
@@ -308,7 +308,7 @@ header {
 .detail-subname { color: var(--text2); font-size: 13px; }
 .detail-type {
   display: inline-block;
-  font-size: 11px;
+  font-size: 12px;
   padding: 3px 8px;
   border-radius: 3px;
   background: rgba(201,162,39,0.15);
@@ -386,11 +386,24 @@ header {
 /* Scroll hint */
 .scroll-hint {
   text-align: center;
-  font-size: 11px;
+  font-size: 12px;
   color: rgba(150,170,220,0.4);
   padding: 0 0 8px;
   letter-spacing: 1px;
 }
+
+/* ── ZAJEDNIČKO: zaglavlje na telefonu, fokus ── */
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
+.header-title h1 { font-weight: normal; letter-spacing: 1px; }
+@media (max-width: 600px) {
+  header { padding: 10px 14px; gap: 12px; }
+  header .header-back { flex-shrink: 0; font-size: 14px; padding: 9px 12px; }
+  header .header-title { text-align: left; min-width: 0; }
+  header .header-title h1 { font-size: 18px; line-height: 1.2; }
+  header .header-title p { font-size: 13px; line-height: 1.3; letter-spacing: 0; text-transform: none; }
+  header .header-spacer, header .header-title ~ span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -536,9 +549,9 @@ var BODIES = [
       {name:'Evropa', size:3122, dot:14, color:'#d0c8b8', info:'Ispod leda verovatno postoji okean. Pre\u010dnik 3.122 km.'},
       {name:'Ganimed', size:5268, dot:20, color:'#a0a090', info:'Najve\u0107i mesec u SS (ve\u0107i od Merkura). Pre\u010dnik 5.268 km.'},
       {name:'Kalisto', size:4821, dot:18, color:'#787878', info:'Najkraterovanije telo u SS. Pre\u010dnik 4.821 km.'}
-    ], satTotal:95,
-    satNote:'+ jo\u0161 91 manji satelit',
-    fact:'Velika crvena mrlja na Jupiteru je oluja koja traje vi\u0161e od 400 godina i ve\u0107a je od Zemlje. Jupiter ima 95 poznatih meseca. Njegova gravitacija \u0161titi Zemlju od asteroida.'
+    ], satTotal:101,
+    satNote:'+ jo\u0161 97 manjih satelita',
+    fact:'Velika crvena mrlja na Jupiteru je oluja koja traje vi\u0161e od 400 godina i ve\u0107a je od Zemlje. Jupiter ima 101 poznat mesec. Njegova gravitacija \u0161titi Zemlju od asteroida.'
   },
   {
     id:'saturn', name:'Saturn', latin:'Saturn', type:'Gasni d\u017ein',
@@ -561,8 +574,8 @@ var BODIES = [
       {name:'Rija (Rhea)', size:1529, dot:13, color:'#d0c8b8', info:'Prečnik 1.529 km. Postoje indicije o prstenastom materijalu, ali bez direktne naučne potvrde.'},
       {name:'Mimas', size:396, dot:8, color:'#c8c0b0', info:'Pre\u010dnik 396 km. Sli\u010dan Zvezdama Ratovima Zvezdi Smrti.'},
       {name:'Tetis (Tethys)', size:1066, dot:11, color:'#d8d0c0', info:'Pre\u010dnik 1.066 km.'}
-    ], satTotal:274,
-    satNote:'+ jo\u0161 269 manjih satelita',
+    ], satTotal:285,
+    satNote:'+ jo\u0161 280 manjih satelita',
     fact:'Saturn je jedina planeta u SS čija je prosečna gustina manja od gustine vode \u2014 plutao bi! Prstenovi su sastavljeni od leda i stene, a njihova debljina u glavnim prstenovima je tipično oko 10 metara.'
   },
   {
@@ -585,8 +598,8 @@ var BODIES = [
       {name:'Umbriel', size:1170, dot:11, color:'#888090', info:'Najtamniji mesec Urana. Pre\u010dnik 1.170 km.'},
       {name:'Ariel', size:1158, dot:11, color:'#d0c8d0', info:'Pre\u010dnik 1.158 km.'},
       {name:'Miranda', size:472, dot:8, color:'#b8b0a8', info:'Pre\u010dnik 472 km. Ima kanjon dubok 20 km.'}
-    ], satTotal:28,
-    satNote:'+ jo\u0161 23 manja satelita',
+    ], satTotal:29,
+    satNote:'+ jo\u0161 24 manja satelita',
     fact:'Uran je nagnut gotovo na bok \u2014 osa rotacije je nagnuta 98\u00b0, pa rotira "kotrljaju\u0107i se" oko Sunca. Ima najhladniju izmerenu temperaturu od svih planeta (-224\u00b0C).'
   },
   {
@@ -740,7 +753,7 @@ BODIES.slice(1).forEach(function(p) {
 
 // Dwarf planet note
 var note = document.createElement('div');
-note.style.cssText = 'color:rgba(150,170,200,0.4);font-size:10px;text-align:center;padding:4px 0 0 0;letter-spacing:0.5px;';
+note.style.cssText = 'color:rgba(150,170,200,0.4);font-size:12px;text-align:center;padding:4px 0 0 0;letter-spacing:0.5px;';
 note.textContent = '* patulja\u0161ta planeta';
 document.querySelector('.orrery-wrap').appendChild(note);
 
@@ -748,7 +761,7 @@ document.querySelector('.orrery-wrap').appendChild(note);
 var tooltip = document.getElementById('tooltip');
 
 function showTooltip(e, p) {
-  var html = '<h4>' + p.name + ' <span style="color:var(--text2);font-size:11px;font-weight:normal;">' + p.latin + '</span></h4>';
+  var html = '<h4>' + p.name + ' <span style="color:var(--text2);font-size:12px;font-weight:normal;">' + p.latin + '</span></h4>';
   html += '<p><strong>Tip:</strong> ' + p.type + '</p>';
   if (p.dist) html += '<p><strong>Udaljenost:</strong> ' + p.dist + '</p>';
   if (p.satTotal !== undefined) html += '<p><strong>' + (p.isSun ? 'Planeta' : 'Satelita') + ':</strong> ' + p.satTotal + '</p>';

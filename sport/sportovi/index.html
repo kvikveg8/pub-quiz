@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="../../manifest.json">
-<meta name="theme-color" content="#c9a227">
+<meta name="theme-color" content="#241508">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pub Quiz">
-<link rel="apple-touch-icon" href="../../icon.svg">
+<link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
 <title>Olimpijski sportovi — Pub Quiz</title>
 <style>
 :root {
@@ -54,16 +54,16 @@ header { background: var(--surface); border-bottom: 2px solid var(--gold); paddi
 .card-info { flex: 1; }
 .card-name { font-size: 16px; color: var(--gold2); font-weight: bold; }
 .sport-card.zimski .card-name { color: #80c8f0; }
-.card-since { font-size: 11px; color: var(--text2); margin-top: 2px; }
+.card-since { font-size: 12px; color: var(--text2); margin-top: 2px; }
 .card-tags-row { display: flex; gap: 6px; align-items: center; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
 .card-status {
-  font-size: 10px; padding: 3px 8px; border-radius: 3px;
+  font-size: 12px; padding: 3px 8px; border-radius: 3px;
   text-transform: uppercase; letter-spacing: 0.5px;
 }
 .st-aktivan   { background: #0a2010; color: #70c070; border: 1px solid #1a4020; }
 .st-uklonjen  { background: #200a0a; color: #c07070; border: 1px solid #401010; }
 .st-privremen { background: #1a1600; color: #c0a030; border: 1px solid #3a3000; }
-.tag-season { font-size: 10px; padding: 2px 7px; border-radius: 3px; }
+.tag-season { font-size: 12px; padding: 2px 7px; border-radius: 3px; }
 .tag-let { background: #201408; color: #e08848; border: 1px solid #402010; }
 .tag-zim { background: #04121e; color: #60b0e0; border: 1px solid #103050; }
 .arrow-toggle { color: var(--text2); font-size: 14px; transition: transform 0.3s; margin-left: 6px; }
@@ -78,7 +78,7 @@ header { background: var(--surface); border-bottom: 2px solid var(--gold); paddi
 .fact-label { color: var(--text2); min-width: 100px; flex-shrink: 0; }
 .fact-val { color: var(--text); }
 
-.cat-tag { font-size: 10px; padding: 2px 6px; border-radius: 3px; margin-right: 4px; }
+.cat-tag { font-size: 12px; padding: 2px 6px; border-radius: 3px; margin-right: 4px; }
 .cat-vodeni   { background: #081828; color: #60a0d0; border: 1px solid #102840; }
 .cat-borba    { background: #1e0808; color: #d07070; border: 1px solid #380808; }
 .cat-atletika { background: #081808; color: #70c080; border: 1px solid #103010; }
@@ -94,6 +94,19 @@ header { background: var(--surface); border-bottom: 2px solid var(--gold); paddi
   .header-title h1 { font-size: 18px; }
   .grid { grid-template-columns: 1fr; }
 }
+
+/* ── ZAJEDNIČKO: zaglavlje na telefonu, fokus ── */
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
+.header-title h1 { font-weight: normal; letter-spacing: 1px; }
+@media (max-width: 600px) {
+  header { padding: 10px 14px; gap: 12px; }
+  header .header-back { flex-shrink: 0; font-size: 14px; padding: 9px 12px; }
+  header .header-title { text-align: left; min-width: 0; }
+  header .header-title h1 { font-size: 18px; line-height: 1.2; }
+  header .header-title p { font-size: 13px; line-height: 1.3; letter-spacing: 0; text-transform: none; }
+  header .header-spacer, header .header-title ~ span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -189,8 +202,8 @@ var LETNJE = [
    desc:"Japanski borila\u010dki sport, uveden na doma\u0107im igrama 1964. Teddy Riner \u2014 legenda.",
    facts:[{l:"Na OI od",v:"1964."},{l:"Legenda",v:"Teddy Riner \u2014 3 olimpijska zlata"},{l:"Osniva\u010d",v:"Jigoro Kano, Japan"}]},
   {name:"Taekwondo", emoji:"\ud83e\uddb5", cat:"borba", status:"aktivan", od:2000, do_:null, season:"letnje",
-   desc:"Korejski borila\u010dki sport. Srbija zlato \u2014 Milica Mandi\u0107 2012, Jovana Prekovi\u0107 2024.",
-   facts:[{l:"Na OI od",v:"2000."},{l:"Srbija",v:"Milica Mandi\u0107 2012, Jovana Prekovi\u0107 2024"},{l:"Osniva\u010d",v:"Koreja"}]},
+   desc:"Korejski borila\u010dki sport. Milica Mandi\u0107 donela Srbiji zlato 2012. i 2021.",
+   facts:[{l:"Na OI od",v:"2000."},{l:"Srbija",v:"Milica Mandi\u0107 \u2014 zlato London i Tokio; srebra Tijana Bogdanovi\u0107 i Aleksandra Peri\u0161i\u0107"},{l:"Osniva\u010d",v:"Koreja"}]},
   {name:"Ragbi 7", emoji:"\ud83c\udfc9", cat:"ekipni", status:"aktivan", od:2016, do_:null, season:"letnje",
    desc:"Kratki format ragbija \u2014 7 igra\u010da, 7 minuta poluvrijeme. Fiji zlato 2016. i 2020.",
    facts:[{l:"Na OI od",v:"2016."},{l:"Zlato",v:"Fiji 2016. i 2020. (mu\u0161karci)"},{l:"Format",v:"7 igra\u010da, 14 minuta"}]},

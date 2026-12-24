@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="../../manifest.json">
-<meta name="theme-color" content="#c9a227">
+<meta name="theme-color" content="#241508">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pub Quiz">
-<link rel="apple-touch-icon" href="../../icon.svg">
+<link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
 <title>NBA liga — Pub Quiz</title>
 <style>
 :root {
@@ -36,7 +36,7 @@ header { background: var(--surface); border-bottom: 2px solid var(--gold); paddi
 .filter-btn.active { background: var(--gold); color: var(--bg); border-color: var(--gold); font-weight: bold; }
 .main { padding: 24px; max-width: 1000px; margin: 0 auto; }
 .results-count { color: var(--text2); font-size: 13px; margin-bottom: 16px; }
-.note { font-size: 11px; color: var(--text2); margin-bottom: 14px; padding: 8px 12px; border: 1px dashed var(--border); border-radius: 4px; }
+.note { font-size: 12px; color: var(--text2); margin-bottom: 14px; padding: 8px 12px; border: 1px dashed var(--border); border-radius: 4px; }
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
 thead tr { background: var(--surface); border-bottom: 2px solid var(--gold); }
 th { padding: 10px 12px; text-align: left; color: var(--gold); font-weight: normal; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; white-space: nowrap; }
@@ -58,7 +58,7 @@ td { padding: 8px 12px; vertical-align: top; }
 .m-champ { font-size: 15px; color: var(--text); font-weight: bold; margin: 4px 0 2px; }
 .m-runner { font-size: 12px; color: var(--text2); }
 .m-mvp { font-size: 12px; color: var(--text2); }
-.m-fact { font-size: 11px; color: var(--text2); margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border); line-height: 1.4; }
+.m-fact { font-size: 12px; color: var(--text2); margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border); line-height: 1.4; }
 .no-results { text-align: center; color: var(--text2); padding: 60px 20px; font-size: 16px; }
 @media (max-width: 700px) {
   .main { padding: 14px; }
@@ -67,6 +67,19 @@ td { padding: 8px 12px; vertical-align: top; }
   table { display: none; }
   .card-list { display: flex; }
 }
+
+/* ── ZAJEDNIČKO: zaglavlje na telefonu, fokus ── */
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
+.header-title h1 { font-weight: normal; letter-spacing: 1px; }
+@media (max-width: 600px) {
+  header { padding: 10px 14px; gap: 12px; }
+  header .header-back { flex-shrink: 0; font-size: 14px; padding: 9px 12px; }
+  header .header-title { text-align: left; min-width: 0; }
+  header .header-title h1 { font-size: 18px; line-height: 1.2; }
+  header .header-title p { font-size: 13px; line-height: 1.3; letter-spacing: 0; text-transform: none; }
+  header .header-spacer, header .header-title ~ span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -124,7 +137,7 @@ var DATA = [
   {s:"1969/70", champ:"NY Knicks",                runner:"LA Lakers",              mvp:"Willis Reed",          fact:"Willis Reed izlazi na teren sa povredom — legendarni moment Madison Sq. Gardena."},
   {s:"1970/71", champ:"Milwaukee Bucks",          runner:"Baltimore Bullets",      mvp:"Kareem Abdul-Jabbar",  fact:"Kareem (tada Lew Alcindor) — 1. MVP finala. Oscar Robertson saigrac."},
   {s:"1971/72", champ:"LA Lakers",                runner:"NY Knicks",              mvp:"Wilt Chamberlain",     fact:"Lakers rekordnih 33 uzastopnih pobeda te sezone. Wilt zadnja titula."},
-  {s:"1972/73", champ:"NY Knicks",                runner:"LA Lakers",              mvp:"Willis Reed",          fact:"Jedini Kniksov ponovljeni naslov."},
+  {s:"1972/73", champ:"NY Knicks",                runner:"LA Lakers",              mvp:"Willis Reed",          fact:"Druga titula Niksa — na sledeću su čekali 53 godine."},
   {s:"1973/74", champ:"Boston Celtics",           runner:"Milwaukee Bucks",        mvp:"John Havlicek",        fact:"Celtics se vraćaju bez Raseda."},
   {s:"1974/75", champ:"Golden State Warriors",    runner:"Washington Bullets",     mvp:"Rick Barry",           fact:"Rik Bari — čudak koji je šutao slobodna 'underhanded'. Golden State prva titula."},
   {s:"1975/76", champ:"Boston Celtics",           runner:"Phoenix Suns",           mvp:"Jo Jo White",          fact:"Celtics 13. titula."},
@@ -162,20 +175,22 @@ var DATA = [
   {s:"2007/08", champ:"Boston Celtics",           runner:"LA Lakers",              mvp:"Paul Pierce",          fact:"'Big Three' — Garnet, Pirs, Alen. Celtics 17. titula posle 22 godine!"},
   {s:"2008/09", champ:"LA Lakers",                runner:"Orlando Magic",          mvp:"Kobe Bryant",          fact:"Kobi KONAČNO bez Šaka! 5. titula, 1. bez Šaka. Magik u finalu."},
   {s:"2009/10", champ:"LA Lakers",                runner:"Boston Celtics",         mvp:"Kobe Bryant",          fact:"Kobi 5. prsten, 2. MVP finala. Celtics rivali opet."},
-  {s:"2010/11", champ:"Dallas Mavericks",         runner:"Miami Heat",             mvp:"Dirk Nowitzki",        fact:"Novicki MVP — Šveđanin sa jednim zasukanim šutom i srcem. LeBron se zakucao. Dallas jedina titula.", highlight:true},
+  {s:"2010/11", champ:"Dallas Mavericks",         runner:"Miami Heat",             mvp:"Dirk Nowitzki",        fact:"Novicki MVP finala — Nemac koji je dobio LeBrona, Vejda i Boša. Jedina titula Dalasa.", highlight:true},
   {s:"2011/12", champ:"Miami Heat",               runner:"Oklahoma City Thunder",  mvp:"LeBron James",         fact:"LeBron KONAČNO prvak! Posle sramotnog 'Deceision'. LeBron + Wade + Boš."},
   {s:"2012/13", champ:"Miami Heat",               runner:"San Antonio Spurs",      mvp:"LeBron James",         fact:"LeBron odbranio! Čuveni Ray Allen trojka u G6 — najlepši šut NBA istorije?", highlight:true},
   {s:"2013/14", champ:"San Antonio Spurs",        runner:"Miami Heat",             mvp:"Kawhi Leonard",        fact:"Spursi revanš! Siti 'prelepa košarka' vs. Hita. Kaj Leonard MVP sa 22 godine."},
-  {s:"2014/15", champ:"Golden State Warriors",    runner:"Cleveland Cavaliers",    mvp:"Andre Iguodala",       fact:"Warriors se bude! Keri + Grin + Igudala. Kaj Leonard se povredeo."},
+  {s:"2014/15", champ:"Golden State Warriors",    runner:"Cleveland Cavaliers",    mvp:"Andre Iguodala",       fact:"Vorijorsi se bude: Kari, Grin i Igudala. Klivlend u finalu ostao bez povređenih Irvinga i Lava."},
   {s:"2015/16", champ:"Cleveland Cavaliers",      runner:"Golden State Warriors",  mvp:"LeBron James",         fact:"3:1 zaostatak — LeBron i Kliv preokrenuli! Najdramatičniji playoff u modernoj NBA.", highlight:true},
   {s:"2016/17", champ:"Golden State Warriors",    runner:"Cleveland Cavaliers",    mvp:"Kevin Durant",         fact:"KD prešao ka Wariorima — kontroverza. 3-1 avenija."},
   {s:"2017/18", champ:"Golden State Warriors",    runner:"Cleveland Cavaliers",    mvp:"Kevin Durant",         fact:"Warriors 3. titula u 4 godine. LeBron sam nosio Kliv do finala."},
-  {s:"2018/19", champ:"Toronto Raptors",          runner:"Golden State Warriors",  mvp:"Kawhi Leonard",        fact:"Kanada prvak! Kaj Leonard 'Bounce' u plej-ofu. Warriors bez Anta i Durantove povrede.", highlight:true},
+  {s:"2018/19", champ:"Toronto Raptors",          runner:"Golden State Warriors",  mvp:"Kawhi Leonard",        fact:"Kanada prvak! Lenardov koš uz četiri odskoka protiv Filadelfije ušao u legendu. Durent i Tompson povređeni u finalu.", highlight:true},
   {s:"2019/20", champ:"LA Lakers",                runner:"Miami Heat",             mvp:"LeBron James",         fact:"Bubble! NBA mehur u Orlanda zbog COVID-a. LeBron sa Lakersom — 4. prsten, 4. MVP."},
   {s:"2020/21", champ:"Milwaukee Bucks",          runner:"Phoenix Suns",           mvp:"Giannis Antetokounmpo",fact:"Janis — 'Greek Freak' — 50 poena u finalu! Baksovi jedina titula u 50 godina."},
   {s:"2021/22", champ:"Golden State Warriors",    runner:"Boston Celtics",         mvp:"Stephen Curry",        fact:"Keri MVP finala posle 4 titule bez tog trofeja. Warriors 4. titula ere."},
   {s:"2022/23", champ:"Denver Nuggets",           runner:"Miami Heat",             mvp:"Nikola Jokić",         fact:"NAŠI! Jokić MVP finala! Nuggets prva titula u istoriji. Srbija šampion NBA!", nasi:true, highlight:true},
   {s:"2023/24", champ:"Boston Celtics",           runner:"Dallas Mavericks",       mvp:"Jaylen Brown",         fact:"Celtics 18. titula — apsolutni rekord NBA. Džejlen Braun MVP finala."},
+  {s:"2024/25", champ:"Oklahoma City Thunder",    runner:"Indiana Pacers",         mvp:"Shai Gilgeous-Alexander", fact:"Sedma utakmica, 103:91. Prva titula od preseljenja iz Sijetla — SGA MVP finala."},
+  {s:"2025/26", champ:"NY Knicks",                runner:"San Antonio Spurs",      mvp:"Jalen Brunson",        fact:"Kraj čekanja od 53 godine! Bransonovih 45 poena u petoj utakmici (94:90). Spursi su u svakom meču serije imali dvocifrenu prednost.", highlight:true},
 ];
 
 var state = { team: "all", search: "" };

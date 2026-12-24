@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Jugoslavija 1941–1945 — Pub Quiz</title>
 <link rel="manifest" href="../../manifest.json">
-<meta name="theme-color" content="#c9a227">
+<meta name="theme-color" content="#241508">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pub Quiz">
-<link rel="apple-touch-icon" href="../../icon.svg">
+<link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
@@ -19,9 +19,9 @@
   --surface3: #2c1a0c;
   --gold: #c9a227;
   --gold2: #e8c84a;
-  --gold-dim: #7a6015;
+  --gold-dim: #a58a3c;
   --text: #f0e6d0;
-  --muted: #9a8060;
+  --muted: #b39b78;
   --border: #3a2a12;
   --border2: #4a3518;
   --c-napad: #7a1a1a;
@@ -70,7 +70,7 @@ header {
 .header-back:hover { color: var(--gold); border-color: var(--gold-dim); }
 .header-title { flex: 1; text-align: center; }
 .header-title h1 { font-size: 20px; color: var(--gold2); font-weight: normal; letter-spacing: 3px; }
-.header-title p { font-size: 11px; color: var(--muted); letter-spacing: 2px; margin-top: 3px; }
+.header-title p { font-size: 12px; color: var(--muted); letter-spacing: 2px; margin-top: 3px; }
 .header-spacer { width: 80px; }
 
 /* FILTERS */
@@ -90,7 +90,7 @@ header {
 }
 .filter-row::-webkit-scrollbar { display: none; }
 .filter-label {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--gold-dim);
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -200,14 +200,14 @@ header {
 .event.open .event-card { box-shadow: 0 4px 16px rgba(0,0,0,0.6); }
 
 .event-head { padding: 12px 16px; display: flex; align-items: flex-start; gap: 12px; }
-.event-date { font-size: 11px; color: var(--muted); white-space: nowrap; min-width: 80px; padding-top: 2px; letter-spacing: 0.5px; }
+.event-date { font-size: 12px; color: var(--muted); white-space: nowrap; min-width: 80px; padding-top: 2px; letter-spacing: 0.5px; }
 .event-main { flex: 1; }
 .event-title { font-size: 15px; color: var(--text); line-height: 1.35; margin-bottom: 5px; }
 .event.cat-oslobodenje .event-title { color: var(--gold2); }
 .event-badges { display: flex; gap: 6px; flex-wrap: wrap; }
 
 .cat-badge {
-  font-size: 10px; padding: 2px 8px;
+  font-size: 12px; padding: 2px 8px;
   border-radius: 4px; letter-spacing: 1px; border: 1px solid;
 }
 .cat-badge.napad       { background: #1a0808; color: #f09090; border-color: var(--c-napad-b); }
@@ -224,7 +224,7 @@ header {
 .event-desc { font-size: 13px; color: var(--muted); line-height: 1.65; margin-top: 12px; margin-bottom: 12px; }
 .event-meta-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
 .event-meta-item { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; }
-.event-meta-label { font-size: 10px; color: var(--gold-dim); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; }
+.event-meta-label { font-size: 12px; color: var(--gold-dim); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; }
 .event-meta-val { font-size: 12px; color: var(--text); line-height: 1.5; }
 .event-significance {
   margin-top: 10px; padding: 10px 14px;
@@ -242,11 +242,24 @@ footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2)
 @media (max-width: 600px) {
   .header-title h1 { font-size: 14px; letter-spacing: 1px; }
   .header-spacer { width: 50px; }
-  .event-date { min-width: 60px; font-size: 10px; }
+  .event-date { min-width: 60px; font-size: 12px; }
   .event-title { font-size: 14px; }
   .event-meta-grid { grid-template-columns: 1fr; }
   .year-badge { font-size: 16px; padding: 5px 12px; }
 }
+
+/* ── ZAJEDNIČKO: zaglavlje na telefonu, fokus ── */
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
+.header-title h1 { font-weight: normal; letter-spacing: 1px; }
+@media (max-width: 600px) {
+  header { padding: 10px 14px; gap: 12px; }
+  header .header-back { flex-shrink: 0; font-size: 14px; padding: 9px 12px; }
+  header .header-title { text-align: left; min-width: 0; }
+  header .header-title h1 { font-size: 18px; line-height: 1.2; }
+  header .header-title p { font-size: 13px; line-height: 1.3; letter-spacing: 0; text-transform: none; }
+  header .header-spacer, header .header-title ~ span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>

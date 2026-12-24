@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="../../manifest.json">
-<meta name="theme-color" content="#c9a227">
+<meta name="theme-color" content="#241508">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pub Quiz">
-<link rel="apple-touch-icon" href="../../icon.svg">
-<title>Nobelovci &ndash; Knji\u017eevnost</title>
+<link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
+<title>Nobelovci &ndash; Književnost</title>
 <style>
   :root {
     --bg: #1a0f05;
@@ -196,7 +196,7 @@
 
   .region-tag {
     display: inline-block;
-    font-size: 10px;
+    font-size: 12px;
     padding: 2px 6px;
     border-radius: 3px;
     margin-left: 6px;
@@ -252,6 +252,19 @@
     table { display: none; }
     .card-list { display: flex; }
   }
+
+/* ── ZAJEDNIČKO: zaglavlje na telefonu, fokus ── */
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
+.header-title h1 { font-weight: normal; letter-spacing: 1px; }
+@media (max-width: 600px) {
+  header { padding: 10px 14px; gap: 12px; }
+  header .header-back { flex-shrink: 0; font-size: 14px; padding: 9px 12px; }
+  header .header-title { text-align: left; min-width: 0; }
+  header .header-title h1 { font-size: 18px; line-height: 1.2; }
+  header .header-title p { font-size: 13px; line-height: 1.3; letter-spacing: 0; text-transform: none; }
+  header .header-spacer, header .header-title ~ span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -260,7 +273,7 @@
   <a href="../../index.html" class="header-back">&larr; Pub Quiz</a>
   <div class="header-title">
     <h1>&#128218; NOBELOVCI</h1>
-    <p>Nobel nagrada za knji&#382;evnost &mdash; 1980&ndash;2024</p>
+    <p>Nobel nagrada za knji&#382;evnost &mdash; 1980&ndash;2026</p>
   </div>
   <span class="nobel-icon">&#127941;</span>
 </header>
@@ -307,9 +320,9 @@ var DATA = [
   {year:1990, winner:"Octavio Paz", wiki:"Octavio_Paz", country:"Meksiko", region:"AM", lang:"\u0160panski", delo:"Lavirint samo\u0107e", notes:"Pesnik i esejista"},
   {year:1991, winner:"Nadine Gordimer", wiki:"Nadine_Gordimer", country:"JAR", region:"AF", lang:"Engleski", delo:"Julijev narod", notes:"Antiapartheid, JAR"},
   {year:1992, winner:"Derek Walcott", wiki:"Derek_Walcott", country:"Sveta Lucija", region:"AM", lang:"Engleski", delo:"Omeros", notes:"Karibi, epska poezija"},
-  {year:1993, winner:"Toni Morrison", wiki:"Toni_Morrison", country:"SAD", region:"AM", lang:"Engleski", delo:"Miljeva", notes:"Prva Afroamerikanka dobitnica Nobela za knji\u017eevnost"},
+  {year:1993, winner:"Toni Morrison", wiki:"Toni_Morrison", country:"SAD", region:"AM", lang:"Engleski", delo:"Voljena", notes:"Prva Afroamerikanka dobitnica Nobela za knji\u017eevnost"},
   {year:1994, winner:"Kenzabur\u014d \u014ce", wiki:"Kenzabur%C5%8D_%C5%8Ce", country:"Japan", region:"AS", lang:"Japanski", delo:"Li\u010dno iskustvo", notes:""},
-  {year:1995, winner:"Seamus Heaney", wiki:"Seamus_Heaney", country:"Irska", region:"EU", lang:"Engleski", delo:"Severni", notes:"Irski pesnik, Severna Irska"},
+  {year:1995, winner:"Seamus Heaney", wiki:"Seamus_Heaney", country:"Irska", region:"EU", lang:"Engleski", delo:"Sever", notes:"Irski pesnik, Severna Irska"},
   {year:1996, winner:"Wis\u0142awa Szymborska", wiki:"Wis%C5%82awa_Szymborska", country:"Poljska", region:"EU", lang:"Poljski", delo:"Zov \u017eiga", notes:"Pesnikinja, ironi\u010dna i filozofska lirika"},
   {year:1997, winner:"Dario Fo", wiki:"Dario_Fo", country:"Italija", region:"EU", lang:"Italijanski", delo:"Slu\u010dajna smrt anarhi\u0161te", notes:"Dramati\u010dar i redatelj, komedija"},
   {year:1998, winner:"Jos\u00e9 Saramago", wiki:"Jos%C3%A9_Saramago", country:"Portugal", region:"EU", lang:"Portugalski", delo:"Slepilo", notes:"Komunista, jedini Portugalac dobitnik"},
@@ -322,7 +335,7 @@ var DATA = [
   {year:2005, winner:"Harold Pinter", wiki:"Harold_Pinter", country:"UK", region:"EU", lang:"Engleski", delo:"Povratak", notes:"Dramati\u010dar, apsurd, \u201epinterovska ti\u0161ina\u201c"},
   {year:2006, winner:"Orhan Pamuk", wiki:"Orhan_Pamuk", country:"Turska", region:"AS", lang:"Turski", delo:"Sneg", notes:"Jedini turski dobitnik, optu\u017een za \u201euvredu turskog identiteta\u201c"},
   {year:2007, winner:"Doris Lessing", wiki:"Doris_Lessing", country:"Zimbabwe / UK", region:"AF", lang:"Engleski", delo:"Zlatna bele\u017enica", notes:"Najstarija dobitnica (88 god.), feminizam i kolonijalizam"},
-  {year:2008, winner:"J.M.G. Le Cl\u00e9zio", wiki:"J._M._G._Le_Cl%C3%A9zio", country:"Francuska / Mauricijus", region:"EU", lang:"Francuski", delo:"Pustinju", notes:"Putopisac i romansijer"},
+  {year:2008, winner:"J.M.G. Le Cl\u00e9zio", wiki:"J._M._G._Le_Cl%C3%A9zio", country:"Francuska / Mauricijus", region:"EU", lang:"Francuski", delo:"Pustinja", notes:"Putopisac i romansijer"},
   {year:2009, winner:"Herta M\u00fcller", wiki:"Herta_M%C3%BCller", country:"Rumunija / Nema\u010dka", region:"EU", lang:"Nema\u010dki", delo:"Ljulja\u0161ka daha", notes:"Ro\u0111ena u Rumuniji, pi\u0161e na nema\u010dkom"},
   {year:2010, winner:"Mario Vargas Llosa", wiki:"Mario_Vargas_Llosa", country:"Peru", region:"AM", lang:"\u0160panski", delo:"Razgovor u Katedrali", notes:"Peru, politi\u010dki roman"},
   {year:2011, winner:"Tomas Transtr\u00f6mer", wiki:"Tomas_Transtr%C3%B6mer", country:"\u0160vedska", region:"EU", lang:"\u0160vedski", delo:"Balti", notes:"Pesnik, preveden na 60 jezika"},
@@ -333,12 +346,14 @@ var DATA = [
   {year:2016, winner:"Bob Dylan", wiki:"Bob_Dylan", country:"SAD", region:"AM", lang:"Engleski", delo:"Blowin\u2019 in the Wind", notes:"Jedini muzi\u010dar dobitnik, stihovi kao knji\u017eevnost"},
   {year:2017, winner:"Kazuo Ishiguro", wiki:"Kazuo_Ishiguro", country:"Japan / UK", region:"AS", lang:"Engleski", delo:"Ostaci dana", notes:"Japanskog porekla, pi\u0161e na engleskom"},
   {year:2018, winner:"Olga Tokarczuk", wiki:"Olga_Tokarczuk", country:"Poljska", region:"EU", lang:"Poljski", delo:"Letovi", notes:"Dodeljena 2019. zbog skandala u \u0160vedskoj akademiji"},
-  {year:2019, winner:"Peter Handke", wiki:"Peter_Handke", country:"Austrija", region:"EU", lang:"Nema\u010dki", delo:"Publika vre\u0111a", notes:"Kontroverzna nagrada zbog stavova o jugoslovenskim ratovima"},
+  {year:2019, winner:"Peter Handke", wiki:"Peter_Handke", country:"Austrija", region:"EU", lang:"Nema\u010dki", delo:"Psovanje publike", notes:"Kontroverzna nagrada zbog stavova o jugoslovenskim ratovima"},
   {year:2020, winner:"Louise Gl\u00fcck", wiki:"Louise_Gl%C3%BCck", country:"SAD", region:"AM", lang:"Engleski", delo:"Divlja iris", notes:"Pesnikinja, ameri\u010dki pesni\u010dki kanon"},
   {year:2021, winner:"Abdulrazak Gurnah", wiki:"Abdulrazak_Gurnah", country:"Tanzanija / UK", region:"AF", lang:"Engleski", delo:"Raj", notes:"Tanzanijskog porekla, tema postkolonijalizma"},
-  {year:2022, winner:"Annie Ernaux", wiki:"Annie_Ernaux", country:"Francuska", region:"EU", lang:"Francuski", delo:"Mesta", notes:"Autobiografska proza, \u017eenska perspektiva"},
+  {year:2022, winner:"Annie Ernaux", wiki:"Annie_Ernaux", country:"Francuska", region:"EU", lang:"Francuski", delo:"Godine", notes:"Autobiografska proza, \u017eenska perspektiva"},
   {year:2023, winner:"Jon Fosse", wiki:"Jon_Fosse", country:"Norve\u0161ka", region:"EU", lang:"Norve\u0161ki", delo:"Septologija", notes:"Dramati\u010dar i romansijer, minimalizam"},
-  {year:2024, winner:"Han Kang", wiki:"Han_Kang_(author)", country:"Ju\u017ena Koreja", region:"AS", lang:"Korejski", delo:"Vegetarijanka", notes:"Prva Korejanka i prvi korejski dobitnik"}
+  {year:2024, winner:"Han Kang", wiki:"Han_Kang_(author)", country:"Ju\u017ena Koreja", region:"AS", lang:"Korejski", delo:"Vegetarijanka", notes:"Prva Korejanka i prvi korejski dobitnik"},
+  {year:2025, winner:"László Krasznahorkai", wiki:"L%C3%A1szl%C3%B3_Krasznahorkai", country:"Mađarska", region:"EU", lang:"Mađarski", delo:"Satantango", notes:"Drugi Mađar posle Kertesa; po njegovim knjigama snimao je Bela Tar"},
+  {year:2026, winner:"Anne Carson", wiki:"Anne_Carson", country:"Kanada", region:"AM", lang:"Engleski", delo:"Autobiografija Crvenog", notes:"Pesnikinja i profesorka klasične filologije; antičke mitove prepisuje savremenim jezikom"}
 ];
 
 var state = { decade: "all", region: "all", search: "", sortCol: 0, sortDir: -1 };

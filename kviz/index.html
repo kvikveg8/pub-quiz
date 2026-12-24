@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kviz — Pub Quiz</title>
 <link rel="manifest" href="../manifest.json">
-<meta name="theme-color" content="#c9a227">
+<meta name="theme-color" content="#241508">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pub Quiz">
-<link rel="apple-touch-icon" href="../icon.svg">
+<link rel="apple-touch-icon" href="../assets/img/icon-180.png">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
@@ -18,9 +18,9 @@
   --surface2: #2e1c0a;
   --gold: #c9a227;
   --gold2: #e8c84a;
-  --gold-dim: #7a6015;
+  --gold-dim: #a58a3c;
   --text: #f0e6d0;
-  --muted: #9a8060;
+  --muted: #b39b78;
   --border: #3a2a12;
   --border2: #4a3518;
   --correct: #1a3d28;
@@ -33,9 +33,6 @@ body {
   color: var(--text);
   font-family: Georgia, 'Times New Roman', serif;
   min-height: 100vh;
-  background-image:
-    radial-gradient(ellipse at 20% 0%, rgba(201,162,39,0.06) 0%, transparent 60%),
-    radial-gradient(ellipse at 80% 100%, rgba(92,61,30,0.3) 0%, transparent 60%);
 }
 
 /* HEADER */
@@ -48,75 +45,74 @@ body {
   gap: 16px;
 }
 .header-back {
-  color: var(--gold-dim);
+  color: var(--muted);
   text-decoration: none;
-  font-size: 13px;
-  letter-spacing: 1px;
-  padding: 6px 12px;
+  font-size: 14px;
+  padding: 8px 14px;
   border: 1px solid var(--border2);
   border-radius: 6px;
   transition: all 0.2s;
   white-space: nowrap;
 }
 .header-back:hover { color: var(--gold); border-color: var(--gold-dim); }
-.header-title { flex: 1; text-align: center; }
-.header-title h1 { font-size: 22px; color: var(--gold2); font-weight: normal; letter-spacing: 4px; }
-.header-spacer { width: 88px; }
+.header-title h1 { font-size: 20px; color: var(--gold2); font-weight: normal; }
 
 /* SCREENS */
 .screen { display: none; }
 .screen.active { display: block; }
 
-/* ── HOME SCREEN ─────────────────────────────────────── */
-.home-wrap { max-width: 680px; margin: 0 auto; padding: 40px 20px 60px; }
+/* ── IZBOR ───────────────────────────────────────────── */
+.home-wrap { max-width: 760px; margin: 0 auto; padding: 36px 20px 60px; }
+.home-wrap h2 { font-size: 32px; line-height: 1.2; font-weight: normal; }
+.home-wrap > p { color: var(--muted); font-size: 16px; margin: 6px 0 26px; }
 
-.home-intro { text-align: center; margin-bottom: 36px; }
-.home-intro .big-icon { font-size: 52px; margin-bottom: 12px; }
-.home-intro h2 { font-size: 24px; color: var(--gold2); font-weight: normal; letter-spacing: 2px; margin-bottom: 8px; }
-.home-intro p { color: var(--muted); font-size: 13px; line-height: 1.6; }
-
-.cat-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-  margin-bottom: 32px;
-}
+.cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 28px; }
 .cat-card {
-  background: var(--surface);
-  border: 2px solid var(--border2);
-  border-radius: 12px;
-  padding: 24px 16px;
-  text-align: center;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-.cat-card:hover { border-color: var(--gold-dim); background: var(--surface2); transform: translateY(-2px); }
-.cat-card.selected { border-color: var(--gold); background: var(--surface2); }
-.cat-card .cat-icon { font-size: 36px; margin-bottom: 10px; }
-.cat-card .cat-name { font-size: 14px; color: var(--gold2); letter-spacing: 1px; }
-.cat-card .cat-count { font-size: 11px; color: var(--muted); margin-top: 4px; }
-
-.section-label {
-  text-align: center;
-  font-size: 11px;
-  color: var(--gold-dim);
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 12px;
-}
-.num-row { display: flex; gap: 10px; justify-content: center; margin-bottom: 32px; }
-.num-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 72px;
   background: var(--surface);
   border: 1px solid var(--border2);
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: var(--text);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.cat-card:hover { background: var(--surface2); }
+.cat-card.selected { border-color: var(--gold); background: var(--surface2); box-shadow: inset 0 0 0 1px var(--gold); }
+.cat-num { font-size: 34px; line-height: 1; min-width: 24px; text-align: center; color: var(--round); }
+.cat-name { display: block; font-size: 17px; line-height: 1.2; }
+.cat-best { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+.cat-mix { grid-column: 1 / -1; }
+
+[data-round="film"]        { --round: #e07a5f; }
+[data-round="geografija"]  { --round: #5fb0c9; }
+[data-round="knjizevnost"] { --round: #d9b44a; }
+[data-round="svastara1"]   { --round: #c58ad6; }
+[data-round="sport"]       { --round: #6cc07f; }
+[data-round="istorija"]    { --round: #d99a55; }
+[data-round="muzika"]      { --round: #7fa6dc; }
+[data-round="svastara2"]   { --round: #e58aa0; }
+[data-round="mix"]         { --round: var(--gold2); }
+
+.section-label { font-size: 16px; color: var(--muted); }
+.num-row { display: flex; gap: 8px; align-items: center; margin-bottom: 24px; }
+.num-row .section-label { margin-right: auto; }
+.num-btn {
+  background: none;
+  border: 1px solid var(--border2);
   border-radius: 8px;
-  padding: 10px 28px;
+  min-width: 56px;
+  padding: 11px 0;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 16px;
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
 }
-.num-btn:hover { border-color: var(--gold-dim); color: var(--gold); }
+.num-btn:hover { color: var(--text); }
 .num-btn.selected { border-color: var(--gold); color: var(--gold2); background: var(--surface2); }
 
 .start-btn {
@@ -125,414 +121,222 @@ body {
   padding: 16px;
   background: var(--gold);
   color: var(--bg);
-  font-size: 16px;
-  font-family: inherit;
-  letter-spacing: 3px;
-  border: none;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: all 0.2s;
-  text-transform: uppercase;
-  font-weight: bold;
-}
-.start-btn:hover:not(:disabled) { background: var(--gold2); transform: translateY(-1px); }
-.start-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-
-/* ── QUIZ SCREEN ─────────────────────────────────────── */
-.quiz-wrap { max-width: 680px; margin: 0 auto; padding: 28px 20px 60px; }
-
-.quiz-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 10px;
-  font-size: 12px;
-  color: var(--muted);
-  letter-spacing: 1px;
-}
-.quiz-score-label { color: var(--gold); font-size: 13px; }
-
-.progress-bar-wrap {
-  height: 4px;
-  background: var(--border2);
-  border-radius: 2px;
-  margin-bottom: 14px;
-  overflow: hidden;
-}
-.progress-bar-fill {
-  height: 100%;
-  background: var(--gold);
-  border-radius: 2px;
-  transition: width 0.35s ease;
-}
-
-.timer-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 22px;
-}
-.timer-num {
-  font-size: 13px;
-  color: var(--gold-dim);
-  min-width: 24px;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-.timer-bar-wrap {
-  flex: 1;
-  height: 6px;
-  background: var(--border2);
-  border-radius: 3px;
-  overflow: hidden;
-}
-.timer-bar-fill {
-  height: 100%;
-  border-radius: 3px;
-  transition: background 0.4s;
-}
-
-.question-box {
-  background: var(--surface);
-  border: 1px solid var(--border2);
-  border-radius: 12px;
-  padding: 24px 26px 22px;
-  margin-bottom: 18px;
-}
-.question-cat {
-  font-size: 10px;
-  color: var(--gold-dim);
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 12px;
-}
-.question-text {
-  font-size: 17px;
-  line-height: 1.6;
-  color: var(--text);
-}
-.question-text em { color: var(--gold); font-style: normal; }
-
-.options-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-.opt-btn {
-  background: var(--surface);
-  border: 1px solid var(--border2);
-  border-radius: 10px;
-  padding: 14px 14px;
-  text-align: left;
-  color: var(--text);
-  font-size: 13px;
-  font-family: inherit;
-  cursor: pointer;
-  transition: border-color 0.15s, background 0.15s;
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  line-height: 1.45;
-}
-.opt-btn:hover:not(:disabled) { border-color: var(--gold-dim); background: var(--surface2); }
-.opt-letter {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--border2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 11px;
-  color: var(--gold-dim);
-  flex-shrink: 0;
-  font-weight: bold;
-  transition: background 0.15s;
-}
-.opt-btn.correct { background: var(--correct); border-color: var(--correct-b); color: #8dffc2; }
-.opt-btn.correct .opt-letter { background: var(--correct-b); color: #0a1f14; }
-.opt-btn.wrong { background: var(--wrong); border-color: var(--wrong-b); color: #ffaaaa; }
-.opt-btn.wrong .opt-letter { background: var(--wrong-b); color: #fff; }
-.opt-btn:disabled { cursor: default; }
-
-/* Feedback flash */
-.quiz-feedback {
-  text-align: center;
-  height: 28px;
-  margin-top: 14px;
-  font-size: 13px;
-  color: var(--muted);
-  font-style: italic;
-  opacity: 0;
-  transition: opacity 0.2s;
-}
-.quiz-feedback.show { opacity: 1; }
-
-/* ── RESULT SCREEN ───────────────────────────────────── */
-.result-wrap { max-width: 680px; margin: 0 auto; padding: 40px 20px 60px; }
-
-.result-score-box {
-  text-align: center;
-  background: var(--surface);
-  border: 1px solid var(--border2);
-  border-radius: 16px;
-  padding: 36px 24px 28px;
-  margin-bottom: 20px;
-}
-.result-big-icon { font-size: 56px; margin-bottom: 12px; }
-.result-label { font-size: 11px; color: var(--muted); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 8px; }
-.result-score { font-size: 56px; color: var(--gold2); font-weight: normal; line-height: 1; margin-bottom: 4px; }
-.result-total { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
-.result-pct {
-  display: inline-block;
   font-size: 18px;
-  color: var(--gold);
-  border: 1px solid var(--gold-dim);
-  border-radius: 20px;
-  padding: 5px 22px;
-  margin-bottom: 10px;
-}
-.result-rating { font-size: 14px; color: var(--muted); font-style: italic; }
-
-.result-correct-count {
-  display: flex;
-  justify-content: center;
-  gap: 28px;
-  margin-top: 20px;
-  padding-top: 18px;
-  border-top: 1px solid var(--border2);
-}
-.rcc-item { text-align: center; }
-.rcc-num { font-size: 26px; color: var(--gold2); }
-.rcc-label { font-size: 10px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-top: 2px; }
-
-.result-actions { display: flex; gap: 12px; margin-bottom: 28px; }
-.btn-secondary {
-  flex: 1;
-  padding: 13px;
-  background: var(--surface);
-  border: 1px solid var(--border2);
-  border-radius: 8px;
-  color: var(--gold-dim);
-  font-size: 13px;
   font-family: inherit;
-  letter-spacing: 1px;
-  cursor: pointer;
-  transition: all 0.2s;
-  text-decoration: none;
-  text-align: center;
-  display: block;
-}
-.btn-secondary:hover { border-color: var(--gold-dim); color: var(--gold); }
-.btn-primary {
-  flex: 1;
-  padding: 13px;
-  background: var(--gold);
-  border: none;
-  border-radius: 8px;
-  color: var(--bg);
-  font-size: 13px;
-  font-family: inherit;
-  letter-spacing: 2px;
-  text-transform: uppercase;
   font-weight: bold;
+  border: none;
+  border-radius: 10px;
   cursor: pointer;
-  transition: all 0.2s;
 }
-.btn-primary:hover { background: var(--gold2); }
+.start-btn:hover { background: var(--gold2); }
 
-.result-breakdown {
+/* ── PITANJE ─────────────────────────────────────────── */
+.quiz-wrap { max-width: 760px; margin: 0 auto; padding: 24px 20px 60px; }
+.quiz-meta { display: flex; justify-content: space-between; font-size: 15px; color: var(--muted); margin-bottom: 10px; }
+.quiz-score-label { color: var(--gold2); }
+.progress-dots { display: flex; gap: 4px; margin-bottom: 30px; }
+.progress-dots span { flex: 1; height: 5px; border-radius: 3px; background: var(--border2); }
+.progress-dots .now { background: var(--gold2); }
+.progress-dots .ok { background: var(--correct-b); }
+.progress-dots .no { background: var(--wrong-b); }
+
+.question-box { display: grid; grid-template-columns: 1fr 76px; gap: 22px; align-items: start; min-height: 132px; margin-bottom: 20px; }
+.question-cat { font-size: 15px; color: var(--round); margin-bottom: 6px; }
+.question-text { font-size: 26px; line-height: 1.35; color: var(--text); text-wrap: pretty; }
+.question-text em { color: var(--gold2); font-style: normal; }
+.timer { position: relative; width: 76px; height: 76px; }
+.timer svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.timer circle { fill: none; stroke-width: 5; stroke: var(--border2); }
+.timer .timer-ring { stroke: var(--gold); stroke-linecap: round; stroke-dasharray: 213.6; transition: stroke-dashoffset 1s linear; }
+.timer.low .timer-ring { stroke: #e06a50; }
+.timer-num { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 26px; font-variant-numeric: tabular-nums; }
+.timer.low .timer-num { color: #f08a70; }
+
+.options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.opt-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
   background: var(--surface);
   border: 1px solid var(--border2);
-  border-radius: 12px;
-  overflow: hidden;
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.3;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
 }
-.breakdown-header {
-  padding: 13px 18px;
-  border-bottom: 1px solid var(--border2);
-  font-size: 11px;
-  color: var(--gold-dim);
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-.breakdown-item {
-  padding: 13px 18px;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-}
-.breakdown-item:last-child { border-bottom: none; }
-.bd-icon { font-size: 15px; flex-shrink: 0; padding-top: 1px; }
-.bd-content { flex: 1; min-width: 0; }
-.bd-q { font-size: 12px; color: var(--muted); margin-bottom: 4px; line-height: 1.4; }
-.bd-answer { font-size: 13px; line-height: 1.4; }
-.bd-correct-ans { color: #8dffc2; }
-.bd-wrong-ans { color: #ffaaaa; text-decoration: line-through; opacity: 0.7; }
-.bd-hint { font-size: 11px; color: #8dffc2; margin-top: 2px; opacity: 0.8; }
-.bd-points { font-size: 10px; color: var(--gold-dim); letter-spacing: 1px; float: right; margin-top: 2px; }
+.opt-btn:hover:not(:disabled) { border-color: var(--gold); background: var(--surface2); }
+.opt-btn:disabled { cursor: default; color: var(--muted); }
+.opt-letter { font-size: 18px; color: var(--gold-dim); min-width: 16px; }
+.opt-btn.correct { background: var(--correct); border-color: var(--correct-b); color: #d5ffe6; }
+.opt-btn.wrong { background: var(--wrong); border-color: var(--wrong-b); color: #ffd5d5; }
+.opt-btn.correct .opt-letter, .opt-btn.wrong .opt-letter { color: inherit; }
 
-/* RESPONSIVE */
+.quiz-after { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; margin-top: 18px; }
+.quiz-feedback { font-size: 17px; }
+.quiz-feedback.good { color: #8dffc2; }
+.quiz-feedback.bad { color: #ffb3a8; }
+.next-btn { visibility: hidden; background: var(--gold); color: var(--bg); border: none; border-radius: 8px; padding: 13px 26px; font: bold 16px Georgia, serif; cursor: pointer; }
+.next-btn.show { visibility: visible; }
+
+/* ── REZULTAT ────────────────────────────────────────── */
+.result-wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 60px; }
+.result-top { text-align: center; margin-bottom: 28px; }
+.result-score { font-size: 84px; line-height: 1; color: var(--gold2); }
+.result-score span { font-size: 36px; color: var(--muted); }
+.result-rating { font-size: 24px; margin-top: 10px; }
+.result-points { font-size: 16px; color: var(--muted); margin-top: 6px; }
+.result-actions { display: flex; gap: 10px; margin-bottom: 36px; }
+.btn-primary, .btn-secondary { flex: 1; padding: 14px 10px; border-radius: 8px; font-size: 16px; font-family: inherit; text-align: center; text-decoration: none; cursor: pointer; }
+.btn-primary { background: var(--gold); border: 1px solid var(--gold); color: var(--bg); font-weight: bold; }
+.btn-primary:hover { background: var(--gold2); }
+.btn-secondary { background: none; border: 1px solid var(--border2); color: var(--text); }
+.btn-secondary:hover { border-color: var(--gold); }
+.result-wrap h3 { font-size: 20px; font-weight: normal; margin-bottom: 6px; }
+.breakdown-item { display: grid; grid-template-columns: 26px 1fr auto; gap: 10px; padding: 14px 0; border-top: 1px solid var(--border2); font-size: 16px; line-height: 1.4; }
+.bd-mark-ok { color: #6fd89c; }
+.bd-mark-no { color: #f08a70; }
+.bd-q { color: var(--muted); font-size: 15px; }
+.bd-wrong-ans { color: #ffb3a8; text-decoration: line-through; }
+.bd-points { color: var(--muted); font-size: 15px; }
+
+a:focus-visible, button:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
+
 @media (max-width: 600px) {
-  .header-title h1 { font-size: 17px; letter-spacing: 2px; }
-  .header-spacer { width: 60px; }
-  .cat-card { padding: 18px 10px; }
-  .cat-card .cat-icon { font-size: 28px; margin-bottom: 6px; }
-  .cat-card .cat-name { font-size: 12px; }
-  .options-grid { grid-template-columns: 1fr; }
-  .question-text { font-size: 15px; }
+  .header { padding: 12px 16px; }
+  .home-wrap { padding: 24px 16px 100px; }
+  .home-wrap h2 { font-size: 27px; }
+  .cat-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .cat-card { padding: 10px 12px; gap: 10px; min-height: 64px; }
+  .cat-num { font-size: 28px; min-width: 18px; }
+  .cat-name { font-size: 16px; }
+  .start-wrap { position: sticky; bottom: 12px; }
+  .start-btn { box-shadow: 0 0 0 12px var(--bg); }
+  .quiz-wrap { padding: 16px 16px 40px; }
+  .progress-dots { margin-bottom: 22px; }
+  .question-box { grid-template-columns: 1fr 58px; gap: 14px; min-height: 150px; }
+  .question-text { font-size: 21px; }
+  .timer { width: 58px; height: 58px; }
+  .timer-num { font-size: 20px; }
+  .options-grid { grid-template-columns: 1fr; gap: 8px; }
+  .opt-btn { min-height: 56px; }
+  .result-wrap { padding: 28px 16px 48px; }
   .result-actions { flex-direction: column; }
-  .quiz-wrap, .home-wrap, .result-wrap { padding: 18px 12px 48px; }
-  .result-score { font-size: 44px; }
 }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
 
 <div class="header">
   <a href="../index.html" class="header-back">&#8592; Pub Quiz</a>
-  <div class="header-title"><h1>&#127381; KVIZ MOD</h1></div>
-  <div class="header-spacer"></div>
+  <div class="header-title"><h1>Kviz</h1></div>
 </div>
 
-<!-- ── HOME ───────────────────────────────────────────── -->
-<div class="screen active" id="screen-home">
+<!-- ── IZBOR ──────────────────────────────────────────── -->
+<main class="screen active" id="screen-home">
   <div class="home-wrap">
-    <div class="home-intro">
-      <div class="big-icon">&#9830;</div>
-      <h2>Izaberi kategoriju</h2>
-      <p>Odaberi oblast znanja, broj pitanja i kreni u kviz!<br>Ima&#353; 20 sekundi po pitanju — br&#382;i odgovor donosi vi&#353;e bodova.</p>
-    </div>
-
-    <div class="cat-grid">
-      <div class="cat-card" onclick="selectCat('film', this)">
-        <div class="cat-icon">&#127916;</div>
-        <div class="cat-name">Film</div>
-        <div class="cat-count">Oskari &amp; reditelji</div>
-      </div>
-      <div class="cat-card" onclick="selectCat('knjizevnost', this)">
-        <div class="cat-icon">&#128218;</div>
-        <div class="cat-name">Knji&#382;evnost</div>
-        <div class="cat-count">Nobelova nagrada</div>
-      </div>
-      <div class="cat-card" onclick="selectCat('geografija', this)">
-        <div class="cat-icon">&#9728;</div>
-        <div class="cat-name">Geografija</div>
-        <div class="cat-count">Sun&#269;ev sistem</div>
-      </div>
-      <div class="cat-card" onclick="selectCat('mix', this)">
-        <div class="cat-icon">&#9889;</div>
-        <div class="cat-name">Mix</div>
-        <div class="cat-count">Sve kategorije</div>
-      </div>
-    </div>
-
-    <div class="section-label">Broj pitanja</div>
+    <h2>Izaberi rundu</h2>
+    <p>Imaš 20 sekundi po pitanju. Brži odgovor nosi više bodova.</p>
+    <div class="cat-grid" id="catGrid"></div>
     <div class="num-row">
-      <button class="num-btn" onclick="selectNum(5, this)">5</button>
-      <button class="num-btn selected" onclick="selectNum(10, this)">10</button>
-      <button class="num-btn" onclick="selectNum(15, this)">15</button>
+      <span class="section-label">Broj pitanja</span>
+      <button class="num-btn" data-n="5">5</button>
+      <button class="num-btn selected" data-n="10">10</button>
+      <button class="num-btn" data-n="15">15</button>
     </div>
-
-    <button class="start-btn" id="startBtn" onclick="startQuiz()" disabled>Izaberi kategoriju</button>
+    <div class="start-wrap"><button class="start-btn" id="startBtn">Počni</button></div>
   </div>
-</div>
+</main>
 
 <!-- ── KVIZ ───────────────────────────────────────────── -->
-<div class="screen" id="screen-quiz">
+<main class="screen" id="screen-quiz">
   <div class="quiz-wrap">
     <div class="quiz-meta">
-      <span id="qProgress">Pitanje 1 / 10</span>
-      <span class="quiz-score-label" id="qScore">0 bodova</span>
+      <span id="qProgress"></span>
+      <span class="quiz-score-label" id="qScore"></span>
     </div>
-    <div class="progress-bar-wrap">
-      <div class="progress-bar-fill" id="progressBar" style="width:0%"></div>
-    </div>
-    <div class="timer-row">
-      <span class="timer-num" id="timerNum">20</span>
-      <div class="timer-bar-wrap">
-        <div class="timer-bar-fill" id="timerBar" style="width:100%;background:var(--gold)"></div>
-      </div>
-    </div>
+    <div class="progress-dots" id="dots" aria-hidden="true"></div>
     <div class="question-box">
-      <div class="question-cat" id="qCat"></div>
-      <div class="question-text" id="qText"></div>
+      <div>
+        <div class="question-cat" id="qCat"></div>
+        <h2 class="question-text" id="qText" style="font-weight:normal"></h2>
+      </div>
+      <div class="timer" id="timer" role="timer">
+        <svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="34"/><circle class="timer-ring" id="timerRing" cx="38" cy="38" r="34"/></svg>
+        <span class="timer-num" id="timerNum">20</span>
+      </div>
     </div>
     <div class="options-grid" id="optionsGrid"></div>
-    <div class="quiz-feedback" id="quizFeedback"></div>
+    <div class="quiz-after">
+      <div class="quiz-feedback" id="quizFeedback" role="status"></div>
+      <button class="next-btn" id="nextBtn">Dalje</button>
+    </div>
   </div>
-</div>
+</main>
 
 <!-- ── REZULTATI ──────────────────────────────────────── -->
-<div class="screen" id="screen-result">
+<main class="screen" id="screen-result">
   <div class="result-wrap">
-    <div class="result-score-box">
-      <div class="result-big-icon" id="resultIcon">&#127881;</div>
-      <div class="result-label">Tvoj rezultat</div>
-      <div class="result-score" id="resultScore">0</div>
-      <div class="result-total" id="resultTotal">od 0 bodova</div>
-      <div class="result-pct" id="resultPct">0%</div>
+    <div class="result-top">
+      <div class="result-score" id="resultScore"></div>
       <div class="result-rating" id="resultRating"></div>
-      <div class="result-correct-count">
-        <div class="rcc-item">
-          <div class="rcc-num" id="rccCorrect">0</div>
-          <div class="rcc-label">Ta&#269;no</div>
-        </div>
-        <div class="rcc-item">
-          <div class="rcc-num" id="rccWrong">0</div>
-          <div class="rcc-label">Neta&#269;no</div>
-        </div>
-        <div class="rcc-item">
-          <div class="rcc-num" id="rccMax">0</div>
-          <div class="rcc-label">Max bodova</div>
-        </div>
-      </div>
+      <div class="result-points" id="resultPoints"></div>
     </div>
     <div class="result-actions">
-      <a href="../index.html" class="btn-secondary">&#8592; Pub Quiz</a>
-      <button class="btn-primary" onclick="restartSame()">Igraj ponovo</button>
+      <button class="btn-primary" id="againBtn">Igraj ponovo</button>
+      <button class="btn-secondary" id="otherBtn">Druga runda</button>
+      <a class="btn-secondary" id="studyBtn" href="../index.html">Obnovi gradivo</a>
     </div>
-    <div class="result-breakdown">
-      <div class="breakdown-header">&#9830; Pregled pitanja</div>
-      <div id="breakdown"></div>
-    </div>
+    <h3>Pregled pitanja</h3>
+    <div id="breakdown"></div>
   </div>
-</div>
+</main>
 
 <script>
 // ── BAZA PITANJA ──────────────────────────────────────
 var QB = {
   film: [
-    {q:'Koji film je pobedio na Oskaru za <em>Najboji film</em> 1994. godine?', a:'Schindler\'s List', w:['The Piano','The Fugitive','Philadelphia']},
-    {q:'Koji film je pobedio na Oskaru za <em>Najboji film</em> 1995. godine?', a:'Forrest Gump', w:['Pulp Fiction','The Shawshank Redemption','Four Weddings and a Funeral']},
-    {q:'Koji film je pobedio na Oskaru za <em>Najboji film</em> 1996. godine?', a:'Braveheart', w:['Apollo 13','Sense and Sensibility','The Usual Suspects']},
-    {q:'Koji film je pobedio na Oskaru za <em>Najboji film</em> 1998. godine?', a:'Titanic', w:['L.A. Confidential','Good Will Hunting','As Good as It Gets']},
-    {q:'Koji film je pobedio na Oskaru za <em>Najboji film</em> 2001. godine?', a:'Gladiator', w:['Traffic','Crouching Tiger, Hidden Dragon','Chocolat']},
-    {q:'Koji film je pobedio na Oskaru za <em>Najboji film</em> 2002. godine?', a:'A Beautiful Mind', w:['The Lord of the Rings: The Fellowship of the Ring','Gosford Park','Moulin Rouge!']},
-    {q:'Koji film je pobedio na Oskaru za <em>Najboji film</em> 2003. godine?', a:'Chicago', w:['The Pianist','Gangs of New York','The Hours']},
-    {q:'Koji film je pobedio na Oskaru za <em>Najboji film</em> 2004. godine?', a:'The Lord of the Rings: The Return of the King', w:['Mystic River','Master and Commander','Lost in Translation']},
-    {q:'Koji film je pobedio na Oskaru za <em>Najboji film</em> 2007. godine?', a:'The Departed', w:['Babel','Little Miss Sunshine','The Queen']},
-    {q:'Koji film je pobedio na Oskaru za <em>Najboji film</em> 2009. godine?', a:'Slumdog Millionaire', w:['The Curious Case of Benjamin Button','Frost/Nixon','Milk']},
-    {q:'Koji film je pobedio na Oskaru za <em>Najboji film</em> 2010. godine?', a:'The Hurt Locker', w:['Avatar','Inglourious Basterds','Up in the Air']},
-    {q:'Koji film je pobedio na Oskaru za <em>Najboji film</em> 2011. godine?', a:'The King\'s Speech', w:['The Social Network','Black Swan','Inception']},
-    {q:'Koji film je pobedio na Oskaru za <em>Najboji film</em> 2014. godine?', a:'12 Years a Slave', w:['Gravity','American Hustle','The Wolf of Wall Street']},
-    {q:'Koji film je pobedio na Oskaru za <em>Najboji film</em> 2017. godine?', a:'Moonlight', w:['La La Land','Arrival','Manchester by the Sea']},
-    {q:'Koji film je pobedio na Oskaru za <em>Najboji film</em> 1991. godine?', a:'Dances with Wolves', w:['Goodfellas','Ghost','The Godfather Part III']},
-    {q:'Koji film je pobedio na Oskaru za <em>Najboji film</em> 1992. godine?', a:'The Silence of the Lambs', w:['JFK','Thelma & Louise','Bugsy']},
-    {q:'Koji film je pobedio na Oskaru za <em>Najboji film</em> 1993. godine?', a:'Unforgiven', w:['The Crying Game','A Few Good Men','Scent of a Woman']},
-    {q:'Koji film je pobedio na Oskaru za <em>Najboji film</em> 1985. godine?', a:'Amadeus', w:['Places in the Heart','A Passage to India','The Killing Fields']},
-    {q:'Koji film je pobedio na Oskaru za <em>Najboji film</em> 2020. godine?', a:'Parasite', w:['1917','Joker','The Irishman']},
-    {q:'Koji film je pobedio na Oskaru za <em>Najboji film</em> 2023. godine?', a:'Everything Everywhere All at Once', w:['The Fabelmans','T\u00e1r','All Quiet on the Western Front']},
-    {q:'Koji film je pobedio na Oskaru za <em>Najboji film</em> 2024. godine?', a:'Oppenheimer', w:['Barbie','Poor Things','The Zone of Interest']},
-    {q:'Koji film je pobedio na Oskaru za <em>Najboji film</em> 2025. godine?', a:'Anora', w:['The Brutalist','Conclave','Emilia P\u00e9rez']},
+    {q:'Koji film je pobedio na Oskaru za <em>najbolji film</em> 1994. godine?', a:'Schindler\'s List', w:['The Piano','The Fugitive','Philadelphia']},
+    {q:'Koji film je pobedio na Oskaru za <em>najbolji film</em> 1995. godine?', a:'Forrest Gump', w:['Pulp Fiction','The Shawshank Redemption','Four Weddings and a Funeral']},
+    {q:'Koji film je pobedio na Oskaru za <em>najbolji film</em> 1996. godine?', a:'Braveheart', w:['Apollo 13','Sense and Sensibility','The Usual Suspects']},
+    {q:'Koji film je pobedio na Oskaru za <em>najbolji film</em> 1998. godine?', a:'Titanic', w:['L.A. Confidential','Good Will Hunting','As Good as It Gets']},
+    {q:'Koji film je pobedio na Oskaru za <em>najbolji film</em> 2001. godine?', a:'Gladiator', w:['Traffic','Crouching Tiger, Hidden Dragon','Chocolat']},
+    {q:'Koji film je pobedio na Oskaru za <em>najbolji film</em> 2002. godine?', a:'A Beautiful Mind', w:['The Lord of the Rings: The Fellowship of the Ring','Gosford Park','Moulin Rouge!']},
+    {q:'Koji film je pobedio na Oskaru za <em>najbolji film</em> 2003. godine?', a:'Chicago', w:['The Pianist','Gangs of New York','The Hours']},
+    {q:'Koji film je pobedio na Oskaru za <em>najbolji film</em> 2004. godine?', a:'The Lord of the Rings: The Return of the King', w:['Mystic River','Master and Commander','Lost in Translation']},
+    {q:'Koji film je pobedio na Oskaru za <em>najbolji film</em> 2007. godine?', a:'The Departed', w:['Babel','Little Miss Sunshine','The Queen']},
+    {q:'Koji film je pobedio na Oskaru za <em>najbolji film</em> 2009. godine?', a:'Slumdog Millionaire', w:['The Curious Case of Benjamin Button','Frost/Nixon','Milk']},
+    {q:'Koji film je pobedio na Oskaru za <em>najbolji film</em> 2010. godine?', a:'The Hurt Locker', w:['Avatar','Inglourious Basterds','Up in the Air']},
+    {q:'Koji film je pobedio na Oskaru za <em>najbolji film</em> 2011. godine?', a:'The King\'s Speech', w:['The Social Network','Black Swan','Inception']},
+    {q:'Koji film je pobedio na Oskaru za <em>najbolji film</em> 2014. godine?', a:'12 Years a Slave', w:['Gravity','American Hustle','The Wolf of Wall Street']},
+    {q:'Koji film je pobedio na Oskaru za <em>najbolji film</em> 2017. godine?', a:'Moonlight', w:['La La Land','Arrival','Manchester by the Sea']},
+    {q:'Koji film je pobedio na Oskaru za <em>najbolji film</em> 1991. godine?', a:'Dances with Wolves', w:['Goodfellas','Ghost','The Godfather Part III']},
+    {q:'Koji film je pobedio na Oskaru za <em>najbolji film</em> 1992. godine?', a:'The Silence of the Lambs', w:['JFK','Thelma & Louise','Bugsy']},
+    {q:'Koji film je pobedio na Oskaru za <em>najbolji film</em> 1993. godine?', a:'Unforgiven', w:['The Crying Game','A Few Good Men','Scent of a Woman']},
+    {q:'Koji film je pobedio na Oskaru za <em>najbolji film</em> 1985. godine?', a:'Amadeus', w:['Places in the Heart','A Passage to India','The Killing Fields']},
+    {q:'Koji film je pobedio na Oskaru za <em>najbolji film</em> 2020. godine?', a:'Parasite', w:['1917','Joker','The Irishman']},
+    {q:'Koji film je pobedio na Oskaru za <em>najbolji film</em> 2023. godine?', a:'Everything Everywhere All at Once', w:['The Fabelmans','T\u00e1r','All Quiet on the Western Front']},
+    {q:'Koji film je pobedio na Oskaru za <em>najbolji film</em> 2024. godine?', a:'Oppenheimer', w:['Barbie','Poor Things','The Zone of Interest']},
+    {q:'Koji film je pobedio na Oskaru za <em>najbolji film</em> 2025. godine?', a:'Anora', w:['The Brutalist','Conclave','Emilia P\u00e9rez']},
     {q:'Ko je re\u017Eirao film <em>Schindler\'s List</em>?', a:'Steven Spielberg', w:['Martin Scorsese','Francis Ford Coppola','Sidney Lumet']},
     {q:'Ko je re\u017Eirao film <em>Titanic</em> (1997)?', a:'James Cameron', w:['Steven Spielberg','Ridley Scott','Peter Jackson']},
     {q:'Ko je re\u017Eirao film <em>Parasite</em> (2019)?', a:'Bong Joon-ho', w:['Park Chan-wook','Sam Mendes','Lee Chang-dong']},
     {q:'Ko je re\u017Eirao film <em>Oppenheimer</em> (2023)?', a:'Christopher Nolan', w:['Denis Villeneuve','Ridley Scott','Paul Thomas Anderson']},
     {q:'Ko je re\u017Eirao film <em>The Departed</em> (2006)?', a:'Martin Scorsese', w:['Francis Ford Coppola','Clint Eastwood','Michael Mann']},
     {q:'Ko je re\u017Eirao film <em>Gladiator</em> (2000)?', a:'Ridley Scott', w:['Mel Gibson','Oliver Stone','Wolfgang Petersen']},
-    {q:'Ko je re\u017Eirao film <em>The Lord of the Rings</em> trilogiju?', a:'Peter Jackson', w:['Ridley Scott','Steven Spielberg','James Cameron']},
-    {q:'Koji film je pobedio na Oskaru za <em>Najboji film</em> 2019. godine?', a:'Green Book', w:['Roma','A Star Is Born','Black Panther']}
+    {q:'Ko je re\u017Eirao trilogiju <em>The Lord of the Rings</em>?', a:'Peter Jackson', w:['Ridley Scott','Steven Spielberg','James Cameron']},
+    {q:'Koji film je pobedio na Oskaru za <em>najbolji film</em> 2019. godine?', a:'Green Book', w:['Roma','A Star Is Born','Black Panther']},
+    {q:'Koji film je dobio Oskara za <em>najbolji film</em> 2026. godine?', a:'One Battle After Another', w:['Sinners','Hamnet','Sentimental Value']},
+    {q:'Za koji film je <em>Majkl B. Džordan</em> dobio Oskara 2026?', a:'Sinners', w:['Creed','Black Panther','One Battle After Another']},
+    {q:'Ko je dobio Oskara za <em>režiju</em> 2026. godine?', a:'Paul Thomas Anderson', w:['Ryan Coogler','Chloé Zhao','Joachim Trier']},
+    {q:'Ko je režirao film <em>„Ko to tamo peva“</em>?', a:'Slobodan Šijan', w:['Emir Kusturica','Goran Marković','Dušan Kovačević']},
+    {q:'Koji Kusturičin film je dobio Zlatnu palmu <em>1995. godine</em>?', a:'Podzemlje', w:['Otac na službenom putu','Dom za vešanje','Crna mačka, beli mačor']},
+    {q:'Ko igra Iliju Čvorovića u filmu <em>„Balkanski špijun“</em>?', a:'Danilo Bata Stojković', w:['Zoran Radmilović','Ljubiša Samardžić','Dragan Nikolić']}
   ],
 
   knjizevnost: [
@@ -554,16 +358,26 @@ var QB = {
     {q:'Ko je dobio Nobelovu nagradu za knji\u017Eevnost <em>1998. godine</em>?', a:'Jos\u00e9 Saramago', w:['Orhan Pamuk','Dario Fo','Seamus Heaney']},
     {q:'Iz koje zemlje poti\u010de nobelovac <em>Gabriel Garc\u00EDa M\u00E1rquez</em>?', a:'Kolumbija', w:['Argentina','Meksiko','Peru']},
     {q:'Iz koje zemlje poti\u010de nobelovac <em>Orhan Pamuk</em>?', a:'Turska', w:['Iran','Gr\u010dka','Egipat']},
-    {q:'Iz koje zemlje poti\u010de nobelovka <em>Han Kang</em>?', a:'Ju\u017enoj Koreji', w:['Japanu','Kini','Tajvanu']},
+    {q:'Iz koje zemlje poti\u010de nobelovka <em>Han Kang</em>?', a:'Južna Koreja', w:['Japan','Kina','Tajvan']},
     {q:'Iz koje zemlje poti\u010de nobelovac <em>Mario Vargas Llosa</em>?', a:'Peru', w:['Kolumbija','Meksiko','Argentina']},
-    {q:'Iz koje zemlje poti\u010de nobelovac <em>Kazuo Ishiguro</em>?', a:'Velika Britanija (ro\u0111en u Japanu)', w:['Japan','SAD','Australija']},
+    {q:'U kojoj zemlji je <em>rođen</em> britanski nobelovac Kazuo Ishiguro?', a:'Japan', w:['Kina','Južna Koreja','Velika Britanija']},
     {q:'Koje je najpoznatije delo <em>Gabriela Garc\u00EDe M\u00E1rqueza</em>?', a:'Sto godina samo\u0107e', w:['Majstor i Margarita','Ime ru\u017ee','Igra staklenih perli']},
     {q:'Ko je bio <em>prvi Afrikanac</em> koji je dobio Nobelovu nagradu za knji\u017Eevnost?', a:'Wole Soyinka (1986)', w:['Nadine Gordimer (1991)','J.M. Coetzee (2003)','Chinua Achebe']},
     {q:'Ko je dobio Nobelovu nagradu za knji\u017Eevnost <em>1994. godine</em>?', a:'Kenzaburo Oe', w:['Toni Morrison','Seamus Heaney','Wislawa Szymborska']},
     {q:'Ko je dobio Nobelovu nagradu za knji\u017Eevnost <em>2000. godine</em>?', a:'Gao Xingjian', w:['Orhan Pamuk','V.S. Naipaul','Imre Kert\u00e9sz']},
     {q:'Ko je dobio Nobelovu nagradu za knji\u017Eevnost <em>2004. godine</em>?', a:'Elfriede Jelinek', w:['Harold Pinter','Doris Lessing','Orhan Pamuk']},
     {q:'Ko je dobio Nobelovu nagradu za knji\u017Eevnost <em>2005. godine</em>?', a:'Harold Pinter', w:['Orhan Pamuk','Elfriede Jelinek','Peter Handke']},
-    {q:'Iz koje zemlje poti\u010de nobelovka <em>Olga Tokar\u010dzuk</em>?', a:'Poljska', w:['Ma\u0111arska','\u010ce\u0161ka','Rumunija']}
+    {q:'Iz koje zemlje poti\u010de nobelovka <em>Olga Tokar\u010dzuk</em>?', a:'Poljska', w:['Ma\u0111arska','\u010ce\u0161ka','Rumunija']},
+    {q:'Ko je dobio Nobelovu nagradu za književnost <em>2026. godine</em>?', a:'Anne Carson', w:['Margaret Atwood','László Krasznahorkai','Han Kang']},
+    {q:'Ko je dobio Nobelovu nagradu za književnost <em>2025. godine</em>?', a:'László Krasznahorkai', w:['Han Kang','Jon Fosse','Anne Carson']},
+    {q:'Ko je napisao roman <em>„Seobe“</em>?', a:'Miloš Crnjanski', w:['Ivo Andrić','Borisav Stanković','Dobrica Ćosić']},
+    {q:'Ko je napisao roman <em>„Derviš i smrt“</em>?', a:'Meša Selimović', w:['Ivo Andrić','Danilo Kiš','Branko Ćopić']},
+    {q:'Ko je napisao roman <em>„Na Drini ćuprija“</em>?', a:'Ivo Andrić', w:['Meša Selimović','Miroslav Krleža','Branko Ćopić']},
+    {q:'Ko je dobio NIN-ovu nagradu za <em>2025. godinu</em>, za roman „Karota“?', a:'Darko Tuševljaković', w:['Marinko Arsić Ivkov','Stevo Grabovac','Vladimir Tabašević']},
+    {q:'Ko je dobio NIN-ovu nagradu za <em>„Hazarski rečnik“</em>?', a:'Milorad Pavić', w:['Goran Petrović','Svetislav Basara','David Albahari']},
+    {q:'Koja stilska figura je <em>„crn kao gavran“</em>?', a:'Poređenje', w:['Metafora','Hiperbola','Personifikacija']},
+    {q:'Koja glasovna promena je u reči <em>„junače“</em> (od junak)?', a:'Palatalizacija', w:['Sibilarizacija','Jotovanje','Nepostojano a']},
+    {q:'Koja glasovna promena je u reči <em>„junaci“</em> (od junak)?', a:'Sibilarizacija', w:['Palatalizacija','Jotovanje','Jednačenje po zvučnosti']}
   ],
 
   geografija: [
@@ -573,248 +387,406 @@ var QB = {
     {q:'Koja planeta je <em>najudaljenija</em> od Sunca?', a:'Neptun', w:['Uran','Saturn','Pluton']},
     {q:'Koliko planeta ima u <em>Sun\u010devom sistemu</em>?', a:'8', w:['9','7','10']},
     {q:'Koja planeta ima <em>Veliku Crvenu Mrlju</em> — orkan koji traje vekovima?', a:'Jupiter', w:['Saturn','Neptun','Mars']},
-    {q:'Koja planeta ima <em>najvi\u0161e meseca</em>?', a:'Saturn (146+)', w:['Jupiter (95+)','Uran (28)','Neptun (16)']},
-    {q:'\u0160ta je Pluton od 2006. godine?', a:'Patuljasta planeta', w:['Asteroida','Komet','Mesec Neptuna']},
+    {q:'Koja planeta ima <em>najvi\u0161e meseca</em>?', a:'Saturn', w:['Jupiter','Uran','Neptun']},
+    {q:'\u0160ta je Pluton od 2006. godine?', a:'Patuljasta planeta', w:['Asteroid','Kometa','Neptunov mesec']},
     {q:'Koja je <em>najvreli\u0161a planeta</em> Sun\u010devog sistema po povr\u0161inskoj temperaturi?', a:'Venera', w:['Merkur','Jupiter','Mars']},
     {q:'Koji je <em>najve\u0107i mesec</em> u Sun\u010devom sistemu?', a:'Ganimed (Jupiterov mesec)', w:['Titan (Saturnov mesec)','Mesec (Zemljin)','Europa (Jupiterov mesec)']},
     {q:'Koliko meseci ima <em>Zemlja</em>?', a:'1', w:['2','0','3']},
-    {q:'Koja planeta se <em>okre\u0107e unazad</em> u odnosu na ostale?', a:'Venera', w:['Merkur','Uran','Mars']},
+    {q:'Na kojoj planeti Sunce <em>izlazi na zapadu</em>, jer se okreće unazad?', a:'Venera', w:['Merkur','Mars','Saturn']},
     {q:'Koja planeta je poznata kao <em>Crvena planeta</em>?', a:'Mars', w:['Merkur','Jupiter','Venera']},
     {q:'Za otprilike koliko minuta svetlost putuje od Sunca do Zemlje?', a:'~8 minuta', w:['~1 minut','~30 minuta','~2 sata']},
     {q:'Kako se zovu <em>dva meseca Marsa</em>?', a:'Fobos i Dajmos', w:['Io i Europa','Titan i Rea','Triton i Nereida']},
-    {q:'Koliko <em>gasovitih d\u017einova</em> ima u Sun\u010devom sistemu?', a:'4 (Jupiter, Saturn, Uran, Neptun)', w:['2','3','6']},
+    {q:'Koliko planeta Sunčevog sistema <em>ima prstenove</em>?', a:'4', w:['1','2','3']},
     {q:'Koja je <em>tre\u0107a planeta</em> od Sunca?', a:'Zemlja', w:['Venera','Mars','Jupiter']},
     {q:'Koji je <em>najve\u0107i mesec Saturna</em>?', a:'Titan', w:['Rea','Japetus','Encelad']},
     {q:'Izme\u0111u kojih planeta se nalazi <em>asteroidni pojas</em>?', a:'Marsa i Jupitera', w:['Jupitera i Saturna','Saturna i Urana','Urana i Neptuna']},
     {q:'Koja planeta ima <em>dan du\u017ei od svoje godine</em>?', a:'Venera', w:['Merkur','Jupiter','Mars']},
     {q:'Otprilike koliko Zemalja mo\u017ee da stane unutar <em>Jupitera</em>?', a:'~1.300', w:['~100','~500','~10.000']},
     {q:'Koja planeta ima <em>nagib ose od ~98\u00b0</em> — skoro sasvim polo\u017eena na bok?', a:'Uran', w:['Saturn','Neptun','Pluton']},
-    {q:'Kako je <em>Sunce</em> klasifikovano u astronomiji?', a:'\u017duta patuljasta zvezda', w:['Crveni d\u017eiv','Bela patuljasta zvezda','Supernova']},
-    {q:'Kolika je <em>Keplerova tre\u0107a planeta</em> od Sunca — Zemlja — udaljena od Sunca?', a:'~150 miliona km (1 AU)', w:['~50 miliona km','~300 miliona km','~1 milijarda km']},
-    {q:'Koja planeta je poznata po <em>prstenovima</em> vidljivim golim okom?', a:'Saturn', w:['Jupiter','Uran','Neptun']},
+    {q:'Kako je <em>Sunce</em> klasifikovano u astronomiji?', a:'\u017duta patuljasta zvezda', w:['Crveni džin','Bela patuljasta zvezda','Supernova']},
+    {q:'Koliko je <em>Zemlja</em> udaljena od Sunca?', a:'~150 miliona km (1 AU)', w:['~50 miliona km','~300 miliona km','~1 milijarda km']},
+    {q:'Koja planeta ima <em>prstenove</em> koji se vide i malim teleskopom?', a:'Saturn', w:['Jupiter','Uran','Neptun']},
     {q:'Koja je <em>peta planeta</em> od Sunca?', a:'Jupiter', w:['Saturn','Mars','Uran']},
     {q:'Kolika je <em>povr\u0161inska temperatura Venere</em> (approx.)?', a:'~465\u00b0C', w:['~160\u00b0C','~750\u00b0C','~250\u00b0C']},
-    {q:'Koji su <em>unutra\u0161nji planete</em> Sun\u010devog sistema?', a:'Merkur, Venera, Zemlja, Mars', w:['Merkur, Venera, Mars, Jupiter','Merkur, Zemlja, Mars, Saturn','Venera, Zemlja, Mars, Jupiter']}
+    {q:'Koje su <em>unutrašnje planete</em> Sun\u010devog sistema?', a:'Merkur, Venera, Zemlja, Mars', w:['Merkur, Venera, Mars, Jupiter','Merkur, Zemlja, Mars, Saturn','Venera, Zemlja, Mars, Jupiter']},
+    {q:'Koji je glavni grad <em>Kanade</em>?', a:'Otava', w:['Toronto','Montreal','Vankuver']},
+    {q:'Koji je glavni grad <em>Novog Zelanda</em>?', a:'Velington', w:['Okland','Krajstčerč','Hamilton']},
+    {q:'Koji je glavni grad <em>Turske</em>?', a:'Ankara', w:['Istanbul','Izmir','Antalija']},
+    {q:'Koji je glavni grad <em>Brazila</em>?', a:'Brazilija', w:['Rio de Žaneiro','Sao Paulo','Salvador']},
+    {q:'Koja je po površini <em>najveća država</em> na svetu?', a:'Rusija', w:['Kanada','Kina','SAD']},
+    {q:'Koja je <em>najmanja država</em> na svetu?', a:'Vatikan', w:['Monako','San Marino','Lihtenštajn']},
+    {q:'Koji je najviši vrh <em>Afrike</em>?', a:'Kilimandžaro', w:['Atlas','Maunt Kenija','Ras Dašen']},
+    {q:'Kroz koliko država protiče <em>Dunav</em>?', a:'10', w:['6','8','12']},
+    {q:'Koji je najveći <em>okean</em>?', a:'Tihi', w:['Atlantski','Indijski','Severni ledeni']},
+    {q:'Koje je <em>najdublje jezero</em> na svetu?', a:'Bajkalsko', w:['Tanganjika','Viktorijino','Kaspijsko']},
+    {q:'U koje more se uliva <em>Dunav</em>?', a:'Crno', w:['Jadransko','Egejsko','Kaspijsko']},
+    {q:'Koja zemlja ima na zastavi <em>crveni javorov list</em>?', a:'Kanada', w:['Švajcarska','Danska','Austrija']},
+    {q:'Koja je jedina zemlja čija zastava <em>nije četvorougaona</em>?', a:'Nepal', w:['Butan','Šri Lanka','Švajcarska']},
+    {q:'Koji je najviši vrh <em>Srbije bez pokrajina</em>, na Staroj planini?', a:'Midžor', w:['Pančićev vrh','Tornik','Crni vrh']}
+  ],
+
+  svastara1: [
+    {q:'Koji je hemijski simbol za <em>zlato</em>?', a:'Au', w:['Ag','Zl','Gd']},
+    {q:'Koliko <em>kostiju</em> ima odrastao čovek?', a:'206', w:['186','250','312']},
+    {q:'Koja je <em>najveća životinja</em> koja je ikad živela?', a:'Plavi kit', w:['Afrički slon','Tiranosaurus','Kit ubica']},
+    {q:'Koja životinja je <em>najbrža na kopnu</em>?', a:'Gepard', w:['Lav','Antilopa','Konj']},
+    {q:'Koliko <em>srca</em> ima hobotnica?', a:'3', w:['1','2','8']},
+    {q:'Koliko <em>nogu</em> ima pauk?', a:'8', w:['6','10','12']},
+    {q:'Koji gas biljke <em>uzimaju iz vazduha</em> za fotosintezu?', a:'Ugljen-dioksid', w:['Kiseonik','Azot','Vodonik']},
+    {q:'Koji gas čini <em>najveći deo</em> Zemljine atmosfere?', a:'Azot', w:['Kiseonik','Ugljen-dioksid','Argon']},
+    {q:'Ko je formulisao <em>teoriju relativnosti</em>?', a:'Albert Ajnštajn', w:['Isak Njutn','Nils Bor','Stiven Hoking']},
+    {q:'Ko je otkrio <em>penicilin</em>?', a:'Aleksander Fleming', w:['Luj Paster','Marija Kiri','Robert Koh']},
+    {q:'Ko je prvi čovek koji je <em>kročio na Mesec</em>?', a:'Nil Armstrong', w:['Baz Oldrin','Jurij Gagarin','Majkl Kolins']},
+    {q:'Koje godine je čovek <em>prvi put kročio na Mesec</em>?', a:'1969.', w:['1961.','1965.','1972.']},
+    {q:'Od čega se pravi <em>humus</em>?', a:'Od leblebija', w:['Od sočiva','Od graška','Od pasulja']},
+    {q:'Iz koje zemlje potiče sir <em>gauda</em>?', a:'Iz Holandije', w:['Iz Švajcarske','Iz Francuske','Iz Danske']},
+    {q:'Od čega se pravi <em>tofu</em>?', a:'Od soje', w:['Od pirinča','Od kokosa','Od pšenice']},
+    {q:'Ko je naslikao <em>„Mona Lizu“</em>?', a:'Leonardo da Vinči', w:['Mikelanđelo','Rafael','Botičeli']},
+    {q:'Ko je naslikao <em>„Zvezdanu noć“</em>?', a:'Vinsent van Gog', w:['Klod Mone','Pol Sezan','Edvard Munk']},
+    {q:'Koliko polja ima <em>šahovska tabla</em>?', a:'64', w:['49','81','100']},
+    {q:'Koliko <em>karata</em> ima standardni špil bez džokera?', a:'52', w:['48','54','56']},
+    {q:'Kako se zove <em>kućni vilenjak</em> koga oslobađa Hari Poter?', a:'Dobi', w:['Hedvig','Hagrid','Kikimora']}
+  ],
+
+  sport: [
+    {q:'Ko je osvojio <em>Svetsko prvenstvo u fudbalu 2026</em>?', a:'Španija', w:['Argentina','Francuska','Engleska']},
+    {q:'Ko je bio najbolji strelac <em>Svetskog prvenstva 2026</em>?', a:'Kilijan Mbape', w:['Lionel Mesi','Erling Haland','Hari Kejn']},
+    {q:'Koja reprezentacija ima <em>najviše titula</em> svetskog prvaka u fudbalu?', a:'Brazil', w:['Nemačka','Italija','Argentina']},
+    {q:'Ko je osvojio prvo Svetsko prvenstvo u fudbalu, <em>1930. godine</em>?', a:'Urugvaj', w:['Argentina','Brazil','Italija']},
+    {q:'Ko je postigao <em>13 golova</em> na jednom Svetskom prvenstvu, 1958?', a:'Žist Fonten', w:['Pele','Gerd Miler','Šandor Kočiš']},
+    {q:'Koliko puta je <em>Real Madrid</em> osvojio Ligu, odnosno Kup šampiona, do kraja 2026?', a:'15', w:['12','13','17']},
+    {q:'Protiv koga je <em>Crvena zvezda</em> igrala finale Kupa šampiona 1991?', a:'Marseja', w:['Bajerna','Milana','Barselone']},
+    {q:'Koji srpski fudbaler je dao gol za titulu Reala u finalu <em>Lige šampiona 1998</em>?', a:'Predrag Mijatović', w:['Dejan Savićević','Siniša Mihajlović','Savo Milošević']},
+    {q:'Koji klub je 2016. postao <em>prvak Engleske</em> uz kvotu 5000 prema 1?', a:'Lester', w:['Čelsi','Totenhem','Everton']},
+    {q:'Ko je prvak <em>NBA lige za 2026</em>?', a:'Njujork Niks', w:['San Antonio Sparsi','Oklahoma Siti Tander','Boston Seltiksi']},
+    {q:'Koji klub ima <em>najviše NBA titula</em>?', a:'Boston Seltiksi', w:['Los Anđeles Lejkersi','Čikago Bulsi','Golden Stejt Voriorsi']},
+    {q:'Koliko NBA titula ima <em>Majkl Džordan</em>?', a:'6', w:['5','4','7']},
+    {q:'Iz kog grada je <em>Nikola Jokić</em>?', a:'Sombora', w:['Subotice','Kraljeva','Kikinde']},
+    {q:'Koliko poena je <em>Vilt Čemberlen</em> dao na jednoj utakmici 1962?', a:'100', w:['81','92','73']},
+    {q:'Sa kojim klubom je <em>Aleksandar Đorđević</em> trojkom osvojio titulu prvaka Evrope 1992?', a:'Partizanom', w:['Crvenom zvezdom','Jugoplastikom','Barselonom']},
+    {q:'Ko je osvojio <em>EuroBasket 2025</em>?', a:'Nemačka', w:['Srbija','Turska','Španija']},
+    {q:'Koliko puta su <em>Jugoslavija i SR Jugoslavija</em> zajedno bile svetski prvak u košarci?', a:'5', w:['3','4','2']},
+    {q:'Ko je bio najbolji igrač Svetskog prvenstva u košarci <em>1998. godine</em>?', a:'Dejan Bodiroga', w:['Željko Rebrača','Predrag Danilović','Aleksandar Đorđević']},
+    {q:'Ko je osvojio <em>prvo olimpijsko zlato za samostalnu Srbiju</em>?', a:'Milica Mandić', w:['Novak Đoković','Davor Štefanek','Jovana Preković']},
+    {q:'U kom sportu je <em>Jovana Preković</em> osvojila olimpijsko zlato?', a:'Karate', w:['Tekvondo','Džudo','Rvanje']},
+    {q:'Koga je <em>Novak Đoković</em> pobedio u olimpijskom finalu 2024?', a:'Karlosa Alkaraza', w:['Janika Sinera','Rafaela Nadala','Aleksandera Zvereva']},
+    {q:'U kom gradu su održane <em>Zimske olimpijske igre 1984</em>?', a:'Sarajevu', w:['Insbruku','Kalgariju','Lejk Plesidu']},
+    {q:'Gde su održane prve <em>moderne Olimpijske igre</em>, 1896?', a:'U Atini', w:['U Parizu','U Londonu','U Olimpiji']},
+    {q:'Koja zemlja je osvojila najviše zlata na <em>Zimskim igrama 2026</em>?', a:'Norveška', w:['SAD','Italija','Nemačka']},
+    {q:'Ko je sa <em>8 zlatnih medalja</em> obeležio Olimpijske igre u Pekingu 2008?', a:'Majkl Felps', w:['Jusein Bolt','Mark Spic','Karl Luis']},
+    {q:'Koliko zlatnih olimpijskih medalja ima gimnastičar <em>Leon Štukelj</em>?', a:'3', w:['1','2','5']},
+    {q:'Na kom grend slemu se igra <em>na šljaci</em>?', a:'Rolan Garos', w:['Vimbldon','Australijan open','Ju-Es open']},
+    {q:'Koliko igrača jedne ekipe je u <em>vaterpolu</em> istovremeno u bazenu, računajući golmana?', a:'7', w:['6','8','5']},
+    {q:'Koliko dugačak je <em>maraton</em>?', a:'42,195 km', w:['40 km','41,5 km','45 km']},
+    {q:'Koja boja majice pripada vodećem na <em>Tur de Fransu</em>?', a:'Žuta', w:['Zelena','Roze','Crvena']}
+  ],
+
+  istorija: [
+    {q:'Koje godine je bila <em>Kosovska bitka</em>?', a:'1389.', w:['1371.','1402.','1459.']},
+    {q:'Ko je osnivač dinastije <em>Nemanjić</em>?', a:'Stefan Nemanja', w:['Stefan Prvovenčani','Sveti Sava','Stefan Dušan']},
+    {q:'Ko je bio <em>prvi krunisani srpski kralj</em> iz dinastije Nemanjić?', a:'Stefan Prvovenčani', w:['Stefan Nemanja','Stefan Dušan','Stefan Uroš I']},
+    {q:'Koji vladar je podigao manastir <em>Gračanicu</em>?', a:'Kralj Milutin', w:['Stefan Dečanski','Stefan Nemanja','Knez Lazar']},
+    {q:'Koje godine je Srpska crkva postala <em>samostalna (autokefalna)</em>?', a:'1219.', w:['1054.','1346.','1389.']},
+    {q:'Ko je bio poslednji car iz dinastije <em>Nemanjić</em>?', a:'Uroš V', w:['Stefan Dušan','Stefan Dečanski','Vukašin']},
+    {q:'Koje godine je počeo <em>Prvi srpski ustanak</em>?', a:'1804.', w:['1813.','1815.','1789.']},
+    {q:'Gde je podignut <em>Drugi srpski ustanak</em>?', a:'U Takovu', w:['U Orašcu','U Topoli','U Kragujevcu']},
+    {q:'Koje godine je potpisan <em>Sretenjski ustav</em>?', a:'1835.', w:['1804.','1878.','1903.']},
+    {q:'Na kom kongresu je Srbija <em>1878. dobila međunarodno priznatu nezavisnost</em>?', a:'Berlinskom', w:['Bečkom','Pariskom','Londonskom']},
+    {q:'Ko je komandovao srpskom vojskom u <em>Kolubarskoj bici</em> i zbog nje postao vojvoda?', a:'Živojin Mišić', w:['Stepa Stepanović','Radomir Putnik','Petar Bojović']},
+    {q:'Koja bitka 1914. je bila <em>prva pobeda saveznika</em> u Prvom svetskom ratu?', a:'Cerska', w:['Kolubarska','Na Marni','Kumanovska']},
+    {q:'Kog datuma je <em>1941. bombardovan Beograd</em>?', a:'6. aprila', w:['27. marta','22. juna','7. jula']},
+    {q:'Koje godine je <em>pao Berlinski zid</em>?', a:'1989.', w:['1987.','1990.','1991.']},
+    {q:'Koje godine je počeo <em>Drugi svetski rat</em> u Evropi?', a:'1939.', w:['1938.','1940.','1941.']},
+    {q:'Koja operacija je počela <em>6. juna 1944</em>?', a:'Iskrcavanje u Normandiji', w:['Napad na SSSR','Iskrcavanje na Siciliju','Bitka za Berlin']},
+    {q:'Kako se zvala nemačka operacija <em>napada na SSSR</em>?', a:'Barbarosa', w:['Overlord','Morski lav','Tajfun']},
+    {q:'Na koji grad je 1945. bačena <em>prva atomska bomba</em>?', a:'Na Hirošimu', w:['Na Nagasaki','Na Tokio','Na Kjoto']},
+    {q:'Za koga je sagrađena <em>najveća piramida u Gizi</em>?', a:'Keopsa', w:['Tutankamona','Ramzesa II','Kefrena']},
+    {q:'Šta je omogućilo <em>dešifrovanje hijeroglifa</em>?', a:'Kamen iz Rozete', w:['Tutankamonova grobnica','Hamurabijev zakonik','Svici sa Mrtvog mora']},
+    {q:'Koje pismo su razvili <em>Sumeri</em>?', a:'Klinasto', w:['Hijeroglife','Alfabet','Linear B']},
+    {q:'U kom muzeju se čuva stela sa <em>Hamurabijevim zakonikom</em>?', a:'U Luvru', w:['U Britanskom muzeju','U Pergamonu','U Bagdadu']},
+    {q:'Ko je bio učitelj <em>Aleksandra Makedonskog</em>?', a:'Aristotel', w:['Sokrat','Platon','Diogen']},
+    {q:'Koliko Spartanaca je po predanju kralj <em>Leonida</em> poveo na Termopile?', a:'300', w:['100','1.000','7.000']},
+    {q:'Koje godine je po tradiciji <em>osnovan Rim</em>?', a:'753. p.n.e.', w:['509. p.n.e.','44. p.n.e.','1000. p.n.e.']},
+    {q:'Ko je preveo <em>slonove preko Alpa</em> da napadne Rim?', a:'Hanibal', w:['Spartak','Pir','Atila']},
+    {q:'Na koji dan je ubijen <em>Julije Cezar</em>?', a:'Na martovske ide', w:['Na Saturnalije','Na aprilske kalende','Na Novu godinu']},
+    {q:'Koji rimski car je rođen u <em>Naisu</em>, današnjem Nišu?', a:'Konstantin Veliki', w:['Avgust','Trajan','Neron']},
+    {q:'Koje godine je <em>pao Carigrad</em>?', a:'1453.', w:['1389.','1492.','1204.']},
+    {q:'Kako se zove kultura iz neolita nazvana po selu <em>kod Beograda</em>?', a:'Vinčanska', w:['Starčevačka','Lepenska','Vučedolska']}
+  ],
+
+  muzika: [
+    {q:'Ko je komponovao <em>„Četiri godišnja doba“</em>?', a:'Antonio Vivaldi', w:['Johan Sebastijan Bah','Wolfgang Amadeus Mocart','Đuzepe Verdi']},
+    {q:'Ko je komponovao operu <em>„Čarobna frula“</em>?', a:'Mocart', w:['Betoven','Rosini','Pučini']},
+    {q:'Ko je komponovao operu <em>„Aida“</em>?', a:'Verdi', w:['Pučini','Bize','Vagner']},
+    {q:'Ko je komponovao balet <em>„Labudovo jezero“</em>?', a:'Čajkovski', w:['Stravinski','Prokofjev','Šopen']},
+    {q:'U kom gradu je rođen <em>Mocart</em>?', a:'U Salcburgu', w:['U Beču','U Minhenu','U Pragu']},
+    {q:'Koliko <em>dirki</em> ima standardni klavir?', a:'88', w:['76','92','100']},
+    {q:'Iz kog grada su <em>Bitlsi</em>?', a:'Iz Liverpula', w:['Iz Londona','Iz Mančestera','Iz Birmingema']},
+    {q:'Ko je bio pevač grupe <em>Queen</em> do 1991?', a:'Fredi Merkjuri', w:['Dejvid Bouvi','Robert Plant','Mik Džeger']},
+    {q:'Ko je autor albuma <em>„Thriller“</em>?', a:'Majkl Džekson', w:['Prins','Lajonel Riči','Stivi Vonder']},
+    {q:'Čiji je album <em>„Nevermind“</em>?', a:'Nirvana', w:['Pearl Jam','Metallica','Radiohead']},
+    {q:'Iz koje zemlje je grupa <em>ABBA</em>?', a:'Iz Švedske', w:['Iz Norveške','Iz Danske','Iz Holandije']},
+    {q:'Sa kojom pesmom je ABBA pobedila na <em>Evroviziji 1974</em>?', a:'Waterloo', w:['Dancing Queen','Mamma Mia','Fernando']},
+    {q:'Ko je pobedio na <em>Evroviziji 2007</em> za Srbiju?', a:'Marija Šerifović', w:['Željko Joksimović','Jelena Tomašević','Bojana Stamenov']},
+    {q:'Sa kojom pesmom je Marija Šerifović <em>pobedila na Evroviziji</em>?', a:'Molitva', w:['Lane moje','Oro','Nije ljubav stvar']},
+    {q:'Koja grupa je za Jugoslaviju pobedila na <em>Evroviziji 1989</em>?', a:'Riva', w:['Novi fosili','Magazin','Bijelo dugme']},
+    {q:'Ko je bio frontmen grupe <em>Azra</em>?', a:'Branimir Džoni Štulić', w:['Milan Mladenović','Goran Bregović','Darko Rundek']},
+    {q:'Ko je bio pevač grupe <em>Ekatarina Velika</em>?', a:'Milan Mladenović', w:['Vlada Divljan','Dušan Kojić Koja','Zdravko Čolić']},
+    {q:'Koji sastav je osnovao <em>Goran Bregović</em>?', a:'Bijelo dugme', w:['Zabranjeno pušenje','Crvena jabuka','Plavi orkestar']},
+    {q:'Ko je pevač grupe <em>Riblja čorba</em>?', a:'Bora Đorđević', w:['Žika Jelić','Momčilo Bajagić','Oliver Mandić']},
+    {q:'Kako se zove <em>ples iz Argentine</em> po kom je poznat Karlos Gardel?', a:'Tango', w:['Samba','Flamenko','Salsa']},
+    {q:'Iz koje zemlje je <em>rege</em>?', a:'Sa Jamajke', w:['Sa Kube','Iz Brazila','Iz Trinidada']},
+    {q:'Koji instrument je svirao <em>Luj Armstrong</em>?', a:'Trubu', w:['Saksofon','Klavir','Kontrabas']},
+    {q:'Koji instrument je proslavio <em>Nikolu Paganinija</em>?', a:'Violina', w:['Klavir','Violončelo','Flauta']},
+    {q:'Koliko <em>linija</em> ima notni sistem?', a:'5', w:['4','6','7']}
+  ],
+
+  svastara2: [
+    {q:'Koji element ima <em>atomski broj 1</em>?', a:'Vodonik', w:['Helijum','Kiseonik','Ugljenik']},
+    {q:'Kako se zove strah od <em>zatvorenog prostora</em>?', a:'Klaustrofobija', w:['Agorafobija','Akrofobija','Arahnofobija']},
+    {q:'Koliko je <em>2 na deseti</em>?', a:'1.024', w:['512','1.000','2.048']},
+    {q:'Koji je najmanji <em>prost broj</em>?', a:'2', w:['1','3','0']},
+    {q:'Koji je jedini metal koji je <em>tečan na sobnoj temperaturi od 20 °C</em>?', a:'Živa', w:['Olovo','Kalaj','Cink']},
+    {q:'Kako se zove <em>najmanja kost</em> u ljudskom telu?', a:'Uzengija', w:['Čekić','Nakovanj','Jabučica']},
+    {q:'Koji organ proizvodi <em>insulin</em>?', a:'Pankreas', w:['Jetra','Bubreg','Slezina']},
+    {q:'Koja krvna grupa je <em>univerzalni davalac</em> crvenih krvnih zrnaca?', a:'0 negativna', w:['AB pozitivna','A negativna','B pozitivna']},
+    {q:'Koji sisar <em>polaže jaja</em>?', a:'Kljunar', w:['Kengur','Lenjivac','Slepi miš']},
+    {q:'Koji naučnik je dao ime jedinici za <em>magnetnu indukciju</em>?', a:'Nikola Tesla', w:['Majkl Faradej','Andre Amper','Džejms Vat']},
+    {q:'Ko je sastavio <em>prvi periodni sistem</em> koji je predvideo nepoznate elemente?', a:'Dmitrij Mendeljejev', w:['Antoan Lavoazje','Džon Dalton','Marija Kiri']},
+    {q:'Po kom srpskom naučniku se zovu <em>ciklusi koji objašnjavaju ledena doba</em>?', a:'Milutinu Milankoviću', w:['Mihajlu Pupinu','Jovanu Cvijiću','Josifu Pančiću']},
+    {q:'Ko je dobio <em>Pulicerovu nagradu</em> za autobiografiju 1924. godine?', a:'Mihajlo Pupin', w:['Nikola Tesla','Jovan Dučić','Milutin Milanković']},
+    {q:'Koji slikar je autor <em>„Seobe Srba“</em>?', a:'Paja Jovanović', w:['Uroš Predić','Sava Šumanović','Đura Jakšić']},
+    {q:'Ko je autor slike <em>„Kosovka devojka“</em>?', a:'Uroš Predić', w:['Paja Jovanović','Nadežda Petrović','Milena Pavlović Barili']},
+    {q:'Ko je naslikao <em>„Gerniku“</em>?', a:'Pablo Pikaso', w:['Salvador Dali','Huan Miro','Fransisko Goja']},
+    {q:'U kom muzeju je Velaskezova slika <em>„Las Meninas“</em>?', a:'U Pradu', w:['U Luvru','U Uficiju','U Ermitažu']},
+    {q:'Koji filozof je napisao <em>„Državu“</em>?', a:'Platon', w:['Aristotel','Sokrat','Seneka']},
+    {q:'Koje slovo dolazi <em>posle „game“</em> u grčkom alfabetu?', a:'Delta', w:['Beta','Epsilon','Zeta']},
+    {q:'Koliko <em>stepeni</em> imaju zajedno uglovi u trouglu?', a:'180', w:['90','270','360']}
   ]
 };
 
 // ── STANJE ────────────────────────────────────────────
+var CATS = [
+  { id: 'film', num: '1', name: 'Film' },
+  { id: 'geografija', num: '2', name: 'Geografija' },
+  { id: 'knjizevnost', num: '3', name: 'Književnost' },
+  { id: 'svastara1', num: '4', name: 'Svaštara I' },
+  { id: 'sport', num: '5', name: 'Sport' },
+  { id: 'istorija', num: '6', name: 'Istorija' },
+  { id: 'muzika', num: '7', name: 'Muzika' },
+  { id: 'svastara2', num: '8', name: 'Svaštara II' },
+  { id: 'mix', num: '★', name: 'Sve runde pomešano' }
+];
+var TIME = 20;
+var RING = 213.6; // obim kruga u tajmeru
+
 var state = {
-  cat: null, numQ: 10,
+  cat: 'mix', numQ: 10,
   questions: [], current: 0,
   score: 0, answers: [],
-  timer: null, timeLeft: 20,
+  timer: null, timeLeft: TIME,
   answered: false
 };
 
-// ── HOME ──────────────────────────────────────────────
-function selectCat(cat, el) {
-  document.querySelectorAll('.cat-card').forEach(function(c) { c.classList.remove('selected'); });
-  el.classList.add('selected');
-  state.cat = cat;
-  var btn = document.getElementById('startBtn');
-  btn.disabled = false;
-  btn.textContent = 'Po\u010dni kviz \u2192';
+function el(id) { return document.getElementById(id); }
+function catOf(id) { return CATS.filter(function(c) { return c.id === id; })[0]; }
+
+// ── NAJBOLJI REZULTATI (na ovom uređaju, u procentima tačnih) ──
+function loadBest() {
+  try { return JSON.parse(localStorage.getItem('pq-najbolji')) || {}; } catch (e) { return {}; }
+}
+function saveBest(cat, pct) {
+  var best = loadBest();
+  if (best[cat] !== undefined && best[cat] >= pct) return false;
+  best[cat] = pct;
+  try { localStorage.setItem('pq-najbolji', JSON.stringify(best)); } catch (e) {}
+  return true;
 }
 
-function selectNum(n, el) {
-  document.querySelectorAll('.num-btn').forEach(function(b) { b.classList.remove('selected'); });
-  el.classList.add('selected');
-  state.numQ = n;
+// ── IZBOR ─────────────────────────────────────────────
+function renderHome() {
+  var best = loadBest();
+  el('catGrid').innerHTML = CATS.map(function(c) {
+    var on = c.id === state.cat;
+    return '<button class="cat-card' + (c.id === 'mix' ? ' cat-mix' : '') + (on ? ' selected' : '') + '" data-round="' + c.id + '" aria-pressed="' + on + '">' +
+      '<span class="cat-num" aria-hidden="true">' + c.num + '</span>' +
+      '<span><span class="cat-name">' + c.name + '</span>' +
+      (best[c.id] !== undefined ? '<span class="cat-best">Najbolje: ' + best[c.id] + '%</span>' : '') + '</span></button>';
+  }).join('');
 }
+el('catGrid').addEventListener('click', function(e) {
+  var card = e.target.closest('.cat-card');
+  if (!card) return;
+  state.cat = card.dataset.round;
+  document.querySelectorAll('.cat-card').forEach(function(c) {
+    c.classList.toggle('selected', c === card);
+    c.setAttribute('aria-pressed', c === card);
+  });
+});
+document.querySelectorAll('.num-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.num-btn').forEach(function(b) { b.classList.remove('selected'); });
+    btn.classList.add('selected');
+    state.numQ = +btn.dataset.n;
+  });
+});
 
 function startQuiz() {
   var pool = [];
-  if (state.cat === 'mix') {
-    QB.film.forEach(function(q) { pool.push(Object.assign({}, q, {_cat:'film'})); });
-    QB.knjizevnost.forEach(function(q) { pool.push(Object.assign({}, q, {_cat:'knjizevnost'})); });
-    QB.geografija.forEach(function(q) { pool.push(Object.assign({}, q, {_cat:'geografija'})); });
-  } else {
-    QB[state.cat].forEach(function(q) { pool.push(Object.assign({}, q, {_cat: state.cat})); });
-  }
-  pool = shuffle(pool);
-  state.questions = pool.slice(0, state.numQ);
+  (state.cat === 'mix' ? Object.keys(QB) : [state.cat]).forEach(function(cat) {
+    QB[cat].forEach(function(q) { pool.push(Object.assign({}, q, { _cat: cat })); });
+  });
+  state.questions = shuffle(pool).slice(0, state.numQ);
   state.current = 0;
   state.score = 0;
   state.answers = [];
   showScreen('quiz');
   renderQuestion();
 }
+el('startBtn').addEventListener('click', startQuiz);
 
 // ── KVIZ ──────────────────────────────────────────────
-var CAT_LABELS = {
-  film: '&#127916; Film',
-  knjizevnost: '&#128218; Knji\u017Eevnost',
-  geografija: '&#9728; Geografija'
-};
+function bodova(n) {
+  var d = n % 10, s = n % 100;
+  if (d === 1 && s !== 11) return n + ' bod';
+  if (d >= 2 && d <= 4 && (s < 12 || s > 14)) return n + ' boda';
+  return n + ' bodova';
+}
+
+function renderDots() {
+  el('dots').innerHTML = state.questions.map(function(q, i) {
+    var a = state.answers[i];
+    return '<span class="' + (a ? (a.isCorrect ? 'ok' : 'no') : i === state.current ? 'now' : '') + '"></span>';
+  }).join('');
+}
+
+function setTimer(left) {
+  el('timerNum').textContent = left;
+  el('timerRing').style.strokeDashoffset = RING * (1 - left / TIME);
+  el('timer').classList.toggle('low', left <= 6);
+}
 
 function renderQuestion() {
   var q = state.questions[state.current];
   state.answered = false;
-  state.timeLeft = 20;
+  state.timeLeft = TIME;
 
-  document.getElementById('qProgress').textContent =
-    'Pitanje ' + (state.current + 1) + ' / ' + state.questions.length;
-  updateScoreLabel();
-  document.getElementById('progressBar').style.width =
-    (state.current / state.questions.length * 100) + '%';
-  document.getElementById('qCat').innerHTML = CAT_LABELS[q._cat] || '';
-  document.getElementById('qText').innerHTML = q.q;
+  el('qProgress').textContent = 'Pitanje ' + (state.current + 1) + ' od ' + state.questions.length;
+  el('qScore').textContent = bodova(state.score);
+  el('qCat').textContent = catOf(q._cat).name;
+  el('screen-quiz').dataset.round = q._cat;
+  el('qText').innerHTML = q.q;
+  el('quizFeedback').textContent = '';
+  el('nextBtn').classList.remove('show');
+  renderDots();
 
-  var feedback = document.getElementById('quizFeedback');
-  feedback.className = 'quiz-feedback';
-  feedback.textContent = '';
+  // Pun krug odmah, bez animacije unazad
+  var ring = el('timerRing');
+  ring.style.transition = 'none';
+  setTimer(TIME);
+  ring.getBoundingClientRect();
+  ring.style.transition = '';
 
-  // Timer bar reset (no transition for reset)
-  var bar = document.getElementById('timerBar');
-  bar.style.transition = 'none';
-  bar.style.width = '100%';
-  bar.style.background = 'var(--gold)';
-  bar.offsetHeight; // reflow
-  bar.style.transition = '';
-
-  document.getElementById('timerNum').textContent = '20';
-
-  // Options
-  var opts = shuffle([q.a].concat(q.w));
-  var letters = ['A','B','C','D'];
-  var grid = document.getElementById('optionsGrid');
+  var grid = el('optionsGrid');
   grid.innerHTML = '';
-  opts.forEach(function(opt, i) {
+  shuffle([q.a].concat(q.w)).forEach(function(opt, i) {
     var btn = document.createElement('button');
     btn.className = 'opt-btn';
-    btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + esc(opt) + '</span>';
-    btn.onclick = function() { pickAnswer(opt, q.a, btn); };
+    btn.dataset.opt = opt;
+    btn.innerHTML = '<span class="opt-letter">' + 'ABCD'[i] + '</span><span>' + esc(opt) + '</span>';
+    btn.addEventListener('click', function() { answer(opt); });
     grid.appendChild(btn);
   });
 
   clearInterval(state.timer);
   state.timer = setInterval(function() {
     state.timeLeft--;
-    document.getElementById('timerNum').textContent = state.timeLeft;
-    var pct = state.timeLeft / 20 * 100;
-    var bar = document.getElementById('timerBar');
-    bar.style.width = pct + '%';
-    bar.style.background = state.timeLeft <= 6 ? '#c0392b' : state.timeLeft <= 10 ? '#e67e22' : 'var(--gold)';
-    if (state.timeLeft <= 0) {
-      clearInterval(state.timer);
-      if (!state.answered) timeOut(q.a);
-    }
+    setTimer(state.timeLeft);
+    if (state.timeLeft <= 0) answer(null);
   }, 1000);
 }
 
-function pickAnswer(chosen, correct, clickedBtn) {
+// given = null kada istekne vreme
+function answer(given) {
   if (state.answered) return;
   state.answered = true;
   clearInterval(state.timer);
 
-  var isCorrect = chosen === correct;
-  var bonus = isCorrect ? Math.round(state.timeLeft / 20 * 5) : 0;
-  var points = isCorrect ? 10 + bonus : 0;
+  var q = state.questions[state.current];
+  var isCorrect = given === q.a;
+  var points = isCorrect ? 10 + Math.round(state.timeLeft / TIME * 5) : 0;
   state.score += points;
+  state.answers.push({ q: plain(q.q), correct: q.a, given: given, isCorrect: isCorrect, points: points });
 
-  highlightButtons(correct, clickedBtn, isCorrect);
-
-  var feedback = document.getElementById('quizFeedback');
-  if (isCorrect) {
-    feedback.textContent = '+' + points + ' ' + (points === 1 ? 'bod' : points < 5 ? 'boda' : 'bodova') + (bonus > 0 ? ' (\u2605 brzinski bonus: +' + bonus + ')' : '');
-    feedback.style.color = '#8dffc2';
-  } else {
-    feedback.textContent = 'Neta\u010dno. Ta\u010dan odgovor je ozna\u010den.';
-    feedback.style.color = '#ffaaaa';
-  }
-  feedback.className = 'quiz-feedback show';
-
-  state.answers.push({q: q_plain(state.questions[state.current].q), correct: correct, given: chosen, isCorrect: isCorrect, points: points});
-  setTimeout(advance, 1600);
-}
-
-function timeOut(correct) {
-  state.answered = true;
-  highlightButtons(correct, null, false);
-  var feedback = document.getElementById('quizFeedback');
-  feedback.textContent = 'Vreme je isteklo! Ta\u010dan: ' + correct;
-  feedback.style.color = '#ffaaaa';
-  feedback.className = 'quiz-feedback show';
-  state.answers.push({q: q_plain(state.questions[state.current].q), correct: correct, given: null, isCorrect: false, points: 0});
-  setTimeout(advance, 1800);
-}
-
-function highlightButtons(correct, clickedBtn, isCorrect) {
   document.querySelectorAll('.opt-btn').forEach(function(b) {
     b.disabled = true;
-    var txt = b.querySelector('span:last-child').textContent;
-    if (txt === correct) { b.classList.add('correct'); }
-    else if (b === clickedBtn && !isCorrect) { b.classList.add('wrong'); }
+    if (b.dataset.opt === q.a) b.classList.add('correct');
+    else if (b.dataset.opt === given) b.classList.add('wrong');
   });
+
+  var fb = el('quizFeedback');
+  fb.className = 'quiz-feedback ' + (isCorrect ? 'good' : 'bad');
+  fb.textContent = isCorrect ? 'Tačno! +' + bodova(points)
+    : (given === null ? 'Vreme je isteklo. ' : 'Netačno. ') + 'Odgovor je: ' + q.a;
+  el('qScore').textContent = bodova(state.score);
+  renderDots();
+  el('nextBtn').textContent = state.current + 1 < state.questions.length ? 'Dalje' : 'Rezultat';
+  el('nextBtn').classList.add('show');
+  el('nextBtn').focus({ preventScroll: true });
 }
 
 function advance() {
+  if (!state.answered) return;
   state.current++;
   if (state.current >= state.questions.length) showResults();
   else renderQuestion();
 }
+el('nextBtn').addEventListener('click', advance);
 
-function updateScoreLabel() {
-  var s = state.score;
-  document.getElementById('qScore').textContent =
-    s + ' ' + (s === 1 ? 'bod' : s < 5 ? 'boda' : 'bodova');
-}
+// Tastatura: 1–4 ili A–D bira odgovor
+document.addEventListener('keydown', function(e) {
+  if (!el('screen-quiz').classList.contains('active') || state.answered || e.ctrlKey || e.metaKey || e.altKey) return;
+  var k = e.key.toLowerCase();
+  var i = '1234'.indexOf(k) >= 0 ? '1234'.indexOf(k) : 'abcd'.indexOf(k);
+  var btn = document.querySelectorAll('.opt-btn')[i];
+  if (btn) { e.preventDefault(); btn.click(); }
+});
 
 // ── REZULTATI ─────────────────────────────────────────
 function showResults() {
-  clearInterval(state.timer);
-  var maxScore = state.questions.length * 15;
-  var pct = maxScore > 0 ? Math.round(state.score / maxScore * 100) : 0;
+  var total = state.questions.length;
   var correct = state.answers.filter(function(a) { return a.isCorrect; }).length;
-  var wrong = state.answers.length - correct;
+  var pct = Math.round(correct / total * 100);
+  var hadBest = loadBest()[state.cat] !== undefined;
+  var record = saveBest(state.cat, pct);
 
-  var icon, rating;
-  if (pct >= 90)      { icon = '&#127881;'; rating = 'Bravo! Ti si pravi znalac!'; }
-  else if (pct >= 75) { icon = '&#11088;';  rating = 'Odli\u010dno! Skoro savr\u0161eno!'; }
-  else if (pct >= 55) { icon = '&#128076;'; rating = 'Dobro! Jo\u0161 malo vr\u017ebi i bi\u0107e\u0161 ekspert.'; }
-  else if (pct >= 35) { icon = '&#128517;'; rating = 'Prolazno. Vreme je za u\u010denje!'; }
-  else                { icon = '&#128128;'; rating = 'Ups! Probaj ponovo, mo\u017ee\u0161 bolje!'; }
+  el('resultScore').innerHTML = correct + '<span> / ' + total + '</span>';
+  el('resultRating').textContent =
+    pct >= 90 ? 'Bravo, pravi znalac!' :
+    pct >= 70 ? 'Odlično, skoro savršeno.' :
+    pct >= 50 ? 'Dobro! Još malo vežbe.' :
+    pct >= 30 ? 'Prolazno. Vredi obnoviti gradivo.' : 'Loše veče. Probaj ponovo!';
+  el('resultPoints').textContent = bodova(state.score) + ' od mogućih ' + total * 15 +
+    (record && hadBest ? '. Novi lični rekord!' : '');
+  el('studyBtn').href = '../index.html' + (state.cat === 'mix' ? '' : '#' + state.cat);
 
-  document.getElementById('resultIcon').innerHTML = icon;
-  document.getElementById('resultScore').textContent = state.score;
-  document.getElementById('resultTotal').textContent = 'od ' + maxScore + ' bodova';
-  document.getElementById('resultPct').textContent = pct + '%';
-  document.getElementById('resultRating').textContent = rating;
-  document.getElementById('rccCorrect').textContent = correct;
-  document.getElementById('rccWrong').textContent = wrong;
-  document.getElementById('rccMax').textContent = maxScore;
-
-  var bd = document.getElementById('breakdown');
-  bd.innerHTML = state.answers.map(function(a, i) {
-    var icon = a.isCorrect ? '&#9989;' : '&#10060;';
-    var given = a.given
-      ? '<div class="bd-answer ' + (a.isCorrect ? 'bd-correct-ans' : 'bd-wrong-ans') + '">' + esc(a.given) + '</div>'
-      : '<div class="bd-answer bd-wrong-ans">Nije odgovoreno</div>';
-    var hint = !a.isCorrect
-      ? '<div class="bd-hint">&#10003; ' + esc(a.correct) + '</div>' : '';
-    var pts = a.isCorrect
-      ? '<span class="bd-points">+' + a.points + ' bod' + (a.points === 1 ? '' : a.points < 5 ? 'a' : 'ova') + '</span>' : '';
+  el('breakdown').innerHTML = state.answers.map(function(a) {
     return '<div class="breakdown-item">' +
-      '<div class="bd-icon">' + icon + '</div>' +
-      '<div class="bd-content">' +
-        '<div class="bd-q">' + (i+1) + '. ' + a.q + pts + '</div>' +
-        given + hint +
-      '</div></div>';
+      '<span class="' + (a.isCorrect ? 'bd-mark-ok' : 'bd-mark-no') + '">' + (a.isCorrect ? '✓' : '✗') + '</span>' +
+      '<div><div class="bd-q">' + a.q + '</div><div>' + esc(a.correct) + '</div>' +
+      (a.isCorrect ? '' : '<div class="bd-wrong-ans">' + (a.given === null ? 'bez odgovora' : esc(a.given)) + '</div>') + '</div>' +
+      '<span class="bd-points">' + (a.points ? '+' + a.points : '') + '</span></div>';
   }).join('');
-
   showScreen('result');
 }
+el('againBtn').addEventListener('click', startQuiz);
+el('otherBtn').addEventListener('click', function() { renderHome(); showScreen('home'); });
 
-function restartSame() {
-  showScreen('home');
-}
-
-// ── HELPERS ───────────────────────────────────────────
+// ── POMOĆNE ───────────────────────────────────────────
 function showScreen(id) {
   document.querySelectorAll('.screen').forEach(function(s) { s.classList.remove('active'); });
-  document.getElementById('screen-' + id).classList.add('active');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  el('screen-' + id).classList.add('active');
+  window.scrollTo(0, 0);
 }
 
 function shuffle(arr) {
@@ -832,9 +804,12 @@ function esc(s) {
     .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
-function q_plain(s) {
-  return s.replace(/<[^>]+>/g, '');
-}
+function plain(s) { return s.replace(/<[^>]+>/g, ''); }
+
+// ?k=sport otvara kviz sa već izabranom rundom
+var izAdrese = new URLSearchParams(location.search).get('k');
+if (catOf(izAdrese)) state.cat = izAdrese;
+renderHome();
 </script>
 </body>
 </html>

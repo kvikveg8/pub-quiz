@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="../../manifest.json">
-<meta name="theme-color" content="#c9a227">
+<meta name="theme-color" content="#241508">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pub Quiz">
-<link rel="apple-touch-icon" href="../../icon.svg">
+<link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
 <title>Naši olimpijci — Pub Quiz</title>
 <style>
 :root {
@@ -70,10 +70,10 @@ header { background: var(--surface); border-bottom: 2px solid var(--gold); paddi
 .ath-year { font-size: 20px; font-weight: bold; color: var(--gold2); white-space: nowrap; }
 .ath-card.zimska .ath-year { color: #80c8f0; }
 .ath-city { font-size: 12px; color: var(--text2); margin-top: 2px; }
-.era-tag { display: inline-block; font-size: 10px; padding: 2px 7px; border-radius: 3px; margin-left: 8px; vertical-align: middle; }
+.era-tag { display: inline-block; font-size: 12px; padding: 2px 7px; border-radius: 3px; margin-left: 8px; vertical-align: middle; }
 .era-yu { background: #1a1008; color: #c0a060; border: 1px solid #3a2810; }
 .era-srb { background: #080e20; color: #6080c0; border: 1px solid #102040; }
-.season-tag { display: inline-block; font-size: 10px; padding: 2px 7px; border-radius: 3px; margin-left: 6px; vertical-align: middle; }
+.season-tag { display: inline-block; font-size: 12px; padding: 2px 7px; border-radius: 3px; margin-left: 6px; vertical-align: middle; }
 .tag-let { background: #201408; color: #e08848; border: 1px solid #402010; }
 .tag-zim { background: #04121e; color: #60b0e0; border: 1px solid #103050; }
 
@@ -87,6 +87,19 @@ header { background: var(--surface); border-bottom: 2px solid var(--gold); paddi
   .ath-meta { display: none; }
   .ath-sport { margin-bottom: 2px; }
 }
+
+/* ── ZAJEDNIČKO: zaglavlje na telefonu, fokus ── */
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
+.header-title h1 { font-weight: normal; letter-spacing: 1px; }
+@media (max-width: 600px) {
+  header { padding: 10px 14px; gap: 12px; }
+  header .header-back { flex-shrink: 0; font-size: 14px; padding: 9px 12px; }
+  header .header-title { text-align: left; min-width: 0; }
+  header .header-title h1 { font-size: 18px; line-height: 1.2; }
+  header .header-title p { font-size: 13px; line-height: 1.3; letter-spacing: 0; text-transform: none; }
+  header .header-spacer, header .header-title ~ span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -94,7 +107,7 @@ header { background: var(--surface); border-bottom: 2px solid var(--gold); paddi
 <header>
   <a href="../../index.html" class="header-back">&larr; Pub Quiz</a>
   <div class="header-title">
-    <h1>&#127981; NA&#352;I OLIMPIJCI</h1>
+    <h1>&#129351; NA&#352;I OLIMPIJCI</h1>
     <p>Jugoslovenski i srpski olimpijski medaljisti</p>
   </div>
   <span style="font-size:28px">&#127464;&#127480;</span>
@@ -118,7 +131,7 @@ header { background: var(--surface); border-bottom: 2px solid var(--gold); paddi
   <div class="filter-group">
     <span class="filter-label">Era:</span>
     <button class="filter-btn active" data-era="all">Sve</button>
-    <button class="filter-btn" data-era="yu">&#127470;&#127482; Jugoslavija</button>
+    <button class="filter-btn" data-era="yu">Jugoslavija</button>
     <button class="filter-btn" data-era="srb">&#127479;&#127480; Srbija</button>
   </div>
 </div>
@@ -130,62 +143,136 @@ header { background: var(--surface); border-bottom: 2px solid var(--gold); paddi
 
 <script>
 var LETNJE = [
-  // EKIPNA ZLATA — JUGOSLAVIJA
-  {name:"Vaterpolo reprezentacija",    sport:"Vaterpolo \u2014 mu\u0161karci", medal:"zlato",  year:1968, city:"Meksiko Siti", era:"yu", ekipno:true, season:"letnje",
-   desc:"Prvo olimpijsko zlato u vaterpolu za Jugoslaviju. Dominantna generacija predvo\u0111ena Milom Marini\u0107em i dru\u0161tvom."},
-  {name:"Rukomet reprezentacija",      sport:"Rukomet \u2014 mu\u0161karci",   medal:"zlato",  year:1972, city:"Minhen",       era:"yu", ekipno:true, season:"letnje",
-   desc:"Zlatna generacija rukometnog. Jug. pobedila SSSR u finalu. Jedan od najve\u0107ih uspeha jugoslovenskog sporta."},
-  {name:"Ko\u0161arka reprezentacija", sport:"Ko\u0161arka \u2014 mu\u0161karci",medal:"zlato", year:1980, city:"Moskva",       era:"yu", ekipno:true, season:"letnje",
-   desc:"Bojkot SAD otvorio put — ali Jugosloveni su bili pravi \u0161ampioni! Ekipa sa Dalipagi\u0107em i Ki\u010danovi\u0107em."},
-  {name:"Vaterpolo reprezentacija",    sport:"Vaterpolo \u2014 mu\u0161karci", medal:"zlato",  year:1984, city:"Los An\u0111eles",era:"yu", ekipno:true, season:"letnje",
-   desc:"Drugo zlatno u vaterpolu. SAD bojkotovao Moskvu 1980, Jug. ne bojkotuje LA 1984."},
-  {name:"Vaterpolo reprezentacija",    sport:"Vaterpolo \u2014 mu\u0161karci", medal:"zlato",  year:1988, city:"Seul",          era:"yu", ekipno:true, season:"letnje",
-   desc:"Tre\u0107e zlato u vaterpolu \u2014 po tome jedina ekipa u istoriji! Trijumfalna generacija."},
-  {name:"Odbojka\u0161ka reprezentacija",sport:"Odbojka \u2014 mu\u0161karci", medal:"zlato",  year:2000, city:"Sidnej",        era:"yu", ekipno:true, season:"letnje",
-   desc:"Poslednje olimpijsko zlato pod zastavom SRJ/Jugoslavije. Kapiten Nikola Grbi\u0107 predvodi tim do finala protiv Rusije."},
-
-  // EKIPNA SREBRA/BRONZE — JUGOSLAVIJA
-  {name:"Ko\u0161arka reprezentacija", sport:"Ko\u0161arka \u2014 mu\u0161karci",medal:"srebro",year:1968, city:"Meksiko Siti", era:"yu", ekipno:true, season:"letnje",
-   desc:"Srebro iza SAD. Generacija koja je ucrtala put ka budu\u0107em zlatu."},
-  {name:"Ko\u0161arka reprezentacija", sport:"Ko\u0161arka \u2014 mu\u0161karci",medal:"srebro",year:1976, city:"Montreal",     era:"yu", ekipno:true, season:"letnje",
-   desc:"Opet srebro, opet iza SAD. Ali kvalitet je bio tu."},
-  {name:"Rukomet reprezentacija",      sport:"Rukomet \u2014 mu\u0161karci",   medal:"srebro", year:1980, city:"Moskva",        era:"yu", ekipno:true, season:"letnje",
-   desc:"Srebro u rukometu na bojkotovanim OI u Moskvi."},
-  {name:"Ko\u0161arka reprezentacija", sport:"Ko\u0161arka \u2014 mu\u0161karci",medal:"bronza",year:1984, city:"Los An\u0111eles",era:"yu", ekipno:true, season:"letnje",
-   desc:"Bronza u ko\u0161arci u LA, uprkos odsutnosti SSSR-a."},
-
-  // INDIVIDUALNA — JUGOSLAVIJA
-  {name:"Dragutin Topi\u0107",        sport:"Streljač tvo",                    medal:"zlato",  year:1988, city:"Seul",          era:"yu", ekipno:false, season:"letnje",
-   desc:"Zlato u streljač tvu na OI u Seulu. Jedan od retkih individualnih zlatnih medaljista Jugoslavije."},
-  {name:"Jasna \u0160ekari\u0107",    sport:"Streljač tvo \u2014 pi\u0161tolj", medal:"srebro", year:1988, city:"Seul",          era:"yu", ekipno:false, season:"letnje",
-   desc:"Legenda svetskog streljač tva. 7 olimpijskih nastupa (1988\u20132016), vi\u0161e medalja. Srebro u Seulu kao po\u010detak karijere."},
-  {name:"Jasna \u0160ekari\u0107",    sport:"Streljač tvo \u2014 pi\u0161tolj", medal:"srebro", year:2000, city:"Sidnej",        era:"yu", ekipno:false, season:"letnje",
-   desc:"Nastavak izuzetne karijere \u2014 srebro u Sidneju. Rekordnih 7 olimpijada."},
-
-  // SRBIJA — ZLATA
-  {name:"Milica Mandi\u0107",         sport:"Taekwondo \u2014 +67kg",          medal:"zlato",  year:2012, city:"London",         era:"srb", ekipno:false, season:"letnje",
-   desc:"Prvo individualno olimpijsko zlato Srbije! Pobedila u te\u0161koj kategoriji. Imala je 19 godina."},
-  {name:"Jovana Prekovi\u0107",       sport:"Karate \u2014 kumite do 61kg",    medal:"zlato",  year:2020, city:"Tokio",          era:"srb", ekipno:false, season:"letnje",
-   desc:"Zlato u karateu u Tokiju \u2014 jedine OI na kojima je sport bio. Vi\u0161estruka svetska prvakinja."},
-  {name:"Novak \u0110okovi\u0107",    sport:"Tenis \u2014 singl",              medal:"zlato",  year:2024, city:"Pariz",           era:"srb", ekipno:false, season:"letnje",
-   desc:"Poslednja trofeja u karijeri \u2014 jedino olimpijsko zlato. 'Jedino \u0161to mi je nedostajalo.' Pobedio Alcaraza u finalu."},
-  {name:"Jovana Prekovi\u0107",       sport:"Taekwondo \u2014 do 67kg",        medal:"zlato",  year:2024, city:"Pariz",           era:"srb", ekipno:false, season:"letnje",
-   desc:"Posle zlatnog karatea u Tokiju, prelazi na taekwondo i osvaja zlato i u Parizu. Jedinstven podvig."},
-  {name:"Odbojka\u0161ka reprezentacija",sport:"Odbojka \u2014 \u017eene",     medal:"zlato",  year:2020, city:"Tokio",          era:"srb", ekipno:true, season:"letnje",
-   desc:"Najve\u0107i uspeh srpske odbojke! Zlatna generacija predvo\u0111ena Tijjanom Bo\u0161kovi\u0107 pobedila u finaluet 3:2."},
-
-  // SRBIJA — OSTALE MEDALJE
-  {name:"Novak \u0110okovi\u0107",    sport:"Tenis \u2014 singl",              medal:"bronza", year:2012, city:"London",         era:"srb", ekipno:false, season:"letnje",
-   desc:"Bronzana medalja na prvim OI za Srbiju \u2014 najava onoga \u0161to \u0107e do\u0107i 12 godina kasnije."},
-  {name:"Aleksandar Kova\u010devi\u0107",sport:"Streljač tvo",                 medal:"srebro", year:2008, city:"Peking",          era:"srb", ekipno:false, season:"letnje",
-   desc:"Srebro u streljač tvu, nastavljaju\u0107i tradiciju jugoslovenskih strelja\u010da."},
-  {name:"Ivana \u0160pani\u0107",     sport:"Ko\u0161arka \u2014 \u017eene",   medal:"srebro", year:2016, city:"Rio",            era:"srb", ekipno:true, season:"letnje",
-   desc:"Srpska \u017eenska ko\u0161arka\u0161ka reprezentacija do finala u Riju! Srebro iza SAD."},
+  {name:"Košarkaška reprezentacija", sport:"Košarka — muškarci", medal:"bronza", year:2024, city:"Pariz", era:"srb", ekipno:true, season:"letnje", desc:"U polufinalu vodili 17 razlike protiv SAD, pa u borbi za bronzu dobili Nemačku."},
+  {name:"Aleksandra Perišić", sport:"Tekvondo — do 67 kg", medal:"srebro", year:2024, city:"Pariz", era:"srb", ekipno:false, season:"letnje", desc:""},
+  {name:"Vaterpolo reprezentacija", sport:"Vaterpolo — muškarci", medal:"zlato", year:2024, city:"Pariz", era:"srb", ekipno:true, season:"letnje", desc:"Treće zlato zaredom."},
+  {name:"Novak Đoković", sport:"Tenis — singl", medal:"zlato", year:2024, city:"Pariz", era:"srb", ekipno:false, season:"letnje", desc:"Jedini veliki trofej koji mu je nedostajao. U finalu pobedio Alkaraza 7:6, 7:6."},
+  {name:"Zorana Arunović i Damir Mikec", sport:"Streljaštvo — vazdušni pištolj, mešoviti parovi", medal:"zlato", year:2024, city:"Pariz", era:"srb", ekipno:true, season:"letnje", desc:""},
+  {name:"Reprezentacija u basketu 3x3", sport:"Košarka — 3x3, muškarci", medal:"bronza", year:2020, city:"Tokio", era:"srb", ekipno:true, season:"letnje", desc:""},
+  {name:"Odbojkaška reprezentacija", sport:"Odbojka — žene", medal:"bronza", year:2020, city:"Tokio", era:"srb", ekipno:true, season:"letnje", desc:""},
+  {name:"Milenko Sebić", sport:"Streljaštvo — malokalibarska puška, trostav", medal:"bronza", year:2020, city:"Tokio", era:"srb", ekipno:false, season:"letnje", desc:""},
+  {name:"Tijana Bogdanović", sport:"Tekvondo — do 49 kg", medal:"bronza", year:2020, city:"Tokio", era:"srb", ekipno:false, season:"letnje", desc:""},
+  {name:"Damir Mikec", sport:"Streljaštvo — vazdušni pištolj", medal:"srebro", year:2020, city:"Tokio", era:"srb", ekipno:false, season:"letnje", desc:""},
+  {name:"Vaterpolo reprezentacija", sport:"Vaterpolo — muškarci", medal:"zlato", year:2020, city:"Tokio", era:"srb", ekipno:true, season:"letnje", desc:""},
+  {name:"Jovana Preković", sport:"Karate — kumite do 61 kg", medal:"zlato", year:2020, city:"Tokio", era:"srb", ekipno:false, season:"letnje", desc:"Karate je bio na programu samo u Tokiju, pa je ovo jedno od svega osam zlata u istoriji tog sporta."},
+  {name:"Milica Mandić", sport:"Tekvondo — preko 67 kg", medal:"zlato", year:2020, city:"Tokio", era:"srb", ekipno:false, season:"letnje", desc:"Drugo zlato, devet godina posle Londona."},
+  {name:"Košarkaška reprezentacija", sport:"Košarka — žene", medal:"bronza", year:2016, city:"Rio de Žaneiro", era:"srb", ekipno:true, season:"letnje", desc:"Prva medalja ženske košarke za Srbiju."},
+  {name:"Ivana Španović", sport:"Atletika — skok udalj", medal:"bronza", year:2016, city:"Rio de Žaneiro", era:"srb", ekipno:false, season:"letnje", desc:""},
+  {name:"Košarkaška reprezentacija", sport:"Košarka — muškarci", medal:"srebro", year:2016, city:"Rio de Žaneiro", era:"srb", ekipno:true, season:"letnje", desc:""},
+  {name:"Odbojkaška reprezentacija", sport:"Odbojka — žene", medal:"srebro", year:2016, city:"Rio de Žaneiro", era:"srb", ekipno:true, season:"letnje", desc:""},
+  {name:"Marko Tomićević i Milenko Zorić", sport:"Kajak i kanu — kajak K-2 1000 m", medal:"srebro", year:2016, city:"Rio de Žaneiro", era:"srb", ekipno:true, season:"letnje", desc:""},
+  {name:"Tijana Bogdanović", sport:"Tekvondo — do 49 kg", medal:"srebro", year:2016, city:"Rio de Žaneiro", era:"srb", ekipno:false, season:"letnje", desc:"Imala je samo 18 godina."},
+  {name:"Vaterpolo reprezentacija", sport:"Vaterpolo — muškarci", medal:"zlato", year:2016, city:"Rio de Žaneiro", era:"srb", ekipno:true, season:"letnje", desc:"Prvo zlato za Srbiju u vaterpolu — početak serije od tri."},
+  {name:"Davor Štefanek", sport:"Rvanje — grčko-rimski stil, do 66 kg", medal:"zlato", year:2016, city:"Rio de Žaneiro", era:"srb", ekipno:false, season:"letnje", desc:""},
+  {name:"Vaterpolo reprezentacija", sport:"Vaterpolo — muškarci", medal:"bronza", year:2012, city:"London", era:"srb", ekipno:true, season:"letnje", desc:""},
+  {name:"Andrija Zlatić", sport:"Streljaštvo — vazdušni pištolj", medal:"bronza", year:2012, city:"London", era:"srb", ekipno:false, season:"letnje", desc:""},
+  {name:"Ivana Maksimović", sport:"Streljaštvo — malokalibarska puška, trostav", medal:"srebro", year:2012, city:"London", era:"srb", ekipno:false, season:"letnje", desc:""},
+  {name:"Milica Mandić", sport:"Tekvondo — preko 67 kg", medal:"zlato", year:2012, city:"London", era:"srb", ekipno:false, season:"letnje", desc:"Prvo olimpijsko zlato samostalne Srbije."},
+  {name:"Vaterpolo reprezentacija", sport:"Vaterpolo — muškarci", medal:"bronza", year:2008, city:"Peking", era:"srb", ekipno:true, season:"letnje", desc:""},
+  {name:"Novak Đoković", sport:"Tenis — singl", medal:"bronza", year:2008, city:"Peking", era:"srb", ekipno:false, season:"letnje", desc:""},
+  {name:"Milorad Čavić", sport:"Plivanje — 100 m delfin", medal:"srebro", year:2008, city:"Peking", era:"srb", ekipno:false, season:"letnje", desc:"Izgubio od Majkla Felpsa za jednu stotinku — jedno od najpoznatijih finala u istoriji plivanja."},
+  {name:"Jasna Šekarić", sport:"Streljaštvo — vazdušni pištolj", medal:"srebro", year:2004, city:"Atina", era:"yu", ekipno:false, season:"letnje", desc:"Peta olimpijska medalja, pod zastavom Srbije i Crne Gore."},
+  {name:"Vaterpolo reprezentacija", sport:"Vaterpolo — muškarci", medal:"srebro", year:2004, city:"Atina", era:"yu", ekipno:true, season:"letnje", desc:"Pod zastavom Srbije i Crne Gore; finale izgubljeno od Mađarske."},
+  {name:"Vaterpolo reprezentacija", sport:"Vaterpolo — muškarci", medal:"bronza", year:2000, city:"Sidnej", era:"yu", ekipno:true, season:"letnje", desc:""},
+  {name:"Jasna Šekarić", sport:"Streljaštvo — vazdušni pištolj", medal:"srebro", year:2000, city:"Sidnej", era:"yu", ekipno:false, season:"letnje", desc:""},
+  {name:"Odbojkaška reprezentacija", sport:"Odbojka — muškarci", medal:"zlato", year:2000, city:"Sidnej", era:"yu", ekipno:true, season:"letnje", desc:"Braća Grbić, Milinković, Geric, Mijić: 3:0 protiv Rusije u finalu."},
+  {name:"Odbojkaška reprezentacija", sport:"Odbojka — muškarci", medal:"bronza", year:1996, city:"Atlanta", era:"yu", ekipno:true, season:"letnje", desc:""},
+  {name:"Aleksandra Ivošev", sport:"Streljaštvo — vazdušna puška", medal:"bronza", year:1996, city:"Atlanta", era:"yu", ekipno:false, season:"letnje", desc:""},
+  {name:"Košarkaška reprezentacija", sport:"Košarka — muškarci", medal:"srebro", year:1996, city:"Atlanta", era:"yu", ekipno:true, season:"letnje", desc:"U finalu ozbiljno zapretili američkom „Drim timu“."},
+  {name:"Aleksandra Ivošev", sport:"Streljaštvo — malokalibarska puška, trostav", medal:"zlato", year:1996, city:"Atlanta", era:"yu", ekipno:false, season:"letnje", desc:"Prvo zlato za SR Jugoslaviju."},
+  {name:"Stevan Pletikosić", sport:"Streljaštvo — malokalibarska puška, ležeći stav", medal:"bronza", year:1992, city:"Barselona", era:"yu", ekipno:false, season:"letnje", desc:""},
+  {name:"Aranka Binder", sport:"Streljaštvo — vazdušna puška", medal:"bronza", year:1992, city:"Barselona", era:"yu", ekipno:false, season:"letnje", desc:""},
+  {name:"Jasna Šekarić", sport:"Streljaštvo — vazdušni pištolj", medal:"srebro", year:1992, city:"Barselona", era:"yu", ekipno:false, season:"letnje", desc:"Zbog sankcija UN naši sportisti nastupaju kao nezavisni olimpijski učesnici, bez zastave i himne."},
+  {name:"Rukometna reprezentacija", sport:"Rukomet — muškarci", medal:"bronza", year:1988, city:"Seul", era:"yu", ekipno:true, season:"letnje", desc:""},
+  {name:"Gordana Perkučin i Jasna Fazlić", sport:"Stoni tenis — dubl, žene", medal:"bronza", year:1988, city:"Seul", era:"yu", ekipno:true, season:"letnje", desc:""},
+  {name:"Jasna Šekarić", sport:"Streljaštvo — malokalibarski pištolj", medal:"bronza", year:1988, city:"Seul", era:"yu", ekipno:false, season:"letnje", desc:""},
+  {name:"Sadik Mujkić i Bojan Prešern", sport:"Veslanje — dvojac bez kormilara", medal:"bronza", year:1988, city:"Seul", era:"yu", ekipno:true, season:"letnje", desc:""},
+  {name:"Damir Škaro", sport:"Boks — poluteška kategorija", medal:"bronza", year:1988, city:"Seul", era:"yu", ekipno:false, season:"letnje", desc:""},
+  {name:"Košarkaška reprezentacija", sport:"Košarka — muškarci", medal:"srebro", year:1988, city:"Seul", era:"yu", ekipno:true, season:"letnje", desc:"Generacija Petrovića, Divca i Kukoča."},
+  {name:"Košarkaška reprezentacija", sport:"Košarka — žene", medal:"srebro", year:1988, city:"Seul", era:"yu", ekipno:true, season:"letnje", desc:""},
+  {name:"Ilija Lupulesku i Zoran Primorac", sport:"Stoni tenis — dubl, muškarci", medal:"srebro", year:1988, city:"Seul", era:"yu", ekipno:true, season:"letnje", desc:""},
+  {name:"Šaban Trstena", sport:"Rvanje — slobodni stil, do 52 kg", medal:"srebro", year:1988, city:"Seul", era:"yu", ekipno:false, season:"letnje", desc:""},
+  {name:"Vaterpolo reprezentacija", sport:"Vaterpolo — muškarci", medal:"zlato", year:1988, city:"Seul", era:"yu", ekipno:true, season:"letnje", desc:"Odbranjeno zlato iz Los Anđelesa."},
+  {name:"Jasna Šekarić", sport:"Streljaštvo — vazdušni pištolj", medal:"zlato", year:1988, city:"Seul", era:"yu", ekipno:false, season:"letnje", desc:"Zlato na prvim od sedam olimpijskih igara; ukupno pet medalja."},
+  {name:"Goran Maksimović", sport:"Streljaštvo — vazdušna puška", medal:"zlato", year:1988, city:"Seul", era:"yu", ekipno:false, season:"letnje", desc:"Dvadeset četiri godine kasnije srebro je osvojila i njegova ćerka Ivana."},
+  {name:"Fudbalska reprezentacija", sport:"Fudbal — muškarci", medal:"bronza", year:1984, city:"Los Anđeles", era:"yu", ekipno:true, season:"letnje", desc:""},
+  {name:"Košarkaška reprezentacija", sport:"Košarka — muškarci", medal:"bronza", year:1984, city:"Los Anđeles", era:"yu", ekipno:true, season:"letnje", desc:""},
+  {name:"Šaban Sejdiu", sport:"Rvanje — slobodni stil, do 74 kg", medal:"bronza", year:1984, city:"Los Anđeles", era:"yu", ekipno:false, season:"letnje", desc:""},
+  {name:"Aziz Salihu", sport:"Boks — superteška kategorija", medal:"bronza", year:1984, city:"Los Anđeles", era:"yu", ekipno:false, season:"letnje", desc:""},
+  {name:"Mirko Puzović", sport:"Boks — poluvelter kategorija", medal:"bronza", year:1984, city:"Los Anđeles", era:"yu", ekipno:false, season:"letnje", desc:""},
+  {name:"Zoran Pančić i Milorad Stanulov", sport:"Veslanje — dubl skul", medal:"bronza", year:1984, city:"Los Anđeles", era:"yu", ekipno:true, season:"letnje", desc:""},
+  {name:"Jožef Tertei", sport:"Rvanje — grčko-rimski stil, do 100 kg", medal:"bronza", year:1984, city:"Los Anđeles", era:"yu", ekipno:false, season:"letnje", desc:""},
+  {name:"Redžep Redžepovski", sport:"Boks — muva kategorija", medal:"srebro", year:1984, city:"Los Anđeles", era:"yu", ekipno:false, season:"letnje", desc:""},
+  {name:"Matija Ljubek i Mirko Nišović", sport:"Kajak i kanu — C-2 1000 m", medal:"srebro", year:1984, city:"Los Anđeles", era:"yu", ekipno:true, season:"letnje", desc:""},
+  {name:"Milan Janić", sport:"Kajak i kanu — kajak K-1 1000 m", medal:"srebro", year:1984, city:"Los Anđeles", era:"yu", ekipno:false, season:"letnje", desc:"Otac Nataše, Stjepana i Mićuna Janića, takođe vrhunskih kajakaša."},
+  {name:"Refik Memišević", sport:"Rvanje — grčko-rimski stil, preko 100 kg", medal:"srebro", year:1984, city:"Los Anđeles", era:"yu", ekipno:false, season:"letnje", desc:""},
+  {name:"Anton Josipović", sport:"Boks — poluteška kategorija", medal:"zlato", year:1984, city:"Los Anđeles", era:"yu", ekipno:false, season:"letnje", desc:""},
+  {name:"Vaterpolo reprezentacija", sport:"Vaterpolo — muškarci", medal:"zlato", year:1984, city:"Los Anđeles", era:"yu", ekipno:true, season:"letnje", desc:""},
+  {name:"Šaban Trstena", sport:"Rvanje — slobodni stil, do 52 kg", medal:"zlato", year:1984, city:"Los Anđeles", era:"yu", ekipno:false, season:"letnje", desc:""},
+  {name:"Matija Ljubek i Mirko Nišović", sport:"Kajak i kanu — C-2 500 m", medal:"zlato", year:1984, city:"Los Anđeles", era:"yu", ekipno:true, season:"letnje", desc:""},
+  {name:"Rukometna reprezentacija", sport:"Rukomet — muškarci", medal:"zlato", year:1984, city:"Los Anđeles", era:"yu", ekipno:true, season:"letnje", desc:""},
+  {name:"Rukometna reprezentacija", sport:"Rukomet — žene", medal:"zlato", year:1984, city:"Los Anđeles", era:"yu", ekipno:true, season:"letnje", desc:"Najuspešnije igre u istoriji Jugoslavije: 7 zlatnih i ukupno 18 medalja."},
+  {name:"Vlado Lisjak", sport:"Rvanje — grčko-rimski stil, do 68 kg", medal:"zlato", year:1984, city:"Los Anđeles", era:"yu", ekipno:false, season:"letnje", desc:""},
+  {name:"Košarkaška reprezentacija", sport:"Košarka — žene", medal:"bronza", year:1980, city:"Moskva", era:"yu", ekipno:true, season:"letnje", desc:""},
+  {name:"Celent, Mrduljaš, Reić", sport:"Veslanje — dvojac sa kormilarom", medal:"bronza", year:1980, city:"Moskva", era:"yu", ekipno:true, season:"letnje", desc:""},
+  {name:"Šaban Sejdiu", sport:"Rvanje — slobodni stil, laka kategorija", medal:"bronza", year:1980, city:"Moskva", era:"yu", ekipno:false, season:"letnje", desc:""},
+  {name:"Radomir Kovačević", sport:"Džudo — teška kategorija", medal:"bronza", year:1980, city:"Moskva", era:"yu", ekipno:false, season:"letnje", desc:""},
+  {name:"Vaterpolo reprezentacija", sport:"Vaterpolo — muškarci", medal:"srebro", year:1980, city:"Moskva", era:"yu", ekipno:true, season:"letnje", desc:""},
+  {name:"Rukometna reprezentacija", sport:"Rukomet — žene", medal:"srebro", year:1980, city:"Moskva", era:"yu", ekipno:true, season:"letnje", desc:""},
+  {name:"Zoran Pančić i Milorad Stanulov", sport:"Veslanje — dubl skul", medal:"srebro", year:1980, city:"Moskva", era:"yu", ekipno:true, season:"letnje", desc:""},
+  {name:"Košarkaška reprezentacija", sport:"Košarka — muškarci", medal:"zlato", year:1980, city:"Moskva", era:"yu", ekipno:true, season:"letnje", desc:"Jedino olimpijsko zlato naše košarke: Dalipagić, Kićanović, Ćosić, Delibašić. U finalu pobeđena Italija."},
+  {name:"Slobodan Kačar", sport:"Boks — poluteška kategorija", medal:"zlato", year:1980, city:"Moskva", era:"yu", ekipno:false, season:"letnje", desc:""},
+  {name:"Slavko Obadov", sport:"Džudo — srednja kategorija", medal:"bronza", year:1976, city:"Montreal", era:"yu", ekipno:false, season:"letnje", desc:""},
+  {name:"Ace Rusevski", sport:"Boks — laka kategorija", medal:"bronza", year:1976, city:"Montreal", era:"yu", ekipno:false, season:"letnje", desc:""},
+  {name:"Matija Ljubek", sport:"Kajak i kanu — C-1 500 m", medal:"bronza", year:1976, city:"Montreal", era:"yu", ekipno:false, season:"letnje", desc:""},
+  {name:"Košarkaška reprezentacija", sport:"Košarka — muškarci", medal:"srebro", year:1976, city:"Montreal", era:"yu", ekipno:true, season:"letnje", desc:""},
+  {name:"Ivan Frgić", sport:"Rvanje — grčko-rimski stil, bantam kategorija", medal:"srebro", year:1976, city:"Montreal", era:"yu", ekipno:false, season:"letnje", desc:""},
+  {name:"Tadija Kačar", sport:"Boks — velter-srednja kategorija", medal:"srebro", year:1976, city:"Montreal", era:"yu", ekipno:false, season:"letnje", desc:"Stariji brat Slobodana Kačara, koji će četiri godine kasnije uzeti zlato."},
+  {name:"Momir Petković", sport:"Rvanje — grčko-rimski stil, srednja kategorija", medal:"zlato", year:1976, city:"Montreal", era:"yu", ekipno:false, season:"letnje", desc:""},
+  {name:"Matija Ljubek", sport:"Kajak i kanu — kanu jednoklek C-1 1000 m", medal:"zlato", year:1976, city:"Montreal", era:"yu", ekipno:false, season:"letnje", desc:""},
+  {name:"Milovan Nenadić", sport:"Rvanje — grčko-rimski stil, srednja kategorija", medal:"bronza", year:1972, city:"Minhen", era:"yu", ekipno:false, season:"letnje", desc:""},
+  {name:"Zvonimir Vujin", sport:"Boks — poluvelter kategorija", medal:"bronza", year:1972, city:"Minhen", era:"yu", ekipno:false, season:"letnje", desc:""},
+  {name:"Josip Čorak", sport:"Rvanje — grčko-rimski stil, poluteška kategorija", medal:"srebro", year:1972, city:"Minhen", era:"yu", ekipno:false, season:"letnje", desc:""},
+  {name:"Rukometna reprezentacija", sport:"Rukomet — muškarci", medal:"zlato", year:1972, city:"Minhen", era:"yu", ekipno:true, season:"letnje", desc:"Prvi olimpijski turnir u dvoranskom rukometu — i odmah zlato."},
+  {name:"Mate Parlov", sport:"Boks — poluteška kategorija", medal:"zlato", year:1972, city:"Minhen", era:"yu", ekipno:false, season:"letnje", desc:"Kasnije i profesionalni prvak sveta."},
+  {name:"Branislav Simić", sport:"Rvanje — grčko-rimski stil, srednja kategorija", medal:"bronza", year:1968, city:"Meksiko Siti", era:"yu", ekipno:false, season:"letnje", desc:""},
+  {name:"Zvonimir Vujin", sport:"Boks — laka kategorija", medal:"bronza", year:1968, city:"Meksiko Siti", era:"yu", ekipno:false, season:"letnje", desc:""},
+  {name:"Košarkaška reprezentacija", sport:"Košarka — muškarci", medal:"srebro", year:1968, city:"Meksiko Siti", era:"yu", ekipno:true, season:"letnje", desc:"Prva olimpijska medalja naše košarke, iza SAD."},
+  {name:"Stevan Horvat", sport:"Rvanje — grčko-rimski stil, laka kategorija", medal:"srebro", year:1968, city:"Meksiko Siti", era:"yu", ekipno:false, season:"letnje", desc:""},
+  {name:"Đurđica Bjedov", sport:"Plivanje — 200 m prsno", medal:"srebro", year:1968, city:"Meksiko Siti", era:"yu", ekipno:false, season:"letnje", desc:""},
+  {name:"Vaterpolo reprezentacija", sport:"Vaterpolo — muškarci", medal:"zlato", year:1968, city:"Meksiko Siti", era:"yu", ekipno:true, season:"letnje", desc:"Prvo vaterpolo zlato, posle tri srebra."},
+  {name:"Đurđica Bjedov", sport:"Plivanje — 100 m prsno", medal:"zlato", year:1968, city:"Meksiko Siti", era:"yu", ekipno:false, season:"letnje", desc:"Jedino olimpijsko zlato jugoslovenskog plivanja, i to od plivačice koja nije bila među favoritima."},
+  {name:"Miroslav Cerar", sport:"Gimnastika — konj sa hvataljkama", medal:"zlato", year:1968, city:"Meksiko Siti", era:"yu", ekipno:false, season:"letnje", desc:"Odbranio zlato iz Tokija."},
+  {name:"Branislav Martinović", sport:"Rvanje — grčko-rimski stil, perolaka kategorija", medal:"bronza", year:1964, city:"Tokio", era:"yu", ekipno:false, season:"letnje", desc:""},
+  {name:"Miroslav Cerar", sport:"Gimnastika — vratilo", medal:"bronza", year:1964, city:"Tokio", era:"yu", ekipno:false, season:"letnje", desc:""},
+  {name:"Vaterpolo reprezentacija", sport:"Vaterpolo — muškarci", medal:"srebro", year:1964, city:"Tokio", era:"yu", ekipno:true, season:"letnje", desc:""},
+  {name:"Branislav Simić", sport:"Rvanje — grčko-rimski stil, srednja kategorija", medal:"zlato", year:1964, city:"Tokio", era:"yu", ekipno:false, season:"letnje", desc:""},
+  {name:"Miroslav Cerar", sport:"Gimnastika — konj sa hvataljkama", medal:"zlato", year:1964, city:"Tokio", era:"yu", ekipno:false, season:"letnje", desc:""},
+  {name:"Branislav Martinović", sport:"Rvanje — grčko-rimski stil, laka kategorija", medal:"srebro", year:1960, city:"Rim", era:"yu", ekipno:false, season:"letnje", desc:""},
+  {name:"Fudbalska reprezentacija", sport:"Fudbal — muškarci", medal:"zlato", year:1960, city:"Rim", era:"yu", ekipno:true, season:"letnje", desc:"Posle tri srebra zaredom konačno zlato: 3:1 protiv Danske u finalu."},
+  {name:"Vaterpolo reprezentacija", sport:"Vaterpolo — muškarci", medal:"srebro", year:1956, city:"Melburn", era:"yu", ekipno:true, season:"letnje", desc:""},
+  {name:"Fudbalska reprezentacija", sport:"Fudbal — muškarci", medal:"srebro", year:1956, city:"Melburn", era:"yu", ekipno:true, season:"letnje", desc:""},
+  {name:"Franjo Mihalić", sport:"Atletika — maraton", medal:"srebro", year:1956, city:"Melburn", era:"yu", ekipno:false, season:"letnje", desc:""},
+  {name:"Vaterpolo reprezentacija", sport:"Vaterpolo — muškarci", medal:"srebro", year:1952, city:"Helsinki", era:"yu", ekipno:true, season:"letnje", desc:""},
+  {name:"Fudbalska reprezentacija", sport:"Fudbal — muškarci", medal:"srebro", year:1952, city:"Helsinki", era:"yu", ekipno:true, season:"letnje", desc:"Turnir čuvene pobede nad SSSR-om posle 5:5 u prvom meču; u finalu bolja Puškaševa Mađarska."},
+  {name:"Bonačić, Valenta, Trojanović, Šegvić", sport:"Veslanje — četverac bez kormilara", medal:"zlato", year:1952, city:"Helsinki", era:"yu", ekipno:true, season:"letnje", desc:"Četvorica veslača iz splitskog Gusara."},
+  {name:"Fudbalska reprezentacija", sport:"Fudbal — muškarci", medal:"srebro", year:1948, city:"London", era:"yu", ekipno:true, season:"letnje", desc:"Prvo od tri srebra zaredom."},
+  {name:"Ivan Gubijan", sport:"Atletika — bacanje kladiva", medal:"srebro", year:1948, city:"London", era:"yu", ekipno:false, season:"letnje", desc:""},
+  {name:"Leon Štukelj", sport:"Gimnastika — krugovi", medal:"srebro", year:1936, city:"Berlin", era:"yu", ekipno:false, season:"letnje", desc:"Dvanaest godina posle prvog zlata, sa 37 godina."},
+  {name:"Gimnastička reprezentacija", sport:"Gimnastika — ekipni višeboj", medal:"bronza", year:1928, city:"Amsterdam", era:"yu", ekipno:true, season:"letnje", desc:""},
+  {name:"Stane Derganc", sport:"Gimnastika — preskok", medal:"bronza", year:1928, city:"Amsterdam", era:"yu", ekipno:false, season:"letnje", desc:""},
+  {name:"Leon Štukelj", sport:"Gimnastika — višeboj", medal:"bronza", year:1928, city:"Amsterdam", era:"yu", ekipno:false, season:"letnje", desc:""},
+  {name:"Josip Primožič", sport:"Gimnastika — razboj", medal:"srebro", year:1928, city:"Amsterdam", era:"yu", ekipno:false, season:"letnje", desc:""},
+  {name:"Leon Štukelj", sport:"Gimnastika — krugovi", medal:"zlato", year:1928, city:"Amsterdam", era:"yu", ekipno:false, season:"letnje", desc:""},
+  {name:"Leon Štukelj", sport:"Gimnastika — vratilo", medal:"zlato", year:1924, city:"Pariz", era:"yu", ekipno:false, season:"letnje", desc:""},
+  {name:"Leon Štukelj", sport:"Gimnastika — višeboj", medal:"zlato", year:1924, city:"Pariz", era:"yu", ekipno:false, season:"letnje", desc:"Prvi olimpijski pobednik Jugoslavije. Doživeo je skoro 101 godinu i na otvaranju igara u Atlanti 1996. dočekan je kao najstariji živi šampion."},
 ];
 
 var ZIMSKE = [
-  {name:"Jure Franko",   sport:"Alpsko skijanje \u2014 veleslalom",   medal:"srebro", year:1984, city:"Sarajevo", era:"yu", ekipno:false, season:"zimske",
-   desc:"Jedina jugoslovenska zimska olimpijska medalja! Slovenačko-jugoslovenski skijaš Jure Franko zauzeo 2. mesto u veleslalomu na domaćim ZOI u Sarajevu. Istorijski trenutak pred jugoslovenskom publikom."},
+  {name:"Jure Franko", sport:"Alpsko skijanje — veleslalom", medal:"srebro", year:1984, city:"Sarajevo", era:"yu", ekipno:false, season:"zimske", desc:"Prva zimska medalja Jugoslavije, i to pred domaćom publikom. Sarajevo je tada skandiralo: „Volimo Jureka više od bureka!“"},
+  {name:"Mateja Svet", sport:"Alpsko skijanje — slalom", medal:"srebro", year:1988, city:"Kalgari", era:"yu", ekipno:false, season:"zimske", desc:""},
+  {name:"Debelak, Tepeš, Ulaga, Zupan", sport:"Skijaški skokovi — ekipno, velika skakaonica", medal:"srebro", year:1988, city:"Kalgari", era:"yu", ekipno:true, season:"zimske", desc:""},
+  {name:"Matjaž Debelak", sport:"Skijaški skokovi — velika skakaonica", medal:"bronza", year:1988, city:"Kalgari", era:"yu", ekipno:false, season:"zimske", desc:""},
 ];
 
 var state = { season: "all", med: "all", era: "all", search: "" };
@@ -193,7 +280,7 @@ var state = { season: "all", med: "all", era: "all", search: "" };
 function getData() {
   if (state.season === "letnje") return LETNJE;
   if (state.season === "zimske") return ZIMSKE;
-  return LETNJE.concat(ZIMSKE);
+  return LETNJE.concat(ZIMSKE).sort(function(a, b){ return b.year - a.year; });
 }
 
 function getItems() {
@@ -214,7 +301,7 @@ var MEDAL_EMOJI = {zlato:"\ud83e\udd47", srebro:"\ud83e\udd48", bronza:"\ud83e\u
 
 function render() {
   var items = getItems();
-  document.getElementById("resultsCount").textContent = items.length + " medaljista";
+  document.getElementById("resultsCount").textContent = items.length + " medalja";
   var list = document.getElementById("list");
   if (!items.length) { list.innerHTML = "<div class=\"no-results\">\u2606 Nema rezultata.</div>"; return; }
   var html = "";
@@ -234,7 +321,7 @@ function render() {
     html += "<div class=\"ath-info\">";
     html += "<div class=\"ath-name\">" + d.name + eraTag + seasonTag + "</div>";
     html += "<div class=\"ath-sport\">" + d.sport + "</div>";
-    html += "<div class=\"ath-desc\">" + d.desc + "</div>";
+    if (d.desc) html += "<div class=\"ath-desc\">" + d.desc + "</div>";
     html += "</div>";
     html += "<div class=\"ath-meta\">";
     html += "<div class=\"ath-year\">" + d.year + "</div>";
