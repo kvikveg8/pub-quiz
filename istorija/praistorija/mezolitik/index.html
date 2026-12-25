@@ -84,7 +84,7 @@ header {
 .event-meta-item { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; }
 .event-meta-label { font-size: 12px; color: #3a7a70; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; }
 .event-meta-val { font-size: 12px; color: var(--text); line-height: 1.5; }
-.event-fact { margin-top: 4px; padding: 10px 14px; background: rgba(58,184,160,0.06); border: 1px solid rgba(58,184,160,0.2); border-radius: 6px; font-size: 12px; color: #3a9a8a; font-style: italic; line-height: 1.55; }
+.event-fact { margin-top: 4px; padding: 10px 14px; background: rgba(58,184,160,0.06); border: 1px solid rgba(58,184,160,0.2); border-radius: 6px; font-size: 14px; color: var(--text); font-style: italic; line-height: 1.55; }
 .event-fact::before { content: '\2605\00A0\00A0'; color: var(--era-color); }
 footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2); font-size: 12px; color: #3a7a70; letter-spacing: 2px; }
 @media (max-width: 600px) {
@@ -133,28 +133,28 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 <script>
 var EVENTS = [
   {
-    displayYear: '~11.700 p.n.e.',
+    displayYear: 'pre ~15.000 god. ili ranije',
+    title: 'Od vuka do psa',
+    desc: 'Pas je prva životinja koju smo pripitomili, hiljadama godina pre ovce i krave. Još ne znamo tačno gde ni kada. Znamo da su psi živeli sa ljudima već u ledenom dobu, jer je najstarija potvrđena pseća DNK stara oko 15.800 godina. Čuvali su logor, pomagali u lovu i, sudeći po grobovima, bili i nešto više od alatke.',
+    place: 'Evroazija (tačna lokacija nepoznata)',
+    figures: 'Homo sapiens, Canis lupus (vuk)',
+    fact: 'U Oberkaselu kod Bona sahranjeni su pre oko 14.000 godina muškarac, žena i štene. Štene je pre toga nedeljama bilo teško bolesno, a preživljavalo je samo zato što ga je neko negovao.'
+  },
+  {
+    displayYear: '~9.700 p.n.e.',
     title: 'Kraj ledenog doba',
-    desc: 'Mladi drijas \u2014 poslednja faza ledenog doba \u2014 zavr\u0161ila se naglim zagrejavanjem pre oko 11.700 godina. Glečeri su se topili, nivo mora porastao je za oko 120 metara, potapaju\u0107i kopnene mostove. Britanija se odvojila od Evrope. Australija od Azije. Mamuti i dlakavi nosorozi po\u010deli su nestajati. \u010cove\u010danstvo je moralo da se prilagodi potpuno novom svetu.',
+    desc: 'Mlađi drijas, poslednji hladni udar ledenog doba, završio se naglim zagrevanjem pre oko 11.700 godina. Lednici su se topili, pa je more od vrhunca ledenog doba do danas poraslo za oko 120 metara. Voda je odsekla Britaniju od Evrope i Novu Gvineju od Australije. Mamuti i mnoge druge velike životinje su nestajale. Ljudi su morali da nauče da žive u potpuno novom svetu, sa šumama umesto stepa.',
     place: 'Globalno',
     figures: 'Homo sapiens',
-    fact: 'Nivo mora u ledenom dobu bio je toliko ni\u017ei da je na mestu dana\u0161njeg Severnog mora bila ravnica \u2014 Dogerlend \u2014 gde su \u017eiveli lovci. Potopio ga je okean pre oko 8.000 godina.'
+    fact: 'Na mestu Severnog mora nekad je bila ravnica, Dogerlend, na kojoj su živeli lovci. Voda ju je progutala pre oko 8.000 godina, a ribari i danas u mrežama izvlače kosti mamuta i kamene alatke.'
   },
   {
-    displayYear: '~9.000 p.n.e.',
-    title: 'Domestifikacija psa',
-    desc: 'Vuk je domestifikovan i pretvoren u psa negde u Evroaziji, mada se ta\u010dno mesto i vreme jo\u0161 debatuju. Psi su slu\u017eili kao pomo\u0107 u lovu, \u010duvari naselja i drustvo. Ovo je bila prva domestifikacija bilo koje \u017eivotinje \u2014 hiljadama godina pre doma\u0107ih \u017eivotinja kao \u0161to su ovce i krave.',
-    place: 'Evroazija (ta\u010dna lokacija nepoznata)',
-    figures: 'Homo sapiens, Canis lupus (vuk)',
-    fact: 'Pas je jedina doma\u0107a \u017eivotinja koju su domestifikovali lovci-sakuplja\u010di \u2014 sve ostale su domestifikovane tek u periodu poljoprivrede. Pas je bio \u010dovestev najstariji saveznik.'
-  },
-  {
-    displayYear: '~7.000 p.n.e.',
-    title: 'Lepenski Vir &#8212; Srbija &#127479;&#127480;',
-    desc: 'Na stenovitoj obali Dunava u Srbiji (klisura \u0110erdap, blizu Majdanpeka) razvilo se jedno od najstarijih stalnih naselja u Evropi. Stanovnici Lepenskog Vira gradili su trapezaste ku\u0107e od kamena i dr\u017eeta, sa ognji\u0161tima i kamenim skulpturama \u2014 \u010duve\u0107im ribljim bo\u017eanstvima.',
-    place: 'Klisura \u0110erdap, Srbija (danas pod Dunav-skim jezerom)',
-    figures: 'Lovci-sakuplja\u010di mezolitika',
-    fact: 'Lepenski Vir je stariji od Stounhend\u017ea za skoro 6.000 godina! Kada su izgra\u0111ene egipatske piramide, ovo naselje ve\u0107 je odavno napusteno. Danas je velikim delom potopljeno Dunavskim jezerom, ali je za\u0161ti\u0107eno pod Unesko.'
+    displayYear: '~9.500–5.500 p.n.e.',
+    title: 'Lepenski Vir — Srbija 🇷🇸',
+    desc: 'Na obali Dunava u Đerdapu, kod Donjeg Milanovca, ljudi su živeli od ribe i lova i vraćali se na isto mesto hiljadama godina. Negde između 6300. i 6000. p.n.e. tu niče pravo naselje: kuće trapezaste osnove, sve okrenute ka reci, sa ognjištem u sredini i podom od krečnjaka tvrdim skoro kao beton. U kuće su postavljali kamene glave sa ribljim ustima. Upravo tada u Đerdap stižu i prvi zemljoradnici, pa je Lepenski Vir mesto gde su se srela dva sveta.',
+    place: 'Đerdapska klisura, kod Donjeg Milanovca, Srbija',
+    figures: 'Lovci i ribari Đerdapa, prvi zemljoradnici; arheolog Dragoslav Srejović',
+    fact: 'Lepenski Vir danas nije tamo gde je bio. Kad je pravljena hidroelektrana Đerdap, celo nalazište je 1971. podignuto skoro 30 metara uvis da ga jezero ne potopi. Njegove kuće su oko 3.000 godina starije od Stounhendža.'
   }
 ];
 
@@ -170,7 +170,7 @@ function buildEvent(e, uid) {
         '<div class="event-desc">' + e.desc + '</div>' +
         '<div class="event-meta-grid">' +
           (e.place   ? '<div class="event-meta-item"><div class="event-meta-label">Lokacija</div><div class="event-meta-val">' + e.place + '</div></div>' : '') +
-          (e.figures ? '<div class="event-meta-item"><div class="event-meta-label">Vrsta / Li\u010dnosti</div><div class="event-meta-val">' + e.figures + '</div></div>' : '') +
+          (e.figures ? '<div class="event-meta-item"><div class="event-meta-label">Vrsta / Ličnosti</div><div class="event-meta-val">' + e.figures + '</div></div>' : '') +
         '</div>' +
         (e.fact ? '<div class="event-fact">' + e.fact + '</div>' : '') +
       '</div>' +
