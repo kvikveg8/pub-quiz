@@ -292,6 +292,8 @@ td.year, .td-season, .td-year, .td-score { font-size: 17px; font-weight: 800; }
 .raspored { border-top: 0; }
 .podaci { border-left: 0; }
 .podaci dd { font-weight: 700; }
+.podaci .vezba { display: flex; align-items: center; justify-content: center; min-height: 52px; margin-top: 18px; padding: 0 20px; border-radius: 26px; background: var(--accent); color: #fff; font-size: 17px; font-weight: 700; text-decoration: none; }
+.podaci .vezba:hover { background: var(--accent-dark); }
 </style>
 </head>
 <body>
@@ -816,7 +818,8 @@ function praznaTabla() {
   podaci.innerHTML = '<div class="uvod"><strong>' + k.ime + '</strong>' + k.drzave.length +
     ' država i ' + k.teritorije.length + (k.teritorije.length > 1 && k.teritorije.length < 5 ? ' teritorije' : ' teritorija') +
     ' koje nisu samostalne države (bleđa boja). Gde nema mesta za zastavu stoji tačka: uvećaj mapu i zastava će se pojaviti.' +
-    (k.id === 'europe' || k.id === 'africa' ? ' Isprekidana linija je sporna granica.' : '') + '</div>';
+    (k.id === 'europe' || k.id === 'africa' ? ' Isprekidana linija je sporna granica.' : '') +
+    '<a class="vezba" href="../slepeMape/index.html#' + k.id + '-zastava">Vežbaj na slepoj mapi</a></div>';
 }
 
 function izaberi(kod) {

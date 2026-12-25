@@ -61,6 +61,7 @@ pub-quiz/
 ├── geografija/
 │   ├── planineReke/              # Peaks, rivers, lakes
 │   ├── zastave/index.html        # Flags on continent maps
+│   ├── slepeMape/index.html      # Practice: find the country on a blank map
 │   └── suncevSistem/index.html   # Solar system data
 │
 ├── knjizevnost/
@@ -252,6 +253,15 @@ Topic cards are real links. A topic that does not exist yet is a `<div class="to
 - `data-x`/`data-y` is where the flag stands, `data-r` is the radius of the largest circle that fits in the country, `data-a` its area.
 - Borders: Natural Earth 1:10m, `ne_10m_admin_0_countries_deu` (public domain; Crimea is shown in Ukraine, Northern Cyprus in Cyprus). Serbia–Kosovo and Morocco–Western Sahara are drawn dashed (`.sporna`).
 - Flags: `hjnilsson/country-flags` (public domain), true proportions. Population: World Bank 2025.
+
+## Slepe mape
+
+`geografija/slepeMape/index.html` uses the same maps and flags as `zastave`, for practice: a country name, flag or capital is shown and the player taps the country. `#africa-zastava` or `#svet-grad` opens a given choice.
+
+- It has its own short list of countries (`kod`, `ime`, `grad`). A change of name, capital or country in `zastave` must be made here too. No `grad` means the capital is not asked: it has the same name as the country, or is disputed.
+- Territories are not asked and are drawn pale.
+- `pq-mape` in `localStorage` keeps the last result per kind and country. Missed countries come back first, up to half of a round.
+- Countries too small to see get a dot. A finger tap that covers several small countries zooms in first and does not count as an answer.
 
 ## Stranice sa karticama
 
