@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pub Quiz</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#f1efef">
+<meta name="theme-color" content="#fbe08a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Pub Quiz">
@@ -17,115 +17,141 @@
 @font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(assets/font/libre-franklin-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
 @font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(assets/font/libre-franklin-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
 :root {
-  --bg: #f1efef;
+  --bg: #fbe08a;
+  --tint: #f0ecfb;
+  --tamnija: #e9bf3f;
   --surface: #ffffff;
-  --surface2: #f7f5f5;
-  --surface3: #e9e5e6;
-  --accent: #8a1f3d;
-  --accent-dark: #6d1730;
-  --accent-tint: #f6e9ed;
-  --text: #221c1e;
-  --muted: #665a5e;
-  --border: #ddd7d9;
-  --border2: #c6bdc0;
-  --hover: #f6e9ed;
-  --sirina: 1100px;
+  --accent: #2b2340;
+  --accent-dark: #15102a;
+  --text: #1f1830;
+  --muted: #564e66;
+  --border2: rgba(43, 35, 64, 0.26);
+  --sirina: 1180px;
 }
+[data-round="film"] { --bg: #ffc9b8; --tint: #fff0eb; --tamnija: #f29c82; }
+[data-round="geografija"] { --bg: #b9dcf7; --tint: #eaf5fd; --tamnija: #86bfe8; }
+[data-round="knjizevnost"] { --bg: #fbe08a; --tint: #fdf6d9; --tamnija: #e9bf3f; }
+[data-round="svastara1"] { --bg: #d6c6fa; --tint: #f2edfd; --tamnija: #b49cf0; }
+[data-round="sport"] { --bg: #b8e6c1; --tint: #eaf7ed; --tamnija: #8fcf9d; }
+[data-round="istorija"] { --bg: #f3cfa4; --tint: #fcf1e4; --tamnija: #e0a866; }
+[data-round="muzika"] { --bg: #c3cdfb; --tint: #eef1fe; --tamnija: #98a8f2; }
+[data-round="svastara2"] { --bg: #f9c3dc; --tint: #fdeef5; --tamnija: #ee94bd; }
+* { box-sizing: border-box; }
 body { background: var(--bg); color: var(--text); font-family: 'Libre Franklin', system-ui, sans-serif; min-height: 100vh; line-height: 1.5; }
 button, input { font-family: inherit; color: inherit; }
 a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 /* ── ZAGLAVLJE ───────────────────────────────────────── */
-.header { max-width: 1100px; margin: 0 auto; padding: 24px 20px 16px; }
-.header h1 { font-size: 42px; line-height: 1.05; font-weight: 800; letter-spacing: -1.5px; }
-.header h1 a { color: var(--accent); text-decoration: none; }
-.header-sub { color: var(--muted); font-size: 17px; margin-top: 4px; }
+.header { max-width: var(--sirina); margin: 0 auto; padding: 24px 20px 10px; }
+.header h1 { font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -1.7px; }
+.header h1 a { color: inherit; text-decoration: none; }
+.header-sub { font-size: 18px; margin-top: 2px; }
 
 /* ── RUNDE (NAVIGACIJA) ──────────────────────────────── */
-.rounds-nav { position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1px solid var(--border2); overflow-x: auto; scrollbar-width: none; }
+.rounds-nav { position: sticky; top: 0; z-index: 50; background: var(--bg); overflow-x: auto; scrollbar-width: none; }
 .rounds-nav::-webkit-scrollbar { display: none; }
-.rounds-nav-inner { display: flex; gap: 22px; width: max-content; min-width: 100%; padding: 0 max(20px, calc((100% - 1100px) / 2 + 20px)); }
-.round-tab { background: none; border: none; border-bottom: 3px solid transparent; color: var(--muted); font-size: 16px; font-weight: 500; min-height: 46px; padding: 3px 0 0; cursor: pointer; white-space: nowrap; }
-.round-tab:hover { color: var(--text); }
-.round-tab.active { color: var(--accent); font-weight: 700; border-bottom-color: var(--accent); }
+.rounds-nav-inner { display: flex; gap: 24px; width: max-content; min-width: 100%; padding: 0 max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.round-tab { background: none; border: none; border-bottom: 3px solid transparent; font-size: 17px; font-weight: 600; min-height: 48px; padding: 3px 0 0; cursor: pointer; white-space: nowrap; }
+.round-tab:hover { border-bottom-color: var(--border2); }
+.round-tab.active { font-weight: 800; border-bottom-color: var(--accent); }
 
 /* ── SADRŽAJ ─────────────────────────────────────────── */
-.content { max-width: 1100px; margin: 0 auto; padding: 28px 20px 64px; }
+.content { max-width: var(--sirina); margin: 0 auto; padding: 20px 20px 48px; }
 .round-panel, .home-panel { display: none; }
 .round-panel.active, .home-panel.active { display: block; }
 
 /* ── POČETNA ─────────────────────────────────────────── */
-.home-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 72px; align-items: start; }
-.btn-main { display: flex; align-items: center; justify-content: center; min-height: 56px; margin-top: 16px; background: var(--accent); color: #fff; text-decoration: none; font-size: 18px; font-weight: 700; border-radius: 6px; }
+.home-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 36px; align-items: start; }
+.btn-main { display: flex; align-items: center; justify-content: center; min-height: 68px; margin-top: 16px; background: var(--accent); color: #fff; text-decoration: none; font-size: 21px; font-weight: 700; border-radius: 34px; }
 .btn-main:hover { background: var(--accent-dark); }
 
-.daily-head { display: flex; justify-content: space-between; gap: 12px; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
+.daily { background: var(--surface); border-radius: 32px; padding: 32px 36px 36px; }
+.daily-head { display: flex; justify-content: space-between; gap: 12px; font-size: 17px; font-weight: 600; margin-bottom: 6px; }
 .daily-streak { color: var(--muted); font-weight: 500; }
-.daily-q { font-size: 34px; line-height: 1.18; font-weight: 700; letter-spacing: -0.9px; margin-bottom: 20px; text-wrap: pretty; }
-.daily-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.daily-opt { background: var(--surface); border: 0; border-radius: 6px; min-height: 52px; padding: 10px 14px; font-size: 16px; line-height: 1.3; font-weight: 600; text-align: left; cursor: pointer; }
-.daily-opt:hover:not(:disabled) { background: var(--accent-tint); }
+.daily-q { font-size: 44px; line-height: 1.06; font-weight: 800; letter-spacing: -1.7px; margin-bottom: 24px; text-wrap: pretty; }
+.daily-q.duze { font-size: 32px; line-height: 1.12; letter-spacing: -1px; }
+.daily-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.daily-opt { background: #f0ecfb; border: 0; border-radius: 32px; min-height: 64px; padding: 10px 18px; font-size: 19px; line-height: 1.2; font-weight: 700; cursor: pointer; }
+.daily-opt:hover:not(:disabled) { background: #dfd6f6; }
 .daily-opt:disabled { cursor: default; color: var(--muted); }
 .daily-opt.correct { background: var(--accent); color: #fff; }
 .daily-opt.correct::after { content: ' ✓'; }
-.daily-opt.wrong { background: var(--surface3); color: var(--text); text-decoration: line-through; }
-.daily-fact { font-size: 17px; margin-top: 14px; }
-.daily-fact strong { display: block; font-size: 21px; font-weight: 800; letter-spacing: -0.4px; }
+.daily-opt.wrong { color: var(--text); text-decoration: line-through; }
+.daily-fact { font-size: 18px; margin-top: 18px; }
+.daily-fact strong { display: block; font-size: 26px; line-height: 1.2; font-weight: 800; letter-spacing: -0.7px; }
 
-.round-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 100%; min-height: 54px; background: none; border: none; border-top: 1px solid var(--border2); padding: 0; text-align: left; cursor: pointer; }
-.rr-name { font-size: 21px; font-weight: 700; letter-spacing: -0.3px; }
-.round-row:hover .rr-name { color: var(--accent); }
-.rr-count { color: var(--muted); font-size: 16px; flex-shrink: 0; }
+/* Runde: naslagane trake */
+#roundsList { border-radius: 32px; overflow: hidden; }
+.round-row { display: flex; align-items: center; gap: 16px; width: 100%; height: 80px; margin-bottom: -18px; padding: 0 26px 18px 28px; background: var(--bg); border: 0; border-radius: 26px 26px 0 0; box-shadow: 0 -3px 0 rgba(43, 35, 64, 0.08); text-align: left; cursor: pointer; }
+.round-row:last-child { margin-bottom: 0; height: 66px; padding-bottom: 4px; }
+.round-row:focus-visible { outline-offset: -6px; }
+.round-row img { width: 42px; height: 42px; flex-shrink: 0; transition: transform 0.15s; }
+.round-row:hover img { transform: scale(1.15) rotate(-6deg); }
+.rr-name { font-size: 26px; line-height: 1.1; font-weight: 800; letter-spacing: -0.9px; }
+.rr-count { margin-left: auto; font-size: 17px; flex-shrink: 0; }
 
 /* ── RUNDA ───────────────────────────────────────────── */
-.round-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
-.round-header h2 { font-size: 42px; line-height: 1.08; font-weight: 800; letter-spacing: -1.4px; }
-.round-header p { color: var(--muted); font-size: 17px; margin-top: 6px; }
-.round-quiz { display: flex; align-items: center; justify-content: center; flex-shrink: 0; min-height: 48px; padding: 0 22px; background: var(--accent); color: #fff; font-weight: 700; text-decoration: none; border-radius: 6px; }
+.round-header { display: grid; grid-template-columns: 1fr auto; gap: 18px 24px; align-items: center; margin-bottom: 24px; }
+.round-header img { grid-column: 2; grid-row: 1; }
+.round-header > div { grid-column: 1; grid-row: 1; }
+.round-header h2 { font-size: 64px; line-height: 1; font-weight: 800; letter-spacing: -2.8px; }
+.round-header p { font-size: 20px; line-height: 1.35; margin-top: 8px; }
+.round-quiz { grid-column: 1; justify-self: start; display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 30px; background: var(--accent); color: #fff; font-size: 18px; font-weight: 700; text-decoration: none; border-radius: 28px; }
 .round-quiz:hover { background: var(--accent-dark); }
 
 /* ── FILTERI ─────────────────────────────────────────── */
 .sport-filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
-.sf-btn { background: var(--surface); border: 0; border-radius: 6px; min-height: 42px; padding: 0 14px; font-size: 16px; font-weight: 600; cursor: pointer; }
-.sf-btn:hover { background: var(--accent-tint); }
+.sf-btn { background: var(--surface); border: 0; border-radius: 22px; min-height: 44px; padding: 0 18px; font-size: 16px; font-weight: 600; cursor: pointer; }
+.sf-btn:hover { background: var(--tint); }
 .sf-btn.active { background: var(--accent); color: #fff; }
 
 /* ── KARTICE TEMA ────────────────────────────────────── */
-.topics-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px; }
-.topic-card { display: block; background: var(--surface); border-radius: 6px; padding: 16px 20px 18px; color: var(--text); text-decoration: none; }
-a.topic-card:hover { background: var(--accent-tint); }
-.topic-card h3 { font-size: 24px; line-height: 1.15; font-weight: 800; letter-spacing: -0.6px; color: var(--accent); }
-.topic-card p { font-size: 16px; color: var(--muted); margin-top: 5px; line-height: 1.4; }
-.topic-card.disabled { background: none; border: 1px dashed var(--border2); }
-.topic-card.disabled h3 { color: var(--muted); }
+.topics-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+.topic-card { display: block; background: var(--surface); border-radius: 28px; padding: 24px 26px 26px; color: var(--text); text-decoration: none; }
+a.topic-card:hover { background: var(--tint); }
+.topic-card h3 { font-size: 32px; line-height: 1.02; font-weight: 800; letter-spacing: -1.2px; text-wrap: balance; }
+.topic-card p { font-size: 17px; color: var(--muted); margin-top: 8px; line-height: 1.4; }
+.topic-card.disabled { background: none; border: 2px dashed var(--border2); }
 
 /* ── PRETRAGA ────────────────────────────────────────── */
-.search-wrap { position: relative; margin-bottom: 14px; }
-.search-input { width: 100%; min-height: 50px; padding: 0 52px 0 16px; background: var(--surface); border: 1px solid var(--border2); border-radius: 6px; font-size: 16px; }
+.search-wrap { position: relative; margin-bottom: 18px; }
+.search-input { width: 100%; min-height: 52px; padding: 0 56px 0 22px; background: var(--surface); border: 1px solid transparent; border-radius: 26px; font-size: 17px; }
 .search-input::placeholder { color: var(--muted); }
 .search-input::-webkit-search-cancel-button { display: none; }
-.search-clear { position: absolute; right: 3px; top: 3px; width: 44px; height: 44px; font-size: 22px; color: var(--muted); background: none; border: none; cursor: pointer; display: none; }
-.search-clear:hover { color: var(--accent); }
+.search-clear { position: absolute; right: 6px; top: 4px; width: 44px; height: 44px; font-size: 24px; background: none; border: none; cursor: pointer; display: none; }
 .search-results { display: none; }
 .search-results.active { display: block; }
-.search-results-header { color: var(--muted); font-size: 16px; margin-bottom: 10px; }
+.search-results-header { font-size: 17px; margin-bottom: 10px; }
 
-footer { text-align: center; padding: 24px 20px; border-top: 1px solid var(--border2); font-size: 15px; color: var(--muted); }
+footer { text-align: center; padding: 20px; font-size: 16px; }
 
 @media (max-width: 800px) {
   .rounds-nav.pocetna { display: none; }
-  .content { padding: 20px 20px 48px; }
-  .rounds-nav.pocetna + .content { padding-top: 4px; }
-  .home-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
-  .header h1 { font-size: 34px; letter-spacing: -1.2px; }
-  .header { padding: 18px 20px 16px; }
+  .header { padding: 18px 20px 12px; }
+  .header h1 { font-size: 36px; letter-spacing: -1.3px; }
   .header-sub { font-size: 16px; }
-  .daily-q { font-size: 25px; line-height: 1.22; letter-spacing: -0.5px; margin-bottom: 16px; }
+  .content { padding: 14px 20px 32px; }
+  .home-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .daily { padding: 20px; border-radius: 28px; }
+  .daily-q { font-size: 30px; line-height: 1.1; letter-spacing: -1px; margin-bottom: 18px; }
+  .daily-q.duze { font-size: 25px; letter-spacing: -0.6px; }
+  .daily-opts { gap: 8px; }
+  .daily-opt { min-height: 54px; font-size: 17px; border-radius: 27px; padding: 8px 12px; }
+  .btn-main { min-height: 60px; font-size: 19px; }
+  .rounds-nav.pocetna + .content { padding-bottom: 0; }
+  #roundsList { margin: 0 -20px; border-radius: 26px 26px 0 0; }
+  .round-row { height: 86px; padding: 0 22px 18px; }
+  .round-row:last-child { height: 84px; padding-bottom: 14px; }
 }
 @media (max-width: 600px) {
-  .round-header { flex-direction: column; align-items: stretch; gap: 16px; }
-  .round-header h2 { font-size: 32px; letter-spacing: -1px; }
-  .topics-grid { grid-template-columns: 1fr; }
+  .round-header { gap: 14px; margin-bottom: 20px; }
+  .round-header h2 { font-size: 40px; letter-spacing: -1.6px; }
+  .round-header p { font-size: 17px; }
+  .round-header img { width: 88px; height: 88px; }
+  .round-quiz { grid-column: 1 / -1; justify-self: stretch; }
+  .topics-grid { grid-template-columns: 1fr; gap: 10px; }
+  .topic-card { padding: 20px 22px 22px; }
+  .topic-card h3 { font-size: 30px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 </style>
@@ -157,7 +183,7 @@ footer { text-align: center; padding: 24px 20px; border-top: 1px solid var(--bor
   <div class="home-panel active" id="panel-home">
     <div class="home-grid">
       <section>
-        <div id="daily"></div>
+        <div class="daily" id="daily"></div>
         <a href="kviz/index.html" class="btn-main">Počni kviz</a>
       </section>
       <section aria-label="Runde i teme">
@@ -174,6 +200,7 @@ footer { text-align: center; padding: 24px 20px; border-top: 1px solid var(--bor
   <!-- RUNDA 1: FILM -->
   <section class="round-panel" id="panel-film" data-round="film">
     <div class="round-header">
+      <img src="assets/img/crtezi/film.svg" alt="" width="124" height="124">
       <div>
         <h2>Film</h2>
         <p>Sve o sedmoj umetnosti — od Holivuda do svetske kinematografije</p>
@@ -205,6 +232,7 @@ footer { text-align: center; padding: 24px 20px; border-top: 1px solid var(--bor
   <!-- RUNDA 2: GEOGRAFIJA -->
   <section class="round-panel" id="panel-geografija" data-round="geografija">
     <div class="round-header">
+      <img src="assets/img/crtezi/geografija.svg" alt="" width="124" height="124">
       <div>
         <h2>Geografija</h2>
         <p>Svet koji nas okružuje — države, prestonice, kontinenti</p>
@@ -236,6 +264,7 @@ footer { text-align: center; padding: 24px 20px; border-top: 1px solid var(--bor
   <!-- RUNDA 3: KNJIŽEVNOST -->
   <section class="round-panel" id="panel-knjizevnost" data-round="knjizevnost">
     <div class="round-header">
+      <img src="assets/img/crtezi/knjizevnost.svg" alt="" width="124" height="124">
       <div>
         <h2>Književnost</h2>
         <p>Reči koje su promenile svet — pisci, dela, nagrade</p>
@@ -279,6 +308,7 @@ footer { text-align: center; padding: 24px 20px; border-top: 1px solid var(--bor
   <!-- RUNDA 4: SVASTARA I -->
   <section class="round-panel" id="panel-svastara1" data-round="svastara1">
     <div class="round-header">
+      <img src="assets/img/crtezi/svastara1.svg" alt="" width="124" height="124">
       <div>
         <h2>Svaštara I</h2>
         <p>Pitanja iz svih oblasti — od nauke do pop kulture</p>
@@ -304,6 +334,7 @@ footer { text-align: center; padding: 24px 20px; border-top: 1px solid var(--bor
   <!-- RUNDA 5: SPORT -->
   <section class="round-panel" id="panel-sport" data-round="sport">
     <div class="round-header">
+      <img src="assets/img/crtezi/sport.svg" alt="" width="124" height="124">
       <div>
         <h2>Sport</h2>
         <p>Svetski rekorderi, šampioni i nezaboravni momenti</p>
@@ -389,6 +420,7 @@ footer { text-align: center; padding: 24px 20px; border-top: 1px solid var(--bor
   <!-- RUNDA 6: ISTORIJA -->
   <section class="round-panel" id="panel-istorija" data-round="istorija">
     <div class="round-header">
+      <img src="assets/img/crtezi/istorija.svg" alt="" width="124" height="124">
       <div>
         <h2>Istorija</h2>
         <p>Prošlost koja je oblikovala današnjicu</p>
@@ -488,6 +520,7 @@ footer { text-align: center; padding: 24px 20px; border-top: 1px solid var(--bor
   <!-- RUNDA 7: MUZIKA -->
   <section class="round-panel" id="panel-muzika" data-round="muzika">
     <div class="round-header">
+      <img src="assets/img/crtezi/muzika.svg" alt="" width="124" height="124">
       <div>
         <h2>Muzika</h2>
         <p>Od klasike do roka — istorija zvuka</p>
@@ -513,6 +546,7 @@ footer { text-align: center; padding: 24px 20px; border-top: 1px solid var(--bor
   <!-- RUNDA 8: SVASTARA II -->
   <section class="round-panel" id="panel-svastara2" data-round="svastara2">
     <div class="round-header">
+      <img src="assets/img/crtezi/svastara2.svg" alt="" width="124" height="124">
       <div>
         <h2>Svaštara II</h2>
         <p>Završna runda — teža pitanja za prave znalce</p>
@@ -578,9 +612,10 @@ function tema(n) {
   return n + (d >= 2 && d <= 4 && (s < 12 || s > 14) ? ' teme' : ' tema');
 }
 document.getElementById('roundsList').innerHTML = ROUNDS.map(function(r) {
-  return '<button class="round-row" data-goto="' + r.id + '">' +
+  return '<button class="round-row" data-round="' + r.id + '" data-goto="' + r.id + '">' +
     '<span class="rr-name">' + r.name + '</span>' +
-    '<span class="rr-count">' + tema(r.topics.length) + '</span></button>';
+    '<span class="rr-count">' + tema(r.topics.length) + '</span>' +
+    '<img src="assets/img/crtezi/' + r.id + '.svg" alt="" width="44" height="44"></button>';
 }).join('');
 
 // ── NAVIGACIJA (pamti rundu u adresi, npr. #sport) ────
@@ -590,6 +625,8 @@ function showPanel() {
   document.querySelectorAll('.round-panel, .home-panel').forEach(function(p) {
     p.classList.toggle('active', p.id === 'panel-' + id);
   });
+  document.body.dataset.round = id; // boja strane
+  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.body).getPropertyValue('--bg').trim();
   var nav = document.getElementById('roundsNav');
   nav.classList.toggle('pocetna', id === 'home');
   document.querySelectorAll('.round-tab').forEach(function(t) {
@@ -709,7 +746,7 @@ var DAILY = [
     box.innerHTML =
       '<div class="daily-head"><span>Pitanje dana</span>' +
         (streak > 1 ? '<span class="daily-streak">' + streak + '. dan zaredom</span>' : '') + '</div>' +
-      '<p class="daily-q">' + item.q + '</p>' +
+      '<p class="daily-q' + (item.q.length > 60 ? ' duze' : '') + '">' + item.q + '</p>' +
       '<div class="daily-opts">' + opts.map(function(o, i) {
         var cls = done && o === correct ? ' correct' : done && o === chosen ? ' wrong' : '';
         return '<button class="daily-opt' + cls + '" data-i="' + i + '"' + (done ? ' disabled' : '') + '>' + o + '</button>';
