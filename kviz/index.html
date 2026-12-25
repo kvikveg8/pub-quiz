@@ -34,6 +34,7 @@
 [data-round="istorija"] { --bg: #f3cfa4; --tint: #fcf1e4; --tamnija: #e0a866; }
 [data-round="muzika"] { --bg: #c3cdfb; --tint: #eef1fe; --tamnija: #98a8f2; }
 [data-round="svastara2"] { --bg: #f9c3dc; --tint: #fdeef5; --tamnija: #ee94bd; }
+[data-round="aktuelnosti"] { --bg: #b3e4df; --tint: #e8f7f5; --tamnija: #7fcac3; }
 
 /* ── ZAJEDNIČKO: zaglavlje, dugmad, fokus ── */
 body { line-height: 1.5; background: var(--bg); color: var(--text); }
@@ -66,6 +67,8 @@ button { font-family: inherit; color: inherit; }
 .cat-best { font-size: 16px; margin-top: 4px; max-width: 60%; }
 .cat-mix { grid-column: span 2; min-height: 96px; justify-content: center; background: var(--surface); }
 .cat-mix img { top: 22px; }
+.cat-card[data-round="aktuelnosti"] { grid-column: 1 / -1; min-height: 96px; justify-content: center; }
+.cat-card[data-round="aktuelnosti"] img { bottom: 22px; }
 .num-row { display: flex; gap: 8px; align-items: center; margin-bottom: 20px; }
 .section-label { font-size: 18px; font-weight: 700; margin-right: auto; }
 .num-btn { background: var(--surface); border: 0; border-radius: 26px; min-width: 68px; min-height: 52px; font-size: 19px; font-weight: 700; cursor: pointer; }
@@ -180,6 +183,8 @@ button { font-family: inherit; color: inherit; }
   .cat-name { font-size: 20px; }
   .cat-mix { grid-column: 1 / -1; min-height: 76px; }
   .cat-mix img { top: 14px; }
+  .cat-card[data-round="aktuelnosti"] { min-height: 76px; }
+  .cat-card[data-round="aktuelnosti"] img { bottom: 16px; }
 }
 @media (max-width: 600px) {
   .home-wrap, .quiz-wrap, .result-wrap { padding: 8px 20px 32px; }
@@ -792,7 +797,8 @@ var QB = {
     {q:'Ko je komponovao opere <em>„Toska“ i „Turandot“</em>?', a:'Đakomo Pučini', w:['Đuzepe Verdi','Đoakino Rosini','Ruđero Leonkavalo']},
     {q:'Ko je komponovao oratorijum <em>„Mesija“</em>, sa horom „Aleluja“?', a:'Georg Fridrih Hendl', w:['Johan Sebastijan Bah','Jozef Hajdn','Antonio Vivaldi']},
     {q:'Ko je komponovao ciklus opera <em>„Prsten Nibelunga“</em>?', a:'Rihard Vagner', w:['Rihard Štraus','Ludvig van Betoven','Karl Marija fon Veber']},
-    {q:'Kog kompozitora riđe kose su zvali <em>„Crveni pop“</em>?', a:'Antonija Vivaldija', w:['Franca Lista','Nikola Paganinija','Johana Sebastijana Baha']}
+    {q:'Kog kompozitora riđe kose su zvali <em>„Crveni pop“</em>?', a:'Antonija Vivaldija', w:['Franca Lista','Nikola Paganinija','Johana Sebastijana Baha']},
+    {q:'U kom gradu na Crnom moru se održava <em>Evrovizija 2027</em>?', a:'Burgas', w:['Varna','Konstanca','Odesa']}
   ],
 
   svastara2: [
@@ -841,8 +847,58 @@ var QB = {
     {q:'Ko je 1989. predložio <em>World Wide Web</em>?', a:'Tim Berners-Li', w:['Bil Gejts','Stiv Džobs','Alan Tjuring']},
     {q:'U kojoj zemlji je izmišljen <em>QR kod</em>?', a:'U Japanu', w:['U SAD','U Južnoj Koreji','U Nemačkoj']},
     {q:'Ko je 1608. tražio patent za <em>teleskop</em>?', a:'Hans Lipershej', w:['Galileo Galilej','Johan Kepler','Isak Njutn']}
+  ],
+
+  // Vesti, sport i nagrade, najnovije prvo; d je datum događaja. Posle svake dopune promeni AKTUELNO_DO.
+  aktuelnosti: [
+    {q:'Kog profesora ekonomije je Studentska lista u decembru 2026. <em>izabrala za mandatara</em> nove vlade?', a:'Dejan Šoškić', w:['Jugoslav Gašić','Radomir Saičić','Aleksandar Čupić'], d:'2026-12-23'},
+    {q:'Ko od 1. januara 2027. <em>privremeno vodi Ujedinjene nacije</em>, kao prva žena na tom mestu?', a:'Ketrin Polard', w:['Mišel Bačelet','Rebeka Grinspan','Amina Mohamed'], d:'2026-12-23'},
+    {q:'Iz koje zemlje je Ketrin Polard, <em>privremena generalna sekretarka UN</em>?', a:'Gvajana', w:['Jamajka','Kostarika','Kanada'], d:'2026-12-23'},
+    {q:'Koji glumac i reditelj, <em>zvezda „Prljavog Harija“</em>, je preminuo u decembru 2026?', a:'Klint Istvud', w:['Robert Redford','Džin Hekmen','Robert Duval'], d:'2026-12-22'},
+    {q:'Koju reč, preuzetu iz rada sa veštačkom inteligencijom, je društvo „Reči“ izabralo za <em>novu srpsku reč 2026. godine</em>?', a:'Promptovanje', w:['Halucinacija','Četbot','Algoritam'], d:'2026-12-20'},
+    {q:'Koji film je u decembru 2026. oborio rekord za <em>najbolje otvaranje u SAD</em>, sa oko 365 miliona dolara?', a:'Avengers: Doomsday', w:['Dune: Part Three','The Odyssey','Avengers: Endgame'], d:'2026-12-20'},
+    {q:'Ko je u decembru 2026. postao <em>evropski prvak u rukometu za žene</em>?', a:'Francuska', w:['Nemačka','Norveška','Mađarska'], d:'2026-12-20'},
+    {q:'Koji klub je u decembru 2026. osvojio <em>Interkontinentalni kup</em> u fudbalu?', a:'Pari Sen Žermen', w:['Mamelodi Sandauns','Flamengo','Real Madrid'], d:'2026-12-16'},
+    {q:'U kom američkom gradu je održan <em>samit G20</em> u decembru 2026?', a:'Majami', w:['Njujork','Vašington','Los Anđeles'], d:'2026-12-14'},
+    {q:'Koja reprezentacija je u decembru 2026. postala <em>svetski prvak u fudbalu do 17 godina</em>?', a:'Italija', w:['Španija','Portugal','Brazil'], d:'2026-12-13'},
+    {q:'Koji klub je osvojio <em>NBA kup</em> u decembru 2026?', a:'Boston Seltiksi', w:['San Antonio Sparsi','Njujork Niks','Denver Nagetsi'], d:'2026-12-11'},
+    {q:'Koga je magazin Tajm proglasio za <em>ličnost godine 2026</em>?', a:'Dario Amodei', w:['Sem Altman','Džensen Huang','Papa Lav XIV'], d:'2026-12-10'},
+    {q:'Ko je u decembru 2026. <em>nasledio Benjamina Netanjahua</em> na mestu premijera Izraela?', a:'Gadi Ajzenkot', w:['Naftali Benet','Jair Lapid','Beni Ganc'], d:'2026-12-10'},
+    {q:'Čuveni hit kog <em>pevača preminulog u decembru 2026</em> je „American Pie“?', a:'Don Meklin', w:['Frenki Vali','Bob Dilan','Pol Sajmon'], d:'2026-12-10'},
+    {q:'Koja igra je proglašena za <em>igru godine</em> na dodeli The Game Awards 2026?', a:'Grand Theft Auto VI', w:['Pokémon Pokopia','Big Walk','Clair Obscur: Expedition 33'], d:'2026-12-10'},
+    {q:'Iz koje zemlje je Navi Pilaj, dobitnica <em>Nobelove nagrade za mir 2026</em>?', a:'Južnoafrička Republika', w:['Indija','Kenija','Šri Lanka'], d:'2026-12-10'},
+    {q:'Koje čestice „hvata“ opservatorija IceCube na Antarktiku, za koju je dodeljen <em>Nobel za fiziku 2026</em>?', a:'Neutrine', w:['Fotone','Kvarkove','Pozitrone'], d:'2026-12-10'},
+    {q:'Kako se zove <em>upravljanje nervnim ćelijama pomoću svetla</em>, za koje je dodeljen Nobel za medicinu 2026?', a:'Optogenetika', w:['Fototerapija','Epigenetika','Endoskopija'], d:'2026-12-10'},
+    {q:'Ko je u decembru 2026. postao <em>svetski prvak u šahu</em>?', a:'Džavohir Sindarov', w:['Gukeš Domaradžu','Magnus Karlsen','Fabijano Karuana'], d:'2026-12-10'},
+    {q:'Iz koje zemlje je Džavohir Sindarov, novi <em>svetski prvak u šahu</em>?', a:'Uzbekistan', w:['Kazahstan','Indija','Azerbejdžan'], d:'2026-12-10'},
+    {q:'Kog košarkaša Njujork Niksa je Tajm proglasio za <em>sportistu godine 2026</em>?', a:'Džejlen Branson', w:['Karl-Entoni Tauns','Džejson Tejtum','Viktor Vembanjama'], d:'2026-12-09'},
+    {q:'Koji Nolanov film ima <em>najviše nominacija za Zlatni globus</em> 2027?', a:'The Odyssey', w:['Oppenheimer','Tenet','Dunkirk'], d:'2026-12-07'},
+    {q:'Koji <em>zanat iz Srbije</em> je u decembru 2026. upisan na Uneskovu listu nematerijalnog nasleđa?', a:'Pirotsko ćilimarstvo', w:['Zlakuska grnčarija','Izrada opanaka','Sremsko vinarstvo'], d:'2026-12-02'},
+    {q:'Ko je <em>najslušaniji izvođač na Spotifaju</em> u 2026, i to rekordni peti put?', a:'Bad Bunny', w:['Taylor Swift','Drake','The Weeknd'], d:'2026-12-02'},
+    {q:'Koju reč, spoj <em>AI otpada i propagande</em>, je Oksford izabrao za reč 2026. godine?', a:'Slopaganda', w:['Rage bait','Brain rot','Mogging'], d:'2026-12-01'},
+    {q:'Koji britanski glumac, <em>batler Alfred</em> iz Nolanovih filmova o Betmenu, je preminuo u decembru 2026?', a:'Majkl Kejn', w:['Entoni Hopkins','Gari Oldman','Patrik Stjuart'], d:'2026-12-01'},
+    {q:'Koji ulagač, poznat kao <em>„prorok iz Omahe“</em>, je preminuo u decembru 2026?', a:'Voren Bafet', w:['Džordž Soros','Čarli Manger','Alan Grinspen'], d:'2026-12-01'},
+    {q:'Kojoj boji pripada „Aqua Splash“, <em>Pantonova boja godine</em> za 2027?', a:'Plavozelenoj', w:['Ljubičastoj','Narandžastoj','Beloj'], d:'2026-12-01'},
+    {q:'Koja reprezentacija je 2026. osvojila <em>Dejvis kup četvrti put zaredom</em>?', a:'Italija', w:['Španija','Češka','Nemačka'], d:'2026-11-29'},
+    {q:'Iz koje zemlje, odnosno teritorije, je <em>mis univerzuma 2026</em>?', a:'Portoriko', w:['Venecuela','Filipini','Meksiko'], d:'2026-11-24'},
+    {q:'Ko je u novembru 2026. prvi put osvojio <em>završni turnir ATP</em> u Torinu?', a:'Karlos Alkaraz', w:['Aleksander Zverev','Janik Siner','Ben Šelton'], d:'2026-11-22'},
+    {q:'Koliko <em>titula u najjačoj klasi motociklizma</em> ima Mark Markes posle sezone 2026?', a:'8', w:['6','7','9'], d:'2026-11-22'},
+    {q:'U kom turskom gradu je u novembru 2026. održana <em>klimatska konferencija COP31</em>?', a:'Antalija', w:['Istanbul','Ankara','Izmir'], d:'2026-11-21'},
+    {q:'Ko je u novembru 2026. izabran za <em>predsednika Narodne skupštine</em> Srbije?', a:'Aleksandar Čupić', w:['Dejan Šoškić','Radomir Saičić','Miloš Vučević'], d:'2026-11-19'},
+    {q:'Koja zemlja je pobedila na <em>prvoj Evroviziji Azija</em>, u novembru 2026?', a:'Filipini', w:['Južna Koreja','Tajland','Vijetnam'], d:'2026-11-14'},
+    {q:'Koji grad je 2026. bio domaćin <em>prvih olimpijskih igara u Africi</em>, i to za mlade?', a:'Dakar', w:['Kairo','Kejptaun','Najrobi'], d:'2026-11-13'},
+    {q:'Ko je dobio <em>Bukerovu nagradu 2026</em>, za roman „The End of Everything“?', a:'M. Džon Harison', w:['Dejvid Solej','Samanta Harvi','Džulijan Barns'], d:'2026-11-09'},
+    {q:'Koliko od 250 mandata je <em>Studentska lista</em> osvojila na izborima u oktobru 2026?', a:'140', w:['103','126','168'], d:'2026-11-05'},
+    {q:'Koji francuski pisac je dobio <em>Gonkurovu nagradu 2026</em>?', a:'Filip Žaenada', w:['Loran Movinje','Kamel Daud','Mišel Uelbek'], d:'2026-11-03'},
+    {q:'Ko je 2026, sa 20 godina, postao <em>najmlađi prvak Formule 1</em> u istoriji?', a:'Kimi Antoneli', w:['Oskar Pjastri','Lando Noris','Maks Verstapen'], d:'2026-11-01'},
+    {q:'Za koji tim vozi Kimi Antoneli, <em>šampion Formule 1 za 2026</em>?', a:'Mercedes', w:['Ferari','Red Bul','Meklaren'], d:'2026-11-01'},
+    {q:'Koja Španjolka je 2026. osvojila <em>Zlatnu loptu treći put</em>?', a:'Aleksija Puteljas', w:['Aitana Bonmati','Klaudija Pina','Viki Lopes'], d:'2026-10-26'},
+    {q:'Ko je u oktobru 2026. izabran za <em>predsednika Brazila</em>, i to četvrti put?', a:'Lula da Silva', w:['Žair Bolsonaro','Flavio Bolsonaro','Dilma Rusef'], d:'2026-10-25'},
+    {q:'Koja zemlja je pobedila na <em>Dečjoj Evroviziji 2026</em>?', a:'Jermenija', w:['Gruzija','Malta','Francuska'], d:'2026-10-24'}
   ]
 };
+
+var AKTUELNO_DO = '25. decembra';
 
 // ── STANJE ────────────────────────────────────────────
 var CATS = [
@@ -854,10 +910,11 @@ var CATS = [
   { id: 'istorija', name: 'Istorija' },
   { id: 'muzika', name: 'Muzika' },
   { id: 'svastara2', name: 'Svaštara II' },
+  { id: 'aktuelnosti', name: 'Aktuelnosti' },
   { id: 'mix', name: 'Sve runde pomešano' },
   { id: 'greske', name: 'Moje greške' }
 ];
-var RUNDE = CATS.slice(0, 8);
+var RUNDE = CATS.slice(0, 9);
 var TIME = 20;
 var RING = 213.6; // obim kruga u tajmeru
 
@@ -929,6 +986,7 @@ function renderHome() {
       '<img src="../assets/img/crtezi/' + c.id + '.svg" alt="" width="52" height="52">' +
       '<span class="cat-name">' + c.name + '</span>' +
       (g ? '<span class="cat-best">' + (n ? brojPitanja(n) + ' za ponavljanje' : 'Ovde stižu pitanja koja promašiš') + '</span>' : '') +
+      (c.id === 'aktuelnosti' ? '<span class="cat-best">Dopunjeno ' + AKTUELNO_DO + '</span>' : '') +
       (best[c.id] !== undefined ? '<span class="cat-best">Najbolje: ' + best[c.id] + '%</span>' : '') + '</button>';
   }).join('');
 }
@@ -1098,7 +1156,7 @@ function showResults() {
   el('mistakesBtn').textContent = 'Vežbaj greške (' + jos + ')';
   el('resultPoints').textContent = bodova(state.score) + ' od mogućih ' + total * 15 +
     (record && hadBest ? '. Novi lični rekord!' : '');
-  el('studyBtn').href = '../index.html' + (QB[state.cat] ? '#' + state.cat : '');
+  el('studyBtn').href = '../index.html' + (QB[state.cat] && state.cat !== 'aktuelnosti' ? '#' + state.cat : '');
 
   el('breakdown').innerHTML = state.answers.map(function(a) {
     return '<div class="breakdown-item">' +
@@ -1121,7 +1179,7 @@ el('otherBtn').addEventListener('click', function() { otvori('home'); });
 var igra = citaj('pq-ekipa');
 var priprema = {
   ekipe: igra ? igra.ekipe.slice() : ['Ekipa 1', 'Ekipa 2'],
-  runde: RUNDE.map(function(c) { return c.id; }),
+  runde: RUNDE.slice(0, 8).map(function(c) { return c.id; }), // aktuelnosti se biraju posebno
   n: 5
 };
 
@@ -1376,8 +1434,8 @@ if (igra) poredjaj();
 var izAdrese = new URLSearchParams(location.search).get('k');
 if (catOf(izAdrese)) state.cat = izAdrese;
 otvori(izAdrese === 'ekipa' ? 'ekipa' : 'home');
-// Na telefonu je ova karta ispod ivice ekrana
-if (izAdrese === 'greske') document.querySelector('.cat-card[data-round="greske"]').scrollIntoView({ block: 'center' });
+// Na telefonu su ove karte ispod ivice ekrana
+if (izAdrese === 'greske' || izAdrese === 'aktuelnosti') document.querySelector('.cat-card[data-round="' + izAdrese + '"]').scrollIntoView({ block: 'center' });
 </script>
 </body>
 </html>
