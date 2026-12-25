@@ -1156,7 +1156,7 @@ function showResults() {
   el('mistakesBtn').textContent = 'Vežbaj greške (' + jos + ')';
   el('resultPoints').textContent = bodova(state.score) + ' od mogućih ' + total * 15 +
     (record && hadBest ? '. Novi lični rekord!' : '');
-  el('studyBtn').href = '../index.html' + (QB[state.cat] && state.cat !== 'aktuelnosti' ? '#' + state.cat : '');
+  el('studyBtn').href = '../index.html' + (QB[state.cat] ? '#' + state.cat : '');
 
   el('breakdown').innerHTML = state.answers.map(function(a) {
     return '<div class="breakdown-item">' +
@@ -1406,6 +1406,8 @@ function otvori(id) {
   oboji();
   if (id === 'ekipa') renderPriprema(); else renderHome();
   showScreen(id);
+  // Na telefonu je karta Aktuelnosti ispod ivice ekrana
+  if (id === 'home' && state.cat === 'aktuelnosti') document.querySelector('#catGrid .selected').scrollIntoView({ block: 'center' });
 }
 document.querySelectorAll('.mode-btn').forEach(function(btn) {
   btn.addEventListener('click', function() { otvori(btn.dataset.mode); });
@@ -1434,8 +1436,8 @@ if (igra) poredjaj();
 var izAdrese = new URLSearchParams(location.search).get('k');
 if (catOf(izAdrese)) state.cat = izAdrese;
 otvori(izAdrese === 'ekipa' ? 'ekipa' : 'home');
-// Na telefonu su ove karte ispod ivice ekrana
-if (izAdrese === 'greske' || izAdrese === 'aktuelnosti') document.querySelector('.cat-card[data-round="' + izAdrese + '"]').scrollIntoView({ block: 'center' });
+// Na telefonu je ova karta ispod ivice ekrana
+if (izAdrese === 'greske') document.querySelector('.cat-card[data-round="greske"]').scrollIntoView({ block: 'center' });
 </script>
 </body>
 </html>
