@@ -1,11 +1,10 @@
 // Povećaj broj verzije kad dodaš novu stranicu na spisak ili promeniš ovaj fajl.
-var CACHE = 'pubquiz-v4';
+var CACHE = 'pubquiz-v5';
 var PRECACHE = [
   './',
   'manifest.json',
   'icon.svg',
   'assets/img/icon-180.png',
-  'istorija/nemanjici/nemanjici.js',
   'film/oskarovci/index.html',
   'geografija/suncevSistem/index.html',
   'geografija/zastave/index.html',

@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pub Quiz">
 <link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
-<title>Nemanjići — Dinastija Srpskih Vladara</title>
+<title>Nemanjići — Dinastija srpskih vladara</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -478,8 +478,8 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 <div class="header">
   <a href="../../index.html" class="header-back">&#8592; Pub Quiz</a>
   <h1>Nemanjići</h1>
-  <p>Dinastija Srpskih Vladara · 1166 — 1371</p>
-  <div class="dynasty-line">Od Stefana Nemanje do Uroša V · Dvesta godina srpske slave</div>
+  <p>Dinastija srpskih vladara · 1166 — 1371</p>
+  <div class="dynasty-line">Od Stefana Nemanje do Uroša V · Dva veka srpske srednjovekovne države</div>
 </div>
 
 <!-- TIMELINE -->
@@ -511,102 +511,106 @@ const rulers = {
     id: 'nemanja',
     name: 'Stefan Nemanja',
     shortName: 'Stefan Nemanja',
-    title: 'Veliki \u017dupan',
+    title: 'Veliki župan',
     born: 'oko 1113.',
     died: '1199.',
     reignStart: 1166,
     reignEnd: 1196,
-    reign: '1166 \u2014 1196',
-    spouse: 'Kneginja Ana',
+    reign: '1166 — 1196',
+    spouse: 'Ana',
     children: ['vukan', 'stefan1', 'rastko'],
     parent: null,
-    bio: 'Osniva\u010d dinastije Nemnji\u0107a i srpske srednjovekovne dr\u017eave. Ujedinio srpske \u017eupe i stvorio mo\u0107nu srpsku dr\u017eavu, odbiv\u0161i vizantijsko vrhovni\u0161tvo.',
+    bio: 'Rodonačelnik dinastije. Vlast je preoteo starijem bratu Tihomiru, pa trideset godina širio Rašku na račun Vizantije. Nije uvek pobeđivao: 1172. je morao da se preda caru Manojlu I, koji ga je poveo u Carigrad i pokazivao kao plen. Vratio se kao vazal, sačekao da car umre i krenuo ponovo.',
     achievements: [
-      'Ujedinio sve srpske \u017eupe pod jednom vla\u0161\u0107u',
-      'Proterao bogumile i utvrdio pravoslavlje kao dr\u017eavnu veru',
-      'Odbio vizantijsku prevlast i izvojevao nezavisnost',
-      'Na Studeni\u010dkom saboru 1196. predao vlast sinu Stefanu',
-      'Primio mona\u0161ki postrig pod imenom Simeon \u2014 progla\u0161en svetim',
-      'Zajedno sa sinom Savom zasadio Hilandar na Svetoj Gori'
+      'Ujedinio Rašku, Zetu i veći deo srpskih oblasti pod jednom vlašću',
+      'Posle smrti cara Manojla I 1180. osvajao vizantijske gradove, sve do poraza na Moravi 1190.',
+      'I posle tog poraza sačuvao deo osvajanja, a sina Stefana oženio vizantijskom princezom',
+      'Na saboru u Rasu progonio bogumile i stao uz pravoslavlje',
+      '1196. se sam odrekao vlasti u korist srednjeg sina Stefana, iako je Vukan bio najstariji',
+      'Zamonašio se kao Simeon. Slavi se kao Sveti Simeon Mirotočivi'
     ],
     zaduzbine: [
-      { name: 'Manastir Studenica', desc: 'Najzna\u010dajnija srpska zadu\u017ebina, "Majka srpskih manastira", Ra\u0161ka, 1183\u20131196.' },
-      { name: '\u0110ur\u0111evi Stupovi', desc: 'Manastir u Rasu (Novi Pazar), jedna od prvih Nemnji\u0107kih crkava, 1171.' },
-      { name: 'Manastir Hilandar', desc: 'Zajedni\u010dki sa sinom Savom obnovio srpski manastir na Svetoj Gori Atonskoj, 1198.' }
+      { name: 'Manastir Studenica', desc: 'Njegova grobna crkva, građena od kraja 12. veka. Od 1986. na listi UNESCO.' },
+      { name: 'Đurđevi Stupovi', desc: 'Manastir na brdu iznad Novog Pazara, oko 1171.' },
+      { name: 'Manastir Hilandar', desc: 'Zapušten manastir na Svetoj Gori obnovio je sa sinom Savom 1198. Tu je i umro.' }
     ]
   },
   vukan: {
     id: 'vukan',
-    name: 'Vukan Nemnji\u0107',
+    name: 'Vukan Nemanjić',
     shortName: 'Vukan',
-    title: 'Knez Zete',
-    born: 'oko 1165.',
-    died: 'oko 1209.',
-    reignStart: 1196,
+    title: 'Vladar Zete',
+    born: 'pre 1165.',
+    died: 'oko 1208.',
+    reignStart: 1195,
     reignEnd: 1208,
-    reign: '1196 \u2014 1208 (Zeta)',
-    spouse: '\u2014',
+    reign: 'oko 1195 — 1208',
+    spouse: 'ime nije poznato',
     children: [],
+    childrenText: 'Đorđe, Stefan, Dmitar i drugi',
     parent: 'nemanja',
-    bio: 'Stariji sin Stefana Nemanje, vladao Zetom. Vodio borbu za presto sa bratom Stefanom uz pomo\u0107 ugarskog kralja, ali je na kraju izgubio.',
+    bio: 'Najstariji Nemanjin sin, kojeg je otac preskočio. Dobio je Zetu, a prestola se nije odrekao: uz ugarsku pomoć je 1202. zbacio brata Stefana, ali se ovaj posle dve godine vratio.',
     achievements: [
-      'Vladao Zetom kao posebnom oblasti',
-      'Kratko preoteo presto od brata Stefana uz ugarsku pomo\u0107 (1202\u20131204)',
-      'Primio rimokatoličanstvo kao politi\u010dki potez',
-      'Na kraju pomirio se s bratom Stefanom'
+      'U Zeti je nosio kraljevsku titulu još pre nego što je Srbija imala krunisanog kralja',
+      'Od 1202. do 1204. bio veliki župan cele Srbije',
+      'Oslanjao se na papu i ugarskog kralja Emerika',
+      'Po predanju, braću je pomirio Sava nad očevim moštima u Studenici'
     ],
     zaduzbine: [
-      { name: '\u2014', desc: 'Nema poznatih zadu\u017ebina koje se pripisuju Vukanu.' }
+      { name: '—', desc: 'Vukanova zadužbina nije poznata. Manastir Moraču podigao je njegov sin Stefan. Po Vukanu se zove Vukanovo jevanđelje, pisano oko 1200.' }
     ]
   },
   stefan1: {
     id: 'stefan1',
-    name: 'Stefan Prvoven\u010dani',
-    shortName: 'Stefan Prvoven\u010dani',
+    name: 'Stefan Prvovenčani',
+    shortName: 'Stefan Prvovenčani',
     title: 'Kralj Srbije',
     born: 'oko 1165.',
     died: '1228.',
     reignStart: 1196,
     reignEnd: 1228,
-    reign: '1196 \u2014 1228',
-    spouse: 'Eudokija Angelina, Anastazija',
+    reign: '1196 — 1228',
+    spouse: 'Evdokija Anđel, zatim Ana Dandolo',
     children: ['radoslav', 'vladislav', 'uros1'],
+    childrenText: 'Radoslav, Vladislav, Predislav (Sava II), Uroš I',
     parent: 'nemanja',
-    bio: 'Drugi sin Stefana Nemanje. Dobio kraljevsku krunu od pape 1217 \u2014 prvi srpski kralj. Brat svetog Save koji mu je pribavio autokefalnost srpske crkve.',
+    bio: 'Srednji Nemanjin sin i prvi krunisani kralj u dinastiji. Žene mu pokazuju kuda se politika okretala: prva je bila iz vizantijske carske porodice, a druga unuka mletačkog dužda koji je Vizantiju osvojio.',
     achievements: [
-      'Prvi srpski kralj \u2014 okrunjen 1217. od papskog legata',
-      'Zahvaljuju\u0107i bratu Savi, Srbija dobila autokefalnu crkvu 1219.',
-      'U\u010dvrstio srpsku kraljevinu i dr\u017eavnu organizaciju',
-      'Napisao "\u017ditije Svetog Simeona" \u2014 jedno od prvih srpskih knji\u017eevnih dela'
+      'Krunisan 1217. krunom koju je poslao papa Honorije III, pa otuda nadimak Prvovenčani',
+      'Preživeo rat sa bratom Vukanom i povratio presto 1204.',
+      'Za njegove vladavine Sava je 1219. izdejstvovao samostalnu srpsku crkvu',
+      'Napisao Žitije Svetog Simeona, biografiju sopstvenog oca'
     ],
     zaduzbine: [
-      { name: 'Manastir \u017di\u010da', desc: 'Episkopska crkva srpske crkve, krunisaonica srpskih vladara, kod Kraljeva, oko 1220.' }
+      { name: 'Manastir Žiča', desc: 'Kod Kraljeva, građena početkom 13. veka. Prvo sedište srpske arhiepiskopije.' }
     ]
   },
   rastko: {
     id: 'rastko',
-    name: 'Sveti Sava',
+    name: 'Sveti Sava (Rastko Nemanjić)',
     shortName: 'Sveti Sava',
-    title: 'Arhiepiskop / Svetac',
-    born: '1175.',
-    died: '1236.',
+    title: 'Srpski arhiepiskop',
+    badge: 'Srpska crkva',
+    born: 'oko 1174.',
+    died: '14. januar 1236. (po nekima 1235.)',
     reignStart: 1219,
-    reignEnd: 1235,
-    reign: '1219 \u2014 1235 (Arhiepiskop)',
-    spouse: '\u2014',
+    reignEnd: 1233,
+    reign: '1219 — 1233',
+    spouse: '—',
     children: [],
     parent: 'nemanja',
-    bio: 'Tre\u0107i sin Stefana Nemanje, rodom knez Rastko. Pobegao na Svetu Goru i zamona\u0161io se. Utemeljio autokefalnu Srpsku pravoslavnu crkvu i postao njen prvi arhiepiskop.',
+    bio: 'Najmlađi Nemanjin sin. Umesto da upravlja Humom, pobegao je na Svetu Goru i zamonašio se. Kasnije je za srpsku državu uradio više nego većina kraljeva: mirio braću, pregovarao sa carevima i napravio crkvu koja nije zavisila od Ohrida.',
     achievements: [
-      'Osnovao autokefalnu Srpsku pravoslavnu crkvu 1219.',
-      'Organizovao srpsku crkvu i napisao Zakonopravilo (Nomokanon)',
-      'Progla\u0161en svetim odmah po smrti \u2014 za\u0161titnik Srbije',
-      'Napisao \u017eitija oca i brata \u2014 za\u010detnik srpske pismenosti',
-      'Obi\u0161ao Svetu Zemlju i doneo relikvije u Srbiju'
+      'U Nikeji je 1219. posvećen za prvog arhiepiskopa samostalne srpske crkve',
+      'Priredio Zakonopravilo (Krmčiju), zbornik crkvenog i građanskog prava',
+      'Napisao Žitije Svetog Simeona, Karejski, Hilandarski i Studenički tipik',
+      'Dva puta putovao u Svetu zemlju',
+      'Umro u Trnovu, u Bugarskoj, na povratku sa drugog putovanja. Mošti su prenete u Mileševu',
+      'Osmanlije su mu mošti spalile na Vračaru krajem 16. veka, najčešće se navodi 1594. ili 1595.'
     ],
     zaduzbine: [
-      { name: 'Manastir Hilandar', desc: 'Obnovio zajedno s ocem na Svetoj Gori Atonskoj, 1198. \u2014 srpska duhovna prestonica.' },
-      { name: 'Manastir Mile\u0161eva', desc: 'Zadu\u017ebina u Polimlje, 1218\u20131228, gde su \u010duvane njegove mo\u0161ti.' }
+      { name: 'Manastir Hilandar', desc: 'Obnovio ga je sa ocem na Svetoj Gori 1198.' },
+      { name: 'Karejska isposnica', desc: 'Mala kelija na Svetoj Gori, za koju je 1199. napisao strogi tipik.' }
     ]
   },
   radoslav: {
@@ -615,21 +619,22 @@ const rulers = {
     shortName: 'Radoslav',
     title: 'Kralj Srbije',
     born: 'oko 1192.',
-    died: 'oko 1235.',
+    died: 'posle 1235.',
     reignStart: 1228,
     reignEnd: 1234,
-    reign: '1228 \u2014 1234',
-    spouse: 'Eudokija Angelina (Vizantija)',
+    reign: '1228 — 1234',
+    spouse: 'Ana, ćerka epirskog vladara Teodora Anđela',
     children: [],
     parent: 'stefan1',
-    bio: 'Sin Stefana Prvoven\u010danog, vladao kratko. Bio pod jakim vizantijskim uticajem zbog \u017eene, \u0161to je izazvalo nezadovoljstvo vlastele. Svrgnut od brata Vladislava.',
+    bio: 'Najstariji sin Prvovenčanog. Oslonio se na tasta, epirskog vladara Teodora, i to se pokazalo kao loša opklada: kad su Bugari 1230. Teodora potukli kod Klokotnice, Radoslav je ostao bez zaštitnika, a ubrzo i bez krune.',
     achievements: [
-      'Nasledio oca i nastavio vladavinu',
-      'Orijentisan ka Vizantiji \u2014 vizantijski kulturni uticaj',
-      'Svrgnut od brata Vladislava uz podr\u0161ku vlastele'
+      'Prvi Nemanjić koji je po majci bio iz vizantijske carske porodice',
+      'Potpisivao se grčki, kao Stefan Duka',
+      'Vlastela ga je zbacila u korist brata Vladislava',
+      'Život završio kao monah Jovan'
     ],
     zaduzbine: [
-      { name: 'Crkva u Studenici', desc: 'Pripisuje mu se ktitorstvo nekih gra\u0111evinskih zahvata u Studenici.' }
+      { name: 'Priprata Studenice', desc: 'Dozidao je spoljnu pripratu uz dedinu Bogorodičinu crkvu.' }
     ]
   },
   vladislav: {
@@ -638,48 +643,48 @@ const rulers = {
     shortName: 'Vladislav',
     title: 'Kralj Srbije',
     born: 'oko 1198.',
-    died: 'oko 1264.',
+    died: 'posle 1264.',
     reignStart: 1234,
     reignEnd: 1243,
-    reign: '1234 \u2014 1243',
-    spouse: 'Beloslava (k\u0107i bugarskog cara)',
+    reign: '1234 — 1243',
+    spouse: 'Beloslava, ćerka bugarskog cara Ivana Asena II',
     children: [],
+    childrenText: 'Stefan, Desa i jedna ćerka',
     parent: 'stefan1',
-    bio: 'Sin Stefana Prvoven\u010danog. Svrgao brata Radoslava, oslanjao se na Bugarsku. Zba\u010den od mla\u0111eg brata Uro\u0161a I koji je u\u017eivao podr\u0161ku doma\u0107e vlastele.',
+    bio: 'Na presto je došao kad je Bugarska bila najjača sila na Balkanu, a on zet njenog cara. Ivan Asen II je umro 1241, i dve godine kasnije vlast je preuzeo mlađi brat Uroš.',
     achievements: [
-      'Uspe\u0161no preuzeo presto svrgavanjem brata',
-      'Orijentisan ka Bugarskoj umesto Vizantiji',
-      'Zba\u010den 1243. od brata Uro\u0161a I',
-      'Posle toga vladao Zetom kao oblasni gospodar'
+      'Preneo mošti Svetog Save iz Trnova u Mileševu',
+      'Posle zbacivanja se izmirio sa bratom i dobio Zetu na upravu, sa sedištem u Skadru',
+      'Njegov ktitorski portret u Mileševi ubraja se među najlepše srpske portrete srednjeg veka'
     ],
     zaduzbine: [
-      { name: 'Manastir Mile\u0161eva', desc: 'Dovr\u0161io i ukrasio manastir koji je po\u010deo otac, preneo mo\u0161ti Svetog Save iz Tarnova 1237.' }
+      { name: 'Manastir Mileševa', desc: 'Kod Prijepolja, oko 1234. Tu je Beli anđeo, jedna od najpoznatijih srpskih fresaka.' }
     ]
   },
   uros1: {
     id: 'uros1',
-    name: 'Stefan Uro\u0161 I',
-    shortName: 'Uro\u0161 I',
+    name: 'Stefan Uroš I',
+    shortName: 'Uroš I',
     title: 'Kralj Srbije',
-    born: 'oko 1203.',
-    died: '1277.',
+    born: 'oko 1223.',
+    died: 'oko 1277.',
     reignStart: 1243,
     reignEnd: 1276,
-    reign: '1243 \u2014 1276',
-    spouse: 'Jelena An\u017eujska (Francuska)',
+    reign: '1243 — 1276',
+    spouse: 'Jelena, poznata kao Jelena Anžujska',
     children: ['dragutin', 'milutin'],
     parent: 'stefan1',
-    bio: 'Tre\u0107i sin Stefana Prvoven\u010danog. Duga i mirna vladavina, razvijao rudarstvo i trgovinu. O\u017eenio se Jelenom An\u017eujskom \u010dime je otvorio veze sa Zapadom.',
+    bio: 'Sin Prvovenčanog i Ane Dandolo. Srbiju je obogatio rudama: doveo je Sase, nemačke rudare, i srebro je počelo da puni kasu. Vladavina ipak nije bila mirna. Ratovao je sa Dubrovnikom i Ugarskom, a 1268. su ga Mađari zarobili, pa je morao da se otkupi.',
     achievements: [
-      'Vladao rekordnih 33 godine \u2014 stabilnost i prosperitet',
-      'Razvio rudarstvo srebra i zlata \u2014 Brskovo, Rudnik',
-      'Uveo dubrova\u010dke trgovce i razvio spoljnu trgovinu',
-      'Uspostavio dobre odnose sa Ugarskom i Vizantijom',
-      'Zba\u010den od sina Dragutina 1276.'
+      'Pokrenuo rudarstvo sa saskim rudarima, najpre u Brskovu',
+      'Kovao srebrni novac po uzoru na mletački',
+      'Vladao 33 godine. Od njega je u dinastiji duže vladao samo njegov sin Milutin',
+      'Sin Dragutin ga je 1276. zbacio uz ugarsku pomoć',
+      'Žena Jelena sadila je jorgovane duž Ibra da je podsećaju na zavičaj, ali to je legenda. Ni njeno anžujsko poreklo nije dokazano'
     ],
     zaduzbine: [
-      { name: 'Manastir Sopo\u0107ani', desc: 'Zadu\u017ebina kraj Ra\u0161a (Novi Pazar), ~1265. Crkva Svete Trojice, poznat po freskama svetske vrednosti.' },
-      { name: 'Crkva u Bistrici', desc: 'Manja zadu\u017ebina u oblasti Ra\u0161ke.' }
+      { name: 'Manastir Sopoćani', desc: 'Kod Novog Pazara, oko 1260. Freska Uspenja Bogorodice spada u vrhove evropskog slikarstva 13. veka. Na listi UNESCO.' },
+      { name: 'Manastir Gradac', desc: 'Zadužbina kraljice Jelene, gde je i sahranjena.' }
     ]
   },
   dragutin: {
@@ -687,131 +692,133 @@ const rulers = {
     name: 'Stefan Dragutin',
     shortName: 'Dragutin',
     title: 'Kralj Srbije',
-    born: 'oko 1253.',
+    born: 'oko 1244.',
     died: '1316.',
     reignStart: 1276,
     reignEnd: 1282,
-    reign: '1276 \u2014 1282',
-    spouse: 'Katalina Ugarska',
+    reign: '1276 — 1282',
+    spouse: 'Katalina, ćerka ugarskog kralja Stefana V',
     children: [],
+    childrenText: 'Vladislav II, Urošic, Jelisaveta',
     parent: 'uros1',
-    bio: 'Sin Uro\u0161a I. Uz pomo\u0107 tasta ugarskog kralja zbacio oca. Nakon povrede na konju 1282. predao vlast bratu Milutinu, a sam vladao severnim oblastima kao ugarski vazal.',
+    bio: 'Zbacio je oca, a sam vladao samo šest godina. Početkom 1282. pao je s konja i slomio nogu, pa je na saboru u Deževu vlast prepustio bratu Milutinu. Nije ostao bez posla: od ugarskog kralja je 1284. dobio Mačvu sa Beogradom, Usoru i Soli.',
     achievements: [
-      'Zbacio oca uz ugarsku pomo\u0107 i preuzeo presto',
-      'Nakon povrede predao vlast bratu i vladao Sremom',
-      'Vladao severnom Srbijom \u2014 "Zemlja kralja Dragutina"',
-      'Primio franjevačke redovnike \u2014 mostovi prema Zapadu',
-      'Posle smrti progla\u0161en bla\u017eenim od Rimokatoli\u010dke crkve'
+      'Prvi srpski vladar koji je upravljao Beogradom',
+      'Zbog severnih zemalja savremenici su ga zvali kraljem Srema',
+      'Tvrdio je da je presto ustupio samo privremeno, pa je sa Milutinom kasnije i ratovao',
+      'Podržavao franjevce u Bosni',
+      'Pred smrt se zamonašio kao Teoktist'
     ],
     zaduzbine: [
-      { name: 'Manastir Arilje', desc: 'Zadu\u017ebina u Moravi\u010dkoj oblasti, crkva Sv. Ahilija, 1296. Odli\u010dne freske.' },
-      { name: 'Crkva u Beogradu', desc: 'Obnavljao crkve u Beogradu koji mu je bio pod upravom.' }
+      { name: 'Crkva Svetog Ahilija u Arilju', desc: 'Kraj 13. veka, sa freskama iz 1296. i portretima Nemanjića.' },
+      { name: 'Đurđevi Stupovi', desc: 'Obnovio je pradedin manastir i tu je sahranjen.' }
     ]
   },
   milutin: {
     id: 'milutin',
-    name: 'Stefan Uro\u0161 II Milutin',
+    name: 'Stefan Uroš II Milutin',
     shortName: 'Milutin',
     title: 'Kralj Srbije',
     born: 'oko 1253.',
     died: '1321.',
     reignStart: 1282,
     reignEnd: 1321,
-    reign: '1282 \u2014 1321',
-    spouse: 'Simonida (k\u0107i vizantijskog cara)',
+    reign: '1282 — 1321',
+    spouse: 'Pet brakova, poslednji sa Simonidom Paleolog',
     children: ['decanski'],
+    childrenText: 'Stefan Dečanski, Konstantin, Ana (Neda), Zorica',
     parent: 'uros1',
-    bio: 'Jedan od najve\u0107ih srpskih vladara. Pro\u0161irio teritoriju na jug \u2014 Makedonija, Kosovo. Izgradio je 40 crkava i manastira. Vladao je skoro 40 godina.',
+    bio: 'Vladao je 39 godina, najduže od svih Nemanjića. Odmah je krenuo na Vizantiju i uzeo Skoplje. Car je mir 1299. platio ćerkom Simonidom: ona je imala oko pet godina, a Milutin blizu pedeset.',
     achievements: [
-      'Pro\u0161irio Srbiju na Makedoniju, Kosovo i Metohiju',
-      'Pobedio Vizantiju i uzeo kao miraz veoma mlade Simonide',
-      'Sagradio ili obnovio oko 40 crkava i manastira',
-      'Razvio srpsko "zlatno doba" kulture i umetnosti',
-      'Progla\u0161en svetim od Srpske pravoslavne crkve'
+      'Osvojio Skoplje i severnu Makedoniju, koje mu je car priznao kao Simonidin miraz',
+      'Podigao ili obnovio veliki broj crkava. Predanje kaže četrdeset, po jednu za svaku godinu vlasti',
+      'Za njegovo vreme srpska umetnost preuzima carigradski stil',
+      'Dao je da se oslepi sin Stefan, koji se protiv njega pobunio',
+      'Slavi se kao Sveti kralj. Mošti su mu danas u Sofiji, u crkvi Svete Nedelje'
     ],
     zaduzbine: [
-      { name: 'Manastir Gra\u010danica', desc: 'Kosovo, 1313\u20131321. Biseri srpske arhitekture, UNESCO za\u0161tita. Posvecen Uspenju Bogorodice.' },
-      { name: 'Manastir Hilandar (obnova)', desc: 'Potpuno obnovio Hilandar na Svetoj Gori \u2014 novi konaci, kula Milutina.' },
-      { name: 'Manastir Banjska', desc: 'Zami\u0161ljen kao mauzolej, Zve\u010dan, oko 1313. Jedna od najve\u0107ih crkava svog doba.' },
-      { name: 'Sveti Nikita kod Skoplja', desc: 'Crkva u Banjani, oko 1307\u20131308, odli\u010dne freske.' },
-      { name: 'Crkva Sv. \u0110or\u0111a u Staroj Nagori\u010dani', desc: 'Obnovio staru crkvu kraj Kumanova 1317\u20131318, freske svetske vrednosti.' }
+      { name: 'Manastir Gračanica', desc: 'Kod Prištine, završena oko 1321, sa pet kupola. Na listi UNESCO.' },
+      { name: 'Bogorodica Ljeviška', desc: 'Prizren, 1306–1307. Na listi UNESCO.' },
+      { name: 'Manastir Banjska', desc: 'Kod Zvečana, oko 1318. Zamišljena kao kraljeva grobna crkva.' },
+      { name: 'Kraljeva crkva u Studenici', desc: 'Mala crkva sa odličnim freskama, 1313–1314.' },
+      { name: 'Glavna crkva Hilandara', desc: 'Sagrađena početkom 14. veka na mestu starije.' },
+      { name: 'Crkva Svetog Đorđa u Starom Nagoričanu', desc: 'Kod Kumanova, obnovljena između 1313. i 1318.' }
     ]
   },
   decanski: {
     id: 'decanski',
-    name: 'Stefan Uro\u0161 III De\u010danski',
-    shortName: 'De\u010danski',
+    name: 'Stefan Uroš III Dečanski',
+    shortName: 'Dečanski',
     title: 'Kralj Srbije',
     born: 'oko 1285.',
     died: '1331.',
     reignStart: 1321,
     reignEnd: 1331,
-    reign: '1321 \u2014 1331',
-    spouse: 'Teodora Bugarska, Marija Paleolog',
+    reign: '1321 — 1331',
+    spouse: 'Teodora Bugarska, zatim Marija Paleolog',
     children: ['dusan'],
+    childrenText: 'Dušan, Simeon (Siniša), Jelena, Teodora',
     parent: 'milutin',
-    bio: 'Sin Milutina. Oslepljen po o\u010devoj naredbi, \u010dudesno prozreo \u2014 progla\u0161en svetim. Pobedio Bugarsku i Vizantiju u bici na Velbu\u017edu 1330. Ubijen po nare\u0111enju sopstvenog sina Du\u0161ana.',
+    bio: 'Otac je 1314. naredio da ga oslepe i poslao ga u Carigrad. Sedam godina kasnije skinuo je povez i objavio da vidi. Žitije u tome vidi čudo Svetog Nikole, a istoričari misle da ga dželati nikad nisu ni oslepeli, bar ne do kraja.',
     achievements: [
-      'Pobedio bugarsko-vizantijsku koaliciju u bici na Velbu\u017edu 1330.',
-      'Bitka na Velbu\u017edu \u2014 prekretnica, Srbija postala sila na Balkanu',
-      'Progla\u0161en svetim \u2014 mo\u0161ti \u010duvane u De\u010danima',
-      'Svrgnut i ubijen od sina Du\u0161ana 1331.',
-      'Bio oslepljen od oca, ali se \u010dudesno izle\u010dio \u2014 odatle nadimak'
+      'Kod Velbužda (danas Ćustendil) 1330. potukao Bugare, a car Mihailo III Šišman je poginuo',
+      'Vizantinci su bili bugarski saveznici, ali u bici nisu učestvovali: povukli su se kad su čuli za poraz',
+      'Sin Dušan ga je 1331. zbacio i zatvorio u Zvečan, gde je iste godine umro',
+      'Da li je ubijen po Dušanovom naređenju, izvori se ne slažu',
+      'Nadimak je dobio po manastiru Dečani, gde mu leže mošti'
     ],
     zaduzbine: [
-      { name: 'Manastir Visoki De\u010dani', desc: 'Kraj De\u010dana, Metohija, 1327\u20131335. Najve\u0107a srpska sredovekovna crkva. UNESCO svetska bastina.' }
+      { name: 'Manastir Visoki Dečani', desc: 'Metohija, 1327–1335. Najveća sačuvana srpska srednjovekovna crkva, a gradio ju je franjevac fra Vita iz Kotora. Na listi UNESCO.' }
     ]
   },
   dusan: {
     id: 'dusan',
-    name: 'Stefan Uro\u0161 IV Du\u0161an',
-    shortName: 'Car Du\u0161an',
-    title: 'Kralj (1331), potom Car Srba i Grka (1346)',
-    born: '1308.',
+    name: 'Stefan Uroš IV Dušan',
+    shortName: 'Car Dušan',
+    title: 'Kralj, od 1346. car',
+    born: 'oko 1308.',
     died: '1355.',
     reignStart: 1331,
     reignEnd: 1355,
-    reign: '1331 \u2014 1355',
+    reign: '1331 — 1355',
     spouse: 'Jelena Bugarska',
     children: ['uros5'],
     parent: 'decanski',
-    bio: 'Najve\u0107i srpski vladar. Proklamovao Srpsko Carstvo 1346. Doneo Du\u0161anov zakonik \u2014 najrazvijeniji pravni kodeks svog vremena na Balkanu. Pro\u0161irio dr\u017eavu do maksimuma.',
+    bio: 'Iskoristio je građanski rat u Vizantiji i za petnaestak godina udvostručio državu. Kad je carstvo stiglo od Dunava do Korintskog zaliva, titula kralja mu više nije bila dovoljna. U Skoplju se 16. aprila 1346. krunisao za cara.',
     achievements: [
-      'Progla\u0161en carem 1346. \u2014 Srpsko Carstvo na vrhuncu mo\u0107i',
-      'Doneo Du\u0161anov zakonik 1349. i 1354. \u2014 kodifikacija prava',
-      'Pro\u0161irio Srbiju na ceo Balkan sem Carigrada i Soluna',
-      'Pe\u0107anska patrijar\u0161ija \u2014 Srpska crkva uzdignuta na nivo patrijar\u0161ije',
-      'Planirao osvajanje Carigrada ali umro iznenada 1355.',
-      'Izgradio mo\u0107nu vojsku i dvorsku administraciju po vizantijskom uzoru'
+      'Osvojio Makedoniju, Albaniju, Epir i Tesaliju. Solun i Carigrad nikad nije zauzeo',
+      'Srpsku arhiepiskopiju je 1346. uzdigao na rang patrijaršije, zbog čega je crkva u Carigradu bacila anatemu',
+      'Dušanov zakonik donet je u Skoplju 1349, a dopunjen u Seru nekoliko godina kasnije',
+      'Po zakoniku, sudija treba da sudi po zakonu, a ne iz straha od cara',
+      'Umro iznenada 20. decembra 1355, sa četrdeset i nešto godina',
+      'Od svih vladara iz dinastije, najmoćniji je jedini koji nije proglašen svetim'
     ],
     zaduzbine: [
-      { name: 'Manastir Sveta Arhan\u0111ela kod Prizrena', desc: 'Zami\u0161ljen kao carski mauzolej, 1343\u20131352. Jedna od najve\u0107ih crkava Balkana, danas u ruinama.' },
-      { name: 'Manastir Lesnovo', desc: 'Obnovio i pro\u0161irio manastir kod Kratova u Makedoniji, 1341.' }
+      { name: 'Sveti Arhanđeli kod Prizrena', desc: 'Careva grobna crkva, 1343–1352. Osmanlije su je srušile, a kamen je ugrađen u Sinan-pašinu džamiju u Prizrenu.' }
     ]
   },
   uros5: {
     id: 'uros5',
-    name: 'Stefan Uro\u0161 V',
-    shortName: 'Uro\u0161 V',
-    title: 'Car Srbije',
-    born: '1336.',
+    name: 'Stefan Uroš V',
+    shortName: 'Uroš V',
+    title: 'Car',
+    born: 'oko 1336.',
     died: '1371.',
     reignStart: 1355,
     reignEnd: 1371,
-    reign: '1355 \u2014 1371',
-    spouse: '\u2014',
+    reign: '1355 — 1371',
+    spouse: 'Ana (Jelena) Vlaška',
     children: [],
     parent: 'dusan',
-    bio: 'Poslednji Nemnji\u0107. Nasledio carstvo od oca ali nije imao njegovu snagu. Carstvo se raspalo na oblasti oblasnih gospodara. Poginuo ili umro 1371. bez naslednika \u2014 kraj dinastije.',
+    bio: 'Nasledio je carstvo koje je držala jedna jaka ruka, a on tu ruku nije imao. Oblasni gospodari su se osamostalili, a Vukašin Mrnjavčević je oko 1365. postao kralj i njegov savladar. Uroš je umro u decembru 1371. bez dece i s njim se dinastija ugasila.',
     achievements: [
-      'Poslednji car iz dinastije Nemnji\u0107a',
-      'Srpsko carstvo se raspalo na feudalne oblasti',
-      'Nije imao dece \u2014 kraj Nemnji\u0107a',
-      'Oblast prepu\u0161tena oblasnim gospodarima: Mrnjavčevici, Lazarevici',
-      'Smrt 1371. ozna\u010dila kraj ere Nemnji\u0107a i po\u010detak novih srpskih vlasteoskih porodica'
+      'Poslednji vladar iz loze Nemanjića. Narod ga je zapamtio kao Uroša Nejakog',
+      'Za njegovo vreme jačaju Mrnjavčevići, Balšići, Lazar Hrebeljanović i Vuk Branković',
+      'Vekovima se pričalo da ga je ubio kralj Vukašin. To ne može biti tačno: Vukašin je poginuo na Marici u septembru 1371, a Uroš ga je nadživeo',
+      'Slavi se kao svetac. Mošti su mu u manastiru Jazak na Fruškoj gori'
     ],
     zaduzbine: [
-      { name: '\u2014', desc: 'Nema poznatih ve\u0107ih zadu\u017ebina \u2014 vladavina obele\u017eena raspadom carstva.' }
+      { name: '—', desc: 'Nema poznatih većih zadužbina.' }
     ]
   }
 };
@@ -918,18 +925,18 @@ function showRuler(id) {
   var node = document.getElementById('node-' + id);
   if (node) node.classList.add('active');
   var tl = document.getElementById('tl-' + id);
-  if (tl) { tl.classList.add('active'); tl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); }
+  if (tl) { tl.classList.add('active'); var bar = document.getElementById('timelineBar'); bar.scrollLeft = tl.offsetLeft - (bar.clientWidth - tl.offsetWidth) / 2; }
   panel.classList.remove('empty');
   var achievementsHTML = r.achievements.map(function(a){ return '<li>'+a+'</li>'; }).join('');
   var zaduzbineHTML = r.zaduzbine.map(function(z){
     return '<div class="zaduzbina-item"><div class="z-name">&#9962; '+z.name+'</div><div class="z-desc">'+z.desc+'</div></div>';
   }).join('');
-  var childNames = (r.children || []).map(function(cid){ return rulers[cid] ? rulers[cid].shortName : ''; }).filter(Boolean).join(', ') || '\u2014';
-  var parentName = r.parent ? (rulers[r.parent] ? rulers[r.parent].shortName : '\u2014') : 'Osniva\u010d';
+  var childNames = r.childrenText || (r.children || []).map(function(cid){ return rulers[cid] ? rulers[cid].shortName : ''; }).filter(Boolean).join(', ') || '\u2014';
+  var parentName = r.parent ? (rulers[r.parent] ? rulers[r.parent].shortName : '\u2014') : 'Zavida';
   panel.innerHTML =
     '<div class="detail-header">' +
       '<button class="close-btn" onclick="closeDetail()">\u2715</button>' +
-      '<div class="ruler-title">Vladar Srbije</div>' +
+      '<div class="ruler-title">'+(r.badge || 'Vladar iz dinastije Nemanjića')+'</div>' +
       '<h2>'+r.name+'</h2>' +
       '<div class="detail-subtitle">'+r.title+'</div>' +
       '<span class="reign-badge">&#x2629; '+r.reign+'</span>' +
@@ -940,9 +947,9 @@ function showRuler(id) {
           '<div class="info-item"><label>Ro\u0111en</label><span>'+r.born+'</span></div>' +
           '<div class="info-item"><label>Umro</label><span>'+r.died+'</span></div>' +
           '<div class="info-item"><label>Vladavina</label><span>'+r.reign+'</span></div>' +
-          '<div class="info-item"><label>Supruznik</label><span>'+r.spouse+'</span></div>' +
-          '<div class="info-item"><label>Otac / Prethodnik</label><span>'+parentName+'</span></div>' +
-          '<div class="info-item"><label>Naslednici</label><span>'+childNames+'</span></div>' +
+          '<div class="info-item"><label>Supružnik</label><span>'+r.spouse+'</span></div>' +
+          '<div class="info-item"><label>Otac</label><span>'+parentName+'</span></div>' +
+          '<div class="info-item"><label>Deca</label><span>'+childNames+'</span></div>' +
           '<div class="info-item full"><label>Biografija</label><span>'+r.bio+'</span></div>' +
         '</div>' +
       '</div>' +
@@ -953,6 +960,9 @@ function showRuler(id) {
         '<div class="zaduzbine-list">'+zaduzbineHTML+'</div>' +
       '</div>' +
     '</div>';
+  panel.scrollTop = 0;
+  // Na telefonu je panel ispod stabla, pa bi bez ovoga ostao van ekrana
+  if (window.innerWidth <= 768) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function closeDetail() {
