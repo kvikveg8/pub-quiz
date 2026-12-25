@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Novi vek u svetu — Novi vek — Pub Quiz</title>
+<link rel="manifest" href="../../../manifest.json">
+<meta name="theme-color" content="#f3cfa4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pub Quiz">
+<link rel="apple-touch-icon" href="../../../assets/img/icon-180.png">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../../assets/font/libre-franklin-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../../assets/font/libre-franklin-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+:root {
+  --bg: #f3cfa4;
+  --tint: #fcf1e4;
+  --tamnija: #e0a866;
+  --surface: #ffffff;
+  --surface2: #fcf1e4;
+  --surface3: #fcf1e4;
+  --accent: #2b2340;
+  --accent-dark: #15102a;
+  --accent-tint: #fcf1e4;
+  --text: #1f1830;
+  --muted: #564e66;
+  --border: rgba(43, 35, 64, 0.14);
+  --border2: rgba(43, 35, 64, 0.26);
+  --hover: #fcf1e4;
+  --sirina: 1000px;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Libre Franklin', system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+.intro-wrap { max-width: var(--sirina); margin: 0 auto; padding: 28px 20px 0; }
+.intro-text {
+  font-size: 16px; color: var(--muted); line-height: 1.75; border-left: 3px solid var(--accent);
+  padding-left: 16px; margin-bottom: 6px;
+}
+.stats-bar { max-width: var(--sirina); margin: 0 auto; padding: 14px 20px 0; }
+.stats-count { font-size: 14px; color: var(--muted); }
+.stats-count span { color: var(--accent); }
+.main-wrap { max-width: var(--sirina); margin: 0 auto; padding: 16px 20px 60px; }
+
+.map-wrap { max-width: var(--sirina); margin: 20px auto 0; padding: 0 20px; }
+.map-box { border: 1px solid var(--border2); border-radius: 10px; overflow: hidden; background: var(--surface); }
+.map-box img { width: 100%; max-height: 340px; object-fit: cover; object-position: center; display: block; }
+.map-caption { padding: 8px 14px; font-size: 14px; color: var(--muted); text-align: center; border-top: 1px solid var(--border); }
+footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2); font-size: 14px; color: var(--muted); }
+
+/* ── ZAJEDNIČKO: zaglavlje, dugmad, fokus ── */
+body { line-height: 1.5; background: var(--bg); color: var(--text); }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.topbar, .page-head { padding-inline: max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.topbar { position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; min-height: 54px; background: var(--bg); }
+.topbar a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; font-weight: 600; }
+.topbar a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 6px; padding-bottom: 20px; }
+.page-head h1 { font-size: 60px; line-height: 1.02; font-weight: 800; letter-spacing: -2.4px; text-wrap: balance; }
+.page-head p { font-size: 20px; line-height: 1.35; margin-top: 8px; }
+.page-head img { width: 124px; height: 124px; flex-shrink: 0; }
+@media (max-width: 600px) { .page-head { gap: 14px; padding-bottom: 14px; } .page-head h1 { font-size: 36px; letter-spacing: -1.4px; } .page-head p { font-size: 17px; } .page-head img { width: 88px; height: 88px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.timeline { margin-top: 14px; }
+.event { margin-bottom: 12px; cursor: pointer; }
+.event-card { background: var(--surface); border-radius: 28px; overflow: hidden; }
+.event-head { padding: 22px 26px 24px; display: flex; align-items: center; gap: 22px; }
+.event-thumb-wrap { flex-shrink: 0; width: 132px; height: 116px; border-radius: 20px; overflow: hidden; order: 2; }
+.event-thumb { width: 100%; height: 100%; object-fit: cover; display: block; }
+.event-main { flex: 1; min-width: 0; }
+.event-q { color: var(--muted); font-size: 17px; line-height: 1.35; font-weight: 500; }
+.event-title { font-size: 38px; line-height: 1.03; font-weight: 800; letter-spacing: -1.4px; margin: 6px 0; overflow-wrap: break-word; }
+.event-title span { display: block; font-size: 21px; line-height: 1.3; letter-spacing: -0.2px; font-weight: 700; margin-top: 6px; }
+.event-date { font-size: 18px; font-weight: 700; }
+.event-arrow { order: 3; flex-shrink: 0; width: 10px; height: 10px; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform 0.15s; }
+.event.open .event-arrow { transform: rotate(225deg); }
+.event-body { display: none; padding: 0 26px 28px; }
+.event.open .event-body { display: block; }
+.event-img { width: 100%; max-height: 420px; object-fit: cover; object-position: center 25%; border-radius: 20px; display: block; }
+.event-img-caption { font-size: 15px; color: var(--muted); margin: 8px 0 16px; }
+.event-desc { font-size: 18px; line-height: 1.6; max-width: 70ch; margin-bottom: 18px; }
+.event-meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px 24px; margin-bottom: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
+.event-meta-label { font-size: 15px; color: var(--muted); }
+.event-meta-val { font-size: 17px; font-weight: 700; line-height: 1.35; }
+.event-fact, .event-significance { background: var(--tint); border-radius: 20px; padding: 16px 20px; font-size: 18px; line-height: 1.55; }
+@media (max-width: 600px) { .event-head { padding: 18px 18px 20px; gap: 12px; } .event-title { font-size: 28px; letter-spacing: -0.9px; } .event-title span { font-size: 18px; } .event-q { font-size: 16px; } .event-thumb-wrap { width: 76px; height: 76px; border-radius: 16px; } .event-body { padding: 0 18px 20px; } .event-desc, .event-fact, .event-significance { font-size: 17px; } .event-meta-grid { grid-template-columns: 1fr; } }
+/* ── ZAJEDNIČKO: raspored, filteri, oznake ── */
+.wrap, .main, .main-wrap, .intro-wrap, .stats-bar { padding-inline: 20px !important; }
+.wrap, .main { padding-top: 14px !important; }
+.controls, .filters-wrap, .cat-tabs, .tabs, .tab-bar { background: none; border: 0; padding: 4px max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.wrap .controls { padding: 0; margin-bottom: 14px; }
+.intro, .intro-text { font-size: 18px; line-height: 1.6; color: var(--text); text-align: left; border: 0; padding: 0; max-width: 68ch; }
+.intro { margin-bottom: 18px; }
+.search-box, .search { min-height: 50px; padding: 0 20px; background: var(--surface); border: 1px solid transparent; border-radius: 24px; font-size: 17px; }
+.filter-btn, .fbtn, .filter button, .filters button { min-height: 44px; padding: 0 16px; background: var(--surface); border: 0; border-radius: 22px; color: var(--text); font-size: 16px; font-weight: 600; }
+.filter-btn:hover, .fbtn:hover { background: var(--accent-tint); }
+.filter-btn.active, .fbtn.active, .filter-btn[aria-pressed="true"] { background: var(--accent) !important; color: #fff !important; font-weight: 600; }
+.filter-label { font-size: 16px; }
+.results-count, .stats-count, .count { font-size: 16px; color: var(--text); }
+th { color: var(--text); }
+thead tr { background: none; border-bottom: 2px solid var(--text); }
+tr.highlight td, tr.nasi td { background: var(--accent-tint) !important; }
+.filter-label, .results-count, .count { color: var(--text); }
+footer { color: var(--text) !important; border: 0 !important; background: none !important; }
+footer a { color: inherit; font-weight: 600; }
+/* Tabele su na beloj ploči */
+table { background: var(--surface); border-collapse: separate !important; border-spacing: 0; border-radius: 28px; overflow: hidden; }
+th { padding-block: 16px !important; }
+thead tr { border: 0; }
+td { border-bottom: 1px solid var(--border); }
+tbody tr { border: 0 !important; }
+tbody tr:last-child td { border-bottom: 0; }
+th:first-child, td:first-child { padding-left: 24px !important; }
+/* Podaci: ime i broj su najveći */
+.btn { min-height: 44px; border-radius: 22px !important; padding: 0 16px; background: var(--surface); border: 0; color: var(--text); font-size: 16px; font-weight: 600; }
+.tab-nav { background: none; border-bottom: 2px solid var(--border); padding: 0 max(4px, calc((100% - var(--sirina)) / 2 + 4px)); }
+.cat-tabs { border-bottom: 2px solid var(--border); padding-block: 0; }
+.tab-btn, .cat-tab { font-size: 16px; font-weight: 600; }
+td { font-size: 16px; }
+td.winner, td.film-title, .td-winner, .td-champ, .td-country { font-size: 21px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; }
+td.year, .td-season, .td-year, .td-score { font-size: 17px; font-weight: 800; }
+.td-gold, .td-silver, .td-bronze, .td-total { font-size: 18px; font-weight: 700; color: var(--text); }
+.td-total { color: var(--accent); }
+.nin-card, .m-card, .ath-card, .mob-card, .wc-card, .winner-card, .stat-card, .leg-card, .promena-card, .figure-card, .sport-card, .club-card, .record-card, .league-header, .city-card, .card { border-color: transparent !important; border-radius: 28px !important; }
+.m-card.highlight, .m-card.nasi, .mob-card.highlight, .mob-card.nasi, .winner-card.nasi-card, .nin-card.highlight, .ath-card.highlight { background: var(--accent-tint) !important; }
+.nin-card-winner, .m-winner, .m-champ, .m-name, .mob-winner, .ath-name { font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -1.1px; color: var(--accent); }
+.nin-card-year, .m-season, .mob-year { font-size: 17px; font-weight: 700; color: var(--text); }
+.nin-card-roman { font-size: 18px; font-weight: 700; }
+.nin-card-meta, .m-runner, .m-mvp, .m-scorer, .m-fact, .mob-detail, .mob-fact, .card-fact, .card-athletes { font-size: 16px; }
+.m-score, .ath-sport { font-size: 18px; font-weight: 700; color: var(--text); }
+.ath-desc { font-size: 16px; }
+.wc-name { font-size: 17px; }
+.wc-count, .stat-card .stat-value { font-size: 48px; line-height: 1; font-weight: 800; letter-spacing: -1px; }
+.section-title { font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -1.1px; color: var(--text); border: 0; }
+.note { font-size: 16px; border: 0; padding-inline: 0; }
+.cat-badge, .era-tag, .season-tag, .pos-tag, .tag-season, .status-tag, .promena-tag, .figure-tag, .tag, .region-tag { background: var(--tint) !important; border: 0 !important; border-radius: 14px !important; padding: 3px 10px !important; color: var(--text) !important; font-weight: 500; }
+.year-badge { background: none; border: 0; padding: 0; font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -1.6px; color: var(--text); }
+.card-list { gap: 10px !important; }
+.tab-btn, .cat-tab { color: var(--text); }
+.no-results, .empty { color: var(--text); }
+.wrap h2, .main h2 { font-size: 32px; line-height: 1.1; font-weight: 800; letter-spacing: -1.1px; color: var(--text); }
+.btn[aria-pressed="true"], .btn.active, .btn.on { background: var(--accent); color: #fff; }
+.map-box { border: 0; border-radius: 28px; overflow: hidden; background: var(--surface); }
+.map-caption { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Navigacija">
+  <a href="../../../index.html" class="header-back">&#8592; Pub Quiz</a>
+  <a href="../../../index.html#istorija">Istorija</a>
+</nav>
+<header class="page-head">
+  <div>
+    <h1>Novi vek u svetu</h1>
+    <p>Od Gutenberga do ujedinjenja Nemačke 1871.</p>
+  </div>
+  <img src="../../../assets/img/crtezi/istorija.svg" alt="" width="124" height="124">
+</header>
+
+<div class="intro-wrap">
+  <p class="intro-text">Štampa, Amerika, reformacija, pa revolucije. Za četiri veka svet je od rukopisa i feudalaca stigao do novina, ustava i železnice. Ovo su događaji i ljudi oko kojih se vrti najviše pitanja.</p>
+</div>
+
+<div class="stats-bar">
+  <div class="stats-count">Događaja: <span id="eventCount">14</span></div>
+</div>
+
+<div class="main-wrap">
+  <div class="timeline" id="timeline"></div>
+</div>
+
+<footer><a href="../../../kviz/index.html?k=istorija">Kviz iz ove runde</a></footer>
+
+<script>
+var EVENTS = [
+  {
+    displayYear: '~1455.',
+    q: 'Ko je u Evropi uveo štampu pokretnim slovima?', title: 'Johan Gutenberg — prva štampana Biblija',
+    desc: 'Pre Gutenberga se knjiga prepisivala mesecima, a cela biblioteka je mogla da stane u jedan sanduk. On je u Majncu spojio metalna slova, masnu boju i presu nalik onoj za vino. Oko 1455. je izašla Biblija u oko 180 primeraka. Do kraja veka štampani su milioni knjiga, i ideje više nije moglo da zaustavi spaljivanje jednog rukopisa. Kao internet, samo sporiji i teži za nošenje.',
+    place: 'Majnc, Nemačka',
+    figures: 'Johan Gutenberg, Johan Fust',
+    fact: 'Gutenberg se nije obogatio. Tužio ga je ulagač Fust i verovatno preuzeo opremu. A pokretna slova su u Kini i Koreji postojala mnogo ranije. Naša prva štampana knjiga, Cetinjski oktoih, izašla je 1494.'
+  },
+  {
+    displayYear: '1492.',
+    q: 'Ko je 12. oktobra 1492. stigao do Amerike?', title: 'Kristofor Kolumbo — hteo je u Aziju',
+    desc: 'Kolumbo je hteo do Azije preko zapada i mnogo je pogrešio u računu: mislio je da je Zemlja manja nego što jeste. Da je Zemlja okrugla, obrazovani ljudi su znali odavno, i to nije bio spor. Posle deset nedelja plovidbe stigao je na Bahame. Za Evropu je to značilo kukuruz, krompir i zlato. Za starosedeoce je značilo boginje, ropstvo i smrt najvećeg dela naroda.',
+    place: 'Bahami',
+    figures: 'Kristofor Kolumbo, Izabela i Ferdinand',
+    fact: 'Brodovi su bili Santa Marija, Pinta i Ninja. Kolumbo je do smrti tvrdio da je stigao do Azije. Zato kontinent nosi ime Ameriga Vespučija, koji je shvatio da je to novi svet.'
+  },
+  {
+    displayYear: '1517.',
+    q: 'Ko je napisao 95 teza i pokrenuo reformaciju?', title: 'Martin Luter — crkva se deli',
+    desc: 'Papa je skupljao novac za novu baziliku Svetog Petra i prodavao oproštajnice, potvrde da su kazne za grehe umanjene. Monah i profesor Luter je 31. oktobra 1517. protiv toga napisao 95 teza. Štampa ih je raznela po Nemačkoj za nekoliko nedelja. Na saboru u Vormsu je odbio da se odrekne svog pisanja. Usledilo je sto i više godina verskih ratova.',
+    place: 'Vitenberg, Nemačka',
+    figures: 'Martin Luter, papa Lav X, Karlo V',
+    fact: 'Da li je teze zaista zakucao na vrata crkve, ne zna se: on sam to nije pomenuo. Dok se krio u zamku Vartburg, za jedanaestak nedelja je preveo Novi zavet na nemački.'
+  },
+  {
+    displayYear: '1519–1522.',
+    q: 'Čija ekspedicija je prva oplovila svet?', title: 'Magelanova — ali on nije stigao do kraja',
+    desc: 'Portugalac Magelan je za španskog kralja krenuo sa pet brodova i oko 270 ljudi da nađe zapadni put do začina. Našao je prolaz na jugu Amerike koji danas nosi njegovo ime, a okean iza njega nazvao Tihi. Poginuo je na Filipinima, umešavši se u sukob lokalnih vladara. Kući je stigao jedan brod sa 18 ljudi, pod komandom Huana Sebastijana Elkana. Teret karanfilića je ipak pokrio troškove.',
+    place: 'Sevilja, Španija',
+    figures: 'Fernando Magelan, Huan Sebastijan Elkano, Antonio Pigafeta',
+    fact: 'Kad su stigli, u brodskom dnevniku im je falio jedan dan, iako su ga uredno vodili. Bio je to prvi dokaz da pri putu oko sveta treba datumska granica.'
+  },
+  {
+    displayYear: '1588.',
+    q: 'Koju flotu je Engleska odbila 1588?', title: 'Špansku armadu — oluja i vatreni brodovi',
+    desc: 'Španski kralj Filip II je poslao oko 130 brodova da svrgnu Elizabetu I. Englezi su kod Kalea noću pustili zapaljene brodove i razbili španski raspored. Vetar je Špance oterao na sever, pa su kući morali oko Škotske i Irske, kroz oluje. Vratilo se oko dve trećine flote. Španija nije propala preko noći, ali je Engleska dobila veru da može da bude pomorska sila.',
+    place: 'Lamanš',
+    figures: 'Elizabeta I, Filip II, Frensis Drejk',
+    fact: 'Predanje kaže da je Drejk mirno završio partiju kuglanja kad su mu javili za Armadu. Engleska je već sledeće godine poslala svoju armadu na Španiju, i ta je propala gotovo jednako loše.'
+  },
+  {
+    displayYear: '1618–1648.',
+    q: 'Koji rat je završen Vestfalskim mirom?', title: 'Tridesetogodišnji rat — od praškog prozora do Vestfalije',
+    desc: 'Počeo je tako što su češki protestanti dva carska namesnika i pisara bacili kroz prozor praškog zamka. Od verskog spora postao je rat skoro cele Evrope, vođen uglavnom na nemačkoj zemlji. Vojske su živele od pljačke, a glad i bolesti su ubijale više od bitaka. Neki krajevi su izgubili i više od polovine stanovnika. Mir iz 1648. je državama priznao da same odlučuju o svojim poslovima.',
+    place: 'Prag, zatim Nemačka; mir u Minsteru i Osnabriku',
+    figures: 'Gustav II Adolf, Valenštajn, kardinal Rišelje',
+    fact: 'Bačeni kroz prozor pali su sa dvadesetak metara i preživeli. Katolici su rekli da su ih nosili anđeli, a protestanti da su pali na đubre.'
+  },
+  {
+    displayYear: '1683.',
+    q: 'Pred kojim gradom su Turci poraženi 1683?', title: 'Beč — i velika seoba koja je usledila',
+    desc: 'Veliki vezir Kara Mustafa je dva meseca opsedao Beč. Dana 12. septembra stigla je pomoć, a poljski kralj Jan Sobjeski je poveo ogroman konjički juriš niz brdo. Turci su od tada uglavnom uzmicali. Austrijanci su 1688. uzeli i Beograd i stigli do Kosova, a Srbi su im se pridružili. Kad su potisnuti nazad, patrijarh Arsenije III Čarnojević je 1690. poveo narod preko Save i Dunava.',
+    place: 'Beč, Austrija',
+    figures: 'Kara Mustafa, Jan Sobjeski, Arsenije III Čarnojević',
+    fact: 'Kara Mustafa je zbog poraza zadavljen po sultanovom naređenju, i to u Beogradu. A priča da su kroasan izmislili bečki pekari u slavu pobede lepa je, ali bez dokaza.'
+  },
+  {
+    displayYear: '1776.',
+    q: 'Šta je usvojeno 4. jula 1776?', title: 'Deklaracija nezavisnosti — nastaju SAD',
+    img: '../../../assets/img/novivek/deklaracija.jpg',
+    imgCaption: 'Predaja nacrta Deklaracije, slika Džona Trambula, 1819.',
+    desc: 'Trinaest britanskih kolonija se bunilo što plaća poreze, a nema nikog u parlamentu. Tomas Džeferson je napisao tekst po kom su svi ljudi stvoreni jednaki i imaju pravo na život, slobodu i traganje za srećom. Rat je trajao do 1783. i dobijen je uz veliku pomoć Francuske. Francuska kasa se od toga nije oporavila, što će kralja uskoro koštati glave. Džeferson je i sam držao robove, pa je jednakost morala da pričeka.',
+    place: 'Filadelfija, SAD',
+    figures: 'Tomas Džeferson, Džordž Vašington, Bendžamin Frenklin',
+    fact: 'Džeferson i Džon Adams umrli su istog dana, 4. jula 1826, tačno na pedesetogodišnjicu. Kip slobode u levoj ruci drži ploču sa tim datumom.'
+  },
+  {
+    displayYear: '1789.',
+    q: 'Koji pariski zatvor je pao 14. jula 1789?', title: 'Bastilja — počinje Francuska revolucija',
+    img: '../../../assets/img/novivek/bastilja.jpg',
+    imgCaption: 'Pad Bastilje, slika iz 18. veka',
+    desc: 'Država je bila bankrot, hleb preskup, a plemstvo i sveštenstvo su jedva plaćali porez. Parižani su 14. jula napali tvrđavu Bastilju, pre svega zbog baruta. Iste godine je doneta Deklaracija o pravima čoveka i građanina. Kralj Luj XVI je giljotiniran u januaru 1793, Marija Antoaneta u oktobru. Sledio je teror, u kom je pod nož otišao i njegov vođa Robespjer.',
+    place: 'Pariz, Francuska',
+    figures: 'Luj XVI, Marija Antoaneta, Robespjer',
+    fact: 'U Bastilji je tog dana bilo samo sedam zatvorenika. A rečenicu „neka jedu kolače“ Marija Antoaneta po svoj prilici nikad nije izgovorila: Ruso je sličnu zapisao dok je ona još bila dete.'
+  },
+  {
+    displayYear: '1804.',
+    q: 'Ko se 1804. krunisao za cara Francuza?', title: 'Napoleon Bonaparta — sa Korzike do carske krune',
+    desc: 'Bio je artiljerijski oficir sa Korzike, a sa 24 godine general. Vlast je uzeo udarom 1799, a pet godina kasnije u Notr Damu sam sebi stavio krunu, dok je papa gledao. Kod Austerlica je 1805. potukao Austrijance i Ruse. Njegov građanski zakonik je i danas temelj prava u mnogim zemljama. Ukinuo je i Mletačku republiku i Dubrovačku republiku, pa je njegova vojska neko vreme bila i naš komšija.',
+    place: 'Pariz, Francuska',
+    figures: 'Napoleon Bonaparta, Žozefina, papa Pije VII',
+    fact: 'Nije bio nizak. Imao je oko 168 centimetara, što je za Francuza tog doba bilo prosečno ili malo iznad. Zabunu su napravile francuske mere i engleske karikature.'
+  },
+  {
+    displayYear: '1815.',
+    q: 'U kojoj bici je Napoleon konačno poražen?', title: 'Vaterlo — kraj Napoleona',
+    desc: 'U Rusiju je 1812. krenulo oko 600.000 ljudi, a vratio se mali deo. Napoleon je proteran na Elbu, pobegao i za tri nedelje opet bio u Parizu. Njegovih sto dana završilo se 18. juna 1815. kod Vaterloa, u današnjoj Belgiji. Velington je izdržao dok nisu stigli Prusi pod Bliherom. Napoleon je umro na Svetoj Jeleni 1821.',
+    place: 'Vaterlo, Belgija',
+    figures: 'Napoleon, vojvoda od Velingtona, Gebhard fon Bliher',
+    fact: 'Kad se vratio sa Elbe, poslat je puk da ga uhapsi. Izašao je pred vojnike i rekao im da pucaju u svog cara ako hoće. Prešli su na njegovu stranu.'
+  },
+  {
+    displayYear: '1848.',
+    q: 'Koja godina se zove proleće naroda?', title: '1848. — revolucije po celoj Evropi',
+    desc: 'Počelo je na Siciliji i u Parizu, a za nekoliko nedelja su goreli Beč, Berlin, Pešta i Milano. Ljudi su tražili ustave, slobodnu štampu i svoje nacionalne države. Srbi u Ugarskoj su na Majskoj skupštini u Sremskim Karlovcima proglasili Srpsku Vojvodinu, sa vojvodom Stevanom Šupljikcem. Skoro sve revolucije su ugušene do 1849. Ali kmetstvo u Austriji je ukinuto, a ideje su ostale.',
+    place: 'Pariz, Beč, Pešta, Sremski Karlovci',
+    figures: 'Lajoš Košut, Meternih, Josif Rajačić, Stevan Šupljikac',
+    fact: 'Iste godine su Marks i Engels objavili Komunistički manifest. Izašao je u Londonu, uoči same revolucije, i skoro niko ga tada nije primetio.'
+  },
+  {
+    displayYear: '1861–1865.',
+    q: 'Koji rat je doveo do ukidanja ropstva u SAD?', title: 'Američki građanski rat — Sever protiv Juga',
+    desc: 'Jug je živeo od pamuka i robova, i kad je Linkoln izabran, jedanaest država se odvojilo. Najveća bitka je bila kod Getisburga, u julu 1863. Poginulo je ili umrlo preko 600.000 ljudi, više Amerikanaca nego u bilo kom drugom ratu. Ropstvo je ukinuto 13. amandmanom 1865. Linkoln to nije dočekao: ubijen je u pozorištu pet dana posle predaje generala Lija.',
+    place: 'SAD',
+    figures: 'Abraham Linkoln, Julisiz Grant, Robert Li',
+    fact: 'Govor kod Getisburga, najpoznatiji u američkoj istoriji, trajao je oko dva minuta. Glavni govornik tog dana pričao je pre Linkolna dva sata, i niko ga više ne pamti.'
+  },
+  {
+    displayYear: '1871.',
+    q: 'Ko je ujedinio Nemačku 1871?', title: 'Oto fon Bizmark — gvožđe i krv',
+    desc: 'Nemačka je dotle bila niz odvojenih država. Pruski premijer Bizmark ih je spojio kroz tri rata: sa Danskom, Austrijom i Francuskom. Carstvo je proglašeno 18. januara 1871, i to u Versaju, u dvorani francuskih kraljeva. Francuzi su izgubili Alzas i Lorenu i to nisu zaboravili. U istoj Dvorani ogledala Nemačka je 1919. potpisala mir posle poraza.',
+    place: 'Versaj, Francuska',
+    figures: 'Oto fon Bizmark, Vilhelm I, Napoleon III',
+    fact: 'Bizmark, tvrdi konzervativac, uveo je osamdesetih prvo državno zdravstveno osiguranje i penzije. Hteo je da radnicima oduzme razlog da glasaju za socijaliste.'
+  }
+];
+
+function buildEvent(e, uid) {
+  var thumbHtml = e.img
+    ? '<img src="' + e.img + '" alt="" class="event-thumb" loading="lazy" onerror="this.style.display=\'none\'">'
+    : '';
+  var imgHtml = e.img
+    ? '<img src="' + e.img + '" alt="' + e.title + '" class="event-img" loading="lazy" onerror="this.style.display=\'none\';var c=this.nextElementSibling;if(c)c.style.display=\'none\'">' +
+      '<p class="event-img-caption">' + (e.imgCaption || '') + '</p>'
+    : '';
+  return '<div class="event" id="' + uid + '" onclick="toggleEvent(\'' + uid + '\')">' +
+    '<div class="event-card">' +
+      '<div class="event-head">' +
+        (thumbHtml ? '<div class="event-thumb-wrap">' + thumbHtml + '</div>' : '') +
+        
+        '<div class="event-main"><div class="event-q">' + e.q + '</div><div class="event-title">' + e.title.replace(/ — (.*)/, '<span>$1</span>') + '</div><div class="event-date">' + e.displayYear + '</div></div>' +
+        '<div class="event-arrow" aria-hidden="true"></div>' +
+      '</div>' +
+      '<div class="event-body">' +
+        imgHtml +
+        '<div class="event-desc">' + e.desc + '</div>' +
+        '<div class="event-meta-grid">' +
+          (e.place   ? '<div class="event-meta-item"><div class="event-meta-label">Lokacija</div><div class="event-meta-val">' + e.place + '</div></div>' : '') +
+          (e.figures ? '<div class="event-meta-item"><div class="event-meta-label">Li&#269;nosti</div><div class="event-meta-val">' + e.figures + '</div></div>' : '') +
+        '</div>' +
+        (e.fact ? '<div class="event-fact">' + e.fact + '</div>' : '') +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+function toggleEvent(uid) {
+  var el = document.getElementById(uid);
+  if (!el) return;
+  var isOpen = el.classList.contains('open');
+  document.querySelectorAll('.event.open').forEach(function(e) { e.classList.remove('open'); });
+  if (!isOpen) el.classList.add('open');
+}
+
+var tl = document.getElementById('timeline');
+var html = '';
+EVENTS.forEach(function(e, idx) { html += buildEvent(e, 'ev-' + idx); });
+tl.innerHTML = html;
+document.getElementById('eventCount').textContent = EVENTS.length;
+</script>
+</body>
+</html>
