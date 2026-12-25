@@ -53,6 +53,9 @@ pub-quiz/
 ├── kviz/
 │   └── index.html                # Interactive quiz game
 │
+├── plan/
+│   └── index.html                # Practice plan before the quiz, 15 minutes a day
+│
 ├── film/
 │   ├── oskarovci/index.html      # Oscar winners reference table
 │   ├── reditelji/                # Directors
@@ -244,6 +247,14 @@ Topic cards are real links. A topic that does not exist yet is a `<div class="to
 - **Aktuelnosti** (`?k=aktuelnosti`): pitanja iz poslednjih nedelja, u listi `aktuelnosti`, sa datumom događaja u polju `d`. Pri svakoj dopuni: nova pitanja na vrh, činjenice iz izvora na mreži (ne po sećanju), promeniti `AKTUELNO_DO`, izbaciti pitanja starija od tri meseca i ona čiji se odgovor promenio. Što vredi trajno, prebaciti u svoju rundu bez `d`. U kvizu za ekipu ova lista nije unapred izabrana.
 - **Moje greške** (`?k=greske`): a missed question goes to `pq-greske`, keyed by its text, and leaves after two correct answers. Up to a third of every regular quiz is missed questions from the same round. Rewording a question drops it from the list.
 - **Kviz za ekipu** (`?k=ekipa`): one person reads, taps who got it right, 1 point each. Answers are not offered by default, so a question must make sense without its options. The running game is in `pq-ekipa`, questions already read are in `pq-ekipa-bilo`.
+
+## Plan pred kviz
+
+`plan/index.html`: the pub quiz is every other Wednesday. Each day has one topic to read and 20 questions (`kviz/index.html?k=plan&n=20`). The day before the quiz the topic is Svaštara II, on quiz day there are only 10 questions.
+
+- Topics are in `TEME`, only sport and history. **A new page in those rounds must be added there too.** Topics never read come first, in list order, then the ones read longest ago. A missed day shifts the plan, nothing is lost.
+- `pq-plan` holds `sreda` (one quiz day, the others are every 14 days), `procitano` and `preskoceno` (path: day) and `kviz` (last result). Days are numbers, days since 1970-01-01.
+- Questions already asked are in `pq-plan-bilo`. Up to 40% are missed questions, 20% other rounds, the rest half sport, half history.
 
 ## Zastave na mapi
 

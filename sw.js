@@ -44,6 +44,8 @@ var PRECACHE = [
   'knjizevnost/srpskiPisci/index.html',
   'knjizevnost/stilskeFigure/index.html',
   'kviz/index.html',
+  'plan/index.html',
+  'assets/img/crtezi/plan.svg',
   'muzika/evrovizija/index.html',
   'muzika/kompozitori/index.html',
   'sport/domacini/index.html',

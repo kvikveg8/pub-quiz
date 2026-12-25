@@ -940,6 +940,7 @@ function pisi(kljuc, v) {
 // pq-greske: { tekst pitanja: koliko puta još treba tačno odgovoriti }
 var DO_NAUCENOG = 2;
 var greske = citaj('pq-greske') || {};
+var PLAN_BILO = 'pq-plan-bilo'; // pitanja koja su već bila u dnevnoj vežbi
 
 function pitanja(cat) {
   return QB[cat].map(function(q) { return Object.assign({}, q, { _cat: cat }); });
@@ -1007,8 +1008,27 @@ document.querySelectorAll('[data-n]').forEach(function(btn) {
   });
 });
 
+// Dnevna vežba iz plana: do 40% greške, po jedno pitanje iz nekoliko drugih rundi, ostalo pola sport, pola istorija
+function pitanjaZaPlan(n) {
+  var izbor = shuffle(mojeGreske()).slice(0, Math.floor(n * 0.4));
+  var tekst = izbor.map(function(q) { return q.q; });
+  function dodaj(cat, koliko) {
+    // Traži se i nekoliko više, da greške koje su već u vežbi ne bi bile dvaput
+    var nova = novaPitanja(cat, koliko + izbor.length, PLAN_BILO).filter(function(q) { return tekst.indexOf(q.q) < 0; }).slice(0, koliko);
+    izbor = izbor.concat(nova);
+    tekst = tekst.concat(nova.map(function(q) { return q.q; }));
+  }
+  shuffle(RUNDE.filter(function(c) { return c.id !== 'sport' && c.id !== 'istorija'; }))
+    .slice(0, Math.floor(n * 0.2)).forEach(function(c) { dodaj(c.id, 1); });
+  dodaj('sport', Math.ceil((n - izbor.length) / 2));
+  dodaj('istorija', n - izbor.length);
+  return shuffle(izbor);
+}
+
 function startQuiz() {
-  if (state.cat === 'greske') {
+  if (state.cat === 'plan') {
+    state.questions = pitanjaZaPlan(state.numQ);
+  } else if (state.cat === 'greske') {
     state.questions = shuffle(mojeGreske()).slice(0, state.numQ);
   } else {
     // Do trećine kviza su ranije promašena pitanja iz iste runde, ostalo je nasumično
@@ -1106,6 +1126,7 @@ function answer(given) {
     else if (b.dataset.opt === given) b.classList.add('wrong');
   });
 
+  if (state.cat === 'plan') zabelezi(q, PLAN_BILO);
   var poruka = zapamti(q, isCorrect);
   var fb = el('quizFeedback');
   fb.innerHTML = isCorrect
@@ -1141,7 +1162,9 @@ function showResults() {
   var correct = state.answers.filter(function(a) { return a.isCorrect; }).length;
   var pct = Math.round(correct / total * 100);
   var hadBest = loadBest()[state.cat] !== undefined;
-  var record = state.cat !== 'greske' && saveBest(state.cat, pct);
+  var plan = state.cat === 'plan';
+  var record = !plan && state.cat !== 'greske' && saveBest(state.cat, pct);
+  if (plan) pisi('pq-plan', Object.assign(citaj('pq-plan') || {}, { kviz: { dan: danas(), tacno: correct, od: total } }));
   var jos = mojeGreske().length;
 
   el('resultScore').innerHTML = correct + '<span> / ' + total + '</span>';
@@ -1156,7 +1179,9 @@ function showResults() {
   el('mistakesBtn').textContent = 'Vežbaj greške (' + jos + ')';
   el('resultPoints').textContent = bodova(state.score) + ' od mogućih ' + total * 15 +
     (record && hadBest ? '. Novi lični rekord!' : '');
-  el('studyBtn').href = '../index.html' + (QB[state.cat] ? '#' + state.cat : '');
+  el('otherBtn').style.display = plan ? 'none' : '';
+  el('studyBtn').textContent = plan ? 'Nazad na plan' : 'Obnovi gradivo';
+  el('studyBtn').href = plan ? '../plan/index.html' : '../index.html' + (QB[state.cat] ? '#' + state.cat : '');
 
   el('breakdown').innerHTML = state.answers.map(function(a) {
     return '<div class="breakdown-item">' +
@@ -1259,18 +1284,25 @@ document.querySelectorAll('[data-tn]').forEach(function(btn) {
   });
 });
 
-// Prvo pitanja koja ekipe još nisu čule; kad ih u rundi ponestane, ta runda kreće iz početka
-function izaberiPitanja(cat, n) {
-  var culi = citaj('pq-ekipa-bilo') || [];
+// Prvo pitanja kojih nema na spisku pod datim ključem; kad ih u rundi ponestane, ta runda kreće iz početka
+function novaPitanja(cat, n, kljuc) {
+  var culi = citaj(kljuc) || [];
   var sva = shuffle(pitanja(cat));
   var nova = sva.filter(function(q) { return culi.indexOf(plain(q.q)) < 0; });
   if (nova.length < n) {
     var stara = sva.filter(function(q) { return nova.indexOf(q) < 0; });
     var tekst = stara.map(function(q) { return plain(q.q); });
-    pisi('pq-ekipa-bilo', culi.filter(function(k) { return tekst.indexOf(k) < 0; }));
+    pisi(kljuc, culi.filter(function(k) { return tekst.indexOf(k) < 0; }));
     nova = nova.concat(stara);
   }
-  return nova.slice(0, n).map(function(q) {
+  return nova.slice(0, n);
+}
+function zabelezi(q, kljuc) {
+  var culi = citaj(kljuc) || [];
+  if (culi.indexOf(plain(q.q)) < 0) pisi(kljuc, culi.concat(plain(q.q)));
+}
+function izaberiPitanja(cat, n) {
+  return novaPitanja(cat, n, 'pq-ekipa-bilo').map(function(q) {
     return { q: q.q, a: q.a, o: shuffle([q.a].concat(q.w)), cat: cat };
   });
 }
@@ -1296,8 +1328,7 @@ function renderIgra() {
 
 function renderTimPitanje() {
   var q = igra.qs[igra.i], g = gdeSmo();
-  var culi = citaj('pq-ekipa-bilo') || [];
-  if (culi.indexOf(plain(q.q)) < 0) pisi('pq-ekipa-bilo', culi.concat(plain(q.q)));
+  zabelezi(q, 'pq-ekipa-bilo');
   var nazad = igra.i > 0 ? '<button class="btn-secondary" data-radi="nazad">Prethodno</button>' : '';
 
   el('igra').innerHTML =
@@ -1413,6 +1444,12 @@ document.querySelectorAll('.mode-btn').forEach(function(btn) {
   btn.addEventListener('click', function() { otvori(btn.dataset.mode); });
 });
 
+// Redni broj današnjeg dana, isto računanje kao u plan/index.html
+function danas() {
+  var d = new Date();
+  return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000;
+}
+
 function shuffle(arr) {
   var a = arr.slice();
   for (var i = a.length - 1; i > 0; i--) {
@@ -1432,10 +1469,16 @@ function plain(s) { return s.replace(/<[^>]+>/g, ''); }
 
 if (igra) poredjaj();
 
-// ?k=sport otvara kviz sa već izabranom rundom, ?k=greske vežbanje grešaka, ?k=ekipa kviz za ekipu
-var izAdrese = new URLSearchParams(location.search).get('k');
+// ?k=sport otvara kviz sa već izabranom rundom, ?k=greske vežbanje grešaka, ?k=ekipa kviz za ekipu,
+// ?k=plan&n=20 odmah počinje dnevnu vežbu iz plana
+var adresa = new URLSearchParams(location.search);
+var izAdrese = adresa.get('k');
 if (catOf(izAdrese)) state.cat = izAdrese;
-otvori(izAdrese === 'ekipa' ? 'ekipa' : 'home');
+if (izAdrese === 'plan') {
+  state.cat = 'plan';
+  state.numQ = adresa.get('n') === '10' ? 10 : 20;
+  startQuiz();
+} else otvori(izAdrese === 'ekipa' ? 'ekipa' : 'home');
 // Na telefonu je ova karta ispod ivice ekrana
 if (izAdrese === 'greske') document.querySelector('.cat-card[data-round="greske"]').scrollIntoView({ block: 'center' });
 </script>
