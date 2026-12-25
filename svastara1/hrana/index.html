@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hrana i piće — Pub Quiz</title>
+<link rel="manifest" href="../../manifest.json">
+<meta name="theme-color" content="#d6c6fa">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pub Quiz">
+<link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+:root {
+  --bg: #d6c6fa;
+  --tint: #f2edfd;
+  --tamnija: #b49cf0;
+  --surface: #ffffff;
+  --surface2: #f2edfd;
+  --surface3: #f2edfd;
+  --accent: #2b2340;
+  --accent-dark: #15102a;
+  --accent-tint: #f2edfd;
+  --text: #1f1830;
+  --muted: #564e66;
+  --border: rgba(43, 35, 64, 0.14);
+  --border2: rgba(43, 35, 64, 0.26);
+  --hover: #f2edfd;
+  --sirina: 1180px;
+}
+body { background: var(--bg); color: var(--text); font-family: 'Libre Franklin', system-ui, sans-serif; min-height: 100vh; line-height: 1.5; }
+button, input { font-family: inherit; }
+
+.wrap { max-width: var(--sirina); margin: 0 auto; padding: 24px 20px 60px; }
+.intro { font-size: 16px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; max-width: 65ch; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+.search { flex: 1 1 220px; background: var(--surface); border: 1px solid var(--border2); border-radius: 6px; padding: 10px 14px; color: var(--text); font-size: 16px; }
+.search::placeholder { color: var(--muted); }
+.btn { background: none; border: 1px solid var(--border2); border-radius: 6px; color: var(--muted); padding: 9px 13px; font-size: 15px; cursor: pointer; }
+.btn:hover { color: var(--text); border-color: var(--accent); }
+.btn.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.count { font-size: 15px; color: var(--muted); margin-bottom: 12px; }
+.empty { color: var(--muted); padding: 40px 0; text-align: center; }
+footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2); font-size: 15px; color: var(--muted); }
+footer a { color: var(--accent); }
+
+@media (max-width: 600px) {
+
+  .wrap { padding: 18px 14px 48px; }
+  .search { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ── ZAJEDNIČKO: zaglavlje, dugmad, fokus ── */
+body { line-height: 1.5; background: var(--bg); color: var(--text); }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.topbar, .page-head { padding-inline: max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.topbar { position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; min-height: 54px; background: var(--bg); }
+.topbar a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; font-weight: 600; }
+.topbar a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 6px; padding-bottom: 20px; }
+.page-head h1 { font-size: 60px; line-height: 1.02; font-weight: 800; letter-spacing: -2.4px; text-wrap: balance; }
+.page-head p { font-size: 20px; line-height: 1.35; margin-top: 8px; }
+.page-head img { width: 124px; height: 124px; flex-shrink: 0; }
+@media (max-width: 600px) { .page-head { gap: 14px; padding-bottom: 14px; } .page-head h1 { font-size: 36px; letter-spacing: -1.4px; } .page-head p { font-size: 17px; } .page-head img { width: 88px; height: 88px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.karte { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; gap: 14px; align-items: start; }
+.item { background: var(--surface); border-radius: 28px; }
+.item[open] { grid-column: 1 / -1; }
+.item summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) 14px; gap: 0 14px; padding: 22px 24px 24px; border-radius: 28px; }
+.item summary::-webkit-details-marker { display: none; }
+.item summary::after { content: ''; grid-column: 2; grid-row: 1 / span 4; align-self: center; width: 10px; height: 10px; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform 0.15s; }
+.item[open] summary::after { transform: rotate(225deg); }
+.item-q { grid-column: 1; color: var(--muted); font-size: 16px; line-height: 1.35; font-weight: 500; }
+.item-title { grid-column: 1; font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -1.8px; margin: 6px 0 5px; overflow-wrap: break-word; }
+.item-title.duze { font-size: 32px; line-height: 1.05; letter-spacing: -1.1px; }
+.item-sub { grid-column: 1; font-size: 19px; line-height: 1.3; font-weight: 700; }
+.item-tag { grid-column: 1; color: var(--muted); font-size: 16px; margin-top: 2px; }
+.item-body { padding: 0 24px 26px; }
+.item-body p { font-size: 18px; line-height: 1.6; max-width: 68ch; }
+.item-info { font-weight: 600; margin-bottom: 8px; }
+.item-fact { background: var(--tint); border-radius: 20px; padding: 16px 20px; margin-top: 16px; }
+@media (max-width: 1000px) { .karte { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .karte { grid-template-columns: minmax(0, 1fr); gap: 10px; } .item-title.duze { font-size: 34px; } .item-body p { font-size: 17px; } }
+/* ── ZAJEDNIČKO: raspored, filteri, oznake ── */
+.wrap, .main, .main-wrap, .intro-wrap, .stats-bar { padding-inline: 20px !important; }
+.wrap, .main { padding-top: 14px !important; }
+.controls, .filters-wrap, .cat-tabs, .tabs, .tab-bar { background: none; border: 0; padding: 4px max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.wrap .controls { padding: 0; margin-bottom: 14px; }
+.intro, .intro-text { font-size: 18px; line-height: 1.6; color: var(--text); text-align: left; border: 0; padding: 0; max-width: 68ch; }
+.intro { margin-bottom: 18px; }
+.intro a { color: inherit; font-weight: 600; }
+.search-box, .search { min-height: 50px; padding: 0 20px; background: var(--surface); border: 1px solid transparent; border-radius: 24px; font-size: 17px; }
+.filter-btn, .fbtn, .filter button, .filters button { min-height: 44px; padding: 0 16px; background: var(--surface); border: 0; border-radius: 22px; color: var(--text); font-size: 16px; font-weight: 600; }
+.filter-btn:hover, .fbtn:hover { background: var(--accent-tint); }
+.filter-btn.active, .fbtn.active, .filter-btn[aria-pressed="true"] { background: var(--accent) !important; color: #fff !important; font-weight: 600; }
+.filter-label { font-size: 16px; }
+.results-count, .stats-count, .count { font-size: 16px; color: var(--text); }
+th { color: var(--text); }
+thead tr { background: none; border-bottom: 2px solid var(--text); }
+tr.highlight td, tr.nasi td { background: var(--accent-tint) !important; }
+.filter-label, .results-count, .count { color: var(--text); }
+footer { color: var(--text) !important; border: 0 !important; background: none !important; }
+footer a { color: inherit; font-weight: 600; }
+/* Tabele su na beloj ploči */
+table { background: var(--surface); border-collapse: separate !important; border-spacing: 0; border-radius: 28px; overflow: hidden; }
+th { padding-block: 16px !important; }
+thead tr { border: 0; }
+td { border-bottom: 1px solid var(--border); }
+tbody tr { border: 0 !important; }
+tbody tr:last-child td { border-bottom: 0; }
+th:first-child, td:first-child { padding-left: 24px !important; }
+/* Podaci: ime i broj su najveći */
+.btn { min-height: 44px; border-radius: 22px !important; padding: 0 16px; background: var(--surface); border: 0; color: var(--text); font-size: 16px; font-weight: 600; }
+.tab-nav { background: none; border-bottom: 2px solid var(--border); padding: 0 max(4px, calc((100% - var(--sirina)) / 2 + 4px)); }
+.cat-tabs { border-bottom: 2px solid var(--border); padding-block: 0; }
+.tab-btn, .cat-tab { font-size: 16px; font-weight: 600; }
+td { font-size: 16px; }
+td.winner, td.film-title, .td-winner, .td-champ, .td-country { font-size: 21px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; }
+td.year, .td-season, .td-year, .td-score { font-size: 17px; font-weight: 800; }
+.td-gold, .td-silver, .td-bronze, .td-total { font-size: 18px; font-weight: 700; color: var(--text); }
+.td-total { color: var(--accent); }
+.nin-card, .m-card, .ath-card, .mob-card, .wc-card, .winner-card, .stat-card, .leg-card, .promena-card, .figure-card, .sport-card, .club-card, .record-card, .league-header, .city-card, .card { border-color: transparent !important; border-radius: 28px !important; }
+.m-card.highlight, .m-card.nasi, .mob-card.highlight, .mob-card.nasi, .winner-card.nasi-card, .nin-card.highlight, .ath-card.highlight { background: var(--accent-tint) !important; }
+.nin-card-winner, .m-winner, .m-champ, .m-name, .mob-winner, .ath-name { font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -1.1px; color: var(--accent); }
+.nin-card-year, .m-season, .mob-year { font-size: 17px; font-weight: 700; color: var(--text); }
+.nin-card-roman { font-size: 18px; font-weight: 700; }
+.nin-card-meta, .m-runner, .m-mvp, .m-scorer, .m-fact, .mob-detail, .mob-fact, .card-fact, .card-athletes { font-size: 16px; }
+.m-score, .ath-sport { font-size: 18px; font-weight: 700; color: var(--text); }
+.ath-desc { font-size: 16px; }
+.wc-name { font-size: 17px; }
+.wc-count, .stat-card .stat-value { font-size: 48px; line-height: 1; font-weight: 800; letter-spacing: -1px; }
+.section-title { font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -1.1px; color: var(--text); border: 0; }
+.note { font-size: 16px; border: 0; padding-inline: 0; }
+.cat-badge, .era-tag, .season-tag, .pos-tag, .tag-season, .status-tag, .promena-tag, .figure-tag, .tag, .region-tag { background: var(--tint) !important; border: 0 !important; border-radius: 14px !important; padding: 3px 10px !important; color: var(--text) !important; font-weight: 500; }
+.year-badge { background: none; border: 0; padding: 0; font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -1.6px; color: var(--text); }
+.card-list { gap: 10px !important; }
+.tab-btn, .cat-tab { color: var(--text); }
+.no-results, .empty { color: var(--text); }
+.wrap h2, .main h2 { font-size: 32px; line-height: 1.1; font-weight: 800; letter-spacing: -1.1px; color: var(--text); }
+.empty { grid-column: 1 / -1; }
+.btn[aria-pressed="true"], .btn.active, .btn.on { background: var(--accent); color: #fff; }
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Navigacija">
+  <a href="../../index.html" class="header-back">&#8592; Pub Quiz</a>
+  <a href="../../index.html#svastara1">Svaštara I</a>
+</nav>
+<header class="page-head">
+  <div>
+    <h1>Hrana i piće</h1>
+    <p>Od čega je, odakle je i ko ga je smislio</p>
+  </div>
+  <img src="../../assets/img/crtezi/svastara1.svg" alt="" width="124" height="124">
+</header>
+
+<main class="wrap">
+  <p class="intro">Kviz voli tri pitanja o hrani: iz koje je zemlje, šta je unutra i po kome nosi ime. Klikni na karticu za priču.</p>
+  <div class="controls" id="controls">
+    <input type="search" class="search" id="search" placeholder="Pretraži jelo, piće ili zemlju" aria-label="Pretraži jelo, piće ili zemlju">
+    <button class="btn active" data-f="">Sve</button>
+    <button class="btn" data-f="jela">Jela</button>
+    <button class="btn" data-f="slatko">Slatko</button>
+    <button class="btn" data-f="sirevi">Sirevi</button>
+    <button class="btn" data-f="sastojci">Začini i sastojci</button>
+    <button class="btn" data-f="pica">Pića</button>
+    <button class="btn" data-f="kokteli">Kokteli</button>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="karte" id="list"></div>
+</main>
+
+<footer><a href="../../kviz/index.html?k=svastara1">Kviz iz ove runde</a></footer>
+
+<script>
+var DATA = [
+  {
+    tag: 'pica margarita margherita',
+    q: 'Koja pica ima boje italijanske zastave?', title: 'Margerita',
+    sub: 'Paradajz, mocarela i bosiljak',
+    f: 'jela',
+    info: 'Napulj, Italija',
+    desc: 'Priča kaže da ju je 1889. napravio picer Rafaele Espozito za kraljicu Margeritu od Savoje. Crveno je od paradajza, belo od mocarele, a zeleno od bosiljka.',
+    fact: 'Istoričari sumnjaju u tu priču: novine iz tog vremena ne pominju kraljičinu picu, a legenda se proširila tek tridesetih i četrdesetih godina 20. veka.'
+  },
+  {
+    tag: 'spageti pasta guanciale',
+    q: 'Koja rimska pasta se pravi od jaja, pekorina, bibera i svinjskog obraza?', title: 'Karbonara',
+    sub: 'Po italijanskom receptu ide bez pavlake',
+    f: 'jela',
+    info: 'Rim, Italija',
+    desc: 'Kremasta je od jaja i sira, a meso je guanciale, suvi svinjski obraz. Pančeta i slanina su zamena, a pavlaka je dodatak koji se uglavnom sreće van Italije.',
+    fact: 'Deluje kao prastaro jelo, a ime i današnji oblik je dobila tek sredinom 20. veka. Prvi poznati recept objavljen je 1952, i to u Čikagu.'
+  },
+  {
+    tag: 'spanija valensija pirinac',
+    q: 'Koje špansko jelo od pirinča nosi ime po tiganju?', title: 'Paelja',
+    sub: 'Valensija',
+    f: 'jela',
+    info: 'Španija, okolina Valensije',
+    desc: 'Na valensijskom reč paella znači tiganj, onaj široki i plitki u kom se jelo sprema i služi. Žuta boja je od šafrana.',
+    fact: 'U originalnoj valensijskoj paelji nema morskih plodova. U nju idu piletina, kunić, boranija i pasulj, a nekad i puževi.'
+  },
+  {
+    tag: 'supa paradajz andaluzija',
+    q: 'Koja španska čorba od paradajza se jede hladna?', title: 'Gaspačo',
+    sub: 'Andaluzija',
+    f: 'jela',
+    info: 'Jug Španije',
+    desc: 'Sirovo povrće, hleb, maslinovo ulje i sirće se izmiksaju i ohlade. Jelo je za najtopliji deo Španije, gde leti niko ne želi da stoji kraj šporeta.',
+    fact: 'Stariji gaspačo je bio bez paradajza. Paradajz je u Evropu stigao tek iz Amerike, posle Kolumba.'
+  },
+  {
+    tag: 'japan sirova riba sasimi',
+    q: 'Koje japansko jelo mora da ima pirinač začinjen sirćetom?', title: 'Suši',
+    sub: 'Sirova riba bez pirinča zove se sašimi',
+    f: 'jela',
+    info: 'Japan',
+    desc: 'Mnogi misle da suši znači sirova riba. Suštinu čini pirinač sa sirćetom, a preko njega može da ide i kuvano, i povrće, i jaje.',
+    fact: 'Ime potiče od starog prideva koji znači kiselo. Riba se nekad čuvala u pirinču koji je vrio, a taj pirinač se na kraju bacao.'
+  },
+  {
+    tag: 'koreja kupus',
+    q: 'Kako se zove korejski ljuti kiseli kupus?', title: 'Kimči',
+    sub: 'Kineski kupus, čili i beli luk',
+    f: 'jela',
+    info: 'Koreja',
+    desc: 'Povrće se posoli, začini i ostavi da vri, isto kao naš kiseli kupus, samo ljuto. U Koreji stiže na sto uz skoro svaki obrok.',
+    fact: 'Čili je u Koreju stigao tek posle otkrića Amerike. Stariji kimči zato nije bio crven.'
+  },
+  {
+    tag: 'cvekla ukrajina rusija supa',
+    q: 'Kako se zove istočnoevropska čorba od cvekle?', title: 'Boršč',
+    sub: 'Ukrajina ga je upisala kod Uneska',
+    f: 'jela',
+    info: 'Istočna Evropa',
+    desc: 'Služi se topao ili hladan, najčešće sa kašikom kisele pavlake. Unesko je 2022. na listu ugroženog nasleđa upisao kulturu kuvanja ukrajinskog boršča.',
+    fact: 'Najstariji boršč nije bio od cvekle, nego od ukiseljene biljke mečja šapa. Po njoj je i dobio ime.'
+  },
+  {
+    tag: 'skotska iznutrice',
+    q: 'Koje je nacionalno jelo Škotske, od ovčijih iznutrica?', title: 'Hagis',
+    sub: 'Jede se na Bernsovo veče, 25. januara',
+    f: 'jela',
+    info: 'Škotska',
+    desc: 'Ovčije srce, jetra i pluća sa ovsem, lukom i lojem, tradicionalno skuvani u ovčijem želucu. Pesnik Robert Berns mu je napisao odu, pa se ona recituje pre nego što se jelo iseče.',
+    fact: 'Pravi škotski hagis od 1971. ne sme da se uvozi u SAD, zbog ovčijih pluća.'
+  },
+  {
+    tag: 'cezar cardini kardini',
+    q: 'Koja salata je smišljena u Meksiku, a svi misle na Rim?', title: 'Cezar salata',
+    sub: 'Tihuana, 1924. godine',
+    f: 'jela',
+    info: 'Tihuana, Meksiko',
+    desc: 'Zelena salata, krutoni, parmezan i preliv sa jajetom. Pripisuje se Cezaru Kardiniju, italijanskom doseljeniku koji je držao restoran u Tihuani.',
+    fact: 'Sa Julijem Cezarom nema nikakve veze, a po Kardinijevoj ćerki u originalu nije bilo ni inćuna.'
+  },
+  {
+    tag: 'francuska pecivo bec kipferl',
+    q: 'Koje francusko pecivo vodi poreklo iz Beča?', title: 'Kroasan',
+    sub: 'Potomak austrijskog kipferla',
+    f: 'slatko',
+    info: 'Austrija i Francuska',
+    desc: 'Austrijski oficir August Cang je oko 1839. u Parizu otvorio bečku pekaru i prodavao kipferl, pecivo u obliku polumeseca. Francuzi su ga početkom 20. veka napravili od lisnatog testa.',
+    fact: 'Priča da je polumesec smišljen da se proslavi pobeda nad Turcima 1683. nema potvrdu u izvorima iz tog vremena.'
+  },
+  {
+    tag: 'saher zaher bec cokolada kajsija',
+    q: 'Koja bečka čokoladna torta ima tanak sloj džema od kajsija?', title: 'Saher torta',
+    sub: 'Po poslastičaru Francu Saheru',
+    f: 'slatko',
+    info: 'Beč, Austrija',
+    desc: 'Po priči ju je Franc Saher napravio 1832. za kneza Meterniha, kao šegrt od 16 godina, jer je glavni kuvar bio bolestan. Sam Saher je kasnije govorio da je bilo četrdesetih.',
+    fact: 'Hotel „Saher“ i poslastičarnica „Demel“ su se godinama sudili oko toga čija je torta originalna. Spor je završen tek 1963.'
+  },
+  {
+    tag: 'tiramisu treviso maskarpone piskote kafa',
+    q: 'Koji desert ima ime koje na italijanskom znači „podigni me“?', title: 'Tiramisu',
+    sub: 'Piškote, kafa, maskarpone i kakao',
+    f: 'slatko',
+    info: 'Severoistok Italije',
+    desc: 'Najčešće se vezuje za restoran „Le Bekerije“ u Trevizu, gde je na jelovniku od 1972. Drugi gradovi i dalje tvrde da je njihov.',
+    fact: 'Tiramisu je mlađi od čoveka na Mesecu, bar na jelovniku.'
+  },
+  {
+    tag: 'pavlova ana novi zeland australija puslica',
+    q: 'Koji desert od puslice nosi ime ruske balerine?', title: 'Pavlova',
+    sub: 'Po Ani Pavlovoj',
+    f: 'slatko',
+    info: 'Novi Zeland i Australija',
+    desc: 'Puslica hrskava spolja i meka iznutra, sa šlagom i voćem. Nastala je oko turneja Ane Pavlove dvadesetih godina prošlog veka.',
+    fact: 'Australija i Novi Zeland se decenijama prepiru čija je. Oksfordski rečnik je za prvi pisani pomen uzeo novozelandski recept iz 1927, a on je bio za višebojni žele.'
+  },
+  {
+    tag: 'marzipan badem',
+    q: 'Koji slatkiš se pravi od mlevenog badema i šećera?', title: 'Marcipan',
+    sub: 'Pečati Mocart kugle i svadbene torte',
+    f: 'slatko',
+    info: 'Najpoznatiji: Libek u Nemačkoj i Toledo u Španiji',
+    desc: 'Masa od badema i šećera koja se lako oblikuje, pa se od nje prave voćke, figure i prevlake za torte.',
+    fact: 'U sredini Mocart kugle je marcipan od pistaća, a oko njega nugat i crna čokolada. Prvi ju je 1890. u Salcburgu napravio Paul First.'
+  },
+  {
+    tag: 'roquefort francuska plavi sir',
+    q: 'Koji francuski plavi sir zri u pećinama i pravi se od ovčijeg mleka?', title: 'Rokfor',
+    sub: 'Samo iz pećina kod mesta Rokfor',
+    f: 'sirevi',
+    info: 'Jug Francuske',
+    desc: 'Ime sme da nosi samo sir koji je sazreo u pećinama planine Kombalu. Plave šare pravi plemenita buđ Penicillium roqueforti.',
+    fact: 'Od 1925. je zaštićen, i bio je prvi francuski sir sa zaštićenim poreklom. Legenda kaže da ga je „izmislio“ pastir koji je ručak zaboravio u pećini zbog devojke.'
+  },
+  {
+    tag: 'magareci sir zasavica srbija',
+    q: 'Koji srpski sir važi za najskuplji na svetu?', title: 'Pule',
+    sub: 'Magareći sir sa Zasavice',
+    f: 'sirevi',
+    info: 'Zasavica, kod Sremske Mitrovice',
+    desc: 'Pravi se od mleka balkanskih magarica, uz dodatak kozjeg. Za kilogram sira treba oko 25 litara mleka, a magarica ga daje vrlo malo.',
+    fact: 'Strane novine su 2012. pisale da je Novak Đoković pokupovao sve zalihe. Iz Zasavice su to demantovali: njegov restoran je dobio samo uzorak.'
+  },
+  {
+    tag: 'mozzarella buffalo bivolica',
+    q: 'Koji italijanski sir se u originalu pravi od bivoljeg mleka?', title: 'Mocarela',
+    sub: 'Mozzarella di bufala iz Kampanije',
+    f: 'sirevi',
+    info: 'Jug Italije',
+    desc: 'Mekan beli sir koji se u vreloj vodi razvlači i kida u kugle. Jeftinija verzija je od kravljeg mleka i zove se fjor di late.',
+    fact: 'Ime joj dolazi od italijanskog glagola mozzare, odseći, jer se kugle rukom otkidaju od testa.'
+  },
+  {
+    tag: 'grcka ovciji',
+    q: 'Koji beli sir u EU sme da pravi samo Grčka?', title: 'Feta',
+    sub: 'Ovčije mleko, sa najviše 30% kozjeg',
+    f: 'sirevi',
+    info: 'Grčka',
+    desc: 'Ime je zaštićeno od 2002, pa se isti takav sir iz Danske, Bugarske ili Srbije u Evropskoj uniji mora zvati drugačije.',
+    fact: 'Danska je godinama prodavala svoj sir kao fetu i zbog toga je 2022. izgubila spor pred sudom Evropske unije.'
+  },
+  {
+    tag: 'zafran krokus',
+    q: 'Koji je najskuplji začin na svetu?', title: 'Šafran',
+    sub: 'Osušeni tučkovi cveta šafrana',
+    f: 'sastojci',
+    info: 'Najviše ga daje Iran',
+    desc: 'Za jedan gram treba oko 150 cvetova, a beru se ručno. Zato kilogram u prodaji košta hiljade dolara.',
+    fact: 'Iran daje oko 90% svetske proizvodnje.'
+  },
+  {
+    tag: 'orhideja madagaskar',
+    q: 'Koji začin je plod orhideje?', title: 'Vanila',
+    sub: 'Najviše je daje Madagaskar',
+    f: 'sastojci',
+    info: 'Poreklom iz Meksika',
+    desc: 'Van Meksika biljka dugo nije davala plod, jer cvet nije imao ko da opraši. Posle šafrana je najskuplji začin na svetu.',
+    fact: 'Ručno oprašivanje je 1841. smislio dvanaestogodišnji rob Edmon Albijus sa ostrva Reinion. Ceo svet i danas radi po njegovom.'
+  },
+  {
+    tag: 'hren japan zeleno',
+    q: 'Čega uglavnom nema u zelenoj pasti koju dobijete uz suši?', title: 'Pravog vasabija',
+    sub: 'Najčešće je to ren, senf i zelena boja',
+    f: 'sastojci',
+    info: 'Prava biljka raste uz hladne potoke u Japanu',
+    desc: 'Vasabi se teško gaji i brzo gubi miris kad se izrenda, pa je skup. Zato se svuda, često i u Japanu, služi zamena od rena.',
+    fact: 'Prevara je u porodici: vasabi, ren i senf su botanički rođaci.'
+  },
+  {
+    tag: 'cili paprika skovil kapsaicin',
+    q: 'Šta se meri Skovilovom skalom?', title: 'Ljutina',
+    sub: 'Ljutina paprika, u jedinicama SHU',
+    f: 'sastojci',
+    info: 'Smislio ju je američki farmaceut Vilbur Skovil, 1912.',
+    desc: 'Skovil je razblaživao ekstrakt paprike dok ljudi ne prestanu da osećaju ljutinu. Čist kapsaicin, sastojak koji peče, ima 16 miliona jedinica.',
+    fact: 'Najljuća paprika sa zvaničnim rekordom je Pepper X, sa oko 2,69 miliona jedinica.'
+  },
+  {
+    tag: 'peti ukus glutamat japan ikeda',
+    q: 'Kako se zove peti osnovni ukus, uz slatko, slano, kiselo i gorko?', title: 'Umami',
+    sub: 'Pun, „mesnat“ ukus',
+    f: 'sastojci',
+    info: 'Opisao ga je Kikunae Ikeda, 1908.',
+    desc: 'Japanski hemičar je tražio zašto je čorba od morske alge kombu tako ukusna i našao glutamat. Ima ga i u parmezanu, paradajzu i pečurkama.',
+    fact: 'Ime znači otprilike „ukusnost“. Od njegovog otkrića je nastao i začin natrijum-glutamat.'
+  },
+  {
+    tag: 'jesetra beluga ikra',
+    q: 'Od koje ribe je pravi kavijar?', title: 'Jesetra',
+    sub: 'Najcenjenija vrsta je moruna, beluga',
+    f: 'sastojci',
+    info: 'Kaspijsko i Crno more',
+    desc: 'Kavijar je usoljena ikra riba iz porodice jesetri. Ikra lososa ili pastrmke je jeftinija i ne računa se u pravi kavijar.',
+    fact: 'Jesetre su živele i kod nas: morune su Dunavom dolazile iz Crnog mora do Đerdapa, dok ih nisu zaustavile brane.'
+  },
+  {
+    tag: 'susam humus halva',
+    q: 'Od čega je tahini, pasta koja ide u humus?', title: 'Od susama',
+    sub: 'Od njega je i halva',
+    f: 'sastojci',
+    info: 'Bliski istok',
+    desc: 'Samleveno seme susama daje gustu pastu. Sa leblebijama postaje humus, a sa šećerom halva.',
+    fact: 'Zrela čaura susama puca i prosipa seme. Prema jednom objašnjenju, zato Ali Baba viče baš „Sezame, otvori se“.'
+  },
+  {
+    tag: 'kafa brazil jemen etiopija kaldi',
+    q: 'Koja zemlja proizvodi najviše kafe?', title: 'Brazil',
+    sub: 'Skoro trećina svetske proizvodnje',
+    f: 'pica',
+    info: 'Drugi je Vijetnam',
+    desc: 'Prvi pouzdani tragovi o ispijanju kafe su iz Jemena, iz 15. veka. Pili su je sufije da ostanu budni tokom noćne molitve.',
+    fact: 'Legenda o etiopskom pastiru Kaldiju, čije su koze poskakivale od zrna kafe, zapisana je tek 1671.'
+  },
+  {
+    tag: 'sampanj champagne perinjon',
+    q: 'Koje vino sme da se zove samo po jednoj francuskoj oblasti?', title: 'Šampanjac',
+    sub: 'Najviše od grožđa šardone, crni pino i pino menije',
+    f: 'pica',
+    info: 'Šampanja, severoistok Francuske',
+    desc: 'Mehurići nastaju u drugom vrenju, u samoj boci. Pritisak je oko šest bara, pa su podrumari nekad nosili gvozdene maske.',
+    fact: 'Monah Dom Perinjon nije izumeo šampanjac, čak je imao zadatak da se reši mehurića. Englez Kristofer Meret je dodavanje šećera opisao šest godina pre nego što je Perinjon stigao u manastir.'
+  },
+  {
+    tag: 'tekila meksiko kaktus',
+    q: 'Od koje biljke je tekila?', title: 'Plava agava',
+    sub: 'Agava nije kaktus',
+    f: 'pica',
+    info: 'Meksiko, savezna država Halisko',
+    desc: 'Tekila sme da bude samo od plave agave i samo iz određenih delova Meksika. Meskal je širi pojam i pravi se od više vrsta agave.',
+    fact: 'Crv u flaši nije u tekili, u njoj je zabranjen. Ima ga u nekim meskalima, i to kao reklamni trik.'
+  },
+  {
+    tag: 'viski kukuruz kentaki',
+    q: 'Od koje žitarice je najvećim delom burbon?', title: 'Kukuruz',
+    sub: 'Najmanje 51 odsto',
+    f: 'pica',
+    info: 'SAD',
+    desc: 'Burbon je američki viski koji odležava u novim, iznutra nagorelim hrastovim buradima. Oko 95 odsto se pravi u Kentakiju, ali sme bilo gde u SAD.',
+    fact: 'Bure sme da se upotrebi samo jednom. Polovna odlaze u Škotsku, gde u njima sazreva viski.'
+  },
+  {
+    tag: 'gin borovnica kleka',
+    q: 'Koja bobica daje ukus džinu?', title: 'Kleka',
+    sub: 'Po njoj je džin i dobio ime',
+    f: 'pica',
+    info: 'Engleska i Holandija',
+    desc: 'Ime je skraćeno od holandskog jenever, a to znači kleka. U Engleskoj je u 18. veku bio toliko jeftin da je država donosila zakone protiv „džinovske groznice“.',
+    fact: 'Džin-tonik je nastao kod Britanaca u Indiji: tonik je zbog kinina bio lek protiv malarije, a džin je popravljao ukus.'
+  },
+  {
+    tag: 'japan pirincano vino rakija',
+    q: 'Od čega je japansko piće sake?', title: 'Od pirinča',
+    sub: 'Obično ima oko 15 odsto alkohola',
+    f: 'pica',
+    info: 'Japan',
+    desc: 'Zovu ga pirinčano vino, ali se pravi sličnije pivu: skrob se prvo pretvara u šećer, pa šećer u alkohol.',
+    fact: 'Na japanskom reč sake znači bilo koje alkoholno piće. Ono što mi zovemo sake Japanci zovu nihonšu.'
+  },
+  {
+    tag: 'rum kuba menta limeta',
+    q: 'Koji kubanski koktel ide sa rumom, mentom, limetom i sodom?', title: 'Mohito',
+    sub: 'Beli rum, šećer, limeta, soda i menta',
+    f: 'kokteli',
+    info: 'Havana, Kuba',
+    desc: 'Menta se samo blago zgnječi, da pusti miris a ne gorčinu.',
+    fact: 'Bez mente i sode, sa istim rumom, limetom i šećerom, dobija se dajkiri. Ime ima po mestu kod Santjaga de Kuba.'
+  },
+  {
+    tag: 'tekila tequila triple sec so',
+    q: 'Koji koktel sa tekilom se služi u čaši sa slanim rubom?', title: 'Margarita',
+    sub: 'Tekila, liker od pomorandže i limeta',
+    f: 'kokteli',
+    info: 'Meksiko',
+    desc: 'So po obodu ublažava kiselinu limete. Više ljudi je tvrdilo da ju je smislilo, i to baš za neku Margaritu.',
+    fact: 'Ime na španskom znači bela rada.'
+  },
+  {
+    tag: 'dzin kampari vermut firenca',
+    q: 'Koji crveni koktel čine jednaki delovi džina, vermuta i kamparija?', title: 'Negroni',
+    sub: 'Džin, crveni vermut i kampari',
+    f: 'kokteli',
+    info: 'Firenca, Italija',
+    desc: 'Po najčešćoj priči, grof Kamilo Negroni je oko 1919. u Firenci tražio da mu u koktel amerikano umesto sode sipaju džin.',
+    fact: 'Istoričari nisu sigurni ni da je grof bio pravi grof. Ime koktela se u štampi javlja tek 1947.'
+  },
+  {
+    tag: 'votka paradajz krvava meri',
+    q: 'Koji koktel čine votka i sok od paradajza?', title: 'Blodi Meri',
+    sub: 'Uz limun, vorčester i tabasko',
+    f: 'kokteli',
+    info: 'Pariz i Njujork',
+    desc: 'Barmen Fernan Petio je dvadesetih u pariskom „Harijevom baru“ mešao votku i sok od paradajza, a u Njujorku je kasnije dodao začine.',
+    fact: 'Ime se najčešće vezuje za englesku kraljicu Mariju Prvu, koja je spaljivala protestante, ali postoji i nekoliko drugih objašnjenja.'
+  },
+  {
+    tag: 'pina colada ananas kokos portoriko',
+    q: 'Koji koktel čine rum, kokos i ananas?', title: 'Pinja kolada',
+    sub: 'Zvanično piće Portorika od 1978.',
+    f: 'kokteli',
+    info: 'San Huan, Portoriko',
+    desc: 'Najčešće se pripisuje barmenu hotela „Karibe Hilton“ iz 1954, ali se za prvenstvo takmiče još dva imena.',
+    fact: 'Ime znači „proceđeni ananas“.'
+  },
+  {
+    tag: 'rum kola slobodna kuba',
+    q: 'Kako se zove koktel od ruma, kole i limete?', title: 'Kuba libre',
+    sub: 'Slobodna Kuba',
+    f: 'kokteli',
+    info: 'Kuba',
+    desc: 'Ime je bilo poklič u borbi Kube protiv Španije, a piće je nastalo oko 1900, kad su sa američkom vojskom stigle i boce koka-kole.',
+    fact: 'Koka-kola se na Kubi zvanično ne prodaje već više od šezdeset godina, pa se tamo pravi sa domaćom kolom.'
+  },
+  {
+    tag: 'votka brusnica seks i grad',
+    q: 'Koji roze koktel je proslavila serija „Seks i grad“?', title: 'Kosmopoliten',
+    sub: 'Votka, liker od pomorandže, brusnica i limeta',
+    f: 'kokteli',
+    info: 'SAD',
+    desc: 'Boju mu daje sok od brusnice. Keri Bredšo i njene drugarice su ga naručivale toliko često da je postao znak serije.',
+    fact: 'Votka i džus se zovu skrudrajver, odnosno odvijač. Votka i sok od brusnice bez ičega drugog zovu se kejp kod.'
+  }
+];
+
+// "Šopen" i "sopen" treba da nađu isto
+function bezKvacica(s) {
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'dj');
+}
+
+var filter = '';
+
+function buildItem(d) {
+  return '<details class="item"><summary>' +
+    '<span class="item-q">' + d.q + '</span>' +
+    '<span class="item-title' + (d.title.length > 11 ? ' duze' : '') + '">' + d.title + '</span>' +
+    '<span class="item-sub">' + d.sub + '</span></summary>' +
+    '<div class="item-body">' +
+      (d.info ? '<p class="item-info">' + d.info + '</p>' : '') +
+      '<p>' + d.desc + '</p>' +
+      (d.fact ? '<p class="item-fact">' + d.fact + '</p>' : '') +
+    '</div></details>';
+}
+
+function render() {
+  var q = bezKvacica(document.getElementById('search').value.trim());
+  var found = DATA.filter(function(d) {
+    var text = bezKvacica([d.q, d.tag, d.title, d.sub, d.info || '', d.desc, d.fact || ''].join(' '));
+    return (!filter || d.f === filter) && text.indexOf(q) >= 0;
+  });
+  document.getElementById('count').textContent = 'Kartica: ' + found.length;
+  document.getElementById('list').innerHTML = found.map(buildItem).join('') || '<p class="empty">Nema rezultata. Probaj kraću reč.</p>';
+}
+
+document.getElementById('search').addEventListener('input', render);
+document.getElementById('controls').addEventListener('click', function(e) {
+  var btn = e.target.closest('.btn');
+  if (!btn) return;
+  this.querySelectorAll('.btn').forEach(function(b) { b.classList.toggle('active', b === btn); });
+  filter = btn.dataset.f;
+  render();
+});
+render();
+</script>
+</body>
+</html>
