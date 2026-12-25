@@ -4,33 +4,38 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="../../manifest.json">
-<meta name="theme-color" content="#241508">
+<meta name="theme-color" content="#f1efef">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Pub Quiz">
 <link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
 <title>Evropske fudbalske lige — Pub Quiz</title>
 <style>
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
 :root {
-  --bg: #1a0f05; --surface: #241508; --surface2: #2e1c0a; --surface3: #3a2410;
-  --gold: #c9a227; --gold2: #e8c84a;
-  --text: #f0e6d0; --text2: #b89a70;
-  --border: #3a2a12; --hover: #3a2010;
+  --bg: #f1efef;
+  --surface: #ffffff;
+  --surface2: #f7f5f5;
+  --surface3: #e9e5e6;
+  --accent: #8a1f3d;
+  --accent-dark: #6d1730;
+  --accent-tint: #f6e9ed;
+  --text: #221c1e;
+  --muted: #665a5e;
+  --border: #ddd7d9;
+  --border2: #c6bdc0;
+  --hover: #f6e9ed;
+  --sirina: 1000px;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { background: var(--bg); color: var(--text); font-family: Georgia, 'Times New Roman', serif; min-height: 100vh; }
-header { background: var(--surface); border-bottom: 2px solid var(--gold); padding: 16px 24px; display: flex; align-items: center; gap: 20px; position: sticky; top: 0; z-index: 100; }
-.header-back { color: var(--gold); text-decoration: none; font-size: 14px; padding: 6px 12px; border: 1px solid var(--border); border-radius: 4px; transition: background 0.2s; }
-.header-back:hover { background: var(--hover); }
-.header-title { flex: 1; text-align: center; }
-.header-title h1 { font-size: 24px; color: var(--gold2); letter-spacing: 2px; }
-.header-title p { font-size: 12px; color: var(--text2); margin-top: 2px; }
+body { background: var(--bg); color: var(--text); font-family: 'Libre Franklin', system-ui, sans-serif; min-height: 100vh; }
 
 /* Tab navigation */
 .tab-nav { background: var(--surface); border-bottom: 2px solid var(--border); padding: 0 24px; display: flex; gap: 0; overflow-x: auto; }
-.tab-btn { background: none; border: none; border-bottom: 3px solid transparent; color: var(--text2); padding: 14px 18px; font-family: Georgia, serif; font-size: 14px; cursor: pointer; white-space: nowrap; transition: all 0.2s; margin-bottom: -2px; }
-.tab-btn:hover { color: var(--gold); }
-.tab-btn.active { color: var(--gold2); border-bottom-color: var(--gold); font-weight: bold; }
+.tab-btn { background: none; border: none; border-bottom: 3px solid transparent; color: var(--muted); padding: 14px 18px; font-family: 'Libre Franklin', system-ui, sans-serif; font-size: 15px; cursor: pointer; white-space: nowrap; transition: all 0.2s; margin-bottom: -2px; }
+.tab-btn:hover { color: var(--accent); }
+.tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: bold; }
 
 .main { padding: 24px; max-width: 1000px; margin: 0 auto; }
 .league-section { display: none; }
@@ -39,85 +44,131 @@ header { background: var(--surface); border-bottom: 2px solid var(--gold); paddi
 /* League hero */
 .league-hero { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 24px; margin-bottom: 24px; display: flex; align-items: center; gap: 24px; }
 .league-badge { font-size: 56px; text-align: center; min-width: 80px; }
-.league-info h2 { font-size: 26px; color: var(--gold2); letter-spacing: 1px; margin-bottom: 6px; }
-.league-info .league-founded { font-size: 13px; color: var(--text2); margin-bottom: 8px; }
-.league-info .league-desc { font-size: 14px; color: var(--text); line-height: 1.6; }
+.league-info h2 { font-size: 26px; color: var(--accent); margin-bottom: 6px; }
+.league-info .league-founded { font-size: 15px; color: var(--muted); margin-bottom: 8px; }
+.league-info .league-desc { font-size: 15px; color: var(--text); line-height: 1.6; }
 
 /* Stat cards */
 .stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-bottom: 24px; }
 .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px; text-align: center; }
-.stat-card .stat-label { font-size: 12px; color: var(--text2); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
-.stat-card .stat-value { font-size: 22px; color: var(--gold2); font-weight: bold; margin-bottom: 4px; }
-.stat-card .stat-sub { font-size: 12px; color: var(--text2); }
+.stat-card .stat-label { font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+.stat-card .stat-value { font-size: 22px; color: var(--accent); font-weight: bold; margin-bottom: 4px; }
+.stat-card .stat-sub { font-size: 14px; color: var(--muted); }
 
 /* Record holder */
-.record-card { background: var(--surface2); border: 1px solid var(--gold); border-radius: 8px; padding: 16px 20px; margin-bottom: 24px; display: flex; gap: 16px; align-items: flex-start; }
+.record-card { background: var(--surface2); border: 1px solid var(--accent); border-radius: 8px; padding: 16px 20px; margin-bottom: 24px; display: flex; gap: 16px; align-items: flex-start; }
 .record-flag { font-size: 36px; min-width: 50px; text-align: center; margin-top: 2px; }
-.record-info h3 { font-size: 16px; color: var(--gold2); margin-bottom: 4px; }
-.record-info p { font-size: 13px; color: var(--text); line-height: 1.5; }
-.record-badge { background: var(--gold); color: var(--bg); font-size: 12px; font-weight: bold; padding: 2px 8px; border-radius: 3px; text-transform: uppercase; margin-bottom: 6px; display: inline-block; }
+.record-info h3 { font-size: 16px; color: var(--accent); margin-bottom: 4px; }
+.record-info p { font-size: 15px; color: var(--text); line-height: 1.5; }
+.record-badge { background: var(--accent); color: var(--bg); font-size: 14px; font-weight: bold; padding: 2px 8px; border-radius: 3px; margin-bottom: 6px; display: inline-block; }
 
 /* Clubs grid */
-.section-title { font-size: 16px; color: var(--gold); letter-spacing: 1px; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+.section-title { font-size: 16px; color: var(--accent); margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
 .clubs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin-bottom: 24px; }
 .club-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; display: flex; gap: 12px; align-items: center; }
-.club-card.notable { border-left: 3px solid var(--gold); }
+.club-card.notable { border-left: 3px solid var(--accent); }
 .club-icon { font-size: 28px; min-width: 40px; text-align: center; }
-.club-info .club-name { font-size: 14px; color: var(--gold2); font-weight: bold; margin-bottom: 3px; }
-.club-info .club-detail { font-size: 12px; color: var(--text2); line-height: 1.4; }
+.club-info .club-name { font-size: 15px; color: var(--accent); font-weight: bold; margin-bottom: 3px; }
+.club-info .club-detail { font-size: 14px; color: var(--muted); line-height: 1.4; }
 
 /* Facts */
 .facts-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
-.fact-item { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 12px 16px; font-size: 14px; color: var(--text); line-height: 1.5; }
+.fact-item { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 12px 16px; font-size: 15px; color: var(--text); line-height: 1.5; }
 .fact-item::before { content: "⚡ "; }
 .fact-item.gold::before { content: "🏆 "; }
 .fact-item.star::before { content: "⭐ "; }
 
 /* Champions table */
 .champ-table-wrap { overflow-x: auto; margin-bottom: 24px; }
-.champ-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-.champ-table th { background: var(--surface3); color: var(--gold); font-weight: normal; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; padding: 10px 12px; text-align: left; border-bottom: 2px solid var(--gold); white-space: nowrap; }
+.champ-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.champ-table th { background: var(--surface3); color: var(--accent); font-weight: 700; font-size: 14px; padding: 10px 12px; text-align: left; border-bottom: 2px solid var(--accent); white-space: nowrap; }
 .champ-table td { padding: 8px 12px; border-bottom: 1px solid var(--border); color: var(--text); vertical-align: middle; }
 .champ-table tr:hover td { background: var(--hover); }
-.champ-table tr.highlight td { background: #1e1800; }
-.champ-table .rank-1 { color: #ffd700; font-weight: bold; }
-.champ-table .rank-2 { color: #c0c0c0; }
-.champ-table .rank-3 { color: #cd7f32; }
+.champ-table tr.highlight td { background: #efebec; }
+.champ-table .rank-1 { color: #55494d; font-weight: bold; }
+.champ-table .rank-2 { color: #55494d; }
+.champ-table .rank-3 { color: #55494d; }
 
 @media (max-width: 600px) {
   .league-hero { flex-direction: column; text-align: center; }
   .league-badge { font-size: 48px; }
   .league-info h2 { font-size: 20px; }
-  .tab-btn { padding: 12px 12px; font-size: 13px; }
+  .tab-btn { padding: 12px 12px; font-size: 15px; }
   .stat-grid { grid-template-columns: 1fr 1fr; }
 }
 
-/* ── ZAJEDNIČKO: zaglavlje na telefonu, fokus ── */
-a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
-.header-title h1 { font-weight: normal; letter-spacing: 1px; }
-@media (max-width: 600px) {
-  header { padding: 10px 14px; gap: 12px; }
-  header .header-back { flex-shrink: 0; font-size: 14px; padding: 9px 12px; }
-  header .header-title { text-align: left; min-width: 0; }
-  header .header-title h1 { font-size: 18px; line-height: 1.2; }
-  header .header-title p { font-size: 13px; line-height: 1.3; letter-spacing: 0; text-transform: none; }
-  header .header-spacer, header .header-title ~ span { display: none; }
-}
+/* ── ZAJEDNIČKO: zaglavlje, dugmad, fokus ── */
+body { line-height: 1.5; background: var(--bg); color: var(--text); }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.topbar, .page-head { padding-inline: max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.topbar { position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; min-height: 52px; background: var(--bg); border-bottom: 1px solid var(--border); }
+.topbar a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; }
+.topbar .header-back { color: var(--accent); font-weight: 600; }
+.topbar a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.page-head { padding-top: 20px; padding-bottom: 14px; }
+.page-head h1 { font-size: 42px; line-height: 1.08; font-weight: 800; letter-spacing: -1.4px; text-wrap: balance; }
+.page-head p { font-size: 17px; color: var(--muted); margin-top: 6px; }
+@media (max-width: 600px) { .page-head { padding-top: 14px; } .page-head h1 { font-size: 32px; letter-spacing: -1px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+/* ── ZAJEDNIČKO: raspored, filteri, oznake ── */
+.wrap, .main, .main-wrap, .intro-wrap, .stats-bar { padding-inline: 20px !important; }
+.wrap, .main { padding-top: 14px !important; }
+.controls, .filters-wrap, .cat-tabs, .tabs, .tab-bar { background: none; border: 0; padding: 6px max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.wrap .controls { padding: 0; margin-bottom: 14px; }
+.intro, .intro-text { font-size: 17px; line-height: 1.6; color: var(--text); text-align: left; border: 0; padding: 0; max-width: 68ch; }
+.intro { margin-bottom: 18px; }
+.search-box, .search { min-height: 46px; padding: 0 14px; background: var(--surface); border: 1px solid var(--border2); border-radius: 6px; font-size: 16px; }
+.filter-btn, .fbtn, .filter button, .filters button { min-height: 42px; padding: 0 14px; background: var(--surface); border: 0; border-radius: 6px; color: var(--text); font-size: 16px; font-weight: 600; }
+.filter-btn:hover, .fbtn:hover { background: var(--accent-tint); }
+.filter-btn.active, .fbtn.active, .filter-btn[aria-pressed="true"] { background: var(--accent) !important; color: #fff !important; font-weight: 600; }
+.filter-label { font-size: 16px; }
+.results-count, .stats-count, .count { font-size: 16px; color: var(--muted); }
+th { color: var(--muted); }
+thead tr { background: none; border-bottom: 2px solid var(--text); }
+tr.highlight td, tr.nasi td { background: var(--accent-tint) !important; }
+footer { color: var(--muted) !important; }
+/* Podaci: ime i broj su najveći */
+.btn { min-height: 42px; padding: 0 14px; background: var(--surface); border: 0; color: var(--text); font-size: 16px; font-weight: 600; }
+.tab-nav { background: none; border-bottom: 1px solid var(--border2); padding: 0 max(4px, calc((100% - var(--sirina)) / 2 + 4px)); }
+.cat-tabs { border-bottom: 1px solid var(--border2); padding-block: 0; }
+.tab-btn, .cat-tab { font-size: 16px; font-weight: 600; }
+td { font-size: 16px; }
+td.winner, td.film-title, .td-winner, .td-champ, .td-country { font-size: 18px; font-weight: 700; }
+td.year, .td-season, .td-year, .td-score { font-size: 17px; font-weight: 800; }
+.td-gold, .td-silver, .td-bronze, .td-total { font-size: 18px; font-weight: 700; color: var(--text); }
+.td-total { color: var(--accent); }
+.nin-card, .m-card, .ath-card, .mob-card, .wc-card, .winner-card, .stat-card, .leg-card, .promena-card, .figure-card, .sport-card, .club-card, .record-card, .league-header, .city-card, .card { border-color: transparent !important; border-radius: 6px !important; }
+.m-card.highlight, .m-card.nasi, .mob-card.highlight, .mob-card.nasi, .winner-card.nasi-card, .nin-card.highlight, .ath-card.highlight { background: var(--accent-tint) !important; }
+.nin-card-winner, .m-winner, .m-champ, .m-name, .mob-winner, .ath-name { font-size: 22px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; color: var(--accent); }
+.nin-card-year, .m-season, .mob-year { font-size: 17px; font-weight: 700; color: var(--text); }
+.nin-card-roman { font-size: 18px; font-weight: 700; }
+.nin-card-meta, .m-runner, .m-mvp, .m-scorer, .m-fact, .mob-detail, .mob-fact, .card-fact, .card-athletes { font-size: 16px; }
+.m-score, .ath-sport { font-size: 18px; font-weight: 700; color: var(--text); }
+.ath-desc { font-size: 16px; }
+.wc-name { font-size: 17px; }
+.wc-count, .stat-card .stat-value { font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -1px; }
+.section-title { font-size: 22px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; color: var(--text); border: 0; }
+.note { font-size: 16px; border: 0; padding-inline: 0; }
+.cat-badge, .era-tag, .season-tag, .pos-tag, .tag-season, .status-tag, .promena-tag, .figure-tag, .tag, .region-tag { background: var(--surface3) !important; border: 0 !important; border-radius: 4px !important; color: var(--text) !important; font-weight: 500; }
+.year-badge { background: none; border: 0; padding: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.8px; color: var(--text); }
+.league-info h2 { font-size: 28px; font-weight: 800; letter-spacing: -0.8px; }
+.club-info .club-name { font-size: 19px; font-weight: 800; letter-spacing: -0.3px; }
+.club-info .club-detail, .fact-item, .record-info p, .league-info .league-desc { font-size: 16px; }
 </style>
 </head>
 <body>
 
-<header>
-  <a href="../../index.html" class="header-back">← Pub Quiz</a>
-  <div class="header-title">
-    <h1>⚽ EVROPSKE FUDBALSKE LIGE</h1>
-    <p>5 najvećih liga — istorija, rekordi, legende</p>
-  </div>
+<nav class="topbar" aria-label="Navigacija">
+  <a href="../../index.html" class="header-back">&#8592; Pub Quiz</a>
+  <a href="../../index.html#sport">Sport</a>
+</nav>
+<header class="page-head">
+  <h1>Evropske fudbalske lige</h1>
+  <p>5 najvećih liga — istorija, rekordi, legende</p>
 </header>
 
 <nav class="tab-nav" id="tabNav">
-  <button class="tab-btn active" data-tab="pl">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier League</button>
+  <button class="tab-btn active" data-tab="pl">󠁧󠁢󠁥󠁮󠁧󠁿 Premier League</button>
   <button class="tab-btn" data-tab="laliga">🇪🇸 La Liga</button>
   <button class="tab-btn" data-tab="bundesliga">🇩🇪 Bundesliga</button>
   <button class="tab-btn" data-tab="seriea">🇮🇹 Serie A</button>
@@ -144,7 +195,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
     <div class="stat-card"><div class="stat-label">Gol rekord (sezona)</div><div class="stat-value">36</div><div class="stat-sub">Erling Haaland, 2022/23</div></div>
   </div>
 
-  <div class="section-title">🏆 REKORDERI UKUPNO — Manchester United i Liverpool (po 20)</div>
+  <div class="section-title">Rekorderi: Manchester United i Liverpool (po 20)</div>
   <div class="record-card">
     <div class="record-flag">😈</div>
     <div class="record-info">
@@ -154,7 +205,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
     </div>
   </div>
 
-  <div class="section-title">⚽ ČUVENI KLUBOVI</div>
+  <div class="section-title">Čuveni klubovi</div>
   <div class="clubs-grid">
     <div class="club-card notable">
       <div class="club-icon">😈</div>
@@ -190,7 +241,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
     </div>
   </div>
 
-  <div class="section-title">🥇 TOP STRELCI SVIH VREMENA (Premier League)</div>
+  <div class="section-title">Najbolji strelci svih vremena (Premier League)</div>
   <div class="champ-table-wrap">
     <table class="champ-table">
       <thead><tr><th>#</th><th>Igrač</th><th>Zastava</th><th>Klubovi</th><th>Golovi</th></tr></thead>
@@ -207,7 +258,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
     </table>
   </div>
 
-  <div class="section-title">⚡ ZANIMLJIVOSTI</div>
+  <div class="section-title">Zanimljivosti</div>
   <div class="facts-list">
     <div class="fact-item gold">Arsenal "Invincibles" 2003/04 — 38 utakmica, 26 pobeda, 12 remija, 0 poraza. Rekord koji još nije oboren.</div>
     <div class="fact-item">Manchester City postigao gol u 93:20 u finišu sezone 2011/12 (Agüero gol vs QPR) i uzeo titulu od United-a razlikom golova.</div>
@@ -236,7 +287,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
     <div class="stat-card"><div class="stat-label">El Clásico</div><div class="stat-value">250+</div><div class="stat-sub">odigranih utakmica od 1929</div></div>
   </div>
 
-  <div class="section-title">🏆 REKORDER — Real Madrid</div>
+  <div class="section-title">Rekorder: Real Madrid</div>
   <div class="record-card">
     <div class="record-flag">👑</div>
     <div class="record-info">
@@ -246,7 +297,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
     </div>
   </div>
 
-  <div class="section-title">⚽ ČUVENI KLUBOVI</div>
+  <div class="section-title">Čuveni klubovi</div>
   <div class="clubs-grid">
     <div class="club-card notable">
       <div class="club-icon">👑</div>
@@ -274,7 +325,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
     </div>
   </div>
 
-  <div class="section-title">🥇 TOP STRELCI SVIH VREMENA (La Liga)</div>
+  <div class="section-title">Najbolji strelci svih vremena (La Liga)</div>
   <div class="champ-table-wrap">
     <table class="champ-table">
       <thead><tr><th>#</th><th>Igrač</th><th>Zastava</th><th>Klub</th><th>Golovi</th></tr></thead>
@@ -288,7 +339,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
     </table>
   </div>
 
-  <div class="section-title">⚡ ZANIMLJIVOSTI</div>
+  <div class="section-title">Zanimljivosti</div>
   <div class="facts-list">
     <div class="fact-item gold">Lionel Messi 2011/12: 50 golova u La Ligi u jednoj sezoni — svetski rekord za jedno ligaško takmičenje koji stoji do danas.</div>
     <div class="fact-item">El Clásico je najgledanija klupska utakmica na svetu — svaki meč prati 600–650 miliona gledalaca globalno.</div>
@@ -316,7 +367,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
     <div class="stat-card"><div class="stat-label">Gol rekord (sezona)</div><div class="stat-value">41</div><div class="stat-sub">Robert Lewandowski, 2020/21</div></div>
   </div>
 
-  <div class="section-title">🏆 REKORDER — Bayern München</div>
+  <div class="section-title">Rekorder: Bayern München</div>
   <div class="record-card">
     <div class="record-flag">🦁</div>
     <div class="record-info">
@@ -326,7 +377,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
     </div>
   </div>
 
-  <div class="section-title">⚽ ČUVENI KLUBOVI</div>
+  <div class="section-title">Čuveni klubovi</div>
   <div class="clubs-grid">
     <div class="club-card notable">
       <div class="club-icon">🦁</div>
@@ -354,7 +405,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
     </div>
   </div>
 
-  <div class="section-title">🥇 TOP STRELCI SVIH VREMENA (Bundesliga)</div>
+  <div class="section-title">Najbolji strelci svih vremena (Bundesliga)</div>
   <div class="champ-table-wrap">
     <table class="champ-table">
       <thead><tr><th>#</th><th>Igrač</th><th>Zastava</th><th>Klub</th><th>Golovi</th></tr></thead>
@@ -368,7 +419,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
     </table>
   </div>
 
-  <div class="section-title">⚡ ZANIMLJIVOSTI</div>
+  <div class="section-title">Zanimljivosti</div>
   <div class="facts-list">
     <div class="fact-item gold">Robert Lewandowski, 2020/21: 41 gol u jednoj sezoni — oborio 49-godišnji rekord Gerda Müllera (40 golova, 1971/72)!</div>
     <div class="fact-item">Signal Iduna Park (Dortmund) — južna tribina prima oko 25.000 ljudi na stajanju, najviše u Evropi. Zato je zovu "Žuti zid".</div>
@@ -396,7 +447,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
     <div class="stat-card"><div class="stat-label">Gol rekord</div><div class="stat-value">36</div><div class="stat-sub">Gonzalo Higuaín, 2015/16</div></div>
   </div>
 
-  <div class="section-title">🏆 REKORDER — Juventus</div>
+  <div class="section-title">Rekorder: Juventus</div>
   <div class="record-card">
     <div class="record-flag">⚫⚪</div>
     <div class="record-info">
@@ -406,7 +457,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
     </div>
   </div>
 
-  <div class="section-title">⚽ ČUVENI KLUBOVI</div>
+  <div class="section-title">Čuveni klubovi</div>
   <div class="clubs-grid">
     <div class="club-card notable">
       <div class="club-icon">⚫⚪</div>
@@ -434,7 +485,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
     </div>
   </div>
 
-  <div class="section-title">🥇 TOP STRELCI SVIH VREMENA (Serie A)</div>
+  <div class="section-title">Najbolji strelci svih vremena (Serie A)</div>
   <div class="champ-table-wrap">
     <table class="champ-table">
       <thead><tr><th>#</th><th>Igrač</th><th>Zastava</th><th>Klub</th><th>Golovi</th></tr></thead>
@@ -448,7 +499,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
     </table>
   </div>
 
-  <div class="section-title">⚡ ZANIMLJIVOSTI</div>
+  <div class="section-title">Zanimljivosti</div>
   <div class="facts-list">
     <div class="fact-item gold">Calciopoli skandal 2006: Juventus i Milan uhvaćeni u nameštanju sudija. Juventus isp ao u B, oduzete 2 titule. Paradoks: iste te godine Italija postala svetski prvak!</div>
     <div class="fact-item">Maradona u Napoli 1984–1991: doveo je mali južni klub do dve titule Serie A (1987, 1990), prvog u istoriji. Napoli ga obožava i danas.</div>
@@ -476,7 +527,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
     <div class="stat-card"><div class="stat-label">LŠ titula (Fr. klubovi)</div><div class="stat-value">3</div><div class="stat-sub">Marseille 1993 · PSG 2025, 2026</div></div>
   </div>
 
-  <div class="section-title">🏆 REKORDER — Paris Saint-Germain</div>
+  <div class="section-title">Rekorder: Paris Saint-Germain</div>
   <div class="record-card">
     <div class="record-flag">🗼</div>
     <div class="record-info">
@@ -486,7 +537,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
     </div>
   </div>
 
-  <div class="section-title">⚽ ČUVENI KLUBOVI</div>
+  <div class="section-title">Čuveni klubovi</div>
   <div class="clubs-grid">
     <div class="club-card notable">
       <div class="club-icon">🗼</div>
@@ -514,7 +565,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
     </div>
   </div>
 
-  <div class="section-title">🥇 TOP STRELCI SVIH VREMENA (Ligue 1)</div>
+  <div class="section-title">Najbolji strelci svih vremena (Ligue 1)</div>
   <div class="champ-table-wrap">
     <table class="champ-table">
       <thead><tr><th>#</th><th>Igrač</th><th>Zastava</th><th>Klub</th><th>Golovi</th></tr></thead>
@@ -530,7 +581,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
     </table>
   </div>
 
-  <div class="section-title">⚡ ZANIMLJIVOSTI</div>
+  <div class="section-title">Zanimljivosti</div>
   <div class="facts-list">
     <div class="fact-item gold">Olympique Marseille 1993 — prvi francuski klub koji je osvojio Ligu šampiona. Usledila je kazna zbog finansijskog skandala (VA-OM afera).</div>
     <div class="fact-item">Neymar transfer PSG 2017: 222 miliona evra — svetski rekord koji stoji i danas. Prethodni rekord bio je Pogba za 105M€.</div>

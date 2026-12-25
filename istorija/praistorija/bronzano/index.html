@@ -5,110 +5,132 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bronzano doba — Praistorija — Pub Quiz</title>
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#241508">
+<meta name="theme-color" content="#f1efef">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Pub Quiz">
 <link rel="apple-touch-icon" href="../../../assets/img/icon-180.png">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../../assets/font/libre-franklin-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../../assets/font/libre-franklin-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
 :root {
-  --bg: #0e0a04;
-  --surface: #1c1408;
-  --surface2: #261c0a;
-  --gold: #c9a227;
-  --gold2: #e8c84a;
-  --gold-dim: #a58a3c;
-  --text: #f0e6d0;
-  --muted: #b39b78;
-  --border: #2a1e08;
-  --border2: #3a2a0c;
-  --era-color: #c89040;
+  --bg: #f1efef;
+  --surface: #ffffff;
+  --surface2: #f7f5f5;
+  --surface3: #e9e5e6;
+  --accent: #8a1f3d;
+  --accent-dark: #6d1730;
+  --accent-tint: #f6e9ed;
+  --text: #221c1e;
+  --muted: #665a5e;
+  --border: #ddd7d9;
+  --border2: #c6bdc0;
+  --hover: #f6e9ed;
+  --sirina: 860px;
 }
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Libre Franklin', system-ui, sans-serif;
   min-height: 100vh;
-  background-image:
-    radial-gradient(ellipse at 20% 0%, rgba(120,80,20,0.15) 0%, transparent 60%),
-    radial-gradient(ellipse at 80% 100%, rgba(90,60,15,0.2) 0%, transparent 60%);
-}
-header {
-  background: var(--surface);
-  border-bottom: 2px solid var(--border2);
-  padding: 14px 24px;
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-.header-back { color: #8a6830; text-decoration: none; font-size: 13px; padding: 6px 12px; border: 1px solid var(--border2); border-radius: 6px; transition: all 0.2s; white-space: nowrap; }
-.header-back:hover { color: var(--era-color); border-color: #8a6830; }
-.header-title { flex: 1; text-align: center; }
-.header-title h1 { font-size: 20px; color: var(--era-color); font-weight: normal; letter-spacing: 3px; }
-.header-title p { font-size: 12px; color: var(--muted); letter-spacing: 2px; margin-top: 2px; }
-.header-spacer { width: 80px; }
-.stats-bar { max-width: 860px; margin: 0 auto; padding: 14px 20px 0; }
-.stats-count { font-size: 12px; color: var(--muted); letter-spacing: 1px; }
-.stats-count span { color: var(--era-color); }
-.main-wrap { max-width: 860px; margin: 0 auto; padding: 20px 20px 60px; }
-.timeline { position: relative; padding-left: 28px; margin-top: 16px; }
-.timeline::before { content: ''; position: absolute; left: 7px; top: 0; bottom: 0; width: 2px; background: var(--border2); }
-.event { position: relative; margin-bottom: 12px; cursor: pointer; }
-.event::before { content: ''; position: absolute; left: -24px; top: 18px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--era-color); background: var(--bg); transition: all 0.2s; z-index: 1; }
-.event.open::before { background: var(--era-color); transform: scale(1.3); }
-.event-card { background: var(--surface); border: 1px solid var(--border2); border-left: 3px solid var(--era-color); border-radius: 8px; overflow: hidden; transition: box-shadow 0.2s; }
-.event:hover .event-card, .event.open .event-card { box-shadow: 0 4px 16px rgba(0,0,0,0.5); }
-.event-head { padding: 12px 16px; display: flex; align-items: flex-start; gap: 12px; }
-.event-date { font-size: 12px; color: #8a6830; white-space: nowrap; min-width: 100px; padding-top: 3px; letter-spacing: 0.3px; font-style: italic; line-height: 1.4; }
-.event-main { flex: 1; }
-.event-title { font-size: 15px; color: var(--text); line-height: 1.35; }
-.event-arrow { color: var(--muted); font-size: 13px; padding-top: 2px; transition: transform 0.2s, color 0.2s; flex-shrink: 0; }
-.event.open .event-arrow { transform: rotate(90deg); color: var(--era-color); }
-.event-body { display: none; padding: 0 16px 16px; border-top: 1px solid var(--border); }
-.event.open .event-body { display: block; }
-.event-desc { font-size: 13px; color: var(--muted); line-height: 1.7; margin-top: 12px; margin-bottom: 12px; }
-.event-meta-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin-bottom: 10px; }
-.event-meta-item { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; }
-.event-meta-label { font-size: 12px; color: #8a6830; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; }
-.event-meta-val { font-size: 12px; color: var(--text); line-height: 1.5; }
-.event-fact { margin-top: 4px; padding: 10px 14px; background: rgba(200,144,64,0.07); border: 1px solid rgba(200,144,64,0.2); border-radius: 6px; font-size: 14px; color: var(--text); font-style: italic; line-height: 1.55; }
-.event-fact::before { content: '\2605\00A0\00A0'; color: var(--era-color); }
-footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2); font-size: 12px; color: #8a6830; letter-spacing: 2px; }
-@media (max-width: 600px) {
-  .header-title h1 { font-size: 15px; letter-spacing: 1px; }
-  .header-spacer { width: 50px; }
-  .event-date { min-width: 76px; font-size: 12px; }
-  .event-title { font-size: 14px; }
-  .event-meta-grid { grid-template-columns: 1fr; }
 }
 
-/* ── ZAJEDNIČKO: zaglavlje na telefonu, fokus ── */
-a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
-.header-title h1 { font-weight: normal; letter-spacing: 1px; }
-@media (max-width: 600px) {
-  header { padding: 10px 14px; gap: 12px; }
-  header .header-back { flex-shrink: 0; font-size: 14px; padding: 9px 12px; }
-  header .header-title { text-align: left; min-width: 0; }
-  header .header-title h1 { font-size: 18px; line-height: 1.2; }
-  header .header-title p { font-size: 13px; line-height: 1.3; letter-spacing: 0; text-transform: none; }
-  header .header-spacer, header .header-title ~ span { display: none; }
-}
+.stats-bar { max-width: 860px; margin: 0 auto; padding: 14px 20px 0; }
+.stats-count { font-size: 14px; color: var(--muted); }
+.stats-count span { color: var(--accent); }
+.main-wrap { max-width: 860px; margin: 0 auto; padding: 20px 20px 60px; }
+
+footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2); font-size: 14px; color: #55494d; }
+
+/* ── ZAJEDNIČKO: zaglavlje, dugmad, fokus ── */
+body { line-height: 1.5; background: var(--bg); color: var(--text); }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.topbar, .page-head { padding-inline: max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.topbar { position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; min-height: 52px; background: var(--bg); border-bottom: 1px solid var(--border); }
+.topbar a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; }
+.topbar .header-back { color: var(--accent); font-weight: 600; }
+.topbar a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.page-head { padding-top: 20px; padding-bottom: 14px; }
+.page-head h1 { font-size: 42px; line-height: 1.08; font-weight: 800; letter-spacing: -1.4px; text-wrap: balance; }
+.page-head p { font-size: 17px; color: var(--muted); margin-top: 6px; }
+@media (max-width: 600px) { .page-head { padding-top: 14px; } .page-head h1 { font-size: 32px; letter-spacing: -1px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.timeline { margin-top: 12px; }
+.event { margin-bottom: 8px; cursor: pointer; }
+.event-card { background: var(--surface); border-radius: 6px; overflow: hidden; }
+.event-head { padding: 16px 20px 17px; display: flex; align-items: center; gap: 18px; }
+.event-thumb-wrap { flex-shrink: 0; width: 104px; height: 92px; border-radius: 6px; overflow: hidden; order: 2; }
+.event-thumb { width: 100%; height: 100%; object-fit: cover; display: block; }
+.event-main { flex: 1; min-width: 0; }
+.event-q { color: var(--muted); font-size: 16px; font-weight: 500; }
+.event-title { color: var(--accent); font-size: 26px; line-height: 1.15; font-weight: 800; letter-spacing: -0.7px; margin-top: 3px; }
+.event-title span { display: block; font-size: 18px; line-height: 1.35; letter-spacing: 0; font-weight: 600; color: var(--text); margin-top: 4px; }
+.event-date { font-size: 17px; font-weight: 700; margin-top: 4px; }
+.event-arrow { order: 3; flex-shrink: 0; width: 10px; height: 10px; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform 0.15s; }
+.event.open .event-arrow { transform: rotate(225deg); }
+.event-body { display: none; padding: 0 20px 20px; }
+.event.open .event-body { display: block; }
+.event-img { width: 100%; max-height: 380px; object-fit: cover; object-position: center 25%; border-radius: 6px; display: block; }
+.event-img-caption { font-size: 14px; color: var(--muted); margin: 6px 0 14px; }
+.event-desc { font-size: 17px; line-height: 1.6; max-width: 68ch; margin-bottom: 16px; }
+.event-meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px 24px; margin-bottom: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+.event-meta-label { font-size: 14px; color: var(--muted); }
+.event-meta-val { font-size: 16px; font-weight: 600; line-height: 1.4; }
+.event-fact, .event-significance { background: var(--accent-tint); border-radius: 6px; padding: 12px 16px; font-size: 17px; line-height: 1.55; max-width: 72ch; }
+@media (max-width: 600px) { .event-head { padding: 14px 16px 15px; gap: 12px; } .event-title { font-size: 22px; } .event-title span { font-size: 16px; } .event-thumb-wrap { width: 72px; height: 72px; } .event-body { padding: 0 16px 16px; } .event-desc, .event-fact, .event-significance { font-size: 16px; } .event-meta-grid { grid-template-columns: 1fr; } }
+/* ── ZAJEDNIČKO: raspored, filteri, oznake ── */
+.wrap, .main, .main-wrap, .intro-wrap, .stats-bar { padding-inline: 20px !important; }
+.wrap, .main { padding-top: 14px !important; }
+.controls, .filters-wrap, .cat-tabs, .tabs, .tab-bar { background: none; border: 0; padding: 6px max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.wrap .controls { padding: 0; margin-bottom: 14px; }
+.intro, .intro-text { font-size: 17px; line-height: 1.6; color: var(--text); text-align: left; border: 0; padding: 0; max-width: 68ch; }
+.intro { margin-bottom: 18px; }
+.search-box, .search { min-height: 46px; padding: 0 14px; background: var(--surface); border: 1px solid var(--border2); border-radius: 6px; font-size: 16px; }
+.filter-btn, .fbtn, .filter button, .filters button { min-height: 42px; padding: 0 14px; background: var(--surface); border: 0; border-radius: 6px; color: var(--text); font-size: 16px; font-weight: 600; }
+.filter-btn:hover, .fbtn:hover { background: var(--accent-tint); }
+.filter-btn.active, .fbtn.active, .filter-btn[aria-pressed="true"] { background: var(--accent) !important; color: #fff !important; font-weight: 600; }
+.filter-label { font-size: 16px; }
+.results-count, .stats-count, .count { font-size: 16px; color: var(--muted); }
+th { color: var(--muted); }
+thead tr { background: none; border-bottom: 2px solid var(--text); }
+tr.highlight td, tr.nasi td { background: var(--accent-tint) !important; }
+footer { color: var(--muted) !important; }
+/* Podaci: ime i broj su najveći */
+.btn { min-height: 42px; padding: 0 14px; background: var(--surface); border: 0; color: var(--text); font-size: 16px; font-weight: 600; }
+.tab-nav { background: none; border-bottom: 1px solid var(--border2); padding: 0 max(4px, calc((100% - var(--sirina)) / 2 + 4px)); }
+.cat-tabs { border-bottom: 1px solid var(--border2); padding-block: 0; }
+.tab-btn, .cat-tab { font-size: 16px; font-weight: 600; }
+td { font-size: 16px; }
+td.winner, td.film-title, .td-winner, .td-champ, .td-country { font-size: 18px; font-weight: 700; }
+td.year, .td-season, .td-year, .td-score { font-size: 17px; font-weight: 800; }
+.td-gold, .td-silver, .td-bronze, .td-total { font-size: 18px; font-weight: 700; color: var(--text); }
+.td-total { color: var(--accent); }
+.nin-card, .m-card, .ath-card, .mob-card, .wc-card, .winner-card, .stat-card, .leg-card, .promena-card, .figure-card, .sport-card, .club-card, .record-card, .league-header, .city-card, .card { border-color: transparent !important; border-radius: 6px !important; }
+.m-card.highlight, .m-card.nasi, .mob-card.highlight, .mob-card.nasi, .winner-card.nasi-card, .nin-card.highlight, .ath-card.highlight { background: var(--accent-tint) !important; }
+.nin-card-winner, .m-winner, .m-champ, .m-name, .mob-winner, .ath-name { font-size: 22px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; color: var(--accent); }
+.nin-card-year, .m-season, .mob-year { font-size: 17px; font-weight: 700; color: var(--text); }
+.nin-card-roman { font-size: 18px; font-weight: 700; }
+.nin-card-meta, .m-runner, .m-mvp, .m-scorer, .m-fact, .mob-detail, .mob-fact, .card-fact, .card-athletes { font-size: 16px; }
+.m-score, .ath-sport { font-size: 18px; font-weight: 700; color: var(--text); }
+.ath-desc { font-size: 16px; }
+.wc-name { font-size: 17px; }
+.wc-count, .stat-card .stat-value { font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -1px; }
+.section-title { font-size: 22px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; color: var(--text); border: 0; }
+.note { font-size: 16px; border: 0; padding-inline: 0; }
+.cat-badge, .era-tag, .season-tag, .pos-tag, .tag-season, .status-tag, .promena-tag, .figure-tag, .tag, .region-tag { background: var(--surface3) !important; border: 0 !important; border-radius: 4px !important; color: var(--text) !important; font-weight: 500; }
+.year-badge { background: none; border: 0; padding: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.8px; color: var(--text); }
 </style>
 </head>
 <body>
 
-<header>
+<nav class="topbar" aria-label="Navigacija">
   <a href="../../../index.html" class="header-back">&#8592; Pub Quiz</a>
-  <div class="header-title">
-    <h1>&#128296; BRONZANO DOBA</h1>
-    <p>~3.300 &#8211; 1.200 P.N.E. &nbsp;&#8226;&nbsp; METAL MENJA SVE</p>
-  </div>
-  <div class="header-spacer"></div>
+  <a href="../../../index.html#istorija">Istorija</a>
+</nav>
+<header class="page-head">
+  <h1>Bronzano doba</h1>
+  <p>Oko 3300–1200. p.n.e. Metal menja sve.</p>
 </header>
 
 <div class="stats-bar">
@@ -125,7 +147,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 var EVENTS = [
   {
     displayYear: '~3.500 p.n.e.',
-    title: 'Točak menja transport',
+    q: 'Koji izum se javlja oko 3500. p.n.e. na više mesta odjednom?', title: 'Točak menja transport',
     desc: 'Niko ne zna ko je izmislio točak, jer se oko 3500. p.n.e. pojavljuje skoro istovremeno na više mesta. Na posudi iz Bronocica u Poljskoj nacrtana su kola sa četiri točka, a iz Mesopotamije su znaci za kola na glinenim pločicama. Teško je bilo smisliti osovinu, a ne sam krug: mora da bude dovoljno čvrsta da nosi i dovoljno glatka da klizi. Lončari su okretali postolje za posude i pre toga, ali prava promena je bila kad je točak poneo teret.',
     place: 'Mesopotamija, Poljska, Kavkaz, Alpi',
     figures: 'Nepoznati majstori',
@@ -133,7 +155,7 @@ var EVENTS = [
   },
   {
     displayYear: '~3.300 p.n.e.',
-    title: 'Bronza postaje metal epohe',
+    q: 'Šta se dobija kad se bakru doda kalaj?', title: 'Bronza postaje metal epohe',
     desc: 'Čist bakar je mekan, pa se sekira brzo iskrivi. Neko je primetio da mešavina daje mnogo tvrđi metal: najpre bakar sa arsenom, a zatim sa kalajem, što je prava bronza. Od nje su pravljeni oružje, alat, posude i nakit, a polomljena sekira je mogla da se istopi i izlije ponovo. Ko je imao bronzu, imao je prednost i na njivi i u ratu.',
     place: 'Bliski istok, potom širom Evroazije',
     figures: 'Rani metalurzi',
@@ -141,7 +163,7 @@ var EVENTS = [
   },
   {
     displayYear: '~3.250 p.n.e.',
-    title: 'Eci — čovek iz leda',
+    q: 'Koga su planinari našli u ledu na Alpima 1991?', title: 'Eci — čovek iz leda',
     desc: 'Dvoje planinara je 1991. na granici Austrije i Italije naišlo na telo u ledu i mislilo da je stradali alpinista. Bio je mrtav oko 5.300 godina. Imao je oko 45 godina, sekiru od skoro čistog bakra, nedovršen luk, medveđu kapu i cipele punjene senom. Ni nesreća ni hladnoća nisu ga ubile: u levom ramenu mu je vrh strele, pogođen je s leđa.',
     place: 'Ectalski Alpi, danas u Italiji, stotinak metara od granice',
     figures: 'Eci; pronašli ga Erika i Helmut Simon',
@@ -149,7 +171,7 @@ var EVENTS = [
   },
   {
     displayYear: '~3.000–1.500 p.n.e.',
-    title: 'Stounhendž',
+    q: 'Koji krug od kamena stoji kod Solsberija u Engleskoj?', title: 'Stounhendž',
     desc: 'Kod Solsberija u Engleskoj je tokom oko 1.500 godina, u više faza, građen i menjan krug od ogromnog kamenja. Najveći blokovi, i preko 25 tona, dovučeni su sa dvadesetak kilometara. Manji „plavi“ kamenovi, od po nekoliko tona, stigli su iz Velsa, sa oko 230 kilometara. Ceo raspored je okrenut izlasku Sunca u najduži dan i zalasku u najkraći. Tu su i sahranjivali mrtve, ali punu svrhu ne znamo.',
     place: 'Solsberi, Engleska',
     figures: 'Nepoznati graditelji neolita i bronzanog doba',
@@ -161,9 +183,8 @@ function buildEvent(e, uid) {
   return '<div class="event" id="' + uid + '" onclick="toggleEvent(\'' + uid + '\')">' +
     '<div class="event-card">' +
       '<div class="event-head">' +
-        '<div class="event-date">' + e.displayYear + '</div>' +
-        '<div class="event-main"><div class="event-title">' + e.title + '</div></div>' +
-        '<div class="event-arrow">&#9658;</div>' +
+        '<div class="event-main"><div class="event-q">' + e.q + '</div><div class="event-title">' + e.title.replace(/ — (.*)/, '<span>$1</span>') + '</div><div class="event-date">' + e.displayYear + '</div></div>' +
+        '<div class="event-arrow" aria-hidden="true"></div>' +
       '</div>' +
       '<div class="event-body">' +
         '<div class="event-desc">' + e.desc + '</div>' +

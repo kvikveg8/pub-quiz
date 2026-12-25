@@ -1,9 +1,11 @@
 // Povećaj broj verzije kad dodaš novu stranicu na spisak ili promeniš ovaj fajl.
-var CACHE = 'pubquiz-v7';
+var CACHE = 'pubquiz-v8';
 var PRECACHE = [
   './',
   'manifest.json',
   'icon.svg',
+  'assets/font/libre-franklin-latin.woff2',
+  'assets/font/libre-franklin-latin-ext.woff2',
   'assets/img/icon-180.png',
   'film/citati/index.html',
   'film/oskarovci/index.html',
