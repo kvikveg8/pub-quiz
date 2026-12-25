@@ -64,8 +64,8 @@ button { font-family: inherit; color: inherit; }
 .cat-card.selected { box-shadow: 0 0 0 5px var(--accent); }
 .cat-name { font-size: 24px; line-height: 1.1; font-weight: 800; letter-spacing: -0.8px; }
 .cat-best { font-size: 16px; margin-top: 4px; max-width: 60%; }
-.cat-mix { grid-column: 1 / -1; min-height: 88px; justify-content: center; background: var(--surface); }
-.cat-mix img { top: 18px; }
+.cat-mix { grid-column: span 2; min-height: 96px; justify-content: center; background: var(--surface); }
+.cat-mix img { top: 22px; }
 .num-row { display: flex; gap: 8px; align-items: center; margin-bottom: 20px; }
 .section-label { font-size: 18px; font-weight: 700; margin-right: auto; }
 .num-btn { background: var(--surface); border: 0; border-radius: 26px; min-width: 68px; min-height: 52px; font-size: 19px; font-weight: 700; cursor: pointer; }
@@ -73,6 +73,12 @@ button { font-family: inherit; color: inherit; }
 .start-btn, .next-btn, .btn-primary { background: var(--accent); color: #fff; border: 0; border-radius: 34px; font-size: 21px; font-weight: 700; cursor: pointer; }
 .start-btn:hover, .next-btn:hover, .btn-primary:hover { background: var(--accent-dark); }
 .start-btn { display: block; width: 100%; min-height: 68px; }
+
+/* Prekidač: za mene / za ekipu */
+.mode-row { display: flex; gap: 8px; margin-bottom: 22px; }
+.mode-btn { min-height: 48px; padding: 0 24px; background: var(--surface); border: 0; border-radius: 24px; font-size: 18px; font-weight: 700; cursor: pointer; }
+.mode-btn.selected { background: var(--accent); color: #fff; }
+.cat-card:disabled { cursor: default; }
 
 /* ── PITANJE ─────────────────────────────────────────── */
 .quiz-meta { display: flex; justify-content: space-between; font-size: 17px; font-weight: 700; margin-bottom: 10px; }
@@ -126,12 +132,53 @@ button { font-family: inherit; color: inherit; }
 .bd-wrong-ans { color: var(--muted); text-decoration: line-through; }
 .bd-points { font-weight: 700; }
 
+/* ── KVIZ ZA EKIPU ───────────────────────────────────── */
+.home-wrap h2 { font-size: 28px; line-height: 1.1; font-weight: 800; letter-spacing: -0.9px; margin-bottom: 12px; }
+.resume { display: flex; align-items: center; justify-content: space-between; gap: 16px; background: var(--surface); border-radius: 28px; padding: 20px 26px; margin-bottom: 26px; }
+.resume strong { display: block; font-size: 24px; line-height: 1.15; font-weight: 800; letter-spacing: -0.7px; }
+.resume button { flex: none; min-height: 52px; padding: 0 28px; font-size: 18px; }
+.team-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+.team-row { display: flex; align-items: center; background: var(--surface); border-radius: 28px; padding: 0 8px 0 24px; }
+.team-row:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
+.team-row input { flex: 1; min-width: 0; min-height: 60px; border: 0; background: none; font: inherit; color: inherit; font-size: 22px; font-weight: 800; letter-spacing: -0.5px; }
+.team-row input:focus-visible { outline: none; }
+.team-row button { width: 44px; height: 44px; border: 0; background: none; border-radius: 22px; font-size: 26px; cursor: pointer; }
+.team-row button:hover { background: var(--tint); }
+.pill { min-height: 48px; padding: 0 22px; background: var(--surface); border: 0; border-radius: 24px; font-size: 17px; font-weight: 700; cursor: pointer; }
+.pill:hover { background: var(--tint); }
+#addTeam { margin-bottom: 26px; }
+.quiz-meta { align-items: center; }
+.question-box.tim { grid-template-columns: minmax(0, 1fr) 96px; min-height: 230px; }
+.question-box.tim img { width: 100%; height: auto; }
+.tim-opcije { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; margin-top: 20px; font-size: 22px; font-weight: 600; line-height: 1.3; }
+.tim-dugmad { display: flex; gap: 10px; }
+.tim-dugmad > button { flex: 1; min-height: 64px; font-size: 20px; border-radius: 34px; }
+.tim-dugmad > .btn-primary { flex: 2; }
+.answer-box { background: var(--accent); color: #fff; border-radius: 28px; padding: 18px 36px 22px; margin-bottom: 22px; font-size: 17px; }
+.answer-box strong { display: block; font-size: 44px; line-height: 1.08; font-weight: 800; letter-spacing: -1.5px; overflow-wrap: anywhere; }
+.quiz-wrap h3 { font-size: 24px; font-weight: 800; letter-spacing: -0.7px; margin-bottom: 10px; }
+.team-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+.team-btn { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 72px; padding: 10px 26px; background: var(--tamnija); border: 0; border-radius: 26px; font-size: 24px; line-height: 1.15; font-weight: 700; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+.team-btn span:last-child { flex-shrink: 0; font-size: 19px; }
+.team-btn[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.table-title { font-size: 60px; line-height: 1.02; font-weight: 800; letter-spacing: -2.4px; overflow-wrap: anywhere; }
+.table-sub { font-size: 19px; margin: 8px 0 22px; }
+.table { list-style: none; background: var(--surface); border-radius: 28px; padding: 8px 26px; margin-bottom: 14px; }
+.table li { display: grid; grid-template-columns: 40px minmax(0, 1fr) 48px 72px 48px; align-items: center; min-height: 84px; border-top: 1px solid var(--border2); }
+.table li:first-child { border-top: 0; }
+.table .mesto { font-size: 20px; font-weight: 700; color: var(--muted); }
+.table .ime { font-size: 28px; line-height: 1.1; font-weight: 800; letter-spacing: -0.9px; overflow-wrap: anywhere; }
+.table .zbir { font-size: 40px; font-weight: 800; letter-spacing: -1.5px; text-align: center; font-variant-numeric: tabular-nums; }
+.table button { width: 48px; height: 48px; border: 0; border-radius: 24px; background: var(--tint); font-size: 24px; font-weight: 700; cursor: pointer; }
+.table button:hover { background: var(--bg); }
+.table-note { font-size: 17px; margin-bottom: 22px; }
+
 @media (max-width: 800px) {
   .cat-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
   .cat-card { min-height: 104px; padding: 14px 16px; border-radius: 24px; }
   .cat-card img { width: 44px; height: 44px; right: 12px; bottom: 10px; }
   .cat-name { font-size: 20px; }
-  .cat-mix { min-height: 72px; }
+  .cat-mix { grid-column: 1 / -1; min-height: 76px; }
   .cat-mix img { top: 14px; }
 }
 @media (max-width: 600px) {
@@ -159,6 +206,25 @@ button { font-family: inherit; color: inherit; }
   .result-actions { flex-direction: column; }
   .btn-primary, .btn-secondary { flex: none; }
   #breakdown { padding: 6px 18px; }
+  .mode-row { margin-bottom: 16px; }
+  .mode-btn { flex: 1; padding: 0 12px; }
+  .home-wrap h2 { font-size: 24px; }
+  .resume { flex-direction: column; align-items: stretch; padding: 18px 20px 20px; border-radius: 24px; }
+  .team-inputs, .team-btns { grid-template-columns: 1fr; gap: 8px; }
+  .question-box.tim { grid-template-columns: minmax(0, 1fr) 60px; min-height: 200px; }
+  .tim-opcije { grid-template-columns: 1fr; font-size: 19px; margin-top: 14px; }
+  .tim-dugmad { flex-wrap: wrap; gap: 8px; }
+  .tim-dugmad > button { min-height: 58px; font-size: 18px; }
+  .answer-box { padding: 14px 20px 18px; border-radius: 24px; margin-bottom: 18px; font-size: 16px; }
+  .answer-box strong { font-size: 32px; letter-spacing: -1px; }
+  .team-btn { min-height: 62px; padding: 8px 20px; font-size: 21px; border-radius: 22px; }
+  .table-title { font-size: 40px; letter-spacing: -1.5px; }
+  .table-sub { font-size: 17px; }
+  .table { padding: 4px 16px; border-radius: 24px; }
+  .table li { grid-template-columns: 28px minmax(0, 1fr) 44px 52px 44px; min-height: 72px; }
+  .table .ime { font-size: 21px; letter-spacing: -0.5px; }
+  .table .zbir { font-size: 30px; }
+  .table button { width: 44px; height: 44px; }
 }
 .topbar { padding-inline: max(20px, calc((100% - 1040px) / 2 + 20px)); }
 </style>
@@ -172,6 +238,10 @@ button { font-family: inherit; color: inherit; }
 <!-- ── IZBOR ──────────────────────────────────────────── -->
 <main class="screen active" id="screen-home">
   <div class="home-wrap">
+    <div class="mode-row">
+      <button class="mode-btn selected" data-mode="home" aria-pressed="true">Za mene</button>
+      <button class="mode-btn" data-mode="ekipa" aria-pressed="false">Za ekipu</button>
+    </div>
     <h1>Izaberi rundu</h1>
     <p>Imaš 20 sekundi po pitanju. Brži odgovor nosi više bodova.</p>
     <div class="cat-grid" id="catGrid"></div>
@@ -184,6 +254,34 @@ button { font-family: inherit; color: inherit; }
     <div class="start-wrap"><button class="start-btn" id="startBtn">Počni</button></div>
   </div>
 </main>
+
+<!-- ── EKIPA: PRIPREMA ────────────────────────────────── -->
+<main class="screen" id="screen-ekipa">
+  <div class="home-wrap">
+    <div class="mode-row">
+      <button class="mode-btn" data-mode="home" aria-pressed="false">Za mene</button>
+      <button class="mode-btn selected" data-mode="ekipa" aria-pressed="true">Za ekipu</button>
+    </div>
+    <h1>Kviz za ekipu</h1>
+    <p>Jedno čita pitanja naglas, ekipe odgovaraju, a aplikacija sabira bodove.</p>
+    <div id="resume"></div>
+    <h2>Ko igra?</h2>
+    <div class="team-inputs" id="teamInputs"></div>
+    <button class="pill" id="addTeam">+ Dodaj ekipu</button>
+    <h2>Koje runde?</h2>
+    <div class="cat-grid" id="teamCats"></div>
+    <div class="num-row">
+      <span class="section-label">Pitanja po rundi</span>
+      <button class="num-btn selected" data-tn="5">5</button>
+      <button class="num-btn" data-tn="10">10</button>
+      <button class="num-btn" data-tn="15">15</button>
+    </div>
+    <div class="start-wrap"><button class="start-btn" id="teamStart"></button></div>
+  </div>
+</main>
+
+<!-- ── EKIPA: PITANJE I TABELA (crta ih JS) ───────────── -->
+<main class="screen" id="screen-igra"><div class="quiz-wrap" id="igra"></div></main>
 
 <!-- ── KVIZ ───────────────────────────────────────────── -->
 <main class="screen" id="screen-quiz">
@@ -222,6 +320,7 @@ button { font-family: inherit; color: inherit; }
     </div>
     <div class="result-actions">
       <button class="btn-primary" id="againBtn">Igraj ponovo</button>
+      <button class="btn-secondary" id="mistakesBtn"></button>
       <button class="btn-secondary" id="otherBtn">Druga runda</button>
       <a class="btn-secondary" id="studyBtn" href="../index.html">Obnovi gradivo</a>
     </div>
@@ -508,8 +607,10 @@ var CATS = [
   { id: 'istorija', name: 'Istorija' },
   { id: 'muzika', name: 'Muzika' },
   { id: 'svastara2', name: 'Svaštara II' },
-  { id: 'mix', name: 'Sve runde pomešano' }
+  { id: 'mix', name: 'Sve runde pomešano' },
+  { id: 'greske', name: 'Moje greške' }
 ];
+var RUNDE = CATS.slice(0, 8);
 var TIME = 20;
 var RING = 213.6; // obim kruga u tajmeru
 
@@ -524,26 +625,63 @@ var state = {
 function el(id) { return document.getElementById(id); }
 function catOf(id) { return CATS.filter(function(c) { return c.id === id; })[0]; }
 
+function citaj(kljuc) {
+  try { return JSON.parse(localStorage.getItem(kljuc)); } catch (e) { return null; }
+}
+function pisi(kljuc, v) {
+  try { localStorage.setItem(kljuc, JSON.stringify(v)); } catch (e) {}
+}
+
+// ── GREŠKE ────────────────────────────────────────────
+// pq-greske: { tekst pitanja: koliko puta još treba tačno odgovoriti }
+var DO_NAUCENOG = 2;
+var greske = citaj('pq-greske') || {};
+
+function pitanja(cat) {
+  return QB[cat].map(function(q) { return Object.assign({}, q, { _cat: cat }); });
+}
+function svaPitanja() {
+  return Object.keys(QB).reduce(function(svi, cat) { return svi.concat(pitanja(cat)); }, []);
+}
+function jeGreska(q) { return greske[plain(q.q)] > 0; }
+function mojeGreske() { return svaPitanja().filter(jeGreska); }
+function brojPitanja(n) { return n + (n % 10 === 1 && n % 100 !== 11 ? ' pitanje' : ' pitanja'); }
+
+// Vraća rečenicu za igrača, ili '' ako pitanje nije bilo među greškama
+function zapamti(q, tacno) {
+  var k = plain(q.q), bilo = greske[k];
+  if (!tacno) greske[k] = DO_NAUCENOG;
+  else if (!bilo) return '';
+  else if (bilo > 1) greske[k] = bilo - 1;
+  else delete greske[k];
+  pisi('pq-greske', greske);
+  if (!tacno) return 'Ponoviću ti ga.';
+  return greske[k] ? 'Još jednom tačno i skidam ga iz grešaka.' : 'Naučeno, skinuto iz grešaka.';
+}
+
 // ── NAJBOLJI REZULTATI (na ovom uređaju, u procentima tačnih) ──
 function loadBest() {
-  try { return JSON.parse(localStorage.getItem('pq-najbolji')) || {}; } catch (e) { return {}; }
+  return citaj('pq-najbolji') || {};
 }
 function saveBest(cat, pct) {
   var best = loadBest();
   if (best[cat] !== undefined && best[cat] >= pct) return false;
   best[cat] = pct;
-  try { localStorage.setItem('pq-najbolji', JSON.stringify(best)); } catch (e) {}
+  pisi('pq-najbolji', best);
   return true;
 }
 
 // ── IZBOR ─────────────────────────────────────────────
 function renderHome() {
   var best = loadBest();
+  var n = mojeGreske().length;
+  if (state.cat === 'greske' && !n) state.cat = 'mix';
   el('catGrid').innerHTML = CATS.map(function(c) {
-    var on = c.id === state.cat;
-    return '<button class="cat-card' + (c.id === 'mix' ? ' cat-mix' : '') + (on ? ' selected' : '') + '" data-round="' + c.id + '" aria-pressed="' + on + '">' +
+    var on = c.id === state.cat, g = c.id === 'greske';
+    return '<button class="cat-card' + (g || c.id === 'mix' ? ' cat-mix' : '') + (on ? ' selected' : '') + '" data-round="' + c.id + '" aria-pressed="' + on + '"' + (g && !n ? ' disabled' : '') + '>' +
       '<img src="../assets/img/crtezi/' + c.id + '.svg" alt="" width="52" height="52">' +
       '<span class="cat-name">' + c.name + '</span>' +
+      (g ? '<span class="cat-best">' + (n ? brojPitanja(n) + ' za ponavljanje' : 'Ovde stižu pitanja koja promašiš') + '</span>' : '') +
       (best[c.id] !== undefined ? '<span class="cat-best">Najbolje: ' + best[c.id] + '%</span>' : '') + '</button>';
   }).join('');
 }
@@ -551,25 +689,29 @@ el('catGrid').addEventListener('click', function(e) {
   var card = e.target.closest('.cat-card');
   if (!card) return;
   state.cat = card.dataset.round;
-  document.querySelectorAll('.cat-card').forEach(function(c) {
+  el('catGrid').querySelectorAll('.cat-card').forEach(function(c) {
     c.classList.toggle('selected', c === card);
     c.setAttribute('aria-pressed', c === card);
   });
 });
-document.querySelectorAll('.num-btn').forEach(function(btn) {
+document.querySelectorAll('[data-n]').forEach(function(btn) {
   btn.addEventListener('click', function() {
-    document.querySelectorAll('.num-btn').forEach(function(b) { b.classList.remove('selected'); });
+    document.querySelectorAll('[data-n]').forEach(function(b) { b.classList.remove('selected'); });
     btn.classList.add('selected');
     state.numQ = +btn.dataset.n;
   });
 });
 
 function startQuiz() {
-  var pool = [];
-  (state.cat === 'mix' ? Object.keys(QB) : [state.cat]).forEach(function(cat) {
-    QB[cat].forEach(function(q) { pool.push(Object.assign({}, q, { _cat: cat })); });
-  });
-  state.questions = shuffle(pool).slice(0, state.numQ);
+  if (state.cat === 'greske') {
+    state.questions = shuffle(mojeGreske()).slice(0, state.numQ);
+  } else {
+    // Do trećine kviza su ranije promašena pitanja iz iste runde, ostalo je nasumično
+    var pool = shuffle(state.cat === 'mix' ? svaPitanja() : pitanja(state.cat));
+    var stara = pool.filter(jeGreska).slice(0, Math.ceil(state.numQ / 3));
+    var ostala = pool.filter(function(q) { return stara.indexOf(q) < 0; });
+    state.questions = shuffle(stara.concat(ostala.slice(0, state.numQ - stara.length)));
+  }
   state.current = 0;
   state.score = 0;
   state.answers = [];
@@ -606,7 +748,7 @@ function renderQuestion() {
 
   el('qProgress').textContent = 'Pitanje ' + (state.current + 1) + ' od ' + state.questions.length;
   el('qScore').textContent = bodova(state.score);
-  el('qCat').textContent = catOf(q._cat).name;
+  el('qCat').textContent = catOf(q._cat).name + (jeGreska(q) ? ' · ponavljanje' : '');
   el('qSlika').src = '../assets/img/crtezi/' + q._cat + '.svg';
   oboji(q._cat);
   el('qText').innerHTML = q.q;
@@ -659,10 +801,11 @@ function answer(given) {
     else if (b.dataset.opt === given) b.classList.add('wrong');
   });
 
+  var poruka = zapamti(q, isCorrect);
   var fb = el('quizFeedback');
   fb.innerHTML = isCorrect
-    ? '<strong>Tačno</strong>+' + bodova(points)
-    : '<strong>' + (given === null ? 'Vreme je isteklo' : 'Netačno') + '</strong>Odgovor je ' + esc(q.a);
+    ? '<strong>Tačno</strong>+' + bodova(points) + (poruka ? '. ' + poruka : '')
+    : '<strong>' + (given === null ? 'Vreme je isteklo' : 'Netačno') + '</strong>Odgovor je ' + esc(q.a) + '. ' + poruka;
   el('qScore').textContent = bodova(state.score);
   renderDots();
   el('nextBtn').textContent = state.current + 1 < state.questions.length ? 'Dalje' : 'Rezultat';
@@ -693,7 +836,8 @@ function showResults() {
   var correct = state.answers.filter(function(a) { return a.isCorrect; }).length;
   var pct = Math.round(correct / total * 100);
   var hadBest = loadBest()[state.cat] !== undefined;
-  var record = saveBest(state.cat, pct);
+  var record = state.cat !== 'greske' && saveBest(state.cat, pct);
+  var jos = mojeGreske().length;
 
   el('resultScore').innerHTML = correct + '<span> / ' + total + '</span>';
   el('resultRating').textContent =
@@ -701,9 +845,13 @@ function showResults() {
     pct >= 70 ? 'Odlično, skoro savršeno.' :
     pct >= 50 ? 'Dobro! Još malo vežbe.' :
     pct >= 30 ? 'Prolazno. Vredi obnoviti gradivo.' : 'Loše veče. Probaj ponovo!';
+  if (state.cat === 'greske' && !jos) el('resultRating').textContent = 'Sve greške su naučene!';
+  el('againBtn').style.display = state.cat === 'greske' && !jos ? 'none' : '';
+  el('mistakesBtn').style.display = state.cat === 'greske' || !jos ? 'none' : '';
+  el('mistakesBtn').textContent = 'Vežbaj greške (' + jos + ')';
   el('resultPoints').textContent = bodova(state.score) + ' od mogućih ' + total * 15 +
     (record && hadBest ? '. Novi lični rekord!' : '');
-  el('studyBtn').href = '../index.html' + (state.cat === 'mix' ? '' : '#' + state.cat);
+  el('studyBtn').href = '../index.html' + (QB[state.cat] ? '#' + state.cat : '');
 
   el('breakdown').innerHTML = state.answers.map(function(a) {
     return '<div class="breakdown-item">' +
@@ -716,7 +864,224 @@ function showResults() {
   showScreen('result');
 }
 el('againBtn').addEventListener('click', startQuiz);
-el('otherBtn').addEventListener('click', function() { oboji(); renderHome(); showScreen('home'); });
+el('mistakesBtn').addEventListener('click', function() { state.cat = 'greske'; startQuiz(); });
+el('otherBtn').addEventListener('click', function() { otvori('home'); });
+
+// ── KVIZ ZA EKIPU ─────────────────────────────────────
+// Partija se posle svakog dodira čuva u pq-ekipa, da se ne izgubi kad se telefon zaključa.
+// qs: pitanja redom, sa rundom i pomešanim odgovorima (o)
+// pogodili[i][t]: da li je ekipa t pogodila pitanje i; ispravke[t]: ručno dodati ili oduzeti bodovi
+var igra = citaj('pq-ekipa');
+var priprema = {
+  ekipe: igra ? igra.ekipe.slice() : ['Ekipa 1', 'Ekipa 2'],
+  runde: RUNDE.map(function(c) { return c.id; }),
+  n: 5
+};
+
+function zbir(t) {
+  return igra.pogodili.reduce(function(s, p) { return s + (p && p[t] ? 1 : 0); }, igra.ispravke[t]);
+}
+function vodeci() {
+  var svi = igra.ekipe.map(function(e, t) { return zbir(t); });
+  var max = Math.max.apply(null, svi);
+  return igra.ekipe.filter(function(e, t) { return svi[t] === max; });
+}
+// Koja je runda po redu, koliko ih ima i koje je pitanje u njoj
+function gdeSmo() {
+  var runde = [], uRundi = igra.qs.filter(function(q) { return q.cat === igra.qs[igra.i].cat; });
+  igra.qs.forEach(function(q) { if (runde.indexOf(q.cat) < 0) runde.push(q.cat); });
+  return {
+    runda: runde.indexOf(igra.qs[igra.i].cat) + 1, rundi: runde.length,
+    pitanje: uRundi.indexOf(igra.qs[igra.i]) + 1, pitanja: uRundi.length
+  };
+}
+
+function renderPriprema() {
+  var g = igra && igra.ekran !== 'kraj' ? gdeSmo() : null;
+  el('resume').innerHTML = g ? '<div class="resume"><div><strong>Prekinuta partija</strong>' +
+    esc(igra.ekipe.join(', ')) + '. Runda ' + g.runda + ' od ' + g.rundi + ', pitanje ' + g.pitanje + '.</div>' +
+    '<button class="btn-primary" id="resumeBtn">Nastavi</button></div>' : '';
+  if (g) el('resumeBtn').addEventListener('click', renderIgra);
+  renderEkipe();
+  el('teamCats').innerHTML = RUNDE.map(function(c) {
+    return '<button class="cat-card" data-round="' + c.id + '"><img src="../assets/img/crtezi/' + c.id + '.svg" alt="" width="52" height="52">' +
+      '<span class="cat-name">' + c.name + '</span></button>';
+  }).join('');
+  renderIzborRundi();
+}
+function renderEkipe() {
+  var n = priprema.ekipe.length;
+  el('teamInputs').innerHTML = priprema.ekipe.map(function(e, t) {
+    return '<div class="team-row"><input type="text" maxlength="24" autocomplete="off" aria-label="Ime ekipe ' + (t + 1) + '" placeholder="Ekipa ' + (t + 1) + '" value="' + esc(e) + '" data-t="' + t + '">' +
+      (n > 2 ? '<button data-ukloni="' + t + '" aria-label="Ukloni ekipu ' + (t + 1) + '">&#215;</button>' : '') + '</div>';
+  }).join('');
+  el('addTeam').style.display = n < 8 ? '' : 'none';
+}
+function renderIzborRundi() {
+  el('teamCats').querySelectorAll('.cat-card').forEach(function(c) {
+    var on = priprema.runde.indexOf(c.dataset.round) >= 0;
+    c.classList.toggle('selected', on);
+    c.setAttribute('aria-pressed', on);
+  });
+  var ukupno = priprema.runde.reduce(function(s, r) { return s + Math.min(priprema.n, QB[r].length); }, 0);
+  el('teamStart').disabled = !ukupno;
+  el('teamStart').textContent = ukupno ? 'Počni, ' + brojPitanja(ukupno) : 'Izaberi bar jednu rundu';
+}
+el('teamInputs').addEventListener('input', function(e) { priprema.ekipe[e.target.dataset.t] = e.target.value; });
+el('teamInputs').addEventListener('click', function(e) {
+  var btn = e.target.closest('[data-ukloni]');
+  if (!btn) return;
+  priprema.ekipe.splice(+btn.dataset.ukloni, 1);
+  renderEkipe();
+});
+el('addTeam').addEventListener('click', function() {
+  priprema.ekipe.push('');
+  renderEkipe();
+  el('teamInputs').querySelector('.team-row:last-child input').focus();
+});
+el('teamCats').addEventListener('click', function(e) {
+  var card = e.target.closest('.cat-card');
+  if (!card) return;
+  var r = card.dataset.round, i = priprema.runde.indexOf(r);
+  if (i < 0) priprema.runde.push(r); else priprema.runde.splice(i, 1);
+  renderIzborRundi();
+});
+document.querySelectorAll('[data-tn]').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('[data-tn]').forEach(function(b) { b.classList.toggle('selected', b === btn); });
+    priprema.n = +btn.dataset.tn;
+    renderIzborRundi();
+  });
+});
+
+// Prvo pitanja koja ekipe još nisu čule; kad ih u rundi ponestane, ta runda kreće iz početka
+function izaberiPitanja(cat, n) {
+  var culi = citaj('pq-ekipa-bilo') || [];
+  var sva = shuffle(pitanja(cat));
+  var nova = sva.filter(function(q) { return culi.indexOf(plain(q.q)) < 0; });
+  if (nova.length < n) {
+    var stara = sva.filter(function(q) { return nova.indexOf(q) < 0; });
+    var tekst = stara.map(function(q) { return plain(q.q); });
+    pisi('pq-ekipa-bilo', culi.filter(function(k) { return tekst.indexOf(k) < 0; }));
+    nova = nova.concat(stara);
+  }
+  return nova.slice(0, n).map(function(q) {
+    return { q: q.q, a: q.a, o: shuffle([q.a].concat(q.w)), cat: cat };
+  });
+}
+
+el('teamStart').addEventListener('click', function() {
+  var ekipe = priprema.ekipe.map(function(e, t) { return e.trim() || 'Ekipa ' + (t + 1); });
+  priprema.ekipe = ekipe.slice();
+  var qs = [];
+  RUNDE.forEach(function(c) {
+    if (priprema.runde.indexOf(c.id) >= 0) qs = qs.concat(izaberiPitanja(c.id, priprema.n));
+  });
+  igra = { ekipe: ekipe, qs: qs, i: 0, otkriveno: false, opcije: false, ekran: 'pitanje',
+    pogodili: [], ispravke: ekipe.map(function() { return 0; }) };
+  renderIgra();
+});
+
+function renderIgra() {
+  pisi('pq-ekipa', igra);
+  oboji(igra.ekran === 'kraj' ? '' : igra.qs[igra.i].cat);
+  if (igra.ekran === 'pitanje') renderTimPitanje(); else renderTabela();
+  if (!el('screen-igra').classList.contains('active')) showScreen('igra');
+}
+
+function renderTimPitanje() {
+  var q = igra.qs[igra.i], g = gdeSmo();
+  var culi = citaj('pq-ekipa-bilo') || [];
+  if (culi.indexOf(plain(q.q)) < 0) pisi('pq-ekipa-bilo', culi.concat(plain(q.q)));
+  var nazad = igra.i > 0 ? '<button class="btn-secondary" data-radi="nazad">Prethodno</button>' : '';
+
+  el('igra').innerHTML =
+    '<div class="quiz-meta"><span>' + (g.rundi > 1 ? 'Runda ' + g.runda + ' od ' + g.rundi + ', pitanje ' : 'Pitanje ') + g.pitanje + ' od ' + g.pitanja + '</span>' +
+      '<button class="pill" data-radi="tabela">Tabela</button></div>' +
+    '<div class="question-box tim"><div><div class="question-cat">' + catOf(q.cat).name + '</div>' +
+      '<h2 class="question-text' + (plain(q.q).length > 60 ? ' duze' : '') + '">' + q.q + '</h2>' +
+      (igra.opcije ? '<ul class="tim-opcije">' + q.o.map(function(o, i) { return '<li>' + 'ABCD'[i] + ') ' + esc(o) + '</li>'; }).join('') + '</ul>' : '') +
+      '</div><img src="../assets/img/crtezi/' + q.cat + '.svg" alt="" width="96" height="96"></div>' +
+    (igra.otkriveno
+      ? '<div class="answer-box" role="status">Odgovor<strong>' + esc(q.a) + '</strong></div>' +
+        '<h3>Ko je pogodio?</h3><div class="team-btns">' + igra.ekipe.map(function(e, t) {
+          var da = !!(igra.pogodili[igra.i] || [])[t];
+          return '<button class="team-btn" data-ekipa="' + t + '" aria-pressed="' + da + '"><span>' + (da ? '✓ ' : '') + esc(e) + '</span><span>' + bodova(zbir(t)) + '</span></button>';
+        }).join('') + '</div>' +
+        '<div class="tim-dugmad">' + nazad + '<button class="btn-primary" data-radi="dalje">' + (g.pitanje < g.pitanja ? 'Dalje' : 'Tabela posle runde') + '</button></div>'
+      : '<div class="tim-dugmad">' + nazad +
+        '<button class="btn-secondary" data-radi="opcije">' + (igra.opcije ? 'Sakrij ponuđeno' : 'Ponudi odgovore') + '</button>' +
+        '<button class="btn-primary" data-radi="otkrij">Prikaži odgovor</button></div>');
+}
+
+// Redosled se računa samo pri otvaranju tabele, da redovi ne beže ispod prsta dok se bodovi ispravljaju
+var redosled = [];
+function renderTabela() {
+  var kraj = igra.ekran === 'kraj', g = gdeSmo(), v = vodeci();
+  var dalje = igra.qs[igra.i + 1];
+  var naslov = kraj ? (v.length > 1 ? 'Nerešeno' : v[0]) : igra.ekran === 'runda' ? 'Kraj runde' : 'Tabela';
+  var opis = kraj ? (v.length > 1 ? 'Prvo mesto dele ' + v.join(', ') + '.' : 'Pobeda! Svaka čast.')
+    : igra.ekran === 'runda' ? catOf(igra.qs[igra.i].cat).name + ' je iza vas. ' + (dalje ? 'Sledi ' + catOf(dalje.cat).name + '.' : 'To je bila poslednja runda.')
+    : 'Runda ' + g.runda + ' od ' + g.rundi + ', pitanje ' + g.pitanje + ' od ' + g.pitanja + '.';
+
+  el('igra').innerHTML =
+    '<h1 class="table-title">' + esc(naslov) + '</h1><p class="table-sub">' + esc(opis) + '</p>' +
+    '<ol class="table">' + redosled.map(function(t) {
+      var mesto = 1 + igra.ekipe.filter(function(e, d) { return zbir(d) > zbir(t); }).length;
+      return '<li><span class="mesto">' + mesto + '.</span><span class="ime">' + esc(igra.ekipe[t]) + '</span>' +
+        '<button data-ispravi="-1" data-t="' + t + '" aria-label="Oduzmi bod: ' + esc(igra.ekipe[t]) + '">−</button>' +
+        '<span class="zbir">' + zbir(t) + '</span>' +
+        '<button data-ispravi="1" data-t="' + t + '" aria-label="Dodaj bod: ' + esc(igra.ekipe[t]) + '">+</button></li>';
+    }).join('') + '</ol>' +
+    '<p class="table-note">Sa + i − ispravljaš bodove, na primer za dodatno pitanje.</p>' +
+    '<div class="tim-dugmad">' + (kraj
+      ? '<button class="btn-secondary" data-radi="pitanje">Nazad na pitanje</button><button class="btn-primary" data-radi="nova">Nova partija</button>'
+      : igra.ekran === 'runda'
+        ? '<button class="btn-secondary" data-radi="pitanje">Nazad na pitanje</button><button class="btn-primary" data-radi="sledeca">' + (dalje ? 'Sledeća runda' : 'Proglasi pobednika') + '</button>'
+        : '<button class="btn-secondary" data-radi="zavrsi">Završi partiju</button><button class="btn-primary" data-radi="pitanje">Nazad na pitanje</button>') + '</div>';
+}
+function otvoriTabelu(ekran) {
+  igra.ekran = ekran;
+  poredjaj();
+}
+function poredjaj() {
+  redosled = igra.ekipe.map(function(e, t) { return t; }).sort(function(a, b) { return zbir(b) - zbir(a) || a - b; });
+}
+function naPitanje(i, otkriveno) {
+  igra.i = i;
+  igra.otkriveno = otkriveno;
+  igra.opcije = false;
+  igra.ekran = 'pitanje';
+}
+
+el('igra').addEventListener('click', function(e) {
+  var btn = e.target.closest('button');
+  if (!btn) return;
+  var d = btn.dataset, izbor;
+  if (d.ekipa) {
+    var p = igra.pogodili[igra.i] || (igra.pogodili[igra.i] = []);
+    p[d.ekipa] = !p[d.ekipa];
+    izbor = '[data-ekipa="' + d.ekipa + '"]';
+  } else if (d.ispravi) {
+    igra.ispravke[d.t] += +d.ispravi;
+    izbor = '[data-t="' + d.t + '"][data-ispravi="' + d.ispravi + '"]';
+  } else {
+    var g = gdeSmo();
+    if (d.radi === 'opcije') { igra.opcije = !igra.opcije; izbor = '[data-radi="opcije"]'; }
+    if (d.radi === 'otkrij') { igra.otkriveno = true; izbor = '.team-btn'; }
+    if (d.radi === 'nazad') naPitanje(igra.i - 1, true);
+    if (d.radi === 'dalje') { if (g.pitanje < g.pitanja) naPitanje(igra.i + 1, !!igra.pogodili[igra.i + 1]); else otvoriTabelu('runda'); }
+    if (d.radi === 'tabela') otvoriTabelu('tabela');
+    if (d.radi === 'pitanje') igra.ekran = 'pitanje';
+    if (d.radi === 'sledeca') { if (igra.qs[igra.i + 1]) naPitanje(igra.i + 1, !!igra.pogodili[igra.i + 1]); else otvoriTabelu('kraj'); }
+    if (d.radi === 'zavrsi') otvoriTabelu('kraj');
+    if (d.radi === 'nova') { otvori('ekipa'); return; }
+  }
+  renderIgra();
+  // Ekran je ponovo nacrtan, pa vrati fokus na isto dugme
+  if (izbor) el('igra').querySelector(izbor).focus({ preventScroll: true });
+  else window.scrollTo(0, 0);
+});
 
 // ── POMOĆNE ───────────────────────────────────────────
 // Boja strane prati rundu; bez runde je žuta kao početna
@@ -730,6 +1095,16 @@ function showScreen(id) {
   el('screen-' + id).classList.add('active');
   window.scrollTo(0, 0);
 }
+
+// Početni ekran za jednog igrača ('home') ili za ekipu ('ekipa')
+function otvori(id) {
+  oboji();
+  if (id === 'ekipa') renderPriprema(); else renderHome();
+  showScreen(id);
+}
+document.querySelectorAll('.mode-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() { otvori(btn.dataset.mode); });
+});
 
 function shuffle(arr) {
   var a = arr.slice();
@@ -748,10 +1123,14 @@ function esc(s) {
 
 function plain(s) { return s.replace(/<[^>]+>/g, ''); }
 
-// ?k=sport otvara kviz sa već izabranom rundom
+if (igra) poredjaj();
+
+// ?k=sport otvara kviz sa već izabranom rundom, ?k=greske vežbanje grešaka, ?k=ekipa kviz za ekipu
 var izAdrese = new URLSearchParams(location.search).get('k');
 if (catOf(izAdrese)) state.cat = izAdrese;
-renderHome();
+otvori(izAdrese === 'ekipa' ? 'ekipa' : 'home');
+// Na telefonu je ova karta ispod ivice ekrana
+if (izAdrese === 'greske') document.querySelector('.cat-card[data-round="greske"]').scrollIntoView({ block: 'center' });
 </script>
 </body>
 </html>

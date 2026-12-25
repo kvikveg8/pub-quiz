@@ -234,6 +234,8 @@ Topic cards are real links. A topic that does not exist yet is a `<div class="to
 - Exactly one answer may be correct, and all four must differ.
 - `kviz/index.html?k=sport` opens with that round selected.
 - Best results are kept in `localStorage` under `pq-najbolji`.
+- **Moje greške** (`?k=greske`): a missed question goes to `pq-greske`, keyed by its text, and leaves after two correct answers. Up to a third of every regular quiz is missed questions from the same round. Rewording a question drops it from the list.
+- **Kviz za ekipu** (`?k=ekipa`): one person reads, taps who got it right, 1 point each. Answers are not offered by default, so a question must make sense without its options. The running game is in `pq-ekipa`, questions already read are in `pq-ekipa-bilo`.
 
 ## Zastave na mapi
 
