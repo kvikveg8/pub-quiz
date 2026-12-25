@@ -58,14 +58,15 @@ button { font-family: inherit; color: inherit; }
 /* ── IZBOR ───────────────────────────────────────────── */
 .home-wrap h1 { font-size: 60px; line-height: 1.02; font-weight: 800; letter-spacing: -2.5px; }
 .home-wrap > p { font-size: 19px; margin: 8px 0 24px; }
-.cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 26px; }
-.cat-card { position: relative; min-height: 128px; background: var(--bg); border: 0; border-radius: 28px; padding: 18px 20px; text-align: left; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-start; box-shadow: 0 0 0 3px #fff; }
+.cat-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 12px; margin-bottom: 26px; }
+.cat-card { grid-column: span 3; position: relative; min-height: 128px; background: var(--bg); border: 0; border-radius: 28px; padding: 18px 20px; text-align: left; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-start; box-shadow: 0 0 0 3px #fff; }
 .cat-card img { position: absolute; right: 16px; bottom: 14px; }
 .cat-card.selected { box-shadow: 0 0 0 5px var(--accent); }
 .cat-name { font-size: 24px; line-height: 1.1; font-weight: 800; letter-spacing: -0.8px; }
 .cat-best { font-size: 16px; margin-top: 4px; max-width: 60%; }
-.cat-mix { grid-column: span 2; min-height: 96px; justify-content: center; background: var(--surface); }
+.cat-mix { grid-column: span 4; min-height: 96px; justify-content: center; background: var(--surface); }
 .cat-mix img { top: 22px; }
+.cat-mix .cat-name { max-width: 75%; }
 .num-row { display: flex; gap: 8px; align-items: center; margin-bottom: 20px; }
 .section-label { font-size: 18px; font-weight: 700; margin-right: auto; }
 .num-btn { background: var(--surface); border: 0; border-radius: 26px; min-width: 68px; min-height: 52px; font-size: 19px; font-weight: 700; cursor: pointer; }
@@ -92,6 +93,22 @@ button { font-family: inherit; color: inherit; }
 .question-text { font-size: 52px; line-height: 1.04; font-weight: 800; letter-spacing: -2.1px; text-wrap: pretty; }
 .question-text.duze { font-size: 40px; line-height: 1.08; letter-spacing: -1.4px; }
 .question-text em { font-style: normal; }
+/* Pitanje sa slikom: slika levo, na telefonu iznad pitanja. Cela slika se vidi, ništa se ne seče. */
+.pq-foto { display: none; }
+.sa-slikom .pq-foto { display: flex; align-items: center; justify-content: center; height: 380px; border-radius: 20px; background: var(--tint); overflow: hidden; }
+.pq-foto img, .question-box.tim .pq-foto img { max-width: 100%; max-height: 100%; width: auto; height: auto; display: block; border-radius: 12px; }
+.pq-foto p { padding: 20px; font-size: 18px; text-align: center; }
+.question-box.sa-slikom { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) 96px; padding: 20px 28px 20px 20px; }
+.question-box.tim.sa-slikom { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+.sa-slikom .question-text { font-size: 40px; line-height: 1.08; letter-spacing: -1.4px; }
+.sa-slikom .question-img { display: none; }
+.sa-slikom .tim-opcije { grid-template-columns: 1fr; }
+.opis { font-size: 18px; line-height: 1.4; margin-top: 16px; }
+.opis small { display: block; font-size: 15px; color: var(--muted); margin-top: 4px; }
+.opis a { color: inherit; }
+.answer-box .opis { margin-top: 10px; }
+.answer-box .opis small { color: inherit; }
+.bd-foto { float: right; width: 72px; height: 72px; margin-left: 12px; object-fit: cover; border-radius: 12px; }
 .question-img { position: absolute; right: 36px; bottom: 32px; }
 .timer { position: relative; width: 96px; height: 96px; }
 .timer svg { width: 100%; height: 100%; transform: rotate(-90deg); }
@@ -175,7 +192,7 @@ button { font-family: inherit; color: inherit; }
 
 @media (max-width: 800px) {
   .cat-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .cat-card { min-height: 104px; padding: 14px 16px; border-radius: 24px; }
+  .cat-card { grid-column: auto; min-height: 104px; padding: 14px 16px; border-radius: 24px; }
   .cat-card img { width: 44px; height: 44px; right: 12px; bottom: 10px; }
   .cat-name { font-size: 20px; }
   .cat-mix { grid-column: 1 / -1; min-height: 76px; }
@@ -194,6 +211,12 @@ button { font-family: inherit; color: inherit; }
   .question-text { font-size: 32px; letter-spacing: -1.1px; }
   .question-text.duze { font-size: 26px; letter-spacing: -0.7px; }
   .question-img { width: 60px; height: 60px; right: 20px; bottom: 18px; }
+  .question-box.sa-slikom { grid-template-columns: minmax(0, 1fr) 60px; padding: 12px 12px 18px; }
+  .question-box.tim.sa-slikom { grid-template-columns: minmax(0, 1fr); }
+  .sa-slikom .pq-foto { grid-column: 1 / -1; height: 250px; }
+  .question-box.sa-slikom .question-cat, .question-box.sa-slikom .question-text, .sa-slikom .tim-opcije { padding-left: 8px; }
+  .sa-slikom .question-text { font-size: 26px; letter-spacing: -0.7px; }
+  .opis { font-size: 17px; }
   .timer { width: 60px; height: 60px; }
   .timer-num { font-size: 22px; }
   .options-grid { gap: 8px; }
@@ -291,7 +314,8 @@ button { font-family: inherit; color: inherit; }
       <span class="quiz-score-label" id="qScore"></span>
     </div>
     <div class="progress-dots" id="dots" aria-hidden="true"></div>
-    <div class="question-box">
+    <div class="question-box" id="qBox">
+      <div class="pq-foto" id="qFoto"></div>
       <div>
         <div class="question-cat" id="qCat"></div>
         <h2 class="question-text" id="qText"></h2>
@@ -307,6 +331,7 @@ button { font-family: inherit; color: inherit; }
       <div class="quiz-feedback" id="quizFeedback" role="status"></div>
       <button class="next-btn" id="nextBtn">Dalje</button>
     </div>
+    <div id="qOpis"></div>
   </div>
 </main>
 
@@ -844,6 +869,125 @@ var QB = {
   ]
 };
 
+// ── PITANJA SA SLIKOM ─────────────────────────────────
+// r: runda, img: fajl u assets/img/kviz/ (bez .jpg), opis: rečenica posle odgovora,
+// foto: autor i licenca, izvor: ime fajla na Wikimedia Commons. Vidi CLAUDE.md.
+var SLIKE = [
+  {r:'svastara1', img:'mona-liza', q:'U kom muzeju visi ova slika?', a:'Luvr', w:['Prado','Ufici','Ermitaž'], opis:'„Mona Lizu“ Leonarda da Vinčija ukrao je 1911. jedan radnik Luvra. Vraćena je tek posle dve godine.', foto:'Leonardo da Vinci, javno vlasništvo', izvor:'Mona Lisa, by Leonardo da Vinci, from C2RMF retouched.jpg'},
+  {r:'svastara1', img:'zvezdana-noc', q:'Ko je naslikao ovu sliku?', a:'Vinsent van Gog', w:['Klod Mone','Pol Sezan','Edvard Munk'], opis:'„Zvezdana noć“ iz 1889. To je pogled sa prozora duševne bolnice u Sen Remiju, a selo je dodao iz mašte.', foto:'Vincent van Gogh, javno vlasništvo', izvor:'Van Gogh - Starry Night - Google Art Project.jpg'},
+  {r:'svastara1', img:'biserna-mindjusa', q:'Ko je naslikao ovu sliku?', a:'Johanes Vermer', w:['Rembrant','Frans Hals','Jan van Ajk'], opis:'„Devojka sa bisernom minđušom“, oko 1665. Čuva se u muzeju Mauricojs u Hagu.', foto:'Johannes Vermeer, javno vlasništvo', izvor:'1665 Girl with a Pearl Earring.jpg'},
+  {r:'svastara1', img:'venera', q:'Ko je naslikao ovu sliku?', a:'Sandro Botičeli', w:['Rafael','Ticijan','Karavađo'], opis:'„Rođenje Venere“ sa kraja 15. veka, danas u galeriji Ufici u Firenci.', foto:'Sandro Botticelli, javno vlasništvo', izvor:'Sandro Botticelli - La nascita di Venere - Google Art Project - edited.jpg'},
+  {r:'svastara1', img:'atinska-skola', q:'Ko je naslikao ovu fresku?', a:'Rafael', w:['Mikelanđelo','Leonardo da Vinči','Ticijan'], opis:'„Atinska škola“ u Vatikanu. U sredini su Platon, koji pokazuje nagore, i Aristotel.', foto:'Raffaello Sanzio, javno vlasništvo', izvor:'"The School of Athens" by Raffaello Sanzio da Urbino.jpg'},
+  {r:'svastara1', img:'nocna-straza', q:'Ko je naslikao ovu sliku?', a:'Rembrant', w:['Johanes Vermer','Peter Paul Rubens','Frans Hals'], opis:'„Noćna straža“ iz 1642. Scena se zapravo dešava danju, a slika je potamnela od starog laka.', foto:'Rembrandt, javno vlasništvo', izvor:'The Night Watch - HD.jpg'},
+  {r:'svastara1', img:'poslednja-vecera', q:'U kom gradu se nalazi ova slika?', a:'Milano', w:['Rim','Firenca','Venecija'], opis:'„Tajna večera“ Leonarda da Vinčija naslikana je na zidu trpezarije manastira Santa Marija dele Gracije.', foto:'Leonardo da Vinci, javno vlasništvo', izvor:'The Last Supper - Leonardo Da Vinci - High Resolution 32x16.jpg'},
+  {r:'svastara1', img:'stvaranje-adama', q:'Na tavanici koje građevine je ova freska?', a:'Sikstinska kapela', w:['Bazilika Svetog Petra','Firentinska katedrala','Crkva Svetog Marka'], opis:'„Stvaranje Adama“ Mikelanđela, nastalo oko 1511. u Vatikanu.', foto:'Michelangelo, javno vlasništvo', izvor:'Michelangelo - Creation of Adam (cropped).jpg'},
+  {r:'svastara1', img:'krik', q:'Ko je naslikao ovu sliku?', a:'Edvard Munk', w:['Gustav Klimt','Vinsent van Gog','Egon Šile'], opis:'„Krik“ iz 1893. Norvežanin Munk napravio je više verzija, a dve su bile ukradene i vraćene.', foto:'Edvard Munch, javno vlasništvo', izvor:'Edvard Munch, 1893, The Scream, oil, tempera and pastel on cardboard, 91 x 73 cm, National Gallery of Norway.jpg'},
+  {r:'svastara1', img:'poljubac', q:'Ko je naslikao ovu sliku?', a:'Gustav Klimt', w:['Egon Šile','Alfons Muha','Anri Matis'], opis:'„Poljubac“ iz 1907–1908. čuva se u palati Belvedere u Beču. Na platnu ima pravih zlatnih listića.', foto:'Gustav Klimt, javno vlasništvo', izvor:'The Kiss - Gustav Klimt - Google Cultural Institute.jpg'},
+  {r:'svastara1', img:'las-meninas', q:'Ko je naslikao ovu sliku?', a:'Dijego Velaskes', w:['Francisko Goja','El Greko','Peter Paul Rubens'], opis:'„Las Meninas“ iz 1656. Slikar je i sebe stavio na sliku, levo, za velikim platnom.', foto:'Diego Velázquez, javno vlasništvo', izvor:'Las Meninas, by Diego Velázquez, from Prado in Google Earth.jpg'},
+  {r:'istorija', img:'sloboda', q:'Koju revoluciju prikazuje ova slika?', a:'Julsku revoluciju 1830.', w:['Francusku revoluciju 1789.','Revoluciju 1848.','Parisku komunu 1871.'], opis:'„Sloboda predvodi narod“ Ežena Delakroa. Često se misli da je to 1789, ali je reč o pobuni protiv Šarla X.', foto:'Eugène Delacroix, javno vlasništvo', izvor:'La Liberté guidant le peuple - Eugène Delacroix - Musée du Louvre Peintures RF 129 - après restauration 2024.jpg'},
+  {r:'svastara1', img:'treci-maj', q:'Ko je naslikao ovu sliku?', a:'Francisko Goja', w:['Dijego Velaskes','Ežen Delakroa','Žak Luj David'], opis:'„Treći maj 1808.“ prikazuje kako Napoleonovi vojnici streljaju pobunjene stanovnike Madrida.', foto:'Francisco de Goya, javno vlasništvo', izvor:'El Tres de Mayo, by Francisco de Goya, from Prado thin black margin.jpg'},
+  {r:'svastara1', img:'impresija', q:'Koji umetnički pravac je dobio ime po ovoj slici?', a:'Impresionizam', w:['Ekspresionizam','Simbolizam','Romantizam'], opis:'„Impresija, izlazak sunca“ Kloda Monea iz 1872. Naziv je prvo bio podsmeh jednog kritičara.', foto:'Claude Monet, javno vlasništvo', izvor:'Monet - Impression, Sunrise.jpg'},
+  {r:'svastara1', img:'veliki-talas', q:'Koji japanski umetnik je autor ove slike?', a:'Hokusai', w:['Hirošige','Utamaro','Šaraku'], opis:'„Veliki talas kod Kanagave“, oko 1831. U pozadini je planina Fudži.', foto:'Katsushika Hokusai, javno vlasništvo', izvor:'Tsunami by hokusai 19th century.jpg'},
+  {r:'svastara1', img:'grand-zat', q:'Kako se zove tehnika slikanja tačkicama, kao na ovoj slici?', a:'Poentilizam', w:['Kubizam','Fovizam','Dadaizam'], opis:'„Nedeljno popodne na ostrvu Grand Žat“ Žorža Seraa, nastalo 1884–1886.', foto:'Georges Seurat, javno vlasništvo', izvor:'A Sunday on La Grande Jatte, Georges Seurat, 1884.jpg'},
+  {r:'svastara1', img:'arnolfini', q:'Ko je naslikao ovu sliku?', a:'Jan van Ajk', w:['Hijeronimus Boš','Albreht Direr','Peter Brojgel Stariji'], opis:'„Portret Arnolfinijevih“ iz 1434. U ogledalu na zidu vide se još dve osobe.', foto:'Jan van Eyck, javno vlasništvo', izvor:'The Arnolfini portrait (1434).jpg'},
+  {r:'svastara1', img:'vrt-uzivanja', q:'Ko je naslikao ovaj triptih?', a:'Hijeronimus Boš', w:['Peter Brojgel Stariji','Jan van Ajk','Albreht Direr'], opis:'„Vrt uživanja“, nastao oko 1500, danas u muzeju Prado u Madridu.', foto:'Hieronymus Bosch, javno vlasništvo', izvor:'The Garden of earthly delights.jpg'},
+  {r:'svastara1', img:'vavilonska-kula', q:'Koju biblijsku građevinu prikazuje ova slika?', a:'Vavilonsku kulu', w:['Solomonov hram','Nojevu barku','Zidine Jerihona'], opis:'Naslikao ju je Peter Brojgel Stariji 1563. Lukovi podsećaju na rimski Koloseum.', foto:'Pieter Bruegel the Elder, javno vlasništvo', izvor:'Pieter Bruegel the Elder - The Tower of Babel (Vienna) - Google Art Project - edited.jpg'},
+  {r:'istorija', img:'kosovka-devojka', q:'Ko je naslikao ovu sliku?', a:'Uroš Predić', w:['Paja Jovanović','Đura Jakšić','Nadežda Petrović'], opis:'„Kosovka devojka“ iz 1919, po narodnoj pesmi. Devojka poji ranjenog Pavla Orlovića.', foto:'Uroš Predić, javno vlasništvo', izvor:'Kosovo Maiden, Uroš Predić, 1919.jpg'},
+  {r:'svastara1', img:'meduza', q:'Ko je naslikao ovu sliku?', a:'Teodor Žeriko', w:['Ežen Delakroa','Žak Luj David','Gistav Kurbe'], opis:'„Splav Meduze“ prikazuje preživele iz stvarnog brodoloma francuske fregate 1816.', foto:'Théodore Géricault, javno vlasništvo', izvor:'JEAN LOUIS THÉODORE GÉRICAULT - La Balsa de la Medusa (Museo del Louvre, 1818-19).jpg'},
+  {r:'svastara1', img:'lutalica', q:'Ko je naslikao ovu sliku?', a:'Kaspar David Fridrih', w:['Vilijam Tarner','Albreht Direr','Arnold Beklin'], opis:'„Lutalica iznad mora magle“, oko 1817, najpoznatija slika nemačkog romantizma.', foto:'Caspar David Friedrich, javno vlasništvo', izvor:'Caspar David Friedrich - Wanderer above the Sea of Fog.jpeg'},
+  {r:'istorija', img:'beli-andjeo', q:'U kom manastiru je ova freska?', a:'Mileševa', w:['Studenica','Sopoćani','Gračanica'], opis:'„Beli anđeo“ iz 13. veka. Mileševu je podigao kralj Vladislav.', foto:'Foto: Levan Ramishvili, javno vlasništvo', izvor:'Fear Not Ye - White Angel of Mileševa Monastery, Serbia, 1230 (41308190241).jpg'},
+  {r:'svastara1', img:'david', q:'U kom gradu se čuva original ove statue?', a:'Firenca', w:['Rim','Milano','Venecija'], opis:'Mikelanđelov „David“ visok je preko pet metara, a isklesan je iz jednog bloka mermera.', foto:'Foto: Commonists, CC BY-SA 4.0', izvor:'Michelangelo\'s David - right view 2.jpg'},
+  {r:'svastara1', img:'miloska-venera', q:'Po kom ostrvu je ova statua dobila ime?', a:'Milos', w:['Mikonos','Krit','Rodos'], opis:'Miloska Venera nađena je 1820. i danas je u Luvru. Ne zna se šta je držala u rukama.', foto:'Foto: Livioandronico2013, CC BY-SA 4.0', izvor:'Front views of the Venus de Milo.jpg'},
+  {r:'svastara1', img:'mislilac', q:'Ko je autor ove skulpture?', a:'Ogist Roden', w:['Mikelanđelo','Donatelo','Konstantin Brankuzi'], opis:'„Mislilac“ je zamišljen kao Dante, na vrhu Rodenovih „Vrata pakla“.', foto:'Kaisching, javno vlasništvo', izvor:'Le Penseur by Rodin (Kunsthalle Bielefeld) 2014-04-10.JPG'},
+  {r:'istorija', img:'nefertiti', q:'Koju kraljicu prikazuje ova bista?', a:'Nefertiti', w:['Kleopatru','Hatšepsut','Nefertari'], opis:'Bista je stara oko 3.300 godina, a čuva se u Novom muzeju u Berlinu.', foto:'Foto: Philip Pikart, CC BY-SA 3.0', izvor:'Nofretete Neues Museum.jpg'},
+  {r:'geografija', img:'nojsvanstajn', q:'U kojoj zemlji je ovaj dvorac?', a:'U Nemačkoj', w:['U Austriji','U Švajcarskoj','U Češkoj'], opis:'Nojšvanštajn je podigao bavarski kralj Ludvig II. Bio je uzor za Diznijev dvorac.', foto:'Foto: AuHaidhausen, CC BY 4.0', izvor:'Schloss Neuschwanstein (45 mm).jpg'},
+  {r:'geografija', img:'petra', q:'U kojoj zemlji je ovo nalazište?', a:'U Jordanu', w:['U Egiptu','U Siriji','U Izraelu'], opis:'Petra, grad Nabatejaca uklesan u stenu. Na slici je Manastir (Ad Dejr).', foto:'Foto: Azurfrog, CC BY-SA 3.0', izvor:'Al Deir Petra.JPG'},
+  {r:'geografija', img:'macu-pikcu', q:'Koji narod je sagradio ovaj grad?', a:'Inke', w:['Maje','Asteci','Olmeci'], opis:'Maču Pikču u Peruu nastao je u 15. veku, na oko 2.430 metara nadmorske visine.', foto:'Foto: Draceane, CC BY-SA 4.0', izvor:'Machu Picchu, 2023 (012).jpg'},
+  {r:'geografija', img:'tadz-mahal', q:'U kom gradu se nalazi ova građevina?', a:'Agra', w:['Delhi','Džajpur','Mumbaj'], opis:'Tadž Mahal je mauzolej koji je car Šah Džahan podigao za suprugu Mumtaz Mahal.', foto:'Foto: Yann, obrada Jim Carter, CC BY-SA 4.0', izvor:'Taj Mahal (Edited).jpeg'},
+  {r:'geografija', img:'angkor-vat', q:'U kojoj zemlji je ovaj hram?', a:'U Kambodži', w:['Na Tajlandu','U Vijetnamu','U Mjanmaru'], opis:'Angkor Vat iz 12. veka nalazi se i na zastavi Kambodže.', foto:'Foto: Bjørn Christian Tørrissen, CC BY-SA 4.0', izvor:'Angkor Wat.jpg'},
+  {r:'geografija', img:'sidnejska-opera', q:'Ko je projektovao ovu zgradu?', a:'Jern Utcon', w:['Le Korbizje','Frenk Geri','Oskar Nimajer'], opis:'Sidnejsku operu projektovao je Danac Utcon. Napustio je gradnju 1966. i nikada nije video završenu zgradu.', foto:'Foto: Matthew Field, CC BY-SA 3.0', izvor:'Sydney opera house side view.jpg'},
+  {r:'geografija', img:'sagrada', q:'Ko je projektovao ovu crkvu?', a:'Antoni Gaudi', w:['Le Korbizje','Filipo Bruneleski','Gistav Ajfel'], opis:'Sagrada familija u Barseloni gradi se od 1882. Gaudi je na njoj radio do smrti 1926.', foto:'Foto: ProtoplasmaKid, CC BY 4.0', izvor:'Fachada de la Sagrada Familia - 2026 - a.jpg'},
+  {r:'geografija', img:'alhambra', q:'U kom gradu je ova tvrđava?', a:'Granada', w:['Sevilja','Kordoba','Toledo'], opis:'Alhambra je bila dvor poslednje muslimanske dinastije u Španiji, koja je pala 1492.', foto:'Foto: Diego Delso, CC BY-SA 4.0', izvor:'Granada - View from Mirador de San Nicolás - 02.jpg'},
+  {r:'geografija', img:'vasilije', q:'Koji ruski vladar je podigao ovu crkvu?', a:'Ivan Grozni', w:['Petar Veliki','Katarina Velika','Boris Godunov'], opis:'Hram Vasilija Blaženog u Moskvi podignut je posle osvajanja Kazanja, 1555–1561.', foto:'Foto: Tsy1980, CC BY-SA 4.0', izvor:'Saint Basil\'s Cathedral in Moscow.jpg'},
+  {r:'geografija', img:'golden-gejt', q:'U kom gradu je ovaj most?', a:'San Francisko', w:['Njujork','Los Anđeles','Sijetl'], opis:'Golden Gejt je otvoren 1937. Njegova boja se zvanično zove internacionalna narandžasta.', foto:'Foto: Frank Schulenburg, CC BY-SA 4.0', izvor:'Golden Gate Bridge as seen from Battery East.jpg'},
+  {r:'geografija', img:'karlov-most', q:'U kom gradu je ovaj most?', a:'Prag', w:['Budimpešta','Beč','Krakov'], opis:'Karlov most preko Vltave gradio se od 1357. i nosi ime cara Karla IV.', foto:'Foto: A.Savin, Free Art License', izvor:'Prague 07-2016 view from Lesser Town Tower of Charles Bridge img3.jpg'},
+  {r:'geografija', img:'stounhendz', q:'Kako se zove ovo nalazište?', a:'Stounhendž', w:['Njugrejndž','Karnak','Gebekli Tepe'], opis:'Stounhendž u Engleskoj građen je u fazama, počev od oko 3000. p.n.e.', foto:'Foto: garethwiscombe, CC BY 2.0', izvor:'Stonehenge2007 07 30.jpg'},
+  {r:'geografija', img:'moai', q:'Kojoj državi pripada ostrvo na kom su ove statue?', a:'Čileu', w:['Peruu','Ekvadoru','Novom Zelandu'], opis:'Moai kipovi na Uskršnjem ostrvu, koje je od čileanske obale udaljeno oko 3.500 kilometara.', foto:'Foto: Ian Sewell, CC BY 2.5', izvor:'AhuTongariki.JPG'},
+  {r:'geografija', img:'cicen-ica', q:'Koji narod je sagradio ovu piramidu?', a:'Maje', w:['Asteci','Inke','Olmeci'], opis:'Kukulkanova piramida u Čičen Ici, na meksičkom poluostrvu Jukatan.', foto:'Foto: Daniel Schwen, CC BY-SA 4.0', izvor:'Chichen Itza 3.jpg'},
+  {r:'geografija', img:'potala', q:'U kom gradu je ova palata?', a:'Lasa', w:['Katmandu','Peking','Ulan Bator'], opis:'Potala na Tibetu bila je zimska rezidencija Dalaj Lama do 1959.', foto:'Foto: Ondřej Žváček, CC BY 2.5', izvor:'Potala.jpg'},
+  {r:'istorija', img:'rasmor', q:'Koji predsednik je prvi sleva na ovoj steni?', a:'Džordž Vašington', w:['Tomas Džeferson','Abraham Linkoln','Teodor Ruzvelt'], opis:'Maunt Rašmor u Južnoj Dakoti. Sleva nadesno su Vašington, Džeferson, Teodor Ruzvelt i Linkoln.', foto:'Foto: Thomas Wolf, www.foto-tw.de, CC BY-SA 3.0', izvor:'Mount Rushmore detail view (100MP).jpg'},
+  {r:'geografija', img:'brandenburska', q:'Kako se zove ova građevina?', a:'Brandenburška kapija', w:['Trijumfalna kapija','Kapija Alkala','Titov slavoluk'], opis:'Kapija u Berlinu sagrađena je krajem 18. veka. Napoleon je kvadrigu sa vrha odneo u Pariz.', foto:'Foto: Thomas Wolf, www.foto-tw.de, CC BY-SA 3.0', izvor:'Brandenburger Tor abends.jpg'},
+  {r:'geografija', img:'hristos-rio', q:'Kako se zove brdo na kom stoji ova statua?', a:'Korkovado', w:['Glava šećera','Akonkagva','Tablasta planina'], opis:'Hristos Iskupitelj iznad Rio de Žaneira završen je 1931. Visok je 30 metara, bez postolja.', foto:'Foto: Arne Müseler, CC BY-SA 3.0 de', izvor:'Christ the Redeemer - Cristo Redentor.jpg'},
+  {r:'istorija', img:'kip-slobode', q:'Koja zemlja je poklonila ovu statuu?', a:'Francuska', w:['Velika Britanija','Italija','Holandija'], opis:'Kip slobode je osvećen 1886. Autor je Bartoldi, a čelični kostur je projektovao Ajfel.', foto:'Foto: AskALotl, CC0', izvor:'Front view of Statue of Liberty (cropped).jpg'},
+  {r:'geografija', img:'mon-sen-misel', q:'U kojoj zemlji je ovo ostrvo?', a:'U Francuskoj', w:['U Engleskoj','U Belgiji','U Irskoj'], opis:'Mon Sen Mišel u Normandiji. Plima i oseka ovde se razlikuju i do 14 metara.', foto:'Foto: Amaustan, CC BY-SA 4.0', izvor:'Mont-Saint-Michel vu du ciel.jpg'},
+  {r:'geografija', img:'materhorn', q:'Kako se zove ova planina?', a:'Materhorn', w:['Mon Blan','Ajger','Triglav'], opis:'Materhorn (4.478 m) stoji na granici Švajcarske i Italije.', foto:'Foto: chil (Camptocamp), obrada Zacharie Grossen, CC BY-SA 3.0', izvor:'Matterhorn from Domhütte - 2.jpg'},
+  {r:'geografija', img:'sveti-stefan', q:'Blizu kog grada je ovo ostrvo?', a:'Budva', w:['Kotor','Herceg Novi','Ulcinj'], opis:'Sveti Stefan je bio utvrđeno selo, a pedesetih godina 20. veka pretvoren je u hotel.', foto:'Foto: Marcin Konsek, CC BY-SA 4.0', izvor:'Sveti Stefan (06).jpg'},
+  {r:'istorija', img:'neznani-junak', q:'Na kojoj planini je ovaj spomenik?', a:'Na Avali', w:['Na Kosmaju','Na Fruškoj gori','Na Oplencu'], opis:'Spomenik Neznanom junaku završen je 1938. Autor je Ivan Meštrović.', foto:'Foto: Ivanbuki, CC BY-SA 4.0', izvor:'DJI 0387-12.jpg'},
+  {r:'istorija', img:'cele-kula', q:'Posle koje bitke je nastao ovaj spomenik?', a:'Bitke na Čegru', w:['Bitke na Mišaru','Bitke na Ivankovcu','Bitke na Deligradu'], opis:'Ćele-kula u Nišu ima ugrađene lobanje ustanika poginulih 1809. pod komandom Stevana Sinđelića.', foto:'Foto: martijnmunneke, CC BY 2.0', izvor:'Skull Tower detail.jpg'},
+  {r:'geografija', img:'petrovaradin', q:'Naspram kog grada je ova tvrđava?', a:'Novog Sada', w:['Zemuna','Smedereva','Sremske Mitrovice'], opis:'Petrovaradinska tvrđava. Na satu velika kazaljka pokazuje sate, da bi se videla izdaleka.', foto:'Foto: Marcin Szala (Pudelek), CC BY-SA 3.0 rs', izvor:'Petrovaradin Fortress (Péterváradi vár, Peterwardein).JPG'},
+  {r:'istorija', img:'karadjordje', q:'Ko je na ovom portretu?', a:'Karađorđe', w:['Miloš Obrenović','Hajduk Veljko','Stanoje Glavaš'], opis:'Portret je 1816. u Rusiji naslikao Vladimir Borovikovski.', foto:'Vladimir Borovikovsky, javno vlasništvo', izvor:'Karađorđe Petrović, by Vladimir Borovikovsky, 1816.jpg'},
+  {r:'istorija', img:'napoleon', q:'Ko je na ovom portretu?', a:'Napoleon Bonaparta', w:['Luj XVI','Horacio Nelson','Aleksandar I'], opis:'Žak Luj David naslikao ga je 1812. Sat pokazuje 4 i 13, kao da je car radio celu noć.', foto:'Jacques-Louis David, javno vlasništvo', izvor:'Jacques-Louis David - The Emperor Napoleon in His Study at the Tuileries - Google Art Project.jpg'},
+  {r:'istorija', img:'elizabeta', q:'Koja engleska kraljica je na ovom portretu?', a:'Elizabeta I', w:['Meri Tjudor','Ana Bolen','Viktorija'], opis:'Vladala je od 1558. do 1603. Bila je poslednja iz dinastije Tjudor.', foto:'Nepoznat slikar, javno vlasništvo', izvor:'Darnley stage 3.jpg'},
+  {r:'istorija', img:'viktorija', q:'Ko je na ovoj fotografiji?', a:'Kraljica Viktorija', w:['Marija Terezija','Katarina Velika','Carica Sisi'], opis:'Vladala je 63 godine, od 1837. do 1901. Fotografija je iz 1882.', foto:'Alexander Bassano, javno vlasništvo', izvor:'Queen Victoria by Bassano.jpg'},
+  {r:'istorija', img:'linkoln', q:'Ko je na ovoj fotografiji?', a:'Abraham Linkoln', w:['Julisiz Grant','Endru Džonson','Džefersen Dejvis'], opis:'Snimljeno u novembru 1863, jedanaest dana pre Getisburškog govora.', foto:'Alexander Gardner, javno vlasništvo', izvor:'Abraham Lincoln O-77 matte collodion print.jpg'},
+  {r:'istorija', img:'gandi', q:'Ko je na ovoj fotografiji?', a:'Mahatma Gandi', w:['Džavaharlal Nehru','Rabindranat Tagore','Ho Ši Min'], opis:'Fotografija je iz 1931, kada je Gandi u Londonu pregovarao o budućnosti Indije.', foto:'Elliott & Fry, javno vlasništvo', izvor:'Mahatma-Gandhi, studio, 1931.jpg'},
+  {r:'istorija', img:'lenjin', q:'Ko je na ovoj fotografiji?', a:'Vladimir Lenjin', w:['Lav Trocki','Josif Staljin','Nikolaj Buharin'], opis:'Rođen je kao Vladimir Iljič Uljanov. Fotografija je iz 1920.', foto:'Nepoznat autor, javno vlasništvo', izvor:'Lenin in 1920 (cropped).jpg'},
+  {r:'istorija', img:'marija-terezija', q:'Koja vladarka je na ovom portretu?', a:'Marija Terezija', w:['Katarina Velika','Marija Antoaneta','Kraljica Ana'], opis:'Vladala je Habzburškom monarhijom od 1740. do 1780. Rodila je šesnaestoro dece.', foto:'Martin van Meytens, javno vlasništvo', izvor:'Kaiserin Maria Theresia (HRR).jpg'},
+  {r:'istorija', img:'petar-veliki', q:'Koji ruski car je na ovom portretu?', a:'Petar Veliki', w:['Ivan Grozni','Aleksandar I','Nikolaj II'], opis:'Osnovao je Sankt Peterburg 1703. i uveo porez na brade.', foto:'Prema Jean-Marcu Nattieru, javno vlasništvo', izvor:'Inconnu d\'après J.-M. Nattier, Portrait de Pierre Ier (musée de l’Ermitage).jpg'},
+  {r:'istorija', img:'henri-osmi', q:'Koji engleski kralj je na ovom portretu?', a:'Henri VIII', w:['Ričard III','Čarls I','Džejms I'], opis:'Imao je šest žena. Portret je nastao po izgubljenoj Holbajnovoj zidnoj slici.', foto:'Radionica Hansa Holbeina Mlađeg, javno vlasništvo', izvor:'After Hans Holbein the Younger - Portrait of Henry VIII - Google Art Project.jpg'},
+  {r:'istorija', img:'luj-xiv', q:'Koji francuski kralj je na ovom portretu?', a:'Luj XIV', w:['Luj XVI','Fransoa I','Anri IV'], opis:'„Kralj Sunce“ je vladao 72 godine. Portret je 1701. naslikao Ijasent Rigo.', foto:'Hyacinthe Rigaud, javno vlasništvo', izvor:'Louis XIV of France.jpg'},
+  {r:'istorija', img:'katarina', q:'Koja vladarka je na ovom portretu?', a:'Katarina Velika', w:['Marija Terezija','Kraljica Viktorija','Elizabeta I'], opis:'Rođena je kao nemačka princeza Sofija. Rusijom je vladala od 1762. do 1796.', foto:'Prema Alexanderu Roslinu, javno vlasništvo', izvor:'Catherine II after Roslin, Rokotov (1780s, Kunsthistorisches Museum).jpg'},
+  {r:'istorija', img:'luter', q:'Ko je na ovom portretu?', a:'Martin Luter', w:['Žan Kalvin','Erazmo Roterdamski','Jan Hus'], opis:'Naslikao ga je njegov prijatelj Lukas Kranah Stariji, 1528.', foto:'Lucas Cranach the Elder, javno vlasništvo', izvor:'Lucas Cranach d.Ä. - Martin Luther, 1528 (Veste Coburg).jpg'},
+  {r:'istorija', img:'knez-milos', q:'Koji srpski vladar je na ovom portretu?', a:'Miloš Obrenović', w:['Karađorđe','Mihailo Obrenović','Aleksandar Karađorđević'], opis:'Poveo je Drugi srpski ustanak 1815. Portret je iz 1848.', foto:'Nepoznat slikar, javno vlasništvo', izvor:'Miloš Obrenović 1848.jpg'},
+  {r:'istorija', img:'petar-prvi', q:'Koji kralj je na ovoj fotografiji?', a:'Petar I Karađorđević', w:['Milan Obrenović','Aleksandar I Karađorđević','Nikola I Petrović'], opis:'Fotografija je iz 1904, godine njegovog krunisanja.', foto:'Milan Jovanović, javno vlasništvo', izvor:'King Petar Karađorđević (cropped).jpg'},
+  {r:'istorija', img:'putnik', q:'Koji srpski vojvoda je na ovoj slici?', a:'Radomir Putnik', w:['Stepa Stepanović','Živojin Mišić','Petar Bojović'], opis:'Prvi je dobio čin vojvode. Vojsku je preko Albanije pratio bolestan, u nosiljci.', foto:'Foto: Brock1990, CC BY-SA 4.0', izvor:'Radomir Putnik3.jpg'},
+  {r:'istorija', img:'misic', q:'Koji srpski vojvoda je na ovoj slici?', a:'Živojin Mišić', w:['Stepa Stepanović','Radomir Putnik','Petar Bojović'], opis:'Čin vojvode dobio je posle pobede u Kolubarskoj bici 1914.', foto:'Nepoznat autor, javno vlasništvo', izvor:'Војвода Живојин Мишић.jpg'},
+  {r:'istorija', img:'ataturk', q:'Ko je na ovoj fotografiji?', a:'Mustafa Kemal Ataturk', w:['Enver-paša','Ismet Ineni','Reza Pahlavi'], opis:'Prvi predsednik Turske. Prezime Ataturk, „otac Turaka“, dobio je 1934.', foto:'Nepoznat autor, javno vlasništvo', izvor:'Ataturk1930s.jpg'},
+  {r:'svastara1', img:'oldrin', q:'Koji astronaut je na ovoj fotografiji, drugi čovek na Mesecu?', a:'Baz Oldrin', w:['Nil Armstrong','Majkl Kolins','Džon Glen'], opis:'Na Mesec je kročio posle Armstronga, 1969. u misiji Apolo 11.', foto:'NASA, javno vlasništvo', izvor:'Buzz Aldrin.jpg'},
+  {r:'svastara1', img:'tesla', q:'Koji naučnik je na ovoj fotografiji?', a:'Nikola Tesla', w:['Tomas Edison','Mihajlo Pupin','Guljelmo Markoni'], opis:'Snimljeno oko 1890, kada je Tesla imao tridesetak godina.', foto:'Napoleon Sarony, javno vlasništvo', izvor:'Tesla circa 1890.jpeg'},
+  {r:'svastara1', img:'ajnstajn', q:'Koji naučnik je na ovoj fotografiji?', a:'Albert Ajnštajn', w:['Nils Bor','Maks Plank','Robert Openhajmer'], opis:'Nobelovu nagradu dobio je za fotoelektrični efekat, a ne za teoriju relativnosti.', foto:'Oren Jack Turner, javno vlasništvo', izvor:'Albert Einstein Head cleaned.jpg'},
+  {r:'svastara1', img:'kiri', q:'Koja naučnica je na ovoj fotografiji?', a:'Marija Kiri', w:['Lize Majtner','Mileva Marić','Rozalind Frenklin'], opis:'Jedina osoba sa Nobelovim nagradama u dve različite nauke, fizici i hemiji.', foto:'Henri Manuel, javno vlasništvo', izvor:'Marie Curie c. 1920s.jpg'},
+  {r:'svastara1', img:'darvin', q:'Koji naučnik je na ovoj fotografiji?', a:'Čarls Darvin', w:['Gregor Mendel','Luj Paster','Majkl Faradej'], opis:'„Postanak vrsta“ je objavio 1859, više od 20 godina posle puta brodom Bigl.', foto:'Maull & Fox, javno vlasništvo', izvor:'Charles Darwin seated crop.jpg'},
+  {r:'svastara1', img:'frojd', q:'Ko je na ovoj fotografiji?', a:'Sigmund Frojd', w:['Karl Gustav Jung','Alfred Adler','Ivan Pavlov'], opis:'Osnivač psihoanalize. Fotografisao ga je zet Maks Halberštat, oko 1921.', foto:'Max Halberstadt, javno vlasništvo', izvor:'Sigmund Freud, by Max Halberstadt (cropped).jpg'},
+  {r:'svastara1', img:'pupin', q:'Koji naučnik je na ovoj fotografiji?', a:'Mihajlo Pupin', w:['Nikola Tesla','Milutin Milanković','Jovan Cvijić'], opis:'Rođen je u banatskom Idvoru. Za autobiografiju je dobio Pulicerovu nagradu 1924.', foto:'Bain News Service, javno vlasništvo', izvor:'Mihajlo Pupin in 1916 (cropped).jpg'},
+  {r:'svastara1', img:'milankovic', q:'Koji naučnik je na ovoj fotografiji?', a:'Milutin Milanković', w:['Mihajlo Pupin','Jovan Cvijić','Mihailo Petrović Alas'], opis:'Objasnio je ledena doba promenama u kretanju Zemlje. Ti ciklusi nose njegovo ime.', foto:'Nepoznat autor, javno vlasništvo', izvor:'Milutin Milanković 2.jpg'},
+  {r:'knjizevnost', img:'sekspir', q:'Koji pisac je na ovom portretu?', a:'Vilijam Šekspir', w:['Kristofer Marlo','Migel de Servantes','Džon Milton'], opis:'To je takozvani Čandosov portret. Ne zna se sigurno da li je na njemu zaista Šekspir.', foto:'Pripisano Johnu Tayloru, javno vlasništvo', izvor:'William Shakespeare by John Taylor, edited.jpg'},
+  {r:'knjizevnost', img:'vuk', q:'Ko je na ovoj slici?', a:'Vuk Karadžić', w:['Dositej Obradović','Đura Daničić','Jovan Sterija Popović'], opis:'Reformator srpskog pisma. „Srpski rječnik“ je objavio 1818.', foto:'J. B. Rotfmayer, javno vlasništvo', izvor:'J.B.Rotfmayer - Vuk Stefanović Karadžić.jpg'},
+  {r:'knjizevnost', img:'dostojevski', q:'Koji pisac je na ovom portretu?', a:'Fjodor Dostojevski', w:['Lav Tolstoj','Ivan Turgenjev','Nikolaj Gogolj'], opis:'Naslikao ga je Vasilij Perov 1872, kada je pisac završavao „Zle duhe“.', foto:'Vasily Perov, javno vlasništvo', izvor:'Vasily Perov - Портрет Ф.М.Достоевского - Google Art Project.jpg'},
+  {r:'knjizevnost', img:'tolstoj', q:'Koji pisac je na ovoj fotografiji?', a:'Lav Tolstoj', w:['Fjodor Dostojevski','Anton Čehov','Maksim Gorki'], opis:'Snimljeno 1908. Ovo je jedna od prvih ruskih fotografija u boji.', foto:'Sergei Prokudin-Gorskii, javno vlasništvo', izvor:'Leo Tolstoy 1908 Portrait (3x4 cropped).jpg'},
+  {r:'knjizevnost', img:'igo', q:'Koji pisac je na ovoj fotografiji?', a:'Viktor Igo', w:['Emil Zola','Gistav Flober','Onore de Balzak'], opis:'Autor „Jadnika“ i „Zvonara Bogorodičine crkve u Parizu“. Snimljeno 1876.', foto:'Étienne Carjat, javno vlasništvo', izvor:'Victor Hugo by Étienne Carjat 1876 - full.jpg'},
+  {r:'knjizevnost', img:'po', q:'Koji pisac je na ovoj fotografiji?', a:'Edgar Alan Po', w:['Herman Melvil','Čarls Dikens','Volt Vitmen'], opis:'Snimljeno 1849, nekoliko meseci pre njegove nerazjašnjene smrti u Baltimoru.', foto:'Nepoznat autor, restauracija Yann Forget i Adam Cuerden, javno vlasništvo', izvor:'Edgar Allan Poe, circa 1849, restored, squared off.jpg'},
+  {r:'knjizevnost', img:'tven', q:'Koji pisac je na ovoj fotografiji?', a:'Mark Tven', w:['Džek London','Volt Vitmen','Žil Vern'], opis:'Pravo ime mu je Semjuel Klemens. Rođen je i umro u godinama kad je prolazila Halejeva kometa.', foto:'A.F. Bradley, New York, javno vlasništvo', izvor:'Mark Twain by AF Bradley (cropped 2).jpg'},
+  {r:'knjizevnost', img:'vajld', q:'Koji pisac je na ovoj fotografiji?', a:'Oskar Vajld', w:['Džordž Bernard Šo','Džejms Džojs','Bram Stoker'], opis:'Snimljeno 1882, tokom turneje po Americi, osam godina pre „Slike Dorijana Greja“.', foto:'Napoleon Sarony, restauracija Adam Cuerden, javno vlasništvo', izvor:'Oscar Wilde by Napoleon Sarony. Three-quarter-length photograph, seated (cropped).jpg'},
+  {r:'knjizevnost', img:'vulf', q:'Koja književnica je na ovoj fotografiji?', a:'Virdžinija Vulf', w:['Agata Kristi','Džejn Ostin','Ketrin Mensfild'], opis:'Snimljena je 1902, sa 20 godina. Kasnije je napisala „Gospođu Dalovej“ i „Ka svetioniku“.', foto:'George Charles Beresford, restauracija Adam Cuerden, javno vlasništvo', izvor:'George Charles Beresford - Virginia Woolf in 1902 - Restoration.jpg'},
+  {r:'knjizevnost', img:'zmaj', q:'Koji pesnik je na ovoj fotografiji?', a:'Jovan Jovanović Zmaj', w:['Laza Kostić','Đura Jakšić','Vojislav Ilić'], opis:'Po zanimanju je bio lekar. Nadimak potiče od Majske skupštine 1848: „3. maj“ ćirilicom, bez tačke, čita se kao „Zmaj“.', foto:'Nepoznat autor, javno vlasništvo', izvor:'Jovan Jovanović Zmaj.jpg'},
+  {r:'knjizevnost', img:'hemingvej', q:'Koji pisac je na ovoj fotografiji?', a:'Ernest Hemingvej', w:['Vilijam Fokner','Džon Stajnbek','F. Skot Ficdžerald'], opis:'Snimljeno 1939, dok je radio na romanu „Za kim zvono zvoni“.', foto:'Lloyd Arnold, javno vlasništvo', izvor:'ErnestHemingway.jpg'},
+  {r:'muzika', img:'mocart', q:'Koji kompozitor je na ovom portretu?', a:'Volfgang Amadeus Mocart', w:['Jozef Hajdn','Antonio Salijeri','Johan Sebastijan Bah'], opis:'Deo porodičnog portreta, oko 1780. Umro je sa samo 35 godina.', foto:'Johann Nepomuk della Croce, javno vlasništvo', izvor:'The Mozart Family - Wolfgang Amadeus Mozart headshot.jpg'},
+  {r:'muzika', img:'betoven', q:'Koji kompozitor je na ovom portretu?', a:'Ludvig van Betoven', w:['Franc Šubert','Franc List','Johanes Brams'], opis:'Naslikao ga je Jozef Karl Štiler 1820. U rukama drži rukopis „Svečane mise“.', foto:'Joseph Karl Stieler, javno vlasništvo', izvor:'Joseph Karl Stieler\'s Beethoven mit dem Manuskript der Missa solemnis.jpg'},
+  {r:'muzika', img:'bah', q:'Koji kompozitor je na ovom portretu?', a:'Johan Sebastijan Bah', w:['Georg Fridrih Hendl','Antonio Vivaldi','Jozef Hajdn'], opis:'Na papiru u ruci je njegov kanon. Imao je dvadesetoro dece.', foto:'Elias Gottlob Haussmann, javno vlasništvo', izvor:'Johann Sebastian Bach.jpg'},
+  {r:'muzika', img:'sopen', q:'Koji kompozitor je na ovoj fotografiji?', a:'Frederik Šopen', w:['Franc List','Robert Šuman','Hektor Berlioz'], opis:'Snimljeno 1849, u godini njegove smrti. Srce mu je sahranjeno u Varšavi, a telo u Parizu.', foto:'Louis-Auguste Bisson, javno vlasništvo', izvor:'Frederic Chopin photo.jpeg'},
+  {r:'muzika', img:'verdi', q:'Koji kompozitor je na ovoj fotografiji?', a:'Đuzepe Verdi', w:['Đakomo Pučini','Đoakino Rosini','Rihard Vagner'], opis:'Autor opera „Travijata“, „Aida“ i „Nabuko“.', foto:'Ferdinand Mulnier, javno vlasništvo', izvor:'Giuseppe Verdi by Ferdinand Mulnier BW.jpg'},
+  {r:'muzika', img:'mokranjac', q:'Koji kompozitor je na ovoj fotografiji?', a:'Stevan Mokranjac', w:['Kornelije Stanković','Stanislav Binički','Petar Konjović'], opis:'Najpoznatiji je po „Rukovetima“. Rođen je u Negotinu.', foto:'Milan Jovanović, javno vlasništvo', izvor:'Стеван Стојановић Мокрањац-Милан Јовановић.jpg'},
+  {r:'muzika', img:'armstrong-luj', q:'Koji muzičar je na ovoj fotografiji?', a:'Luj Armstrong', w:['Djuk Elington','Majls Dejvis','Dizi Gilespi'], opis:'Nadimak mu je bio Sačmo. Sa pesmom „Hello, Dolly!“ je 1964. skinuo Bitlse sa vrha liste.', foto:'Harry Warnecke / Gus Schoenbaechler, javno vlasništvo', izvor:'Louis Armstrong in Color (restored).jpg'},
+  {r:'muzika', img:'elvis', q:'Koji pevač je na ovoj fotografiji?', a:'Elvis Prisli', w:['Džoni Keš','Badi Holi','Džeri Li Luis'], opis:'Reklamna fotografija za film „Jailhouse Rock“ iz 1957.', foto:'Metro-Goldwyn-Mayer, javno vlasništvo', izvor:'Elvis Presley promoting Jailhouse Rock.jpg'},
+  {r:'muzika', img:'bitlsi', q:'Koja grupa je na ovoj fotografiji?', a:'Bitlsi', w:['Rolingstonsi','Bič Bojs','Kinks'], opis:'Fotografija je iz 1963, godine njihovog prvog albuma.', foto:'Dezo Hoffmann, javno vlasništvo', izvor:'The Beatles 1963 Dezo Hoffman Capitol Records press photo 2.jpg'},
+  {r:'film', img:'caplin', q:'Koji glumac je na ovoj fotografiji?', a:'Čarli Čaplin', w:['Baster Kiton','Harold Lojd','Rudolf Valentino'], opis:'Ovako je izgledao bez brkova Skitnice. Fotografija je iz 1921, godine filma „Mališan“.', foto:'Strauss-Peyton Studio, javno vlasništvo', izvor:'Charlie Chaplin portrait Getty 1739411952.jpg'},
+  {r:'film', img:'garbo', q:'Koja glumica je na ovoj fotografiji?', a:'Greta Garbo', w:['Marlen Ditrih','Ingrid Bergman','Džoan Kroford'], opis:'Šveđanka koja je prestala da snima sa 36 godina. Fotografija je za film „Inspiration“ iz 1931.', foto:'Metro-Goldwyn-Mayer, javno vlasništvo', izvor:'Garbo in Inspiration.jpg'},
+  {r:'film', img:'hepbern', q:'Koja glumica je na ovoj fotografiji?', a:'Odri Hepbern', w:['Ketrin Hepbern','Elizabet Tejlor','Vivijen Li'], opis:'Oskara je dobila za „Praznik u Rimu“, film iz 1953, kada je snimljena i ova fotografija.', foto:'Bud Fraker, javno vlasništvo', izvor:'AudreyKHepburn.jpg'},
+  {r:'film', img:'hickok', q:'Koji reditelj je na ovoj fotografiji?', a:'Alfred Hičkok', w:['Orson Vels','Bili Vajlder','Džon Ford'], opis:'Autor „Psiha“ i „Ptica“. Nikada nije dobio Oskara za režiju.', foto:'Ante Brkan, javno vlasništvo', izvor:'Hitchcock, Alfred 02.jpg'},
+  {r:'sport', img:'ovens', q:'Koji atletičar je 1936. osvojio četiri zlata u Berlinu, a na slici je?', a:'Džesi Ovens', w:['Karl Luis','Bob Bimon','Pavo Nurmi'], opis:'Pobedio je na 100 i 200 metara, u skoku udalj i u štafeti.', foto:'Acme News Photos, javno vlasništvo', izvor:'Jesse Owens 1936.jpg'},
+  {r:'sport', img:'ali', q:'Koji bokser je na ovoj fotografiji?', a:'Muhamed Ali', w:['Džo Frejzer','Džordž Forman','Šugar Rej Robinson'], opis:'Snimljen 1967, godine kada je odbio da ide u rat u Vijetnamu i ostao bez titule.', foto:'Ira Rosenberg, javno vlasništvo', izvor:'Muhammad Ali NYWTS.jpg'},
+  {r:'sport', img:'pele', q:'Koji fudbaler je na ovoj fotografiji?', a:'Pele', w:['Garinča','Euzebio','Žairzinjo'], opis:'Snimljeno 1970, kada je osvojio treću titulu prvaka sveta. To nije uspelo nijednom drugom igraču.', foto:'Nepoznat autor, javno vlasništvo', izvor:'Pele con brasil.jpg'},
+  {r:'sport', img:'maradona', q:'Koji fudbaler je na ovoj fotografiji?', a:'Dijego Maradona', w:['Mario Kempes','Lionel Mesi','Danijel Pasarela'], opis:'Slavlje posle finala Svetskog prvenstva u Meksiku, 29. juna 1986.', foto:'Nepoznat autor, javno vlasništvo', izvor:'Argentina celebrando copa (cropped).jpg'},
+  {r:'sport', img:'djokovic', q:'Na kom turniru je snimljena ova fotografija Novaka Đokovića?', a:'Na Olimpijskim igrama u Parizu', w:['Na Olimpijskim igrama u Tokiju','Na Vimbldonu','Na Australijan openu'], opis:'Avgust 2024. Tada je osvojio zlato, jedinu veliku titulu koja mu je nedostajala.', foto:'Foto: Andymiah, CC BY-SA 4.0', izvor:'Novak Djokovic Paris 2024 Olympic Games (cropped).jpg'},
+  {r:'sport', img:'marakana', q:'U kom gradu je ovaj stadion?', a:'Rio de Žaneiro', w:['Sao Paulo','Buenos Ajres','Montevideo'], opis:'Marakana je otvorena 1950. Na njoj je igrano finale Svetskog prvenstva 2014.', foto:'Foto: Arne Müseler, CC BY-SA 3.0 de', izvor:'Maracana 2022.jpg'},
+  {r:'sport', img:'jokic', q:'Koji košarkaš je na ovoj fotografiji?', a:'Nikola Jokić', w:['Bogdan Bogdanović','Nikola Vučević','Boban Marjanović'], opis:'Izabran je tek kao 41. na draftu 2014, a postao je trostruki MVP NBA lige.', foto:'Foto: All-Pro Reels, CC BY-SA 2.0', izvor:'Nikola Jokic free throw (cropped).jpg'},
+  {r:'sport', img:'seles', q:'Koja teniserka je na ovoj fotografiji?', a:'Monika Seleš', w:['Jelena Dokić','Martina Hingis','Štefi Graf'], opis:'Rođena je u Novom Sadu. Osvojila je devet grend slem titula u singlu.', foto:'Foto: Kingkongphoto, CC BY-SA 2.0', izvor:'Monica Seles 1999.jpg'},
+  {r:'sport', img:'felps', q:'Koji plivač je na ovoj fotografiji?', a:'Majkl Felps', w:['Mark Spic','Ijan Torp','Rajan Lohti'], opis:'Ima 23 olimpijska zlata, više nego iko drugi.', foto:'Foto: Agência Brasil Fotografias, CC BY 2.0', izvor:'Michael Phelps Rio Olympics 2016.jpg'},
+  {r:'film', img:'put-na-mesec', q:'Iz kog filma je ova scena?', a:'Put na Mesec', w:['Metropolis','Kabinet doktora Kaligarija','Nosferatu'], opis:'Film Žorža Melijesa iz 1902, jedan od prvih naučnofantastičnih. Raketa pogađa Mesec pravo u oko.', foto:'Georges Méliès, javno vlasništvo', izvor:'Le Voyage dans la lune.jpg'}
+];
+SLIKE.forEach(function(q) { QB[q.r].push(q); });
+
 // ── STANJE ────────────────────────────────────────────
 var CATS = [
   { id: 'film', name: 'Film' },
@@ -855,9 +999,12 @@ var CATS = [
   { id: 'muzika', name: 'Muzika' },
   { id: 'svastara2', name: 'Svaštara II' },
   { id: 'mix', name: 'Sve runde pomešano' },
+  { id: 'slike', name: 'Pitanja sa slikom' },
   { id: 'greske', name: 'Moje greške' }
 ];
 var RUNDE = CATS.slice(0, 8);
+// Ekipa može da doda i rundu samo sa slikama; nije uključena dok je neko ne izabere
+var RUNDE_EKIPA = RUNDE.concat(catOf('slike'));
 var TIME = 20;
 var RING = 213.6; // obim kruga u tajmeru
 
@@ -885,18 +1032,23 @@ var DO_NAUCENOG = 2;
 var greske = citaj('pq-greske') || {};
 
 function pitanja(cat) {
+  if (cat === 'slike') return svaPitanja().filter(function(q) { return q.img; });
   return QB[cat].map(function(q) { return Object.assign({}, q, { _cat: cat }); });
 }
 function svaPitanja() {
   return Object.keys(QB).reduce(function(svi, cat) { return svi.concat(pitanja(cat)); }, []);
 }
-function jeGreska(q) { return greske[plain(q.q)] > 0; }
+// Više slika deli isto pitanje („Ko je na slici?“), pa ih razlikuje ime slike
+function kljuc(q) { return plain(q.q) + (q.img ? ' [' + q.img + ']' : ''); }
+function jeGreska(q) { return greske[kljuc(q)] > 0; }
+// Slike se ne preuzimaju unapred, pa bez interneta obične runde idu bez njih
+function mozeSada(cat) { return function(q) { return !q.img || cat === 'slike' || navigator.onLine; }; }
 function mojeGreske() { return svaPitanja().filter(jeGreska); }
 function brojPitanja(n) { return n + (n % 10 === 1 && n % 100 !== 11 ? ' pitanje' : ' pitanja'); }
 
 // Vraća rečenicu za igrača, ili '' ako pitanje nije bilo među greškama
 function zapamti(q, tacno) {
-  var k = plain(q.q), bilo = greske[k];
+  var k = kljuc(q), bilo = greske[k];
   if (!tacno) greske[k] = DO_NAUCENOG;
   else if (!bilo) return '';
   else if (bilo > 1) greske[k] = bilo - 1;
@@ -925,7 +1077,7 @@ function renderHome() {
   if (state.cat === 'greske' && !n) state.cat = 'mix';
   el('catGrid').innerHTML = CATS.map(function(c) {
     var on = c.id === state.cat, g = c.id === 'greske';
-    return '<button class="cat-card' + (g || c.id === 'mix' ? ' cat-mix' : '') + (on ? ' selected' : '') + '" data-round="' + c.id + '" aria-pressed="' + on + '"' + (g && !n ? ' disabled' : '') + '>' +
+    return '<button class="cat-card' + (!QB[c.id] ? ' cat-mix' : '') + (on ? ' selected' : '') + '" data-round="' + c.id + '" aria-pressed="' + on + '"' + (g && !n ? ' disabled' : '') + '>' +
       '<img src="../assets/img/crtezi/' + c.id + '.svg" alt="" width="52" height="52">' +
       '<span class="cat-name">' + c.name + '</span>' +
       (g ? '<span class="cat-best">' + (n ? brojPitanja(n) + ' za ponavljanje' : 'Ovde stižu pitanja koja promašiš') + '</span>' : '') +
@@ -954,7 +1106,7 @@ function startQuiz() {
     state.questions = shuffle(mojeGreske()).slice(0, state.numQ);
   } else {
     // Do trećine kviza su ranije promašena pitanja iz iste runde, ostalo je nasumično
-    var pool = shuffle(state.cat === 'mix' ? svaPitanja() : pitanja(state.cat));
+    var pool = shuffle(state.cat === 'mix' ? svaPitanja() : pitanja(state.cat)).filter(mozeSada(state.cat));
     var stara = pool.filter(jeGreska).slice(0, Math.ceil(state.numQ / 3));
     var ostala = pool.filter(function(q) { return stara.indexOf(q) < 0; });
     state.questions = shuffle(stara.concat(ostala.slice(0, state.numQ - stara.length)));
@@ -998,6 +1150,8 @@ function renderQuestion() {
   el('qCat').textContent = catOf(q._cat).name + (jeGreska(q) ? ' · ponavljanje' : '');
   el('qSlika').src = '../assets/img/crtezi/' + q._cat + '.svg';
   oboji(q._cat);
+  el('qBox').classList.toggle('sa-slikom', !!q.img);
+  el('qOpis').innerHTML = '';
   el('qText').innerHTML = q.q;
   el('qText').classList.toggle('duze', plain(q.q).length > 60);
   el('quizFeedback').textContent = '';
@@ -1023,11 +1177,41 @@ function renderQuestion() {
   });
 
   clearInterval(state.timer);
+  if (!q.img) { kreniVreme(); return; }
+  // Vreme kreće tek kad se slika vidi
+  pokaziSliku(el('qFoto'), q, function() {
+    if (state.questions[state.current] === q && !state.answered) kreniVreme();
+  });
+  // Sledeća slika se učitava unapred
+  var sledece = state.questions[state.current + 1];
+  if (sledece && sledece.img) new Image().src = putanja(sledece);
+}
+function kreniVreme() {
+  clearInterval(state.timer);
   state.timer = setInterval(function() {
     state.timeLeft--;
     setTimer(state.timeLeft);
     if (state.timeLeft <= 0) answer(null);
   }, 1000);
+}
+
+function putanja(q) { return '../assets/img/kviz/' + q.img + '.jpg'; }
+function pokaziSliku(okvir, q, spremno) {
+  var slika = new Image();
+  slika.alt = 'Slika uz pitanje';
+  slika.onload = function() { if (spremno) spremno(); };
+  slika.onerror = function() {
+    okvir.innerHTML = '<p>Slika se nije učitala. Proveri internet.</p>';
+    if (spremno) spremno();
+  };
+  slika.src = putanja(q);
+  okvir.replaceChildren(slika);
+}
+// Rečenica o slici i potpis autora, tek posle odgovora
+function opisSlike(q) {
+  if (!q.img) return '';
+  return '<p class="opis">' + q.opis + '<small>' + esc(q.foto) +
+    ', <a href="https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(q.izvor) + '" target="_blank" rel="noopener">Wikimedia Commons</a></small></p>';
 }
 
 // given = null kada istekne vreme
@@ -1040,7 +1224,7 @@ function answer(given) {
   var isCorrect = given === q.a;
   var points = isCorrect ? 10 + Math.round(state.timeLeft / TIME * 5) : 0;
   state.score += points;
-  state.answers.push({ q: plain(q.q), correct: q.a, given: given, isCorrect: isCorrect, points: points });
+  state.answers.push({ q: plain(q.q), img: q.img, correct: q.a, given: given, isCorrect: isCorrect, points: points });
 
   document.querySelectorAll('.opt-btn').forEach(function(b) {
     b.disabled = true;
@@ -1055,6 +1239,7 @@ function answer(given) {
     : '<strong>' + (given === null ? 'Vreme je isteklo' : 'Netačno') + '</strong>Odgovor je ' + esc(q.a) + '. ' + poruka;
   el('qScore').textContent = bodova(state.score);
   renderDots();
+  el('qOpis').innerHTML = opisSlike(q);
   el('nextBtn').textContent = state.current + 1 < state.questions.length ? 'Dalje' : 'Rezultat';
   el('nextBtn').classList.add('show');
   el('nextBtn').focus({ preventScroll: true });
@@ -1103,7 +1288,7 @@ function showResults() {
   el('breakdown').innerHTML = state.answers.map(function(a) {
     return '<div class="breakdown-item">' +
       '<span class="' + (a.isCorrect ? 'bd-mark-ok' : 'bd-mark-no') + '">' + (a.isCorrect ? '✓' : '✗') + '</span>' +
-      '<div><div class="bd-q">' + a.q + '</div><div class="bd-a">' + esc(a.correct) + '</div>' +
+      '<div>' + (a.img ? '<img class="bd-foto" src="' + putanja(a) + '" alt="">' : '') + '<div class="bd-q">' + a.q + '</div><div class="bd-a">' + esc(a.correct) + '</div>' +
       (a.isCorrect ? '' : '<div class="bd-wrong-ans">' + (a.given === null ? 'bez odgovora' : esc(a.given)) + '</div>') + '</div>' +
       '<span class="bd-points">' + (a.points ? '+' + a.points : '') + '</span></div>';
   }).join('');
@@ -1150,8 +1335,8 @@ function renderPriprema() {
     '<button class="btn-primary" id="resumeBtn">Nastavi</button></div>' : '';
   if (g) el('resumeBtn').addEventListener('click', renderIgra);
   renderEkipe();
-  el('teamCats').innerHTML = RUNDE.map(function(c) {
-    return '<button class="cat-card" data-round="' + c.id + '"><img src="../assets/img/crtezi/' + c.id + '.svg" alt="" width="52" height="52">' +
+  el('teamCats').innerHTML = RUNDE_EKIPA.map(function(c) {
+    return '<button class="cat-card' + (QB[c.id] ? '' : ' cat-mix') + '" data-round="' + c.id + '"><img src="../assets/img/crtezi/' + c.id + '.svg" alt="" width="52" height="52">' +
       '<span class="cat-name">' + c.name + '</span></button>';
   }).join('');
   renderIzborRundi();
@@ -1170,7 +1355,7 @@ function renderIzborRundi() {
     c.classList.toggle('selected', on);
     c.setAttribute('aria-pressed', on);
   });
-  var ukupno = priprema.runde.reduce(function(s, r) { return s + Math.min(priprema.n, QB[r].length); }, 0);
+  var ukupno = priprema.runde.reduce(function(s, r) { return s + Math.min(priprema.n, pitanja(r).length); }, 0);
   el('teamStart').disabled = !ukupno;
   el('teamStart').textContent = ukupno ? 'Počni, ' + brojPitanja(ukupno) : 'Izaberi bar jednu rundu';
 }
@@ -1202,18 +1387,18 @@ document.querySelectorAll('[data-tn]').forEach(function(btn) {
 });
 
 // Prvo pitanja koja ekipe još nisu čule; kad ih u rundi ponestane, ta runda kreće iz početka
-function izaberiPitanja(cat, n) {
+function izaberiPitanja(cat, n, uzeta) {
   var culi = citaj('pq-ekipa-bilo') || [];
-  var sva = shuffle(pitanja(cat));
-  var nova = sva.filter(function(q) { return culi.indexOf(plain(q.q)) < 0; });
+  var sva = shuffle(pitanja(cat)).filter(mozeSada(cat)).filter(function(q) { return uzeta.indexOf(kljuc(q)) < 0; });
+  var nova = sva.filter(function(q) { return culi.indexOf(kljuc(q)) < 0; });
   if (nova.length < n) {
     var stara = sva.filter(function(q) { return nova.indexOf(q) < 0; });
-    var tekst = stara.map(function(q) { return plain(q.q); });
+    var tekst = stara.map(kljuc);
     pisi('pq-ekipa-bilo', culi.filter(function(k) { return tekst.indexOf(k) < 0; }));
     nova = nova.concat(stara);
   }
   return nova.slice(0, n).map(function(q) {
-    return { q: q.q, a: q.a, o: shuffle([q.a].concat(q.w)), cat: cat };
+    return { q: q.q, a: q.a, o: shuffle([q.a].concat(q.w)), cat: cat, img: q.img, opis: q.opis, foto: q.foto, izvor: q.izvor };
   });
 }
 
@@ -1221,8 +1406,8 @@ el('teamStart').addEventListener('click', function() {
   var ekipe = priprema.ekipe.map(function(e, t) { return e.trim() || 'Ekipa ' + (t + 1); });
   priprema.ekipe = ekipe.slice();
   var qs = [];
-  RUNDE.forEach(function(c) {
-    if (priprema.runde.indexOf(c.id) >= 0) qs = qs.concat(izaberiPitanja(c.id, priprema.n));
+  RUNDE_EKIPA.forEach(function(c) {
+    if (priprema.runde.indexOf(c.id) >= 0) qs = qs.concat(izaberiPitanja(c.id, priprema.n, qs.map(kljuc)));
   });
   igra = { ekipe: ekipe, qs: qs, i: 0, otkriveno: false, opcije: false, ekran: 'pitanje',
     pogodili: [], ispravke: ekipe.map(function() { return 0; }) };
@@ -1239,18 +1424,18 @@ function renderIgra() {
 function renderTimPitanje() {
   var q = igra.qs[igra.i], g = gdeSmo();
   var culi = citaj('pq-ekipa-bilo') || [];
-  if (culi.indexOf(plain(q.q)) < 0) pisi('pq-ekipa-bilo', culi.concat(plain(q.q)));
+  if (culi.indexOf(kljuc(q)) < 0) pisi('pq-ekipa-bilo', culi.concat(kljuc(q)));
   var nazad = igra.i > 0 ? '<button class="btn-secondary" data-radi="nazad">Prethodno</button>' : '';
 
   el('igra').innerHTML =
     '<div class="quiz-meta"><span>' + (g.rundi > 1 ? 'Runda ' + g.runda + ' od ' + g.rundi + ', pitanje ' : 'Pitanje ') + g.pitanje + ' od ' + g.pitanja + '</span>' +
       '<button class="pill" data-radi="tabela">Tabela</button></div>' +
-    '<div class="question-box tim"><div><div class="question-cat">' + catOf(q.cat).name + '</div>' +
+    '<div class="question-box tim' + (q.img ? ' sa-slikom' : '') + '"><div class="pq-foto" id="timFoto"></div><div><div class="question-cat">' + catOf(q.cat).name + '</div>' +
       '<h2 class="question-text' + (plain(q.q).length > 60 ? ' duze' : '') + '">' + q.q + '</h2>' +
       (igra.opcije ? '<ul class="tim-opcije">' + q.o.map(function(o, i) { return '<li>' + 'ABCD'[i] + ') ' + esc(o) + '</li>'; }).join('') + '</ul>' : '') +
-      '</div><img src="../assets/img/crtezi/' + q.cat + '.svg" alt="" width="96" height="96"></div>' +
+      '</div>' + (q.img ? '' : '<img src="../assets/img/crtezi/' + q.cat + '.svg" alt="" width="96" height="96">') + '</div>' +
     (igra.otkriveno
-      ? '<div class="answer-box" role="status">Odgovor<strong>' + esc(q.a) + '</strong></div>' +
+      ? '<div class="answer-box" role="status">Odgovor<strong>' + esc(q.a) + '</strong>' + opisSlike(q) + '</div>' +
         '<h3>Ko je pogodio?</h3><div class="team-btns">' + igra.ekipe.map(function(e, t) {
           var da = !!(igra.pogodili[igra.i] || [])[t];
           return '<button class="team-btn" data-ekipa="' + t + '" aria-pressed="' + da + '"><span>' + (da ? '✓ ' : '') + esc(e) + '</span><span>' + bodova(zbir(t)) + '</span></button>';
@@ -1259,6 +1444,7 @@ function renderTimPitanje() {
       : '<div class="tim-dugmad">' + nazad +
         '<button class="btn-secondary" data-radi="opcije">' + (igra.opcije ? 'Sakrij ponuđeno' : 'Ponudi odgovore') + '</button>' +
         '<button class="btn-primary" data-radi="otkrij">Prikaži odgovor</button></div>');
+  if (q.img) pokaziSliku(el('timFoto'), q);
 }
 
 // Redosled se računa samo pri otvaranju tabele, da redovi ne beže ispod prsta dok se bodovi ispravljaju

@@ -37,6 +37,7 @@ pub-quiz/
 │   └── img/
 │       ├── icon-180/192/512.png  # PWA icons, rendered from icon.svg
 │       ├── crtezi/              # One drawing per round (SVG)
+│       ├── kviz/                 # Photos for picture questions
 │       ├── mape/                 # Continent maps (SVG), loaded by geografija/zastave
 │       ├── zastave/              # One flag per country, <ISO code>.webp
 │       ├── egipat/ grcka/ rim/ kina/ indija/
@@ -242,6 +243,18 @@ Topic cards are real links. A topic that does not exist yet is a `<div class="to
 - Best results are kept in `localStorage` under `pq-najbolji`.
 - **Moje greške** (`?k=greske`): a missed question goes to `pq-greske`, keyed by its text, and leaves after two correct answers. Up to a third of every regular quiz is missed questions from the same round. Rewording a question drops it from the list.
 - **Kviz za ekipu** (`?k=ekipa`): one person reads, taps who got it right, 1 point each. Answers are not offered by default, so a question must make sense without its options. The running game is in `pq-ekipa`, questions already read are in `pq-ekipa-bilo`.
+
+### Pitanja sa slikom
+
+Stoje u `var SLIKE` u `kviz/index.html`, odvojeno od `QB`, i sama se dodaju svojoj rundi (`r`). Uz to čine posebnu rundu `?k=slike`, koja se nudi i ekipi.
+
+```js
+{r: 'geografija', img: 'petra', q: 'Pitanje?', a: 'Tačno', w: ['...', '...', '...'], opis: 'Rečenica posle odgovora.', foto: 'Foto: Autor, CC BY-SA 4.0', izvor: 'Ime fajla na Commons.jpg'}
+```
+
+- Slika je `assets/img/kviz/<img>.jpg`, najviše 960x800, i ne sme da sadrži natpis sa odgovorom. Ne ide u `PRECACHE`: čuva se kad se prvi put prikaže, a bez interneta obične runde preskaču ova pitanja.
+- `foto` i `izvor` su obavezni. Autora i licencu prepisati sa strane fajla na Wikimedia Commons (`prop=imageinfo&iiprop=extmetadata`), nikad po sećanju.
+- Ista rečenica („Ko je na ovoj fotografiji?“) sme da se ponovi, jer se greške pamte po tekstu i imenu slike (`kljuc()`).
 
 ## Zastave na mapi
 
