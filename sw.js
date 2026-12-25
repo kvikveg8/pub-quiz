@@ -22,6 +22,7 @@ var PRECACHE = [
   'film/oskarovci/index.html',
   'film/reditelji/index.html',
   'geografija/planineReke/index.html',
+  'geografija/slepeMape/index.html',
   'geografija/suncevSistem/index.html',
   'geografija/zastave/index.html',
   'index.html',
