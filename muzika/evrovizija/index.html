@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evrovizija — Pub Quiz</title>
+<link rel="manifest" href="../../manifest.json">
+<meta name="theme-color" content="#241508">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pub Quiz">
+<link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #1a0f05;
+  --surface: #241508;
+  --surface2: #2e1c0a;
+  --surface3: #3a2410;
+  --gold: #c9a227;
+  --gold2: #e8c84a;
+  --gold-dim: #a58a3c;
+  --text: #f0e6d0;
+  --muted: #b39b78;
+  --border: #3a2a12;
+  --border2: #4a3518;
+  --era-color: #7fa6dc;
+}
+body { background: var(--bg); color: var(--text); font-family: Georgia, 'Times New Roman', serif; min-height: 100vh; line-height: 1.5; }
+button, input { font-family: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
+header {
+  background: var(--surface); border-bottom: 2px solid var(--border2);
+  padding: 14px 24px; display: flex; align-items: center; gap: 20px;
+  position: sticky; top: 0; z-index: 100;
+}
+.header-back { color: var(--gold2); text-decoration: none; font-size: 14px; padding: 8px 12px; border: 1px solid var(--border2); border-radius: 6px; white-space: nowrap; }
+.header-back:hover { background: var(--surface3); }
+.header-title { flex: 1; text-align: center; }
+.header-title h1 { font-size: 22px; line-height: 1.2; color: var(--gold2); font-weight: normal; letter-spacing: 1px; }
+.header-title p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.header-spacer { width: 100px; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 24px 20px 60px; }
+.intro { font-size: 16px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; max-width: 65ch; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+.search { flex: 1 1 220px; background: var(--surface); border: 1px solid var(--border2); border-radius: 6px; padding: 10px 14px; color: var(--text); font-size: 16px; }
+.search::placeholder { color: var(--muted); }
+.btn { background: none; border: 1px solid var(--border2); border-radius: 6px; color: var(--muted); padding: 9px 13px; font-size: 14px; cursor: pointer; }
+.btn:hover { color: var(--text); border-color: var(--era-color); }
+.btn.active { background: var(--era-color); border-color: var(--era-color); color: var(--bg); }
+.count { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+.empty { color: var(--muted); padding: 40px 0; text-align: center; }
+footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2); font-size: 13px; color: var(--muted); }
+footer a { color: var(--gold2); }
+.view { display: none; }
+.view.on { display: block; }
+.row { display: grid; grid-template-columns: 58px 48px 1.1fr 1.7fr 1fr; gap: 4px 14px; align-items: center; padding: 11px 4px; border-bottom: 1px solid var(--border); font-size: 15px; }
+.row.ours { background: var(--surface2); }
+.y { color: var(--era-color); font-size: 17px; }
+.flag { width: 36px; height: 24px; object-fit: contain; }
+.song em { font-size: 16px; color: var(--gold2); }
+.song span, .city { color: var(--muted); font-size: 14px; }
+.song span { display: block; }
+.note { grid-column: 3 / -1; font-size: 14px; color: var(--text); opacity: 0.85; }
+.nas { grid-template-columns: 58px 1fr auto; }
+.place { font-size: 15px; color: var(--muted); text-align: right; }
+.place.top { color: var(--gold2); font-size: 18px; }
+h2 { font-weight: normal; font-size: 22px; color: var(--gold2); margin: 28px 0 8px; }
+.bars { display: grid; grid-template-columns: auto 1fr auto; gap: 8px 12px; align-items: center; font-size: 15px; }
+.bar { height: 14px; background: var(--era-color); border-radius: 2px; }
+.recs { list-style: none; }
+.recs li { padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 16px; line-height: 1.6; }
+@media (max-width: 600px) {
+  .row { grid-template-columns: 48px 40px 1fr; }
+  .song, .city, .note { grid-column: 3; }
+  .nas { grid-template-columns: 48px 1fr auto; }
+  .nas .song { grid-column: 2; }
+}
+@media (max-width: 600px) {
+  header { padding: 10px 14px; gap: 12px; }
+  .header-back { flex-shrink: 0; }
+  .header-title { text-align: left; min-width: 0; }
+  .header-title h1 { font-size: 18px; }
+  .header-spacer { display: none; }
+  .wrap { padding: 18px 14px 48px; }
+  .search { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="../../index.html" class="header-back">&#8592; Pub Quiz</a>
+  <div class="header-title">
+    <h1>🎤 EVROVIZIJA</h1>
+    <p>Pobednici i naši nastupi, 1956–2026</p>
+  </div>
+  <div class="header-spacer"></div>
+</header>
+
+<main class="wrap">
+  <p class="intro">Svi pobednici od 1956. do 2026, svi naši nastupi i rekordi koji se najčešće pojavljuju na kvizu. Godina u kojoj zemlja pobedi obično znači da je sledeće godine domaćin.</p>
+  <div class="controls" id="tabs">
+    <button class="btn active" data-v="pobednici">Pobednici</button>
+    <button class="btn" data-v="nasi">Naši nastupi</button>
+    <button class="btn" data-v="rekordi">Rekordi</button>
+  </div>
+  <section class="view on" id="v-pobednici">
+    <div class="controls"><input type="search" class="search" id="search" placeholder="Pretraži zemlju, pesmu, izvođača ili grad" aria-label="Pretraži pobednike"></div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div id="list"></div>
+  </section>
+  <section class="view" id="v-nasi">
+    <h2>Srbija, i Srbija i Crna Gora</h2>
+    <p class="count">2004. i 2005. nastupala je Srbija i Crna Gora. 2006. je odustala zbog spora oko izbora pesme, a 2014. Srbija nije učestvovala.</p>
+    <div id="srbija"></div>
+    <h2>Jugoslavija</h2>
+    <p class="count">Od 1961. do 1992, sa pauzama 1977–1980. i 1985. Pesma iz 1992. je već predstavljala Saveznu Republiku Jugoslaviju.</p>
+    <div id="jugoslavija"></div>
+  </section>
+  <section class="view" id="v-rekordi">
+    <h2>Najviše pobeda</h2>
+    <div class="bars" id="bars"></div>
+    <h2>Za kviz</h2>
+    <ul class="recs">
+      <li><strong>Dva puta pobedili kao izvođači:</strong> Džoni Logan (1980, 1987) i Lorin (2012, 2023). Logan je napisao i pobedničku pesmu iz 1992.</li>
+      <li><strong>Tri pobede zaredom:</strong> samo Irska, 1992, 1993. i 1994.</li>
+      <li><strong>Najviše bodova:</strong> Portugal 2017, 758.</li>
+      <li><strong>Najveća prednost u bodovima:</strong> Bugarska 2026, 173 boda ispred drugog.</li>
+      <li><strong>Najmlađa pobednica:</strong> Sandra Kim, 13 godina. Danas je donja granica 16.</li>
+      <li><strong>Pobeda na prvom nastupu:</strong> Srbija 2007. Isto je uspelo Švajcarskoj 1956, kad je svima bilo prvi put.</li>
+      <li><strong>Selin Dion</strong> je Kanađanka, ali je pobedila za Švajcarsku, na francuskom.</li>
+      <li><strong>Australija</strong> učestvuje od 2015, iako nije u Evropi. Prvi put je pozvana povodom 60. takmičenja.</li>
+    </ul>
+  </section>
+</main>
+
+<footer><a href="../../kviz/index.html?k=muzika">Kviz iz ove runde</a></footer>
+
+<script>
+var POBEDNICI = [
+  {god: 1956, iso: 'ch', zemlja: 'Švajcarska', pesma: 'Refrain', ko: 'Lys Assia', grad: 'Lugano', nap: 'Prvo takmičenje: sedam zemalja, svaka sa po dve pesme.'},
+  {god: 1957, iso: 'nl', zemlja: 'Holandija', pesma: 'Net als toen', ko: 'Corry Brokken', grad: 'Frankfurt'},
+  {god: 1958, iso: 'fr', zemlja: 'Francuska', pesma: 'Dors, mon amour', ko: 'André Claveau', grad: 'Hilversum', nap: 'Italija je bila treća sa „Volare“, koja je postala svetski hit.'},
+  {god: 1959, iso: 'nl', zemlja: 'Holandija', pesma: 'Een beetje', ko: 'Teddy Scholten', grad: 'Kan'},
+  {god: 1960, iso: 'fr', zemlja: 'Francuska', pesma: 'Tom Pillibi', ko: 'Jacqueline Boyer', grad: 'London'},
+  {god: 1961, iso: 'lu', zemlja: 'Luksemburg', pesma: 'Nous les amoureux', ko: 'Jean-Claude Pascal', grad: 'Kan', nap: 'Prvi nastup Jugoslavije.'},
+  {god: 1962, iso: 'fr', zemlja: 'Francuska', pesma: 'Un premier amour', ko: 'Isabelle Aubret', grad: 'Luksemburg'},
+  {god: 1963, iso: 'dk', zemlja: 'Danska', pesma: 'Dansevise', ko: 'Grethe i Jørgen Ingmann', grad: 'London'},
+  {god: 1964, iso: 'it', zemlja: 'Italija', pesma: 'Non ho l\'età', ko: 'Gigliola Cinquetti', grad: 'Kopenhagen', nap: 'Pevačica je imala 16 godina, a naslov znači „Nisam dovoljno stara“.'},
+  {god: 1965, iso: 'lu', zemlja: 'Luksemburg', pesma: 'Poupée de cire, poupée de son', ko: 'France Gall', grad: 'Napulj', nap: 'Autor je Serž Gensbur.'},
+  {god: 1966, iso: 'at', zemlja: 'Austrija', pesma: 'Merci, Chérie', ko: 'Udo Jürgens', grad: 'Luksemburg'},
+  {god: 1967, iso: 'gb', zemlja: 'Ujedinjeno Kraljevstvo', pesma: 'Puppet on a String', ko: 'Sandie Shaw', grad: 'Beč', nap: 'Pevala je bosa.'},
+  {god: 1968, iso: 'es', zemlja: 'Španija', pesma: 'La La La', ko: 'Massiel', grad: 'London', nap: 'Za jedan bod ispred „Congratulations“ Klifa Ričarda.'},
+  {god: 1969, iso: 'es', zemlja: 'Španija', pesma: 'Vivo cantando', ko: 'Salomé', grad: 'Madrid', nap: 'Jedini put četiri pobednika: pravila nisu predvidela nerešeno.'},
+  {god: 1969, iso: 'gb', zemlja: 'Ujedinjeno Kraljevstvo', pesma: 'Boom Bang-a-Bang', ko: 'Lulu', grad: 'Madrid'},
+  {god: 1969, iso: 'nl', zemlja: 'Holandija', pesma: 'De troubadour', ko: 'Lenny Kuhr', grad: 'Madrid'},
+  {god: 1969, iso: 'fr', zemlja: 'Francuska', pesma: 'Un jour, un enfant', ko: 'Frida Boccara', grad: 'Madrid'},
+  {god: 1970, iso: 'ie', zemlja: 'Irska', pesma: 'All Kinds of Everything', ko: 'Dana', grad: 'Amsterdam'},
+  {god: 1971, iso: 'mc', zemlja: 'Monako', pesma: 'Un banc, un arbre, une rue', ko: 'Séverine', grad: 'Dablin'},
+  {god: 1972, iso: 'lu', zemlja: 'Luksemburg', pesma: 'Après toi', ko: 'Vicky Leandros', grad: 'Edinburg'},
+  {god: 1973, iso: 'lu', zemlja: 'Luksemburg', pesma: 'Tu te reconnaîtras', ko: 'Anne-Marie David', grad: 'Luksemburg'},
+  {god: 1974, iso: 'se', zemlja: 'Švedska', pesma: 'Waterloo', ko: 'ABBA', grad: 'Brajton', nap: 'Najslavniji pobednici u istoriji takmičenja.'},
+  {god: 1975, iso: 'nl', zemlja: 'Holandija', pesma: 'Ding-a-dong', ko: 'Teach-In', grad: 'Stokholm'},
+  {god: 1976, iso: 'gb', zemlja: 'Ujedinjeno Kraljevstvo', pesma: 'Save Your Kisses for Me', ko: 'Brotherhood of Man', grad: 'Hag'},
+  {god: 1977, iso: 'fr', zemlja: 'Francuska', pesma: 'L\'Oiseau et l\'Enfant', ko: 'Marie Myriam', grad: 'London', nap: 'Poslednja pobeda Francuske do danas.'},
+  {god: 1978, iso: 'il', zemlja: 'Izrael', pesma: 'A-Ba-Ni-Bi', ko: 'Izhar Cohen i Alphabeta', grad: 'Pariz'},
+  {god: 1979, iso: 'il', zemlja: 'Izrael', pesma: 'Hallelujah', ko: 'Milk and Honey', grad: 'Jerusalim'},
+  {god: 1980, iso: 'ie', zemlja: 'Irska', pesma: 'What\'s Another Year', ko: 'Johnny Logan', grad: 'Hag'},
+  {god: 1981, iso: 'gb', zemlja: 'Ujedinjeno Kraljevstvo', pesma: 'Making Your Mind Up', ko: 'Bucks Fizz', grad: 'Dablin'},
+  {god: 1982, iso: 'de', zemlja: 'Nemačka', pesma: 'Ein bißchen Frieden', ko: 'Nicole', grad: 'Harogejt'},
+  {god: 1983, iso: 'lu', zemlja: 'Luksemburg', pesma: 'Si la vie est cadeau', ko: 'Corinne Hermès', grad: 'Minhen'},
+  {god: 1984, iso: 'se', zemlja: 'Švedska', pesma: 'Diggi-Loo Diggi-Ley', ko: 'Herreys', grad: 'Luksemburg'},
+  {god: 1985, iso: 'no', zemlja: 'Norveška', pesma: 'La det swinge', ko: 'Bobbysocks!', grad: 'Geteborg'},
+  {god: 1986, iso: 'be', zemlja: 'Belgija', pesma: 'J\'aime la vie', ko: 'Sandra Kim', grad: 'Bergen', nap: 'Najmlađa pobednica: imala je 13 godina.'},
+  {god: 1987, iso: 'ie', zemlja: 'Irska', pesma: 'Hold Me Now', ko: 'Johnny Logan', grad: 'Brisel', nap: 'Prvi koji je pobedio dva puta.'},
+  {god: 1988, iso: 'ch', zemlja: 'Švajcarska', pesma: 'Ne partez pas sans moi', ko: 'Céline Dion', grad: 'Dablin', nap: 'Kanađanka Selin Dion, za jedan bod.'},
+  {god: 1989, iso: 'yu', zemlja: 'Jugoslavija', pesma: 'Rock Me', ko: 'Riva', grad: 'Lozana', nap: 'Jedina pobeda Jugoslavije. Grupa je iz Zadra.'},
+  {god: 1990, iso: 'it', zemlja: 'Italija', pesma: 'Insieme: 1992', ko: 'Toto Cutugno', grad: 'Zagreb', nap: 'Jedina Evrovizija održana u Jugoslaviji.'},
+  {god: 1991, iso: 'se', zemlja: 'Švedska', pesma: 'Fångad av en stormvind', ko: 'Carola', grad: 'Rim', nap: 'Isti broj bodova kao Francuska, odlučilo je više desetki.'},
+  {god: 1992, iso: 'ie', zemlja: 'Irska', pesma: 'Why Me?', ko: 'Linda Martin', grad: 'Malme', nap: 'Pesmu je napisao Džoni Logan.'},
+  {god: 1993, iso: 'ie', zemlja: 'Irska', pesma: 'In Your Eyes', ko: 'Niamh Kavanagh', grad: 'Milstrit'},
+  {god: 1994, iso: 'ie', zemlja: 'Irska', pesma: 'Rock \'n\' Roll Kids', ko: 'Paul Harrington i Charlie McGettigan', grad: 'Dablin', nap: 'Treća irska pobeda zaredom. U pauzi je premijerno izveden „Riverdance“.'},
+  {god: 1995, iso: 'no', zemlja: 'Norveška', pesma: 'Nocturne', ko: 'Secret Garden', grad: 'Dablin', nap: 'Skoro bez pevanja: tekst ima svega 25 reči.'},
+  {god: 1996, iso: 'ie', zemlja: 'Irska', pesma: 'The Voice', ko: 'Eimear Quinn', grad: 'Oslo'},
+  {god: 1997, iso: 'gb', zemlja: 'Ujedinjeno Kraljevstvo', pesma: 'Love Shine a Light', ko: 'Katrina and the Waves', grad: 'Dablin'},
+  {god: 1998, iso: 'il', zemlja: 'Izrael', pesma: 'Diva', ko: 'Dana International', grad: 'Birmingem', nap: 'Prva transrodna pobednica.'},
+  {god: 1999, iso: 'se', zemlja: 'Švedska', pesma: 'Take Me to Your Heaven', ko: 'Charlotte Nilsson', grad: 'Jerusalim'},
+  {god: 2000, iso: 'dk', zemlja: 'Danska', pesma: 'Fly on the Wings of Love', ko: 'Olsen Brothers', grad: 'Stokholm'},
+  {god: 2001, iso: 'ee', zemlja: 'Estonija', pesma: 'Everybody', ko: 'Tanel Padar, Dave Benton i 2XL', grad: 'Kopenhagen'},
+  {god: 2002, iso: 'lv', zemlja: 'Letonija', pesma: 'I Wanna', ko: 'Marie N', grad: 'Talin'},
+  {god: 2003, iso: 'tr', zemlja: 'Turska', pesma: 'Everyway That I Can', ko: 'Sertab Erener', grad: 'Riga'},
+  {god: 2004, iso: 'ua', zemlja: 'Ukrajina', pesma: 'Wild Dances', ko: 'Ruslana', grad: 'Istanbul', nap: 'Drugi je bio Željko Joksimović sa „Lane moje“, za Srbiju i Crnu Goru.'},
+  {god: 2005, iso: 'gr', zemlja: 'Grčka', pesma: 'My Number One', ko: 'Helena Paparizou', grad: 'Kijev'},
+  {god: 2006, iso: 'fi', zemlja: 'Finska', pesma: 'Hard Rock Hallelujah', ko: 'Lordi', grad: 'Atina', nap: 'Hard rok pod maskama čudovišta.'},
+  {god: 2007, iso: 'rs', zemlja: 'Srbija', pesma: 'Molitva', ko: 'Marija Šerifović', grad: 'Helsinki', nap: 'Pobeda na prvom nastupu Srbije kao samostalne države.'},
+  {god: 2008, iso: 'ru', zemlja: 'Rusija', pesma: 'Believe', ko: 'Dima Bilan', grad: 'Beograd', nap: 'Domaćin je bila Beogradska arena.'},
+  {god: 2009, iso: 'no', zemlja: 'Norveška', pesma: 'Fairytale', ko: 'Alexander Rybak', grad: 'Moskva'},
+  {god: 2010, iso: 'de', zemlja: 'Nemačka', pesma: 'Satellite', ko: 'Lena', grad: 'Oslo'},
+  {god: 2011, iso: 'az', zemlja: 'Azerbejdžan', pesma: 'Running Scared', ko: 'Ell i Nikki', grad: 'Diseldorf'},
+  {god: 2012, iso: 'se', zemlja: 'Švedska', pesma: 'Euphoria', ko: 'Loreen', grad: 'Baku'},
+  {god: 2013, iso: 'dk', zemlja: 'Danska', pesma: 'Only Teardrops', ko: 'Emmelie de Forest', grad: 'Malme'},
+  {god: 2014, iso: 'at', zemlja: 'Austrija', pesma: 'Rise Like a Phoenix', ko: 'Conchita Wurst', grad: 'Kopenhagen'},
+  {god: 2015, iso: 'se', zemlja: 'Švedska', pesma: 'Heroes', ko: 'Måns Zelmerlöw', grad: 'Beč'},
+  {god: 2016, iso: 'ua', zemlja: 'Ukrajina', pesma: '1944', ko: 'Jamala', grad: 'Stokholm', nap: 'Pesma o deportaciji krimskih Tatara.'},
+  {god: 2017, iso: 'pt', zemlja: 'Portugal', pesma: 'Amar pelos dois', ko: 'Salvador Sobral', grad: 'Kijev', nap: 'Rekordnih 758 bodova.'},
+  {god: 2018, iso: 'il', zemlja: 'Izrael', pesma: 'Toy', ko: 'Netta', grad: 'Lisabon'},
+  {god: 2019, iso: 'nl', zemlja: 'Holandija', pesma: 'Arcade', ko: 'Duncan Laurence', grad: 'Tel Aviv'},
+  {god: 2020, zemlja: 'Otkazano', grad: 'Roterdam', nap: 'Jedina godina bez takmičenja, zbog pandemije.'},
+  {god: 2021, iso: 'it', zemlja: 'Italija', pesma: 'Zitti e buoni', ko: 'Måneskin', grad: 'Roterdam'},
+  {god: 2022, iso: 'ua', zemlja: 'Ukrajina', pesma: 'Stefania', ko: 'Kalush Orchestra', grad: 'Torino'},
+  {god: 2023, iso: 'se', zemlja: 'Švedska', pesma: 'Tattoo', ko: 'Loreen', grad: 'Liverpul', nap: 'Prva žena sa dve pobede. Domaćin je bio Liverpul umesto Ukrajine.'},
+  {god: 2024, iso: 'ch', zemlja: 'Švajcarska', pesma: 'The Code', ko: 'Nemo', grad: 'Malme'},
+  {god: 2025, iso: 'at', zemlja: 'Austrija', pesma: 'Wasted Love', ko: 'JJ', grad: 'Bazel'},
+  {god: 2026, iso: 'bg', zemlja: 'Bugarska', pesma: 'Bangaranga', ko: 'Dara', grad: 'Beč', nap: 'Prva pobeda Bugarske, sa najvećom prednošću do sada: 173 boda.'}
+];
+
+// mesto: 0 = nije prošla polufinale, -1 = takmičenje otkazano
+var NASI = [
+  {god: 1961, ko: 'Ljiljana Petrović', pesma: 'Neke davne zvezde', mesto: 8},
+  {god: 1962, ko: 'Lola Novaković', pesma: 'Ne pali svetla u sumrak', mesto: 4},
+  {god: 1963, ko: 'Vice Vukov', pesma: 'Brodovi', mesto: 11},
+  {god: 1964, ko: 'Sabahudin Kurt', pesma: 'Život je sklopio krug', mesto: 13},
+  {god: 1965, ko: 'Vice Vukov', pesma: 'Čežnja', mesto: 12},
+  {god: 1966, ko: 'Berta Ambrož', pesma: 'Brez besed', mesto: 7},
+  {god: 1967, ko: 'Lado Leskovar', pesma: 'Vse rože sveta', mesto: 8},
+  {god: 1968, ko: 'Lući Kapurso i Hamo Hajdarhodžić', pesma: 'Jedan dan', mesto: 7},
+  {god: 1969, ko: 'Ivan & M\'s', pesma: 'Pozdrav svijetu', mesto: 13},
+  {god: 1970, ko: 'Eva Sršen', pesma: 'Pridi, dala ti bom cvet', mesto: 11},
+  {god: 1971, ko: 'Krunoslav Slabinac', pesma: 'Tvoj dječak je tužan', mesto: 14},
+  {god: 1972, ko: 'Tereza Kesovija', pesma: 'Muzika i ti', mesto: 9},
+  {god: 1973, ko: 'Zdravko Čolić', pesma: 'Gori vatra', mesto: 15},
+  {god: 1974, ko: 'Korni grupa', pesma: 'Generacija 42', mesto: 12},
+  {god: 1975, ko: 'Pepel in kri', pesma: 'Dan ljubezni', mesto: 13},
+  {god: 1976, ko: 'Ambasadori', pesma: 'Ne mogu skriti svoju bol', mesto: 17},
+  {god: 1981, ko: 'Seid Memić Vajta', pesma: 'Lejla', mesto: 15},
+  {god: 1982, ko: 'Aska', pesma: 'Halo, halo', mesto: 14},
+  {god: 1983, ko: 'Daniel', pesma: 'Džuli', mesto: 4},
+  {god: 1984, ko: 'Ida i Vlado', pesma: 'Ciao, amore', mesto: 18},
+  {god: 1986, ko: 'Doris Dragović', pesma: 'Željo moja', mesto: 11},
+  {god: 1987, ko: 'Novi fosili', pesma: 'Ja sam za ples', mesto: 4},
+  {god: 1988, ko: 'Srebrna krila', pesma: 'Mangup', mesto: 6},
+  {god: 1989, ko: 'Riva', pesma: 'Rock Me', mesto: 1},
+  {god: 1990, ko: 'Tajči', pesma: 'Hajde da ludujemo', mesto: 7},
+  {god: 1991, ko: 'Bebi Dol', pesma: 'Brazil', mesto: 21},
+  {god: 1992, ko: 'Ekstra Nena', pesma: 'Ljubim te pesmama', mesto: 13},
+  {god: 2004, ko: 'Željko Joksimović', pesma: 'Lane moje', mesto: 2},
+  {god: 2005, ko: 'No Name', pesma: 'Zauvijek moja', mesto: 7},
+  {god: 2007, ko: 'Marija Šerifović', pesma: 'Molitva', mesto: 1},
+  {god: 2008, ko: 'Jelena Tomašević i Bora Dugić', pesma: 'Oro', mesto: 6},
+  {god: 2009, ko: 'Marko Kon i Milaan', pesma: 'Cipela', mesto: 0},
+  {god: 2010, ko: 'Milan Stanković', pesma: 'Ovo je Balkan', mesto: 13},
+  {god: 2011, ko: 'Nina', pesma: 'Čaroban', mesto: 14},
+  {god: 2012, ko: 'Željko Joksimović', pesma: 'Nije ljubav stvar', mesto: 3},
+  {god: 2013, ko: 'Moje 3', pesma: 'Ljubav je svuda', mesto: 0},
+  {god: 2015, ko: 'Bojana Stamenov', pesma: 'Beauty Never Lies', mesto: 10},
+  {god: 2016, ko: 'Sanja Vučić ZAA', pesma: 'Goodbye (Shelter)', mesto: 18},
+  {god: 2017, ko: 'Tijana Bogićević', pesma: 'In Too Deep', mesto: 0},
+  {god: 2018, ko: 'Sanja Ilić i Balkanika', pesma: 'Nova deca', mesto: 19},
+  {god: 2019, ko: 'Nevena Božović', pesma: 'Kruna', mesto: 18},
+  {god: 2020, ko: 'Hurricane', pesma: 'Hasta la vista', mesto: -1},
+  {god: 2021, ko: 'Hurricane', pesma: 'Loco loco', mesto: 15},
+  {god: 2022, ko: 'Konstrakta', pesma: 'In corpore sano', mesto: 5},
+  {god: 2023, ko: 'Luke Black', pesma: 'Samo mi se spava', mesto: 24},
+  {god: 2024, ko: 'Teya Dora', pesma: 'Ramonda', mesto: 17},
+  {god: 2025, ko: 'Princ', pesma: 'Mila', mesto: 0},
+  {god: 2026, ko: 'Lavina', pesma: 'Kraj mene', mesto: 17}
+];
+
+// "Šopen" i "sopen" treba da nađu isto
+function bezKvacica(s) {
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'dj');
+}
+
+function zastava(iso) {
+  return iso && iso !== 'yu' ? '<img class="flag" src="../../assets/img/zastave/' + iso + '.webp" alt="" loading="lazy">' : '<span></span>';
+}
+
+function render() {
+  var q = bezKvacica(document.getElementById('search').value.trim());
+  var found = POBEDNICI.filter(function(p) {
+    return bezKvacica([p.god, p.zemlja, p.pesma || '', p.ko || '', p.grad, p.nap || ''].join(' ')).indexOf(q) >= 0;
+  }).reverse();
+  document.getElementById('count').textContent = 'Prikazano: ' + found.length;
+  document.getElementById('list').innerHTML = found.map(function(p) {
+    return '<div class="row' + (p.iso === 'rs' || p.iso === 'yu' ? ' ours' : '') + '">' +
+      '<span class="y">' + p.god + '.</span>' + zastava(p.iso) +
+      '<span>' + p.zemlja + '</span>' +
+      '<span class="song">' + (p.pesma ? '<em>' + p.pesma + '</em><span>' + p.ko + '</span>' : '') + '</span>' +
+      '<span class="city">' + p.grad + '</span>' +
+      (p.nap ? '<span class="note">' + p.nap + '</span>' : '') + '</div>';
+  }).join('') || '<p class="empty">Nema rezultata. Probaj kraću reč.</p>';
+}
+
+function nastupi(id, od, doGod) {
+  document.getElementById(id).innerHTML = NASI.filter(function(n) { return n.god >= od && n.god <= doGod; }).reverse().map(function(n) {
+    var mesto = n.mesto === 0 ? 'polufinale' : n.mesto < 0 ? 'otkazano' : n.mesto + '. mesto';
+    return '<div class="row nas"><span class="y">' + n.god + '.</span>' +
+      '<span class="song"><em>' + n.pesma + '</em><span>' + n.ko + '</span></span>' +
+      '<span class="place' + (n.mesto > 0 && n.mesto <= 3 ? ' top' : '') + '">' + mesto + '</span></div>';
+  }).join('');
+}
+
+function pobede() {
+  var broj = {};
+  POBEDNICI.forEach(function(p) { if (p.iso) broj[p.zemlja] = (broj[p.zemlja] || 0) + 1; });
+  var red = Object.keys(broj).filter(function(z) { return broj[z] > 2; }).sort(function(a, b) { return broj[b] - broj[a] || a.localeCompare(b, 'sr'); });
+  document.getElementById('bars').innerHTML = red.map(function(z) {
+    return '<span>' + z + '</span><span class="bar" style="width:' + broj[z] / broj[red[0]] * 100 + '%"></span><span>' + broj[z] + '</span>';
+  }).join('');
+}
+
+document.getElementById('tabs').addEventListener('click', function(e) {
+  var btn = e.target.closest('.btn');
+  if (!btn) return;
+  this.querySelectorAll('.btn').forEach(function(b) { b.classList.toggle('active', b === btn); });
+  document.querySelectorAll('.view').forEach(function(v) { v.classList.toggle('on', v.id === 'v-' + btn.dataset.v); });
+});
+document.getElementById('search').addEventListener('input', render);
+render();
+nastupi('srbija', 2004, 9999);
+nastupi('jugoslavija', 1961, 1992);
+pobede();
+</script>
+</body>
+</html>

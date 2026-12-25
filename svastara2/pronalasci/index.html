@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pronalasci — Pub Quiz</title>
+<link rel="manifest" href="../../manifest.json">
+<meta name="theme-color" content="#241508">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pub Quiz">
+<link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #1a0f05;
+  --surface: #241508;
+  --surface2: #2e1c0a;
+  --surface3: #3a2410;
+  --gold: #c9a227;
+  --gold2: #e8c84a;
+  --gold-dim: #a58a3c;
+  --text: #f0e6d0;
+  --muted: #b39b78;
+  --border: #3a2a12;
+  --border2: #4a3518;
+  --era-color: #e58aa0;
+}
+body { background: var(--bg); color: var(--text); font-family: Georgia, 'Times New Roman', serif; min-height: 100vh; line-height: 1.5; }
+button, input { font-family: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
+header {
+  background: var(--surface); border-bottom: 2px solid var(--border2);
+  padding: 14px 24px; display: flex; align-items: center; gap: 20px;
+  position: sticky; top: 0; z-index: 100;
+}
+.header-back { color: var(--gold2); text-decoration: none; font-size: 14px; padding: 8px 12px; border: 1px solid var(--border2); border-radius: 6px; white-space: nowrap; }
+.header-back:hover { background: var(--surface3); }
+.header-title { flex: 1; text-align: center; }
+.header-title h1 { font-size: 22px; line-height: 1.2; color: var(--gold2); font-weight: normal; letter-spacing: 1px; }
+.header-title p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.header-spacer { width: 100px; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 24px 20px 60px; }
+.intro { font-size: 16px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; max-width: 65ch; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+.search { flex: 1 1 220px; background: var(--surface); border: 1px solid var(--border2); border-radius: 6px; padding: 10px 14px; color: var(--text); font-size: 16px; }
+.search::placeholder { color: var(--muted); }
+.btn { background: none; border: 1px solid var(--border2); border-radius: 6px; color: var(--muted); padding: 9px 13px; font-size: 14px; cursor: pointer; }
+.btn:hover { color: var(--text); border-color: var(--era-color); }
+.btn.active { background: var(--era-color); border-color: var(--era-color); color: var(--bg); }
+.count { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+.empty { color: var(--muted); padding: 40px 0; text-align: center; }
+footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2); font-size: 13px; color: var(--muted); }
+footer a { color: var(--gold2); }
+.item { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; }
+.item[open] { border-color: var(--era-color); }
+.item summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 116px 1fr 18px; gap: 4px 16px; align-items: baseline; padding: 14px 16px; }
+.item summary::-webkit-details-marker { display: none; }
+.item summary::after { content: '\25B8'; color: var(--muted); grid-column: 3; grid-row: 1; transition: transform 0.15s; }
+.item[open] summary::after { transform: rotate(90deg); color: var(--era-color); }
+.item-tag { color: var(--era-color); font-size: 15px; }
+.item-title { font-size: 18px; line-height: 1.3; }
+.item-sub { grid-column: 2; font-size: 14px; color: var(--muted); }
+.item-body { padding: 0 16px 18px 148px; }
+.item-body p { font-size: 15px; line-height: 1.7; max-width: 65ch; }
+.item-info { color: var(--gold2); margin-bottom: 8px; }
+.item-fact { background: var(--surface2); border-radius: 6px; padding: 12px 14px; margin-top: 12px; }
+@media (max-width: 600px) {
+  .item summary { grid-template-columns: 1fr 18px; }
+  .item summary::after { grid-column: 2; }
+  .item-tag, .item-title, .item-sub { grid-column: 1; }
+  .item-body { padding: 0 16px 16px; }
+}
+@media (max-width: 600px) {
+  header { padding: 10px 14px; gap: 12px; }
+  .header-back { flex-shrink: 0; }
+  .header-title { text-align: left; min-width: 0; }
+  .header-title h1 { font-size: 18px; }
+  .header-spacer { display: none; }
+  .wrap { padding: 18px 14px 48px; }
+  .search { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="../../index.html" class="header-back">&#8592; Pub Quiz</a>
+  <div class="header-title">
+    <h1>💡 PRONALASCI</h1>
+    <p>Ko je šta izmislio, i ko je bio blizu</p>
+  </div>
+  <div class="header-spacer"></div>
+</header>
+
+<main class="wrap">
+  <p class="intro">Skoro nijedan pronalazak nema samo jednog oca. Zato uz svaki piše ko se na kvizu računa kao tačan odgovor, a ko je još zaslužan ili se sudio.</p>
+  <div class="controls" id="controls">
+    <input type="search" class="search" id="search" placeholder="Pretraži pronalazak ili pronalazača" aria-label="Pretraži pronalazak ili pronalazača">
+    <button class="btn active" data-f="">Sve</button>
+    <button class="btn" data-f="nasi">Naši</button>
+    <button class="btn" data-f="svakodnevica">Svakodnevica</button>
+    <button class="btn" data-f="komunikacije">Komunikacije</button>
+    <button class="btn" data-f="saobracaj">Saobraćaj</button>
+    <button class="btn" data-f="medicina">Medicina</button>
+    <button class="btn" data-f="nauka">Nauka</button>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div id="list"></div>
+</main>
+
+<footer><a href="../../kviz/index.html?k=svastara2">Kviz iz ove runde</a></footer>
+
+<script>
+var DATA = [
+  {
+    tag: 'oko 1450.',
+    title: 'Štamparija',
+    sub: 'Johan Gutenberg, Nemačka',
+    f: 'svakodnevica',
+    desc: 'Pokretna slova su u Kini i Koreji postojala vekovima ranije. Gutenbergov uspeh je u celom sistemu: metalna slova koja se liju u kalupu, masno mastilo i presa po uzoru na onu za grožđe. Knjiga je odjednom prestala da košta kao kuća.',
+    fact: 'Gutenberg se na tome nije obogatio. Finansijer Fust ga je tužio zbog duga i preuzeo opremu, pa je prve velike zarade ubrao neko drugi.'
+  },
+  {
+    tag: '1608.',
+    title: 'Teleskop',
+    sub: 'Hans Lipershej, Holandija',
+    f: 'nauka',
+    desc: 'Holandski majstor za naočare je tražio patent za cev koja približava daleke stvari, i odbijen je, jer su se javili i drugi. Galilej je čuo za spravu, napravio bolju i 1610. ugledao četiri Jupiterova meseca.',
+    fact: 'Galilej dakle nije izmislio teleskop, iako se to često kaže. On je prvi shvatio šta sve može da vidi ako ga okrene ka nebu i to odmah objavi.'
+  },
+  {
+    tag: '1769.',
+    title: 'Bolja parna mašina',
+    sub: 'Džejms Vat, Škotska',
+    f: 'saobracaj',
+    info: 'Prvu upotrebljivu napravio je Tomas Njukomen 1712.',
+    desc: 'Njukomenova mašina je pumpala vodu iz rudnika i trošila brda uglja. Vat je patentom iz 1769. dodao poseban kondenzator, pa se cilindar više nije hladio pri svakom hodu. Tek tada se para isplatila i van rudnika.',
+    fact: 'Vat je smislio i „konjsku snagu“, da bi kupcima objasnio koliko konja mašina zamenjuje. Jedinica za snagu danas se zove po njemu, vat.'
+  },
+  {
+    tag: '1796.',
+    title: 'Vakcina',
+    sub: 'Edvard Džener, Engleska',
+    f: 'medicina',
+    info: 'Protiv velikih boginja',
+    desc: 'Džener je primetio da muzilje koje prebole kravlje boginje ne dobijaju velike. Četrnaestog maja 1796. je osmogodišnjem Džejmsu Fipsu uneo gnoj sa ruke jedne muzilje, a dečak je kasnije ostao zdrav. Velike boginje su 1980. proglašene iskorenjenim.',
+    fact: 'Reč vakcina dolazi od latinske reči za kravu, vacca. Znamo i ime krave od koje je sve krenulo: zvala se Blosom.'
+  },
+  {
+    tag: '1867.',
+    title: 'Dinamit',
+    sub: 'Alfred Nobel, Švedska',
+    f: 'nauka',
+    desc: 'Nitroglicerin je bio toliko nestabilan da je u eksploziji u porodičnoj fabrici poginuo Nobelov mlađi brat. Nobel je otkrio da se umiri kad ga upije porozna zemlja, i dobio štapin koji eksplodira samo kad treba.',
+    fact: 'Priča se da su novine greškom objavile Nobelovu čitulju pod naslovom „Trgovac smrću je mrtav“, i da je zato osnovao nagradu. Lepa priča, ali tu čitulju istoričari nisu pouzdano našli.'
+  },
+  {
+    tag: '1876.',
+    title: 'Telefon',
+    sub: 'Aleksander Grejam Bel, SAD',
+    f: 'komunikacije',
+    info: 'Osporavaju ga: Antonio Meuči i Elajša Grej',
+    desc: 'Bel je prijavu patenta predao 14. februara 1876, istog dana kad je i Grejov advokat predao svoju najavu patenta. Italijan Meuči je sličnu najavu imao još 1871, ali je istekla. Sudovi su dali za pravo Belu.',
+    fact: 'Američki Predstavnički dom je 2002. usvojio rezoluciju u čast Meučija. Deset dana kasnije kanadski parlament je odgovorio svojom, da je pronalazač ipak Bel.'
+  },
+  {
+    tag: '1879.',
+    title: 'Električna sijalica',
+    sub: 'Tomas Edison, SAD, i Džozef Svon, Engleska',
+    f: 'svakodnevica',
+    desc: 'Pre Edisona je bilo više od dvadeset pokušaja. Svon je svoju sijalicu pokazao iste godine u Engleskoj. Edison je imao ono što drugi nisu: ceo sistem, od elektrane do prekidača. Na kraju su osnovali zajedničku firmu.',
+    fact: 'U vatrogasnoj stanici u Livermoru, u Kaliforniji, jedna sijalica svetli skoro bez prekida od 1901.'
+  },
+  {
+    tag: '1886.',
+    title: 'Automobil',
+    sub: 'Karl Benc, Nemačka',
+    f: 'saobracaj',
+    desc: 'Bencov patent iz 1886. za vozilo sa tri točka i benzinskim motorom obično se uzima kao rođendan automobila. Kupaca u početku nije bilo.',
+    fact: 'Spas je stigao od supruge. Berta Benc je 1888. bez muževljevog znanja sela u auto sa dva sina i prešla oko 100 km do majke. Gorivo je kupila u apoteci. Bila je to prva duga vožnja i najbolja reklama.'
+  },
+  {
+    tag: '1888.',
+    title: 'Motor na naizmeničnu struju',
+    sub: 'Nikola Tesla, rođen u Smiljanu',
+    f: 'nasi',
+    info: 'Nezavisno od njega i Galileo Feraris, Italija',
+    desc: 'Tesla je motor bez četkica, koji se okreće zahvaljujući obrtnom magnetnom polju, patentirao 1888. Prava je otkupio Vestinghaus, i zajedno su u „ratu struja“ pobedili Edisonovu jednosmernu struju. Isti princip okreće mašinu za veš, lift i mnoge električne automobile.',
+    fact: 'Ideja mu je, kako je sam pričao, sinula u šetnji budimpeštanskim parkom, dok je recitovao Getea. Skicirao je motor štapom po pesku.'
+  },
+  {
+    tag: '1895.',
+    title: 'Bioskop',
+    sub: 'Braća Limijer, Francuska',
+    f: 'svakodnevica',
+    info: 'Prva naplaćena projekcija: Pariz, 28. decembar 1895.',
+    desc: 'Edison je imao kinetoskop, u koji je virio po jedan gledalac. Limijerovi su sliku bacili na platno, za celu salu. Beograd je bioskop dobio već u junu 1896, u kafani „Zlatni krst“ na Terazijama.',
+    fact: 'Priča da je publika bežala iz sale pred vozom koji ulazi u stanicu verovatno je preterana. Pouzdanih svedočanstava o panici nema.'
+  },
+  {
+    tag: '1895.',
+    title: 'Rendgenski zraci',
+    sub: 'Vilhelm Rendgen, Nemačka',
+    f: 'medicina',
+    desc: 'Rendgen je primetio da ekran u mračnoj sobi svetli iako je cev bila pokrivena. Nije znao šta je to, pa je zrake nazvao X. Među prvim snimcima je ruka njegove žene Berte, sa prstenom. Dobio je prvu Nobelovu nagradu za fiziku, 1901.',
+    fact: 'Zrake nije hteo da patentira. Verovao je da pripadaju svima, pa su bolnice počele da ih koriste za nekoliko meseci.'
+  },
+  {
+    tag: 'oko 1896.',
+    title: 'Radio',
+    sub: 'Guljelmo Markoni, Italija',
+    f: 'komunikacije',
+    info: 'Zaslužni i: Tesla, Lodž, Popov, Braun',
+    desc: 'Markoni je od tuđih otkrića napravio uređaj koji radi i prodao ga svetu. Nobelovu nagradu je 1909. podelio sa Karlom Ferdinandom Braunom. Tesla je bežični prenos pokazivao i pre njega, ali se bavio drugim planovima.',
+    fact: 'Čućeš da je američki Vrhovni sud 1943. proglasio Teslu za pronalazača radija. Nije baš tako: sud je poništio ključne delove jednog Markonijevog patenta jer su Lodž, Tesla i Stoun ranije uradili isto. O tome ko je izmislio radio nije odlučivao.'
+  },
+  {
+    tag: '1899.',
+    title: 'Pupinovi kalemovi',
+    sub: 'Mihajlo Pupin, rođen u Idvoru',
+    f: 'nasi',
+    desc: 'Telefonski signal je na dugim linijama slabio dok se ne izgubi. Pupin je izračunao da kalemovi, postavljeni na tačnom razmaku duž linije, to sprečavaju. Prethodno je Oliver Hevisajd postavio teoriju, a Pupin je napravio rešenje koje se isplati.',
+    fact: 'U Ameriku je stigao kao dečak sa pet centi u džepu, kako je sam pisao. Za autobiografiju je 1924. dobio Pulicera, a bio je i među osnivačima ustanove iz koje je nastala NASA.'
+  },
+  {
+    tag: '1903.',
+    title: 'Avion',
+    sub: 'Braća Orvil i Vilbur Rajt, SAD',
+    f: 'saobracaj',
+    info: 'Kiti Hok, 17. decembar 1903.',
+    desc: 'Dva proizvođača bicikala su rešila ono što nisu mogli profesori: kako da upravljaš u vazduhu. Prvi let sa motorom trajao je 12 sekundi i bio dug oko 37 metara, kraće od raspona krila džambo-džeta.',
+    fact: 'Od tog leta do čoveka na Mesecu prošlo je manje od 66 godina. Nil Armstrong je na Mesec poneo i komadić platna i drveta sa njihovog aviona.'
+  },
+  {
+    tag: '1906.',
+    title: 'Mehanička olovka i nalivpero',
+    sub: 'Slavoljub Penkala, Zagreb',
+    f: 'nasi',
+    info: 'Rođen u današnjoj Slovačkoj, poreklom Poljak i Holanđanin',
+    desc: 'Penkala je 1906. patentirao olovku koja se ne oštri, a sledeće godine i nalivpero sa čvrstim mastilom. Zagrebačka fabrika je izvozila u desetine zemalja. Imao je oko 80 patenata, a 1910. je napravio i avion.',
+    fact: 'Po njemu se penkalo zove penkalo, iako zvuči kao da dolazi od engleske reči pen. Slučajno su se poklopili.'
+  },
+  {
+    tag: '1928.',
+    title: 'Penicilin',
+    sub: 'Aleksander Fleming, Škotska',
+    f: 'medicina',
+    info: 'Lek su od njega napravili Hauard Flori i Ernst Čejn',
+    desc: 'Fleming se vratio sa odmora i našao buđ u zaboravljenoj posudi sa bakterijama. Oko buđi bakterija nije bilo. Pravi lek je postao tek četrdesetih, kad su ga Flori i Čejn prečistili. Nobela su podelila sva trojica, 1945.',
+    fact: 'U govoru na dodeli Nobela Fleming je upozorio da će bakterije postati otporne ako se antibiotik uzima premalo ili bez potrebe. Bio je u pravu.'
+  },
+  {
+    tag: '1938.',
+    title: 'Hemijska olovka',
+    sub: 'Laslo Biro, Mađarska',
+    f: 'svakodnevica',
+    desc: 'Biro je bio novinar i primetio je da se štamparska boja suši odmah, a mastilo iz pera ne. Gusto mastilo iz pera ne teče, pa je na vrh stavio kuglicu. Pred ratom je pobegao iz Mađarske i posao razvio u Argentini.',
+    fact: 'U Argentini se hemijska zove birome, a u Engleskoj biro. Argentinci na njegov rođendan, 29. septembra, slave Dan pronalazača.'
+  },
+  {
+    tag: '1941.',
+    title: 'Čičak-traka',
+    sub: 'Žorž de Mestral, Švajcarska',
+    f: 'svakodnevica',
+    info: 'Patent odobren 1955.',
+    desc: 'Vratio se iz šetnje sa psom, obojica puni čičaka. Umesto da psuje, stavio je jedan pod mikroskop, video kukice i godinama radio na tome da ih napravi od najlona.',
+    fact: 'NASA nije izmislila čičak-traku, samo ju je proslavila. Ime Velcro je od francuskih reči velours, somot, i crochet, kukica.'
+  },
+  {
+    tag: '1945.',
+    title: 'Mikrotalasna rerna',
+    sub: 'Persi Spenser, SAD',
+    f: 'svakodnevica',
+    desc: 'Spenser je radio na radarima u firmi Rejtion i shvatio da mikrotalasi greju hranu. Priča kaže da mu se u džepu istopila čokoladica, ali za to nema pouzdanog izvora.',
+    fact: 'Prva koja se prodavala, 1947, bila je visoka kao čovek, teška oko 340 kg i koštala oko 5.000 dolara. Za kuhinjsku ploču je trebalo čekati do 1967.'
+  },
+  {
+    tag: '1947.',
+    title: 'Tranzistor',
+    sub: 'Bardin, Bratejn i Šokli, Belove laboratorije, SAD',
+    f: 'nauka',
+    desc: 'Mali prekidač bez pokretnih delova zamenio je velike vrele elektronske cevi. Bez njega nema računara, telefona ni interneta. Trojica su 1956. podelila Nobelovu nagradu.',
+    fact: 'U čipu tvog telefona ih je više milijardi. A Džon Bardin je jedini čovek sa dva Nobela za fiziku.'
+  },
+  {
+    tag: '1989.',
+    title: 'Veb (World Wide Web)',
+    sub: 'Tim Berners-Li, CERN, Švajcarska',
+    f: 'komunikacije',
+    desc: 'Naučnici u CERN-u su gubili dokumente jer je svako imao drugačiji računar. Berners-Li je u martu 1989. predložio mrežu stranica povezanih linkovima, a krajem 1990. je imao i prvi pregledač i server.',
+    fact: 'Veb i internet nisu isto. Internet je mreža računara i stariji je dvadesetak godina, a veb je ono što preko nje gledaš. CERN ga je 1993. dao svima besplatno.'
+  },
+  {
+    tag: '1994.',
+    title: 'QR kod',
+    sub: 'Masahiro Hara, Japan',
+    f: 'komunikacije',
+    desc: 'Fabrika delova za Tojotu je imala previše bar-kodova po kutiji. Hara iz firme Denso Vejv je napravio kvadratni kod koji nosi mnogo više podataka i čita se iz svakog ugla.',
+    fact: 'Inspiraciju je, kako kaže, našao u crno-belim kamenčićima igre go. Firma nije naplaćivala korišćenje, pa je kod danas svuda, od jelovnika do fiskalnog računa.'
+  }
+];
+
+// "Šopen" i "sopen" treba da nađu isto
+function bezKvacica(s) {
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'dj');
+}
+
+var filter = '';
+
+function buildItem(d) {
+  return '<details class="item"><summary>' +
+    '<span class="item-tag">' + d.tag + '</span>' +
+    '<span class="item-title">' + d.title + '</span>' +
+    '<span class="item-sub">' + d.sub + '</span></summary>' +
+    '<div class="item-body">' +
+      (d.info ? '<p class="item-info">' + d.info + '</p>' : '') +
+      '<p>' + d.desc + '</p>' +
+      (d.fact ? '<p class="item-fact">' + d.fact + '</p>' : '') +
+    '</div></details>';
+}
+
+function render() {
+  var q = bezKvacica(document.getElementById('search').value.trim());
+  var found = DATA.filter(function(d) {
+    var text = bezKvacica([d.tag, d.title, d.sub, d.info || '', d.desc, d.fact || ''].join(' '));
+    return (!filter || d.f === filter) && text.indexOf(q) >= 0;
+  });
+  document.getElementById('count').textContent = 'Pronalazaka: ' + found.length;
+  document.getElementById('list').innerHTML = found.map(buildItem).join('') || '<p class="empty">Nema rezultata. Probaj kraću reč.</p>';
+}
+
+document.getElementById('search').addEventListener('input', render);
+document.getElementById('controls').addEventListener('click', function(e) {
+  var btn = e.target.closest('.btn');
+  if (!btn) return;
+  this.querySelectorAll('.btn').forEach(function(b) { b.classList.toggle('active', b === btn); });
+  filter = btn.dataset.f;
+  render();
+});
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bogovi Grčke i Rima — Pub Quiz</title>
+<link rel="manifest" href="../../manifest.json">
+<meta name="theme-color" content="#241508">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pub Quiz">
+<link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #1a0f05;
+  --surface: #241508;
+  --surface2: #2e1c0a;
+  --surface3: #3a2410;
+  --gold: #c9a227;
+  --gold2: #e8c84a;
+  --gold-dim: #a58a3c;
+  --text: #f0e6d0;
+  --muted: #b39b78;
+  --border: #3a2a12;
+  --border2: #4a3518;
+  --era-color: #e58aa0;
+}
+body { background: var(--bg); color: var(--text); font-family: Georgia, 'Times New Roman', serif; min-height: 100vh; line-height: 1.5; }
+button, input { font-family: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
+header {
+  background: var(--surface); border-bottom: 2px solid var(--border2);
+  padding: 14px 24px; display: flex; align-items: center; gap: 20px;
+  position: sticky; top: 0; z-index: 100;
+}
+.header-back { color: var(--gold2); text-decoration: none; font-size: 14px; padding: 8px 12px; border: 1px solid var(--border2); border-radius: 6px; white-space: nowrap; }
+.header-back:hover { background: var(--surface3); }
+.header-title { flex: 1; text-align: center; }
+.header-title h1 { font-size: 22px; line-height: 1.2; color: var(--gold2); font-weight: normal; letter-spacing: 1px; }
+.header-title p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.header-spacer { width: 100px; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 24px 20px 60px; }
+.intro { font-size: 16px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; max-width: 65ch; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+.search { flex: 1 1 220px; background: var(--surface); border: 1px solid var(--border2); border-radius: 6px; padding: 10px 14px; color: var(--text); font-size: 16px; }
+.search::placeholder { color: var(--muted); }
+.btn { background: none; border: 1px solid var(--border2); border-radius: 6px; color: var(--muted); padding: 9px 13px; font-size: 14px; cursor: pointer; }
+.btn:hover { color: var(--text); border-color: var(--era-color); }
+.btn.active { background: var(--era-color); border-color: var(--era-color); color: var(--bg); }
+.count { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+.empty { color: var(--muted); padding: 40px 0; text-align: center; }
+footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2); font-size: 13px; color: var(--muted); }
+footer a { color: var(--gold2); }
+.item { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; }
+.item[open] { border-color: var(--era-color); }
+.item summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 116px 1fr 18px; gap: 4px 16px; align-items: baseline; padding: 14px 16px; }
+.item summary::-webkit-details-marker { display: none; }
+.item summary::after { content: '\25B8'; color: var(--muted); grid-column: 3; grid-row: 1; transition: transform 0.15s; }
+.item[open] summary::after { transform: rotate(90deg); color: var(--era-color); }
+.item-tag { color: var(--era-color); font-size: 15px; }
+.item-title { font-size: 18px; line-height: 1.3; }
+.item-sub { grid-column: 2; font-size: 14px; color: var(--muted); }
+.item-body { padding: 0 16px 18px 148px; }
+.item-body p { font-size: 15px; line-height: 1.7; max-width: 65ch; }
+.item-info { color: var(--gold2); margin-bottom: 8px; }
+.item-fact { background: var(--surface2); border-radius: 6px; padding: 12px 14px; margin-top: 12px; }
+@media (max-width: 600px) {
+  .item summary { grid-template-columns: 1fr 18px; }
+  .item summary::after { grid-column: 2; }
+  .item-tag, .item-title, .item-sub { grid-column: 1; }
+  .item-body { padding: 0 16px 16px; }
+}
+@media (max-width: 600px) {
+  header { padding: 10px 14px; gap: 12px; }
+  .header-back { flex-shrink: 0; }
+  .header-title { text-align: left; min-width: 0; }
+  .header-title h1 { font-size: 18px; }
+  .header-spacer { display: none; }
+  .wrap { padding: 18px 14px 48px; }
+  .search { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="../../index.html" class="header-back">&#8592; Pub Quiz</a>
+  <div class="header-title">
+    <h1>⚡ BOGOVI GRČKE I RIMA</h1>
+    <p>Ko je ko, i kako ga zovu Rimljani</p>
+  </div>
+  <div class="header-spacer"></div>
+</header>
+
+<main class="wrap">
+  <p class="intro">Grci i Rimljani imaju skoro iste bogove pod različitim imenima, i na tome se na kvizu gube bodovi. U naslovu je grčko ime, a obojeno je rimsko. Pretraga radi za oba.</p>
+  <div class="controls" id="controls">
+    <input type="search" class="search" id="search" placeholder="Pretraži grčko ili rimsko ime" aria-label="Pretraži grčko ili rimsko ime">
+    <button class="btn active" data-f="">Sve</button>
+    <button class="btn" data-f="olimpijci">Olimp</button>
+    <button class="btn" data-f="podzemlje">Podzemlje</button>
+    <button class="btn" data-f="ostali">Ostali bogovi</button>
+    <button class="btn" data-f="junaci">Junaci</button>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div id="list"></div>
+</main>
+
+<footer><a href="../../kviz/index.html?k=svastara2">Kviz iz ove runde</a></footer>
+
+<script>
+var DATA = [
+  {
+    tag: 'Jupiter',
+    title: 'Zevs',
+    sub: 'Vrhovni bog, nebo i grom',
+    f: 'olimpijci',
+    info: 'Prepoznaje se po: munja, orao',
+    desc: 'Najmlađi sin Krona, kog je majka sakrila da ga otac ne proguta. Podelio je svet sa braćom: njemu nebo, Posejdonu more, Hadu podzemlje.',
+    fact: 'Najveća planeta nosi njegovo rimsko ime, a njeni veliki meseci imena njegovih ljubavi: Io, Evropa, Ganimed i Kalisto.'
+  },
+  {
+    tag: 'Junona',
+    title: 'Hera',
+    sub: 'Brak i porodica',
+    f: 'olimpijci',
+    info: 'Prepoznaje se po: paun, kruna',
+    desc: 'Zevsova žena i sestra. Njegove prevare nije praštala, a svetila se uglavnom ljubavnicama i njihovoj deci, najviše Heraklu.',
+    fact: 'Po Junoni se zove jun. Paun, po mitu, na repu nosi oči stookog Arga, njenog čuvara.'
+  },
+  {
+    tag: 'Neptun',
+    title: 'Posejdon',
+    sub: 'More, zemljotresi, konji',
+    f: 'olimpijci',
+    info: 'Prepoznaje se po: trozubac',
+    desc: 'Zevsov brat. Odiseja je godinama bacao po moru jer mu je oslepeo sina, kiklopa Polifema.',
+    fact: 'Za Atinu se takmičio sa Atenom. Poklonio je slani izvor, ona maslinu, i ona je pobedila.'
+  },
+  {
+    tag: 'Cerera',
+    title: 'Demetra',
+    sub: 'Žetva i plodnost zemlje',
+    f: 'olimpijci',
+    info: 'Prepoznaje se po: klas žita',
+    desc: 'Kad joj je Had oteo ćerku Persefonu, zemlja je prestala da rađa. Od tada je pola godine tužna, i to je grčko objašnjenje za zimu.',
+    fact: 'Od Cerere su cerealije, dakle žitarice, i patuljasta planeta Ceres.'
+  },
+  {
+    tag: 'Minerva',
+    title: 'Atena',
+    sub: 'Mudrost, zanati, mudro ratovanje',
+    f: 'olimpijci',
+    info: 'Prepoznaje se po: sova, maslina, štit',
+    desc: 'Rodila se iz Zevsove glave, odrasla i u oklopu. Zaštitnica Atine i pametnih junaka, posebno Odiseja.',
+    fact: 'Njena sova je na grčkom novčiću od jednog evra.'
+  },
+  {
+    tag: 'Apolon',
+    title: 'Apolon',
+    sub: 'Muzika, proročanstva, svetlost',
+    f: 'olimpijci',
+    info: 'Prepoznaje se po: lira, lovor',
+    desc: 'Artemidin brat blizanac. U Delfima je preko sveštenice Pitije davao odgovore koji su uvek mogli da se shvate na dva načina.',
+    fact: 'Jedini veliki bog koji je i kod Rimljana zadržao isto ime. Po njemu je nazvan program koji je ljude odveo na Mesec.'
+  },
+  {
+    tag: 'Dijana',
+    title: 'Artemida',
+    sub: 'Lov, divljina, Mesec',
+    f: 'olimpijci',
+    info: 'Prepoznaje se po: luk i strela, košuta',
+    desc: 'Apolonova bliznakinja, zauvek neudata. Lovca Akteona, koji ju je video kako se kupa, pretvorila je u jelena i rastrgli su ga njegovi psi.',
+    fact: 'Njen hram u Efesu bio je jedno od sedam čuda starog sveta. Zapalio ga je Herostrat, samo da bi postao poznat.'
+  },
+  {
+    tag: 'Mars',
+    title: 'Ares',
+    sub: 'Rat',
+    f: 'olimpijci',
+    info: 'Prepoznaje se po: koplje, šlem',
+    desc: 'Grci ga nisu mnogo voleli: divlji je i često gubi. Rimljanima je bio među najvažnijima, kao otac Romula i Rema.',
+    fact: 'Po Marsu se zove mart. Marsovi meseci Fobos i Dejmos, Strah i Užas, nose imena Aresovih sinova.'
+  },
+  {
+    tag: 'Venera',
+    title: 'Afrodita',
+    sub: 'Ljubav i lepota',
+    f: 'olimpijci',
+    info: 'Prepoznaje se po: golub, školjka, ruža',
+    desc: 'Po jednoj priči se rodila iz morske pene kod Kipra. Udata je za ružnog Hefesta, a voli Aresa.',
+    fact: 'Obećala je Parisu najlepšu ženu na svetu, Jelenu, i tako je počeo Trojanski rat.'
+  },
+  {
+    tag: 'Vulkan',
+    title: 'Hefest',
+    sub: 'Vatra i kovački zanat',
+    f: 'olimpijci',
+    info: 'Prepoznaje se po: čekić, nakovanj',
+    desc: 'Hrom i vredan. Kovao je oružje bogovima i Ahileju, a u zlatnu mrežu je uhvatio svoju ženu sa Aresom i pozvao ostale da se smeju.',
+    fact: 'Po rimskom imenu su nazvani vulkani, prvo ostrvo Vulkano kod Sicilije.'
+  },
+  {
+    tag: 'Merkur',
+    title: 'Hermes',
+    sub: 'Glasnik, trgovci, putnici i lopovi',
+    f: 'olimpijci',
+    info: 'Prepoznaje se po: krilate sandale, štap sa dve zmije',
+    desc: 'Još kao beba je ukrao Apolonova goveda. Vodi i duše mrtvih u podzemlje.',
+    fact: 'Štap sa dve zmije je njegov i znak je trgovine. Znak medicine je Asklepijev, sa jednom zmijom. Ova dva se stalno mešaju.'
+  },
+  {
+    tag: 'Bah',
+    title: 'Dionis',
+    sub: 'Vino, zanos, pozorište',
+    f: 'olimpijci',
+    info: 'Prepoznaje se po: grožđe, bršljan',
+    desc: 'Sin smrtne žene. Majka mu je izgorela kad je ugledala Zevsa u punom sjaju, a Zevs je bebu doneo na svet iz svoje butine.',
+    fact: 'Grčke tragedije su nastale na svečanostima u njegovu čast.'
+  },
+  {
+    tag: 'Vesta',
+    title: 'Hestija',
+    sub: 'Ognjište i dom',
+    f: 'olimpijci',
+    info: 'Prepoznaje se po: plamen',
+    desc: 'Najmirnija od svih. Po nekim spiskovima je ustupila mesto na Olimpu Dionisu, pa zato broj dvanaest zna da zbuni.',
+    fact: 'U Rimu su njenu vatru čuvale vestalke, zavetovane na trideset godina devičanstva.'
+  },
+  {
+    tag: 'Pluton',
+    title: 'Had',
+    sub: 'Podzemlje i mrtvi',
+    f: 'podzemlje',
+    info: 'Prepoznaje se po: Kerber, šlem nevidljivosti',
+    desc: 'Nije zao, samo strog. Ne živi na Olimpu, pa se obično ne računa u dvanaestoricu.',
+    fact: 'Kerber, pas sa tri glave, pazi da niko ne izađe. Patuljasta planeta Pluton ima mesec Haron, po skeledžiji mrtvih.'
+  },
+  {
+    tag: 'Proserpina',
+    title: 'Persefona',
+    sub: 'Kraljica podzemlja, proleće',
+    f: 'podzemlje',
+    info: 'Prepoznaje se po: nar',
+    desc: 'Demetrina ćerka. U podzemlju je pojela nekoliko zrna nara, pa svake godine mora da se vrati Hadu.',
+    fact: 'Kad se vraća majci, stiže proleće.'
+  },
+  {
+    tag: 'Kupidon ili Amor',
+    title: 'Eros',
+    sub: 'Ljubav i žudnja',
+    f: 'ostali',
+    info: 'Prepoznaje se po: luk i strele',
+    desc: 'Kod starih Grka je lep mladić, a debeljuškasto dete sa krilima postao je kasnije. Najčešće se smatra Afroditinim sinom.',
+    fact: 'Zaljubio se u smrtnicu Psihu. Njeno ime znači duša, i odatle psihologija.'
+  },
+  {
+    tag: 'Saturn',
+    title: 'Kron',
+    sub: 'Titan, Zevsov otac',
+    f: 'ostali',
+    info: 'Prepoznaje se po: srp',
+    desc: 'Gutao je svoju decu jer mu je prorečeno da će ga jedno zbaciti. Zevs ga je naterao da ih vrati.',
+    fact: 'Po Saturnu se na engleskom zove subota, a Rimljani su u decembru slavili Saturnalije, sa poklonima i gozbama.'
+  },
+  {
+    tag: 'Sol',
+    title: 'Helije',
+    sub: 'Sunce',
+    f: 'ostali',
+    info: 'Prepoznaje se po: kola sa četiri konja',
+    desc: 'Svakog dana vozi Sunce preko neba. Sin Faeton je jednom izmolio da vozi on i umalo spalio svet.',
+    fact: 'Kolos sa Rodosa, jedno od sedam čuda, bio je Helijev kip. Po njemu se zove i helijum.'
+  },
+  {
+    tag: 'Viktorija',
+    title: 'Nika',
+    sub: 'Pobeda',
+    f: 'ostali',
+    info: 'Prepoznaje se po: krila, venac',
+    desc: 'Krilata boginja koja kruniše pobednike. Najčuvenija joj je statua sa Samotrake, bez glave, u Luvru.',
+    fact: 'Po njoj se zove poznati proizvođač patika. Na olimpijskim medaljama je takođe ona.'
+  },
+  {
+    tag: 'Eskulap',
+    title: 'Asklepije',
+    sub: 'Lečenje',
+    f: 'ostali',
+    info: 'Prepoznaje se po: štap sa jednom zmijom',
+    desc: 'Apolonov sin, lekar toliko dobar da je oživljavao mrtve. Zevs ga je zbog toga ubio gromom.',
+    fact: 'Njegov štap je znak medicine u celom svetu.'
+  },
+  {
+    tag: 'Herkul',
+    title: 'Herakle',
+    sub: 'Junak, polubog',
+    f: 'junaci',
+    info: 'Prepoznaje se po: toljaga, lavlja koža',
+    desc: 'Zevsov sin i smrtnice Alkmene. Dvanaest zadataka je obavio kao kaznu jer je u ludilu, koje mu je poslala Hera, ubio svoju decu.',
+    fact: 'Prvi zadatak je nemejski lav, a poslednji da dovede Kerbera iz podzemlja.'
+  },
+  {
+    tag: 'Uliks',
+    title: 'Odisej',
+    sub: 'Junak, kralj Itake',
+    f: 'junaci',
+    info: 'Prepoznaje se po: luk, lađa',
+    desc: 'Smislio je drvenog konja i njime završio Trojanski rat. Kući se vraćao deset godina.',
+    fact: 'Po rimskom imenu se zove Džojsov roman „Uliks“, čija se cela radnja odvija u jednom danu.'
+  }
+];
+
+// "Šopen" i "sopen" treba da nađu isto
+function bezKvacica(s) {
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'dj');
+}
+
+var filter = '';
+
+function buildItem(d) {
+  return '<details class="item"><summary>' +
+    '<span class="item-tag">' + d.tag + '</span>' +
+    '<span class="item-title">' + d.title + '</span>' +
+    '<span class="item-sub">' + d.sub + '</span></summary>' +
+    '<div class="item-body">' +
+      (d.info ? '<p class="item-info">' + d.info + '</p>' : '') +
+      '<p>' + d.desc + '</p>' +
+      (d.fact ? '<p class="item-fact">' + d.fact + '</p>' : '') +
+    '</div></details>';
+}
+
+function render() {
+  var q = bezKvacica(document.getElementById('search').value.trim());
+  var found = DATA.filter(function(d) {
+    var text = bezKvacica([d.tag, d.title, d.sub, d.info || '', d.desc, d.fact || ''].join(' '));
+    return (!filter || d.f === filter) && text.indexOf(q) >= 0;
+  });
+  document.getElementById('count').textContent = 'Likova: ' + found.length;
+  document.getElementById('list').innerHTML = found.map(buildItem).join('') || '<p class="empty">Nema rezultata. Probaj kraću reč.</p>';
+}
+
+document.getElementById('search').addEventListener('input', render);
+document.getElementById('controls').addEventListener('click', function(e) {
+  var btn = e.target.closest('.btn');
+  if (!btn) return;
+  this.querySelectorAll('.btn').forEach(function(b) { b.classList.toggle('active', b === btn); });
+  filter = btn.dataset.f;
+  render();
+});
+render();
+</script>
+</body>
+</html>
