@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Filmski reditelji — Pub Quiz</title>
+<link rel="manifest" href="../../manifest.json">
+<meta name="theme-color" content="#241508">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pub Quiz">
+<link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #1a0f05;
+  --surface: #241508;
+  --surface2: #2e1c0a;
+  --surface3: #3a2410;
+  --gold: #c9a227;
+  --gold2: #e8c84a;
+  --gold-dim: #a58a3c;
+  --text: #f0e6d0;
+  --muted: #b39b78;
+  --border: #3a2a12;
+  --border2: #4a3518;
+  --era-color: #e07a5f;
+}
+body { background: var(--bg); color: var(--text); font-family: Georgia, 'Times New Roman', serif; min-height: 100vh; line-height: 1.5; }
+button, input { font-family: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
+header {
+  background: var(--surface); border-bottom: 2px solid var(--border2);
+  padding: 14px 24px; display: flex; align-items: center; gap: 20px;
+  position: sticky; top: 0; z-index: 100;
+}
+.header-back { color: var(--gold2); text-decoration: none; font-size: 14px; padding: 8px 12px; border: 1px solid var(--border2); border-radius: 6px; white-space: nowrap; }
+.header-back:hover { background: var(--surface3); }
+.header-title { flex: 1; text-align: center; }
+.header-title h1 { font-size: 22px; line-height: 1.2; color: var(--gold2); font-weight: normal; letter-spacing: 1px; }
+.header-title p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.header-spacer { width: 100px; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 24px 20px 60px; }
+.intro { font-size: 16px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; max-width: 65ch; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+.search { flex: 1 1 220px; background: var(--surface); border: 1px solid var(--border2); border-radius: 6px; padding: 10px 14px; color: var(--text); font-size: 16px; }
+.search::placeholder { color: var(--muted); }
+.btn { background: none; border: 1px solid var(--border2); border-radius: 6px; color: var(--muted); padding: 9px 13px; font-size: 14px; cursor: pointer; }
+.btn:hover { color: var(--text); border-color: var(--era-color); }
+.btn.active { background: var(--era-color); border-color: var(--era-color); color: var(--bg); }
+.count { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+.empty { color: var(--muted); padding: 40px 0; text-align: center; }
+footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2); font-size: 13px; color: var(--muted); }
+footer a { color: var(--gold2); }
+.item { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; }
+.item[open] { border-color: var(--era-color); }
+.item summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 116px 1fr 18px; gap: 4px 16px; align-items: baseline; padding: 14px 16px; }
+.item summary::-webkit-details-marker { display: none; }
+.item summary::after { content: '\25B8'; color: var(--muted); grid-column: 3; grid-row: 1; transition: transform 0.15s; }
+.item[open] summary::after { transform: rotate(90deg); color: var(--era-color); }
+.item-tag { color: var(--era-color); font-size: 15px; }
+.item-title { font-size: 18px; line-height: 1.3; }
+.item-sub { grid-column: 2; font-size: 14px; color: var(--muted); }
+.item-body { padding: 0 16px 18px 148px; }
+.item-body p { font-size: 15px; line-height: 1.7; max-width: 65ch; }
+.item-info { color: var(--gold2); margin-bottom: 8px; }
+.item-fact { background: var(--surface2); border-radius: 6px; padding: 12px 14px; margin-top: 12px; }
+@media (max-width: 600px) {
+  .item summary { grid-template-columns: 1fr 18px; }
+  .item summary::after { grid-column: 2; }
+  .item-tag, .item-title, .item-sub { grid-column: 1; }
+  .item-body { padding: 0 16px 16px; }
+}
+@media (max-width: 600px) {
+  header { padding: 10px 14px; gap: 12px; }
+  .header-back { flex-shrink: 0; }
+  .header-title { text-align: left; min-width: 0; }
+  .header-title h1 { font-size: 18px; }
+  .header-spacer { display: none; }
+  .wrap { padding: 18px 14px 48px; }
+  .search { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="../../index.html" class="header-back">&#8592; Pub Quiz</a>
+  <div class="header-title">
+    <h1>🎥 FILMSKI REDITELJI</h1>
+    <p>Od Čaplina do Kusturice</p>
+  </div>
+  <div class="header-spacer"></div>
+</header>
+
+<main class="wrap">
+  <p class="intro">Glumce pamtimo po licu, a reditelje po tome kako gledaju. Evo ko je šta snimio, ko je dobio Oskara i ko ga nikad nije dočekao. Dodirni ime za priču.</p>
+  <div class="controls" id="controls">
+    <input type="search" class="search" id="search" placeholder="Pretraži ime ili film" aria-label="Pretraži ime ili film">
+    <button class="btn active" data-f="">Sve</button>
+    <button class="btn" data-f="klasici">Klasici</button>
+    <button class="btn" data-f="evropa">Evropa</button>
+    <button class="btn" data-f="holivud">Holivud</button>
+    <button class="btn" data-f="domaci">Domaći</button>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div id="list"></div>
+</main>
+
+<footer><a href="../../kviz/index.html?k=film">Kviz iz ove runde</a></footer>
+
+<script>
+var DATA = [
+  {
+    tag: '1889–1977',
+    title: 'Čarli Čaplin',
+    sub: 'Ujedinjeno Kraljevstvo i SAD',
+    f: 'klasici',
+    info: 'The Kid, The Gold Rush, City Lights, Modern Times, The Great Dictator',
+    desc: 'Čaplin je sam pisao, režirao, glumio i komponovao muziku za svoje filmove. Kada je stigao zvučni film, on je još godinama snimao bez dijaloga, jer je mislio da Skitnica pripada celom svetu dok ne progovori. Kada je najzad progovorio, u The Great Dictator, iskoristio je to da ismeje Hitlera, i to dok Amerika još nije bila u ratu. Godine 1952. ostao je bez dozvole za povratak u SAD zbog političkih sumnji i preselio se u Švajcarsku.',
+    fact: 'Amerika ga je pozvala nazad tek 1972, da mu uruči počasnog Oskara. Sala ga je pozdravljala aplauzom dvanaest minuta. A priča se nije završila ni posle smrti: 1978. su mu ukrali kovčeg i tražili otkup.'
+  },
+  {
+    tag: '1894–1973',
+    title: 'Džon Ford',
+    sub: 'SAD',
+    f: 'klasici',
+    info: 'Stagecoach, The Grapes of Wrath, How Green Was My Valley, The Searchers, The Quiet Man',
+    desc: 'Kada zamislite vestern, verovatno zamišljate Fordov kadar: mali jahač, ogromno nebo i crvene stene Doline spomenika. Tamo je snimio sedam vesterna, a prvi od njih, Stagecoach, napravio je zvezdu od Džona Vejna. Sarađivali su posle toga više od trideset godina. U Drugom svetskom ratu Ford je vodio filmsku jedinicu i ranjen je dok je snimao bitku kod Midveja.',
+    fact: 'Rekorder je po Oskarima za režiju, ima ih četiri. Nijedan nije dobio za vestern.'
+  },
+  {
+    tag: '1898–1948',
+    title: 'Sergej Ejzenštejn',
+    sub: 'Sovjetski Savez',
+    f: 'klasici',
+    info: 'Oklopnjača Potemkin, Oktobar, Aleksandar Nevski, Ivan Grozni',
+    desc: 'Rođen je u Rigi i postao je čovek koji je montažu pretvorio u teoriju. Tvrdio je da dva kadra jedan pored drugog ne daju zbir, nego novu misao, kao kad se sudare. Najpoznatiji dokaz je scena na stepeništu u Odesi iz filma Oklopnjača Potemkin iz 1925. Kolica sa bebom koja se kotrljaju niz stepenice reditelji citiraju i danas.',
+    fact: 'Pokolj baš na tom stepeništu je filmska slika, a ne snimak istorije. U Odesi je 1905. bilo žrtava, ali scenu kakvu svi pamte smislio je Ejzenštejn.'
+  },
+  {
+    tag: '1899–1980',
+    title: 'Alfred Hičkok',
+    sub: 'Ujedinjeno Kraljevstvo i SAD',
+    f: 'klasici',
+    info: 'Rebecca, Rear Window, Vertigo, North by Northwest, Psycho, The Birds',
+    desc: 'Hičkok je razumeo razliku između iznenađenja i napetosti: ako bomba eksplodira, publika se trgne, a ako zna da je bomba ispod stola, ne diše deset minuta. Rođen je u Londonu, a najveće filmove snimio je u Holivudu. Voleo je da se na trenutak pojavi u svojim filmovima, pa je publika počela da ga traži umesto da prati radnju. Kritičari u anketi časopisa Sight and Sound proglasili su Vertigo najboljim filmom svih vremena 2012. godine.',
+    fact: 'Pet puta je bio nominovan za Oskara za režiju i nijednom ga nije dobio. Rebecca jeste dobila Oskara za najbolji film, ali ta nagrada ide producentu.'
+  },
+  {
+    tag: '1906–2002',
+    title: 'Bili Vajlder',
+    sub: 'Austrougarska i SAD',
+    f: 'klasici',
+    info: 'Double Indemnity, Sunset Boulevard, Some Like It Hot, The Apartment',
+    desc: 'Rođen je u Galiciji, u današnjoj Poljskoj, radio je kao novinar u Beču i scenarista u Berlinu, a posle Hitlerovog dolaska na vlast otišao je u Pariz, pa u Holivud. Engleski je naučio usput i postao jedan od najduhovitijih scenarista na tom jeziku. Umeo je sve: krimić, satiru o Holivudu i komediju u kojoj dva muzičara beže od mafije u ženskim haljinama.',
+    fact: 'Na nadgrobnoj ploči mu piše da je pisac, „ali niko nije savršen“. To je parafraza poslednje rečenice njegovog filma Some Like It Hot.'
+  },
+  {
+    tag: '1910–1998',
+    title: 'Akira Kurosava',
+    sub: 'Japan',
+    f: 'klasici',
+    info: 'Rašomon, Živeti, Sedam samuraja, Jođimbo, Skrivena tvrđava, Ran',
+    desc: 'Kurosava je otvorio vrata japanskom filmu. Rašomon, u kome četvoro ljudi priča četiri verzije istog zločina, dobio je Zlatnog lava u Veneciji 1951, a reditelj nije ni znao da je film prijavljen. Posle toga je zapad počeo da pozajmljuje od njega: Sedam samuraja postali su sedam revolveraša, a Skrivena tvrđava bila je jedna od inspiracija za Star Wars.',
+    fact: 'Serđo Leone je Jođimbo preradio u A Fistful of Dollars bez dozvole. Japanski studio ga je tužio i dobio spor.'
+  },
+  {
+    tag: '1918–2007',
+    title: 'Ingmar Bergman',
+    sub: 'Švedska',
+    f: 'evropa',
+    info: 'Sedmi pečat, Divlje jagode, Persona, Fani i Aleksandar',
+    desc: 'Vitez igra šah sa Smrću na obali mora. Taj kadar iz Sedmog pečata znaju i oni koji film nikada nisu gledali. Bergman je snimao ono o čemu se za stolom obično ćuti: strah od smrti, tišinu u braku, sumnju u Boga. Tri njegova filma dobila su Oskara za najbolji strani film. Drugi deo života proveo je na ostrvcetu Fore, gde je i sahranjen.',
+    fact: 'Godine 1976. uhapšen je na probi u pozorištu zbog navodne utaje poreza. Optužba je odbačena posle dva meseca, ali on je to teško podneo, otišao u Minhen i ostao tamo do 1984.'
+  },
+  {
+    tag: '1920–1993',
+    title: 'Federiko Felini',
+    sub: 'Italija',
+    f: 'evropa',
+    info: 'La strada, Noći Kabirije, La dolce vita, 8½, Amarcord',
+    desc: 'Felini je krenuo od siromašne posleratne Italije, a stigao do snova, cirkusa i uspomena na rodni Rimini. Film 8½ govori o reditelju koji ne zna kakav film da snimi, i to je možda najbolji film ikada o tome kako nema inspiracije. Četiri puta je dobio Oskara za najbolji strani film, što je rekord, a 1993. i počasnog. Umro je dan posle zlatne svadbe sa glumicom Đulijetom Mazinom.',
+    fact: 'Reč „paparaco“ dolazi iz njegovog filma. Tako se u La dolce vita preziva fotograf koji juri poznate.'
+  },
+  {
+    tag: '1928–1999',
+    title: 'Stenli Kjubrik',
+    sub: 'SAD i Ujedinjeno Kraljevstvo',
+    f: 'holivud',
+    info: 'Dr. Strangelove, 2001: A Space Odyssey, A Clockwork Orange, Barry Lyndon, The Shining',
+    desc: 'Kjubrik je u svakom žanru snimio po jedan film koji drugi posle prepisuju: naučna fantastika, horor, ratna satira, istorijski film. Bio je poznat po tome što istu scenu ponavlja i po sedamdeset puta. Za Barry Lyndon je hteo da scene osvetljene svećama zaista budu osvetljene svećama, pa je koristio objektive koje je Zeiss napravio za NASA.',
+    fact: 'Jedinog Oskara u životu dobio je za specijalne efekte, za film 2001. Za režiju je četiri puta nominovan i četiri puta otišao praznih ruku.'
+  },
+  {
+    tag: '1932–2018',
+    title: 'Miloš Forman',
+    sub: 'Čehoslovačka i SAD',
+    f: 'evropa',
+    info: 'Ljubavi jedne plavuše, Gori, moja gospođice, One Flew Over the Cuckoo\'s Nest, Hair, Amadeus',
+    desc: 'Forman je bio jedan od glavnih reditelja češkog novog talasa, a onda je otišao u Ameriku i tamo dva puta dobio Oskara za režiju, za One Flew Over the Cuckoo\'s Nest i Amadeus. Skoro uvek je pričao istu priču na nov način: pojedinac protiv ustanove koja bolje zna šta je za njega dobro. To nije čudno za nekoga ko je odrastao pod okupacijom, a zatim radio pod cenzurom.',
+    fact: 'Majka mu je ubijena u Aušvicu, a čovek koga je smatrao ocem umro je u drugom nacističkom logoru. Tek kasnije je saznao da mu je biološki otac bio jevrejski arhitekta koji je preživeo rat.'
+  },
+  {
+    tag: '1939',
+    title: 'Frensis Ford Kopola',
+    sub: 'SAD',
+    f: 'holivud',
+    info: 'The Godfather, The Conversation, The Godfather Part II, Apocalypse Now',
+    desc: 'Kopola je prvo odbio The Godfather, jer mu je roman delovao jeftino. Predomislio se i zato što je njegova mala kompanija dugovala više od 400.000 dolara. Tako je nastao film koji mnogi smatraju najboljim ikada, a za nastavak je dobio i Oskara za režiju. Sedamdesete su bile samo njegove: dve Zlatne palme u Kanu za pet godina.',
+    fact: 'Snimanje filma Apocalypse Now na Filipinima pratili su tajfuni, srčani udar Martina Šina i helikopteri koje je vojska odvlačila u pravu borbu usred kadra. Novine su ga prozvale „Apocalypse When?“'
+  },
+  {
+    tag: '1942',
+    title: 'Martin Skorseze',
+    sub: 'SAD',
+    f: 'holivud',
+    info: 'Taxi Driver, Raging Bull, Goodfellas, Casino, The Departed, Killers of the Flower Moon',
+    desc: 'Skorseze je kao dete imao astmu i nije mogao da trči sa drugima, pa su ga roditelji vodili u bioskop. Hteo je da postane sveštenik, ali nije prošao prvu godinu bogoslovske škole. Greh, krivica i iskupljenje ostali su mu glavne teme, samo ih je preselio među gangstere. Prvo je snimao sa Robertom De Nirom, a posle 2000. i sa Leonardom Dikapriom.',
+    fact: 'Oskara za režiju dobio je tek 2007, za The Departed, posle pet neuspelih nominacija. Nisu mu ga doneli ni Raging Bull ni Goodfellas.'
+  },
+  {
+    tag: '1946',
+    title: 'Stiven Spilberg',
+    sub: 'SAD',
+    f: 'holivud',
+    info: 'Jaws, E.T., Indiana Jones, Jurassic Park, Schindler\'s List, Saving Private Ryan',
+    desc: 'Spilberg je praktično izmislio letnji hit. Na snimanju filma Jaws mehanička ajkula se stalno kvarila, pa je morao da je pokazuje što manje. Ispalo je da je ajkula koju ne vidite strašnija od one koju vidite. Iste 1993. godine izašli su Jurassic Park i Schindler\'s List, a za ovaj drugi dobio je prvog Oskara za režiju. Drugog je dobio za Saving Private Ryan.',
+    fact: 'Univerzitet Južne Kalifornije nije ga primio na studije filma. Diplomu je završio na drugom fakultetu tek 2002, kada je već imao tri Oskara.'
+  },
+  {
+    tag: '1951',
+    title: 'Ketrin Bigelou',
+    sub: 'SAD',
+    f: 'holivud',
+    info: 'Point Break, Strange Days, The Hurt Locker, Zero Dark Thirty',
+    desc: 'Bigelou je studirala slikarstvo, a onda počela da snima akcione filmove, u kojima žene na rediteljskoj stolici gotovo da nije bilo. The Hurt Locker, o vojniku koji rastavlja bombe u Iraku, doneo joj je 2010. Oskara za režiju. Bila je prva žena sa tom nagradom, i to posle više od osamdeset godina dodele. Posle nje su je dobile još Kloi Žao i Džejn Kempion.',
+    fact: 'Glavni protivnik te večeri bio je Avatar, tada najgledaniji film na svetu. Režirao ga je njen bivši muž, Džejms Kameron.'
+  },
+  {
+    tag: '1954',
+    title: 'Džejms Kameron',
+    sub: 'Kanada',
+    f: 'holivud',
+    info: 'The Terminator, Aliens, Titanic, Avatar',
+    desc: 'Kameron je bio vozač kamiona kada je 1977. pogledao Star Wars i dao otkaz. Danas potpisuje tri od pet najgledanijih filmova po zaradi: Avatar, njegov nastavak i Titanic. Taj Titanic dobio je 11 Oskara, što je rekord koji deli sa još dva filma. Ideju za The Terminator doneo mu je košmar o ubici iz budućnosti.',
+    fact: 'Godine 2012. sam se spustio na dno Marijanskog rova, najdublju tačku okeana. Pre njega to niko nije uradio bez saputnika.'
+  },
+  {
+    tag: '1963',
+    title: 'Kventin Tarantino',
+    sub: 'SAD',
+    f: 'holivud',
+    info: 'Reservoir Dogs, Pulp Fiction, Kill Bill, Inglourious Basterds, Django Unchained',
+    desc: 'Tarantinov filmski fakultet bio je video-klub u Kaliforniji, gde je radio pet godina i gledao sve sa polica. Posle toga je snimio Pulp Fiction, film u kome se ubice raspravljaju o hamburgerima, i dobio Zlatnu palmu 1994. Njegovi likovi pričaju onako kako ljudi stvarno pričaju, a radnja ide redom kojim njemu odgovara.',
+    fact: 'Ima dva Oskara, ali oba za scenario. Za režiju ga još nema. Najavio je da će se povući posle desetog filma, a po sopstvenom brojanju snimio ih je devet.'
+  },
+  {
+    tag: '1970',
+    title: 'Kristofer Nolan',
+    sub: 'Ujedinjeno Kraljevstvo i SAD',
+    f: 'holivud',
+    info: 'Memento, The Dark Knight, Inception, Interstellar, Oppenheimer, The Odyssey',
+    desc: 'Nolan od publike traži da misli, a ona mu to plaća kartama. Memento ide unazad, Inception ide u san unutar sna, a Interstellar meri vreme različito na raznim planetama. Uporno snima na filmskoj traci i sa što manje računarskih efekata. Za Oppenheimer je dobio Oskare za režiju i najbolji film.',
+    fact: 'The Odyssey iz 2026. prvi je film snimljen u celini IMAX kamerama na traci od 70 mm.'
+  },
+  {
+    tag: '1985',
+    title: 'Dejmijen Šazel',
+    sub: 'SAD',
+    f: 'holivud',
+    info: 'Whiplash, La La Land, First Man, Babylon',
+    desc: 'Šazel je snimio Whiplash, film o bubnjaru i profesoru koji ga lomi, i pokazao da vežbanje muzike može da bude napeto kao boks. Zatim je sa La La Land vratio mjuzikl u bioskope. Sa 32 godine postao je najmlađi dobitnik Oskara za režiju.',
+    fact: 'Iste večeri na sceni je greškom proglašeno da je La La Land i najbolji film. Ekipa je već držala govore kada je objavljeno da je pobedio Moonlight.'
+  },
+  {
+    tag: '1929–1994',
+    title: 'Aleksandar Saša Petrović',
+    sub: 'Jugoslavija',
+    f: 'domaci',
+    info: 'Dvoje, Tri, Skupljači perja, Majstor i Margarita, Seobe',
+    desc: 'Petrović je bio među prvima koji su jugoslovenski film okrenuli od velikih bitaka ka običnom čoveku. Skupljači perja, priča o Romima iz Vojvodine sa Bekimom Fehmiuom u glavnoj ulozi, dobili su 1967. Veliku nagradu žirija u Kanu. Pesma „Đelem, đelem“ iz tog filma obišla je svet.',
+    fact: 'Dve godine zaredom njegovi filmovi bili su nominovani za Oskara za najbolji strani film: prvo Tri, pa Skupljači perja.'
+  },
+  {
+    tag: '1932–2019',
+    title: 'Dušan Makavejev',
+    sub: 'Jugoslavija',
+    f: 'domaci',
+    info: 'Čovek nije tica, Ljubavni slučaj ili tragedija službenice PTT, Nevinost bez zaštite, W.R. Misterije organizma',
+    desc: 'Makavejev je lepio igrani film, dokumentarne snimke i političku satiru u nešto što nije ličilo ni na šta drugo. Nevinost bez zaštite dobila je Srebrnog medveda u Berlinu 1968. Tri godine kasnije snimio je W.R. Misterije organizma, film o seksu, slobodi i komunizmu. U Jugoslaviji je zabranjen, a Makavejev je nastavio da radi u inostranstvu.',
+    fact: 'Nevinost bez zaštite u sebi sadrži ceo jedan stariji film: onaj koji je akrobata Dragoljub Aleksić snimio u okupiranom Beogradu.'
+  },
+  {
+    tag: '1933–1998',
+    title: 'Živojin Pavlović',
+    sub: 'Jugoslavija',
+    f: 'domaci',
+    info: 'Buđenje pacova, Kad budem mrtav i beo, Zaseda, Crveno klasje, Zadah tela',
+    desc: 'Pavlović je snimao blato, barake i ljude kojima ništa ne polazi za rukom, u vreme kada je država htela vedrije slike. Zato je i postao jedno od glavnih imena crnog talasa. Za Buđenje pacova dobio je Srebrnog medveda za režiju u Berlinu. Kad budem mrtav i beo ima jedan od najpoznatijih krajeva u domaćem filmu.',
+    fact: 'Bio je jednako dobar pisac. Dva puta je dobio NIN-ovu nagradu, za Zid smrti i Lapot.'
+  },
+  {
+    tag: '1946',
+    title: 'Goran Marković',
+    sub: 'Srbija',
+    f: 'domaci',
+    info: 'Specijalno vaspitanje, Nacionalna klasa, Variola vera, Tito i ja, Turneja',
+    desc: 'Sin glumaca Radeta i Olivere Marković odrastao je bukvalno iza scene. Snimio je i komediju Nacionalna klasa i mračnu Variolu veru, o epidemiji velikih boginja 1972. Tito i ja, priča o debeljuškastom dečaku koji piše pesmu o Titu, donela mu je nagradu za režiju u San Sebastijanu.',
+    fact: 'Variola vera je 2020. ponovo postala hit. Ljudi su u film iz 1982. gledali kao u vest iz jutarnjih novina.'
+  },
+  {
+    tag: '1946',
+    title: 'Slobodan Šijan',
+    sub: 'Srbija',
+    f: 'domaci',
+    info: 'Ko to tamo peva, Maratonci trče počasni krug, Kako sam sistematski uništen od idiota, Davitelj protiv davitelja',
+    desc: 'Šijan je završio likovnu akademiju, pa tek onda režiju. Prvi dugometražni film bio mu je Ko to tamo peva, po scenariju Dušana Kovačevića: grupa putnika krcnutim autobusom ide u Beograd, a publika zna ono što oni ne znaju, da je sutra 6. april 1941. Dve godine kasnije stigli su Maratonci. Retko ko je sa prva dva filma ušao u svakodnevni govor cele zemlje.',
+    fact: 'Prva dva filma, dva najcitiranija filma u zemlji. A na festivalu u Puli Ko to tamo peva dobio je samo Bronzanu arenu.'
+  },
+  {
+    tag: '1947–2020',
+    title: 'Goran Paskaljević',
+    sub: 'Srbija',
+    f: 'domaci',
+    info: 'Čuvar plaže u zimskom periodu, Poseban tretman, Varljivo leto \'68, Vreme čuda, Bure baruta',
+    desc: 'Paskaljević je voleo ljude koji se koprcaju i kada ih snima u komediji. Varljivo leto \'68 je priča o maturantu koji je zaljubljen u pogrešno vreme, a Bure baruta jedna beogradska noć u kojoj svako može da eksplodira. Taj film iz 1998. dobio je nagradu međunarodne kritike u Veneciji.',
+    fact: 'Bure baruta je u Americi prikazan pod naslovom Cabaret Balkan.'
+  },
+  {
+    tag: '1954',
+    title: 'Emir Kusturica',
+    sub: 'Bosna i Hercegovina, Srbija',
+    f: 'domaci',
+    info: 'Sjećaš li se Doli Bel, Otac na službenom putu, Dom za vešanje, Arizona Dream, Podzemlje, Crna mačka, beli mačor',
+    desc: 'Kusturica je jedan od malobrojnih reditelja sa dve Zlatne palme: 1985. za Otac na službenom putu i 1995. za Podzemlje. U Kanu je dobio i nagradu za režiju, za Dom za vešanje, a ima i nagrade iz Berlina i Venecije. Guske, trubači, svadbe i ljudi koji lete postali su njegov potpis. Oko Podzemlja se i danas vode političke rasprave.',
+    fact: 'Za film Život je čudo sagradio je celo selo, Drvengrad na Mokroj Gori. A osamdesetih je svirao bas u grupi Zabranjeno pušenje.'
+  }
+];
+
+// "Šopen" i "sopen" treba da nađu isto
+function bezKvacica(s) {
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'dj');
+}
+
+var filter = '';
+
+function buildItem(d) {
+  return '<details class="item"><summary>' +
+    '<span class="item-tag">' + d.tag + '</span>' +
+    '<span class="item-title">' + d.title + '</span>' +
+    '<span class="item-sub">' + d.sub + '</span></summary>' +
+    '<div class="item-body">' +
+      (d.info ? '<p class="item-info">' + d.info + '</p>' : '') +
+      '<p>' + d.desc + '</p>' +
+      (d.fact ? '<p class="item-fact">' + d.fact + '</p>' : '') +
+    '</div></details>';
+}
+
+function render() {
+  var q = bezKvacica(document.getElementById('search').value.trim());
+  var found = DATA.filter(function(d) {
+    var text = bezKvacica([d.tag, d.title, d.sub, d.info || '', d.desc, d.fact || ''].join(' '));
+    return (!filter || d.f === filter) && text.indexOf(q) >= 0;
+  });
+  document.getElementById('count').textContent = 'Reditelja: ' + found.length;
+  document.getElementById('list').innerHTML = found.map(buildItem).join('') || '<p class="empty">Nema rezultata. Probaj kraću reč.</p>';
+}
+
+document.getElementById('search').addEventListener('input', render);
+document.getElementById('controls').addEventListener('click', function(e) {
+  var btn = e.target.closest('.btn');
+  if (!btn) return;
+  this.querySelectorAll('.btn').forEach(function(b) { b.classList.toggle('active', b === btn); });
+  filter = btn.dataset.f;
+  render();
+});
+render();
+</script>
+</body>
+</html>

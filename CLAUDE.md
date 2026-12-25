@@ -52,14 +52,18 @@ pub-quiz/
 │   └── index.html                # Interactive quiz game
 │
 ├── film/
-│   └── oskarovci/index.html      # Oscar winners reference table
+│   ├── oskarovci/index.html      # Oscar winners reference table
+│   ├── reditelji/                # Directors
+│   └── citati/                   # Guess the film by its quote
 │
 ├── geografija/
+│   ├── planineReke/              # Peaks, rivers, lakes
 │   ├── zastave/index.html        # Flags on continent maps
 │   └── suncevSistem/index.html   # Solar system data
 │
 ├── knjizevnost/
 │   ├── nobelovci/ nin/           # Nobel and NIN prize winners
+│   ├── srpskiPisci/
 │   └── stilskeFigure/ glasovnePromene/
 │
 ├── istorija/
@@ -218,7 +222,7 @@ Topic cards are real links. A topic that does not exist yet is a `<div class="to
 
 ## Stranice sa karticama
 
-`muzika/kompozitori`, `svastara1/zivotinje`, `svastara2/pronalasci` i `svastara2/bogovi` imaju isti kod: `DATA` sa poljima `tag`, `title`, `sub`, `f` (filter), `info`, `desc`, `fact`, a prikaz je `<details>`. Nova stavka je samo nov objekat u `DATA`.
+`film/reditelji`, `film/citati`, `knjizevnost/srpskiPisci`, `muzika/kompozitori`, `svastara1/zivotinje`, `svastara2/pronalasci` i `svastara2/bogovi` imaju isti kod: `DATA` sa poljima `tag`, `title`, `sub`, `f` (filter), `info`, `desc`, `fact`, a prikaz je `<details>`. Nova stavka je samo nov objekat u `DATA`. U `film/citati` film sme da stoji samo u `info`, `desc` i `fact`, jer se oni vide tek kad se kartica otvori.
 
 U `muzika/evrovizija` posle svakog takmičenja dodati red u `POBEDNICI` i `NASI` i proveriti karticu Rekordi.
 
@@ -442,7 +446,7 @@ Za svaku: ~10–13 događaja, lokalno hostovane slike, mapa na vrhu, "pametan pr
 
 ## Podaci koji zastarevaju
 
-Proveriti jednom godišnje: NBA, Liga šampiona, evropske lige, FIBA, Nobel, NIN, Oskari, Evrovizija, olimpijske medalje (`medalje`, `nasi`), broj meseca u `suncevSistem`, stanovništvo, glavni gradovi, valute i zastave u `zastave`. Poslednja provera: decembar 2026. Rezultate uvek potvrditi u izvoru, nikad po sećanju.
+Proveriti jednom godišnje: NBA, Liga šampiona, evropske lige, FIBA, Nobel, NIN, Oskari (i u `film/reditelji`), Evrovizija, olimpijske medalje (`medalje`, `nasi`), broj meseca u `suncevSistem`, stanovništvo, glavni gradovi, valute i zastave u `zastave`. Poslednja provera: decembar 2026. Rezultate uvek potvrditi u izvoru, nikad po sećanju.
 
 ---
 

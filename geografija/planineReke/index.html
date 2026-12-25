@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planine i reke — Pub Quiz</title>
+<link rel="manifest" href="../../manifest.json">
+<meta name="theme-color" content="#241508">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pub Quiz">
+<link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #1a0f05;
+  --surface: #241508;
+  --surface2: #2e1c0a;
+  --surface3: #3a2410;
+  --gold: #c9a227;
+  --gold2: #e8c84a;
+  --gold-dim: #a58a3c;
+  --text: #f0e6d0;
+  --muted: #b39b78;
+  --border: #3a2a12;
+  --border2: #4a3518;
+  --era-color: #5fb0c9;
+}
+body { background: var(--bg); color: var(--text); font-family: Georgia, 'Times New Roman', serif; min-height: 100vh; line-height: 1.5; }
+button, input { font-family: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
+header {
+  background: var(--surface); border-bottom: 2px solid var(--border2);
+  padding: 14px 24px; display: flex; align-items: center; gap: 20px;
+  position: sticky; top: 0; z-index: 100;
+}
+.header-back { color: var(--gold2); text-decoration: none; font-size: 14px; padding: 8px 12px; border: 1px solid var(--border2); border-radius: 6px; white-space: nowrap; }
+.header-back:hover { background: var(--surface3); }
+.header-title { flex: 1; text-align: center; }
+.header-title h1 { font-size: 22px; line-height: 1.2; color: var(--gold2); font-weight: normal; letter-spacing: 1px; }
+.header-title p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.header-spacer { width: 100px; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 24px 20px 60px; }
+.intro { font-size: 16px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; max-width: 65ch; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+.search { flex: 1 1 220px; background: var(--surface); border: 1px solid var(--border2); border-radius: 6px; padding: 10px 14px; color: var(--text); font-size: 16px; }
+.search::placeholder { color: var(--muted); }
+.btn { background: none; border: 1px solid var(--border2); border-radius: 6px; color: var(--muted); padding: 9px 13px; font-size: 14px; cursor: pointer; }
+.btn:hover { color: var(--text); border-color: var(--era-color); }
+.btn.active { background: var(--era-color); border-color: var(--era-color); color: var(--bg); }
+.count { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+.empty { color: var(--muted); padding: 40px 0; text-align: center; }
+footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2); font-size: 13px; color: var(--muted); }
+footer a { color: var(--gold2); }
+.view { display: none; }
+.view.on { display: block; }
+h2 { font-weight: normal; font-size: 22px; color: var(--gold2); margin: 30px 0 8px; }
+.view h2:first-child { margin-top: 8px; }
+.lead { font-size: 15px; color: var(--muted); max-width: 65ch; margin-bottom: 8px; }
+.list { list-style: none; }
+.list li { padding: 11px 0; border-bottom: 1px solid var(--border); }
+.line { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; font-size: 17px; }
+.line span { color: var(--era-color); white-space: nowrap; }
+.bar { height: 8px; background: var(--era-color); border-radius: 2px; margin: 6px 0; }
+.meta { font-size: 14px; color: var(--muted); max-width: 75ch; }
+.facts { list-style: none; }
+.facts li { padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 15px; line-height: 1.7; max-width: 68ch; }
+.facts b { display: block; font-weight: normal; font-size: 17px; color: var(--gold2); }
+@media (max-width: 600px) {
+  header { padding: 10px 14px; gap: 12px; }
+  .header-back { flex-shrink: 0; }
+  .header-title { text-align: left; min-width: 0; }
+  .header-title h1 { font-size: 18px; }
+  .header-spacer { display: none; }
+  .wrap { padding: 18px 14px 48px; }
+  .search { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="../../index.html" class="header-back">&#8592; Pub Quiz</a>
+  <div class="header-title">
+    <h1>⛰️ PLANINE I REKE</h1>
+    <p>Vrhovi, reke, jezera i vodopadi</p>
+  </div>
+  <div class="header-spacer"></div>
+</header>
+
+<main class="wrap">
+  <p class="intro">Najviši vrhovi, najduže reke i najveća jezera, sa odgovorima na pitanja oko kojih se svaki kviz posvađa.</p>
+  <div class="controls" id="controls">
+    <button class="btn active" data-v="planine" aria-pressed="true">Planine</button>
+    <button class="btn" data-v="reke" aria-pressed="false">Reke</button>
+    <button class="btn" data-v="voda" aria-pressed="false">Jezera i vodopadi</button>
+    <button class="btn" data-v="srbija" aria-pressed="false">Srbija</button>
+  </div>
+
+  <section class="view on" id="planine">
+    <h2>Najviši vrh svakog kontinenta</h2>
+    <ul class="list" id="kontinenti"></ul>
+    <h2>Svih 14 vrhova iznad 8.000 metara</h2>
+    <p class="lead">Svi su u Aziji, na Himalajima i Karakorumu. Godina je prvi uspon.</p>
+    <ul class="list" id="vrhovi"></ul>
+    <h2>Dobro je znati</h2>
+    <ul class="facts"><li><b>Najviša, ali od čega?</b>Everest je najviši od nivoa mora. Od podnožja do vrha najviša je Mauna Kea na Havajima, preko 10.200 metara, samo što je više od pola pod vodom. A tačka najdalja od centra Zemlje je vrh Čimboraza u Ekvadoru, jer je planeta na ekvatoru ispupčena.</li><li><b>Čovek koji nije hteo Everest</b>Planina je nazvana po geometru Džordžu Everestu. On se tome protivio, jer ljudi u Indiji nisu mogli lako da izgovore ni da napišu njegovo ime.</li><li><b>Najduži lanac na kopnu</b>Andi se protežu oko 7.000 kilometara kroz sedam država, od Venecuele do Čilea i Argentine.</li></ul>
+  </section>
+
+  <section class="view" id="reke">
+    <h2>Najduže reke sveta</h2>
+    <p class="lead">Dvanaest najdužih, a zatim Volga i Dunav za poređenje. Različite knjige daju različite dužine, jer nije uvek jasno gde reka počinje.</p>
+    <ul class="list" id="rekeLista"></ul>
+    <h2>Dobro je znati</h2>
+    <ul class="facts"><li><b>Nil ili Amazon?</b>Zavisi od toga gde stavite početak i kraj. Brazilski istraživači su 2007. izmerili duži Amazon, a studija iz 2009. duži Nil. Na kvizu je odgovor obično Nil, a za najveću po količini vode Amazon.</li><li><b>Četiri prestonice na jednoj reci</b>Dunav prolazi kroz Beč, Bratislavu, Budimpeštu i Beograd. Nijedna druga reka na svetu nema toliko glavnih gradova.</li></ul>
+  </section>
+
+  <section class="view" id="voda">
+    <h2>Jezera i vodopadi</h2>
+    <ul class="facts"><li><b>Kaspijsko jezero</b>Zove se more, a najveće je jezero na svetu: oko 389.000 km². Voda mu je slana, ali ne kao u okeanu.</li><li><b>Gornje jezero</b>Najveće slatkovodno jezero po površini, oko 82.100 km². Dele ga SAD i Kanada.</li><li><b>Viktorijino jezero</b>Najveće u Africi, oko 59.900 km². Dele ga Tanzanija, Uganda i Kenija.</li><li><b>Bajkalsko jezero</b>Najdublje i najstarije: 1.642 metra i oko 25 miliona godina. U njemu je više od petine sve nezaleđene slatke vode na površini Zemlje. U Bajkal utiče više od 300 reka i potoka, a ističe samo jedna, Angara.</li><li><b>Anđeoski vodopad</b>Najviši na svetu, 979 metara, u Venecueli. Nema veze sa anđelima: nazvan je po američkom pilotu Džimiju Ejndželu. On je 1937. sleteo na vrh planine, avion se zaglavio u blatu, pa je sa društvom pešačio jedanaest dana do prvog naselja.</li></ul>
+  </section>
+
+  <section class="view" id="srbija">
+    <h2>Vrhovi koje treba znati</h2>
+    <ul class="list" id="srbijaVrhovi"></ul>
+    <h2>Reke</h2>
+    <ul class="list" id="srbijaReke"></ul>
+    <h2>Dobro je znati</h2>
+    <ul class="facts"><li><b>Kuda otiče Srbija</b>Oko 92% teritorije pripada slivu Crnog mora. Ostatak odlazi na dve druge strane: Beli Drim ka Jadranskom moru, a Pčinja, Lepenac i Dragovištica ka Egejskom.</li></ul>
+  </section>
+</main>
+
+<footer><a href="../../kviz/index.html?k=geografija">Kviz iz ove runde</a></footer>
+
+<script>
+var VRHOVI = [
+  {ime: 'Everest', v: 8849, gde: 'Nepal i Kina', god: '1953', nap: 'Edmund Hilari i Tenzing Norgaj. Nepalci ga zovu Sagarmata, a Tibetanci Čomolungma.'},
+  {ime: 'K2', v: 8611, gde: 'Pakistan i Kina', god: '1954', nap: 'Ime je oznaka sa karte iz 19. veka: drugi izmereni vrh Karakoruma. Zimi je osvojen tek 2021.'},
+  {ime: 'Kančendženga', v: 8586, gde: 'Nepal i Indija', god: '1955'},
+  {ime: 'Loce', v: 8516, gde: 'Nepal i Kina', god: '1956', nap: 'Prvi sused Everesta.'},
+  {ime: 'Makalu', v: 8485, gde: 'Nepal i Kina', god: '1955'},
+  {ime: 'Čo Oju', v: 8188, gde: 'Nepal i Kina', god: '1954'},
+  {ime: 'Daulagiri', v: 8167, gde: 'Nepal', god: '1960'},
+  {ime: 'Manaslu', v: 8163, gde: 'Nepal', god: '1956'},
+  {ime: 'Nanga Parbat', v: 8126, gde: 'Pakistan', god: '1953'},
+  {ime: 'Anapurna', v: 8091, gde: 'Nepal', god: '1950', nap: 'Prva osvojena planina viša od 8.000 metara.'},
+  {ime: 'Gašerbrum I', v: 8080, gde: 'Pakistan i Kina', god: '1958'},
+  {ime: 'Broud Pik', v: 8051, gde: 'Pakistan i Kina', god: '1957'},
+  {ime: 'Gašerbrum II', v: 8035, gde: 'Pakistan i Kina', god: '1956'},
+  {ime: 'Šišapangma', v: 8027, gde: 'Kina', god: '1964', nap: 'Poslednja osvojena od četrnaest.'}
+];
+
+var KONTINENTI = [
+  {kon: 'Azija', ime: 'Everest', v: 8849, gde: 'Nepal i Kina'},
+  {kon: 'Južna Amerika', ime: 'Akonkagva', v: 6961, gde: 'Argentina', nap: 'Najviši vrh izvan Azije.'},
+  {kon: 'Severna Amerika', ime: 'Denali', v: 6194, gde: 'SAD, Aljaska'},
+  {kon: 'Afrika', ime: 'Kilimandžaro', v: 5895, gde: 'Tanzanija', nap: 'Ugašeni i uspavani vulkani, usred savane.'},
+  {kon: 'Evropa', ime: 'Elbrus', v: 5642, gde: 'Rusija', nap: 'Ako se Kavkaz ne računa u Evropu, najviši je Mon Blan, oko 4.810 m.'},
+  {kon: 'Antarktik', ime: 'Vinson', v: 4892, gde: 'Antarktik', nap: 'Prvi put osvojen tek 1966.'},
+  {kon: 'Okeanija', ime: 'Punčak Džaja', v: 4884, gde: 'Indonezija, Nova Gvineja', nap: 'Ako se računa samo Australija, najviši je Košćuško sa 2.228 m.'}
+];
+
+var REKE = [
+  {ime: 'Nil', v: 6650, kon: 'Afrika', usce: 'Sredozemno more', nap: 'Tradicionalno najduža. Deo istraživača na prvo mesto stavlja Amazon.'},
+  {ime: 'Amazon', v: 6400, kon: 'Južna Amerika', usce: 'Atlantski okean', nap: 'Ubedljivo najveći sliv na svetu, oko 7 miliona km².'},
+  {ime: 'Jangce', v: 6300, kon: 'Azija', usce: 'Istočno kinesko more', nap: 'Najduža reka koja teče kroz samo jednu državu.'},
+  {ime: 'Misisipi sa Misurijem', v: 6275, kon: 'Severna Amerika', usce: 'Meksički zaliv'},
+  {ime: 'Jenisej sa Angarom', v: 5539, kon: 'Azija', usce: 'Karsko more'},
+  {ime: 'Huangho (Žuta reka)', v: 5464, kon: 'Azija', usce: 'Bohajsko more'},
+  {ime: 'Ob sa Irtišom', v: 5410, kon: 'Azija', usce: 'Karsko more'},
+  {ime: 'Parana sa La Platom', v: 4880, kon: 'Južna Amerika', usce: 'Atlantski okean'},
+  {ime: 'Kongo', v: 4700, kon: 'Afrika', usce: 'Atlantski okean'},
+  {ime: 'Amur sa Argunom', v: 4444, kon: 'Azija', usce: 'Ohotsko more'},
+  {ime: 'Lena', v: 4400, kon: 'Azija', usce: 'More Lapteva'},
+  {ime: 'Mekong', v: 4350, kon: 'Azija', usce: 'Južno kinesko more', nap: 'Teče kroz šest država: Kinu, Mjanmar, Laos, Tajland, Kambodžu i Vijetnam.'},
+  {ime: 'Volga', v: 3645, kon: 'Evropa', usce: 'Kaspijsko more', nap: 'Najduža reka Evrope, a ne uliva se u okean nego u jezero.'},
+  {ime: 'Dunav', v: 2850, kon: 'Evropa', usce: 'Crno more', nap: 'Druga u Evropi. Deset država i četiri glavna grada.'}
+];
+
+var SRBIJA_VRHOVI = [
+  {ime: 'Velika Rudoka', v: 2660, gde: 'Šar-planina, Kosovo', nap: 'Na granici sa Severnom Makedonijom.'},
+  {ime: 'Đeravica', v: 2656, gde: 'Prokletije, Kosovo', nap: 'U starijim udžbenicima navodi se kao najviša.'},
+  {ime: 'Midžor', v: 2169, gde: 'Stara planina', nap: 'Najviši vrh Srbije bez Kosova, na granici sa Bugarskom.'},
+  {ime: 'Pogled', v: 2156, gde: 'Mokra planina'},
+  {ime: 'Pančićev vrh', v: 2017, gde: 'Kopaonik', nap: 'Nazvan po botaničaru Josifu Pančiću.'}
+];
+
+// v je dužina toka kroz Srbiju, gde je poznata
+var SRBIJA_REKE = [
+  {ime: 'Dunav', v: 588, nap: 'Od ukupno oko 2.850 km. Posle Srbije teče još kroz Rumuniju, Bugarsku, Moldaviju i Ukrajinu.'},
+  {ime: 'Sava', nap: 'Duga je oko 990 km. Izvire u Sloveniji i prolazi pored Ljubljane i kroz Zagreb, a u Dunav se uliva u Beogradu.'},
+  {ime: 'Tisa', nap: 'Duga je 966 km. Uliva se u Dunav kod Slankamena. Poznata je po „cvetanju“, kada se u junu iznad vode roje milioni vodenih cvetova.'},
+  {ime: 'Drina', nap: 'Duga je 346 km. Nastaje od Tare i Pive, a više od 200 km je granica sa Bosnom i Hercegovinom.'},
+  {ime: 'Velika Morava', nap: 'Duga je 185 km. Nastaje kod Stalaća od Južne i Zapadne Morave. Ceo moravski sliv pokriva oko 40% Srbije.'}
+];
+
+function broj(n) { return String(n).replace(/\B(?=(\d{3})+$)/g, '.'); }
+
+function red(ime, vrednost, max, opis) {
+  return '<li><div class="line">' + ime + (vrednost ? '<span>' + vrednost + '</span>' : '') + '</div>' +
+    (max ? '<div class="bar" style="width:' + max + '%"></div>' : '') +
+    '<div class="meta">' + opis + '</div></li>';
+}
+function prikazi(id, lista, fn) { document.getElementById(id).innerHTML = lista.map(fn).join(''); }
+function dodaj(tekst, nap) { return nap ? tekst + '. ' + nap : tekst; }
+
+prikazi('kontinenti', KONTINENTI, function(d) {
+  return red(d.kon + ': ' + d.ime, broj(d.v) + ' m', d.v / 8849 * 100, dodaj(d.gde, d.nap));
+});
+prikazi('vrhovi', VRHOVI, function(d, i) {
+  return red((i + 1) + '. ' + d.ime, broj(d.v) + ' m', 0, dodaj(d.gde + ', ' + d.god, d.nap));
+});
+prikazi('rekeLista', REKE, function(d) {
+  return red(d.ime, broj(d.v) + ' km', d.v / 6650 * 100, dodaj(d.kon + ', uliva se u ' + d.usce, d.nap));
+});
+prikazi('srbijaVrhovi', SRBIJA_VRHOVI, function(d) {
+  return red(d.ime, broj(d.v) + ' m', 0, dodaj(d.gde, d.nap));
+});
+prikazi('srbijaReke', SRBIJA_REKE, function(d) {
+  return red(d.ime, d.v ? broj(d.v) + ' km kroz Srbiju' : '', 0, d.nap);
+});
+
+document.getElementById('controls').addEventListener('click', function(e) {
+  var btn = e.target.closest('.btn');
+  if (!btn) return;
+  this.querySelectorAll('.btn').forEach(function(b) {
+    b.classList.toggle('active', b === btn);
+    b.setAttribute('aria-pressed', b === btn);
+  });
+  document.querySelectorAll('.view').forEach(function(v) { v.classList.toggle('on', v.id === btn.dataset.v); });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Srpski pisci — Pub Quiz</title>
+<link rel="manifest" href="../../manifest.json">
+<meta name="theme-color" content="#241508">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pub Quiz">
+<link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #1a0f05;
+  --surface: #241508;
+  --surface2: #2e1c0a;
+  --surface3: #3a2410;
+  --gold: #c9a227;
+  --gold2: #e8c84a;
+  --gold-dim: #a58a3c;
+  --text: #f0e6d0;
+  --muted: #b39b78;
+  --border: #3a2a12;
+  --border2: #4a3518;
+  --era-color: #d9b44a;
+}
+body { background: var(--bg); color: var(--text); font-family: Georgia, 'Times New Roman', serif; min-height: 100vh; line-height: 1.5; }
+button, input { font-family: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
+header {
+  background: var(--surface); border-bottom: 2px solid var(--border2);
+  padding: 14px 24px; display: flex; align-items: center; gap: 20px;
+  position: sticky; top: 0; z-index: 100;
+}
+.header-back { color: var(--gold2); text-decoration: none; font-size: 14px; padding: 8px 12px; border: 1px solid var(--border2); border-radius: 6px; white-space: nowrap; }
+.header-back:hover { background: var(--surface3); }
+.header-title { flex: 1; text-align: center; }
+.header-title h1 { font-size: 22px; line-height: 1.2; color: var(--gold2); font-weight: normal; letter-spacing: 1px; }
+.header-title p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.header-spacer { width: 100px; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 24px 20px 60px; }
+.intro { font-size: 16px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; max-width: 65ch; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+.search { flex: 1 1 220px; background: var(--surface); border: 1px solid var(--border2); border-radius: 6px; padding: 10px 14px; color: var(--text); font-size: 16px; }
+.search::placeholder { color: var(--muted); }
+.btn { background: none; border: 1px solid var(--border2); border-radius: 6px; color: var(--muted); padding: 9px 13px; font-size: 14px; cursor: pointer; }
+.btn:hover { color: var(--text); border-color: var(--era-color); }
+.btn.active { background: var(--era-color); border-color: var(--era-color); color: var(--bg); }
+.count { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+.empty { color: var(--muted); padding: 40px 0; text-align: center; }
+footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2); font-size: 13px; color: var(--muted); }
+footer a { color: var(--gold2); }
+.item { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; }
+.item[open] { border-color: var(--era-color); }
+.item summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 116px 1fr 18px; gap: 4px 16px; align-items: baseline; padding: 14px 16px; }
+.item summary::-webkit-details-marker { display: none; }
+.item summary::after { content: '\25B8'; color: var(--muted); grid-column: 3; grid-row: 1; transition: transform 0.15s; }
+.item[open] summary::after { transform: rotate(90deg); color: var(--era-color); }
+.item-tag { color: var(--era-color); font-size: 15px; }
+.item-title { font-size: 18px; line-height: 1.3; }
+.item-sub { grid-column: 2; font-size: 14px; color: var(--muted); }
+.item-body { padding: 0 16px 18px 148px; }
+.item-body p { font-size: 15px; line-height: 1.7; max-width: 65ch; }
+.item-info { color: var(--gold2); margin-bottom: 8px; }
+.item-fact { background: var(--surface2); border-radius: 6px; padding: 12px 14px; margin-top: 12px; }
+@media (max-width: 600px) {
+  .item summary { grid-template-columns: 1fr 18px; }
+  .item summary::after { grid-column: 2; }
+  .item-tag, .item-title, .item-sub { grid-column: 1; }
+  .item-body { padding: 0 16px 16px; }
+}
+@media (max-width: 600px) {
+  header { padding: 10px 14px; gap: 12px; }
+  .header-back { flex-shrink: 0; }
+  .header-title { text-align: left; min-width: 0; }
+  .header-title h1 { font-size: 18px; }
+  .header-spacer { display: none; }
+  .wrap { padding: 18px 14px 48px; }
+  .search { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="../../index.html" class="header-back">&#8592; Pub Quiz</a>
+  <div class="header-title">
+    <h1>🖋️ SRPSKI PISCI</h1>
+    <p>Od Dositeja do Kiša</p>
+  </div>
+  <div class="header-spacer"></div>
+</header>
+
+<main class="wrap">
+  <p class="intro">Dvadeset pet pisaca iz školske lektire, ali bez školskog tona. Ko je bio osuđen zbog pesme, ko je operisao oči, a ko je vratio NIN-ovu nagradu? Neki od njih pripadaju i susednim književnostima, i to im ne smeta.</p>
+  <div class="controls" id="controls">
+    <input type="search" class="search" id="search" placeholder="Pretraži pisca ili delo" aria-label="Pretraži pisca ili delo">
+    <button class="btn active" data-f="">Sve</button>
+    <button class="btn" data-f="stari">Do 1860.</button>
+    <button class="btn" data-f="realizam">Realizam</button>
+    <button class="btn" data-f="moderna">Moderna</button>
+    <button class="btn" data-f="posleratni">Posle 1945.</button>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div id="list"></div>
+</main>
+
+<footer><a href="../../kviz/index.html?k=knjizevnost">Kviz iz ove runde</a></footer>
+
+<script>
+var DATA = [
+  {
+    tag: '1739–1811',
+    title: 'Dositej Obradović',
+    sub: 'Prosvetitelj koji je prešao Evropu',
+    f: 'stari',
+    info: 'Život i priključenija, Sovjeti zdravago razuma, Basne',
+    desc: 'Dositej je kao dečak pobegao u manastir da postane svetac, a iz manastira pobegao da bi učio. Obišao je pola Evrope, naučio niz jezika i izdržavao se kao učitelj. Pisao je da knjige treba da budu na jeziku koji narod razume, i to pre Vuka. Pred kraj života došao je u ustaničku Srbiju, učestvovao u osnivanju Velike škole i postao prvi ministar prosvete.',
+    fact: 'Rođen je u Čakovu, u današnjoj Rumuniji. Kršteno ime mu je bilo Dimitrije, a Dositej je ime koje je dobio kao monah.'
+  },
+  {
+    tag: '1787–1864',
+    title: 'Vuk Stefanović Karadžić',
+    sub: 'Azbuka, rečnik i narodne pesme',
+    f: 'stari',
+    info: 'Srpski rječnik, Srpske narodne pjesme, prevod Novog zavjeta',
+    desc: 'Vuk je sakupio ono što se do tada samo pevalo i pričalo i uveo pravilo koje danas uzimamo zdravo za gotovo: piši kao što govoriš. Rječnik iz 1818. nije bio samo spisak reči nego i slika načina života. Zbog njega je imao žestoke protivnike, a pobeda njegovih ideja obično se vezuje za 1847, kada su izašli Novi zavjet i još nekoliko važnih knjiga. Sve je to uradio sa drvenom nogom i u stalnoj nemaštini.',
+    fact: 'Ime Vuk dobio je da ga uroci ne nađu, jer su deca pre njega umirala. I sam je imao trinaestoro dece, a nadživelo ga je samo dvoje, Mina i Dimitrije.'
+  },
+  {
+    tag: '1806–1856',
+    title: 'Jovan Sterija Popović',
+    sub: 'Otac srpske komedije',
+    f: 'stari',
+    info: 'Laža i paralaža, Pokondirena tikva, Tvrdica (Kir Janja), Zla žena, Rodoljupci',
+    desc: 'Sterija je rođen u Vršcu i smejao se onome što je gledao oko sebe: skorojevićima, škrticama i lažnim patriotama. Fema iz Pokondirene tikve, koja preko noći postaje „otmena“, danas bi imala nalog na mrežama. Rodoljupci su toliko nezgodni da nisu objavljeni za njegovog života. Pored pisanja, pomogao je osnivanje srpskog učenog društva i Narodnog muzeja.',
+    fact: 'Najveći srpski komediograf svog veka na kraju je pisao gorke, mračne pesme. Zbirka se zove Davorje.'
+  },
+  {
+    tag: '1813–1851',
+    title: 'Petar II Petrović Njegoš',
+    sub: 'Vladika, vladar i pesnik',
+    f: 'stari',
+    info: 'Luča mikrokozma, Gorski vijenac, Lažni car Šćepan Mali',
+    desc: 'Njegoš je sa sedamnaest godina došao na čelo Crne Gore, a umro je sa trideset sedam. U međuvremenu je uvodio porez, gradio školu i napisao Gorski vijenac. Rečenice iz njega ljudi navode i kada ne znaju odakle su. Delo se i danas čita na različite načine, pa se oko teme istrage poturica vode ozbiljne rasprave.',
+    fact: 'Želeo je da počiva u maloj kapeli na Lovćenu. Posmrtni ostaci su mu više puta premeštani, a današnji mauzolej po projektu Ivana Meštrovića otvoren je 1974.'
+  },
+  {
+    tag: '1824–1853',
+    title: 'Branko Radičević',
+    sub: 'Mladost srpske poezije',
+    f: 'stari',
+    info: 'Pesme (1847), Đački rastanak, Kad mlidijah umreti',
+    desc: 'Branko je sa dvadeset tri godine objavio zbirku na čistom narodnom jeziku i dokazao da Vuk ima pravo i kada se piše o ljubavi, vinu i društvu. Đački rastanak je pesma o maturi pre nego što je matura postala žurka. Studirao je u Beču, prvo pravo, pa medicinu.',
+    fact: 'Umro je od tuberkuloze sa dvadeset devet godina. Posmrtni ostaci su mu 1883. preneti iz Beča na Stražilovo, o kojem je pisao.'
+  },
+  {
+    tag: '1832–1878',
+    title: 'Đura Jakšić',
+    sub: 'Pesnik i slikar',
+    f: 'realizam',
+    info: 'Na Liparu, Otadžbina, Ponoć, Stanoje Glavaš',
+    desc: 'Jakšić je sve radio svom snagom: pisao, slikao, voleo i svađao se. Rođen je u Srpskoj Crnji, a radio je kao seoski učitelj i stalno ostajao bez posla. Pesme su mu glasne i bolne, a Na Liparu je razgovor sa pticama posle svega što je izgubio.',
+    fact: 'Mnogi ga znaju samo kao pesnika, a ostalo je i oko dvesta njegovih slika. Najpoznatija je „Devojka u plavom“.'
+  },
+  {
+    tag: '1833–1904',
+    title: 'Jovan Jovanović Zmaj',
+    sub: 'Lekar koga zna svako dete',
+    f: 'realizam',
+    info: 'Đulići, Đulići uveoci, dečje pesme',
+    desc: 'Zmaj je po struci bio lekar, a po pozivu sve ostalo: pesnik, urednik, satiričar i prevodilac. Đulići su pesme srećnog muža. Đulići uveoci su nastali kada su mu umrli žena i deca, i teško ih je čitati bez knedle u grlu. A onda je isti taj čovek napisao najveselije dečje pesme na našem jeziku.',
+    fact: 'Nadimak nema veze sa bajkama. Uzeo ga je po satiričnom listu „Zmaj“, a ime lista je igra datuma: 3. maj 1848, dan Majske skupštine.'
+  },
+  {
+    tag: '1851–1891',
+    title: 'Laza Lazarević',
+    sub: 'Devet pripovedaka i velika slava',
+    f: 'realizam',
+    info: 'Prvi put s ocem na jutrenje, Na bunaru, Sve će to narod pozlatiti, Švabica',
+    desc: 'Lazarević je za života objavio svega nekoliko pripovedaka, a skoro svaka je ušla u školu. Prvi put s ocem na jutrenje počinje kockarskim dugom i vodi do jedne od najnapetijih noći u našoj prozi. Zanimalo ga je šta se dešava u čoveku, a ne samo oko njega, pa se smatra začetnikom psihološke pripovetke kod nas.',
+    fact: 'Bio je i vrhunski lekar: objavio je 72 stručna rada, a smatra se da je izveo i prvu operaciju katarakte u Srbiji.'
+  },
+  {
+    tag: '1855–1906',
+    title: 'Stevan Sremac',
+    sub: 'Humor iz Niša i Vojvodine',
+    f: 'realizam',
+    info: 'Pop Ćira i pop Spira, Ivkova slava, Zona Zamfirova',
+    desc: 'Sremac je rođen u Senti, a radio je kao profesor u Nišu, pa je umeo da se nasmeje i severu i jugu. Pop Ćira i pop Spira se posvađaju oko mladog učitelja, a u priči završi i jedan izbijen zub. Zona Zamfirova je ljubav čorbadžijske ćerke i zanatlije. Po njoj je snimljen jedan od najgledanijih domaćih filmova.',
+    fact: 'Pisac najveselijih knjiga tog vremena umro je u Sokobanji od trovanja krvi, zbog obične povrede.'
+  },
+  {
+    tag: '1873–1908',
+    title: 'Radoje Domanović',
+    sub: 'Satira koja ne stari',
+    f: 'realizam',
+    info: 'Danga, Vođa, Stradija, Kraljević Marko po drugi put među Srbima',
+    desc: 'U Danzi građani mirno stoje u redu da im se udari žig na čelo i ponose se kako dobro podnose bol. U Vođi narod godinama ide za čovekom i na kraju otkrije da je slep. Domanović je pisao o svojoj vlasti, a čitaoci već više od sto godina misle da piše o njihovoj. Zbog politike je dva puta ostajao bez posla.',
+    fact: 'Umro je sa samo 35 godina.'
+  },
+  {
+    tag: '1864–1938',
+    title: 'Branislav Nušić',
+    sub: 'Komedije koje se i danas igraju',
+    f: 'realizam',
+    info: 'Sumnjivo lice, Gospođa ministarka, Narodni poslanik, Ožalošćena porodica, Pokojnik, Autobiografija',
+    desc: 'Nušić je znao da se vlast najlakše vidi kada se neko u nju obuče preko noći, kao Živka u Gospođi ministarki. Bio je i diplomata, upravnik pozorišta i novinar koji se potpisivao Ben Akiba. Sumnjivo lice je dugo čekalo na scenu. Pravila su se promenila, kancelarije mnogo manje.',
+    fact: 'Rođen je kao Alkibijad Nuša. Zbog pesme „Dva raba“ osuđen je na dve godine zatvora, a odslužio je oko godinu dana u Požarevcu i tamo nastavio da piše.'
+  },
+  {
+    tag: '1876–1927',
+    title: 'Borisav Bora Stanković',
+    sub: 'Vranje, čežnja i prošla vremena',
+    f: 'moderna',
+    info: 'Koštana, Nečista krv, U noći, Stari dani',
+    desc: 'Stanković je Vranje pretvorio u mesto koje se čita kao miris: hamam, šebojevi, pesma i nešto što je zauvek prošlo. U Nečistoj krvi iz 1910. lepu Sofku otac daje dečaku da bi spasao kuću od propasti. Mnogi taj roman smatraju prvim modernim srpskim romanom. Koštana, komad o mladoj Romkinji koja peva, igra se od početka 20. veka.',
+    fact: 'Lik Koštane nastao je po stvarnoj pevačici iz Vranja.'
+  },
+  {
+    tag: '1871–1943',
+    title: 'Jovan Dučić',
+    sub: 'Pesnik u diplomatskom odelu',
+    f: 'moderna',
+    info: 'Pesme sunca, Blago cara Radovana, Gradovi i himere',
+    desc: 'Dučić je pisao kao što se nekad oblačilo za operu, bez ijednog nabora. Doterivao je stihove godinama, a svoje rane pesme strogo je izbacivao. Živeo je kao diplomata po evropskim prestonicama i bio prvi jugoslovenski predstavnik sa titulom ambasadora. Za godinu rođenja navode se i 1871. i 1872.',
+    fact: 'Umro je u Geriju, u američkoj saveznoj državi Indijana. U rodno Trebinje prenet je tek 2000, kako je i želeo.'
+  },
+  {
+    tag: '1880–1917',
+    title: 'Vladislav Petković Dis',
+    sub: 'Pesnik sna',
+    f: 'moderna',
+    info: 'Možda spava, Utopljene duše, Mi čekamo cara',
+    desc: '„Zaboravio sam jutros pesmu jednu ja“ je početak pesme Možda spava, jedne od najlepših ljubavnih pesama kod nas, iako je u njoj devojka možda samo san. Kritičar Jovan Skerlić ga je žestoko napao zbog mračnosti. Vreme je dalo za pravo pesniku.',
+    fact: 'Zbirka mu se zvala Utopljene duše. Šest godina kasnije utopio se u Jonskom moru, kada je podmornica potopila brod Italija.'
+  },
+  {
+    tag: '1877–1958',
+    title: 'Isidora Sekulić',
+    sub: 'Prva žena u Akademiji',
+    f: 'moderna',
+    info: 'Saputnici, Pisma iz Norveške, Kronika palanačkog groblja',
+    desc: 'Isidora je znala matematiku, jezike i filozofiju, i pisala je onako kako je mislila, precizno i bez ukrasa. Pisma iz Norveške su izašla 1914, u vreme kada žena koja sama putuje na sever nije bila uobičajen prizor. Pisala je eseje o svetskim piscima i pomagala mladima da ih pročitaju.',
+    fact: 'Tek 1950, sa sedamdeset tri godine, postala je prva žena akademik u našoj istoriji.'
+  },
+  {
+    tag: '1892–1975',
+    title: 'Ivo Andrić',
+    sub: 'Nobelova nagrada 1961.',
+    f: 'moderna',
+    info: 'Na Drini ćuprija, Travnička hronika, Prokleta avlija, Gospođica, Znakovi pored puta',
+    desc: 'Andrić je pisao o Bosni kao o mestu gde se carstva smenjuju, a ljudi ostaju da žive sa posledicama. U romanu Na Drini ćuprija glavni junak je most, koji gleda četiri veka tuđih života. Pre rata bio je diplomata, poslednji jugoslovenski ambasador u Berlinu. Svoja dva najveća romana napisao je u okupiranom Beogradu, gde je odbijao da objavljuje.',
+    fact: 'Te godine među kandidatima za Nobelovu nagradu bio je i Dž. R. R. Tolkin. Andrić je ceo novac od nagrade poklonio bibliotekama u Bosni i Hercegovini.'
+  },
+  {
+    tag: '1893–1977',
+    title: 'Miloš Crnjanski',
+    sub: 'Seobe i izgnanstvo',
+    f: 'moderna',
+    info: 'Lirika Itake, Dnevnik o Čarnojeviću, Seobe, Roman o Londonu, Lament nad Beogradom',
+    desc: 'Crnjanski se iz Prvog svetskog rata vratio bez vere u velike reči i napisao Liriku Itake. U Seobama prati Srbe koji ratuju za tuđe carstvo i sanjaju o zemlji u kojoj bi im bilo dobro. Posle Drugog svetskog rata ostao je u Londonu, gde je radio svakakve poslove da preživi. Vratio se 1965, a sa Romanom o Londonu dobio je NIN-ovu nagradu.',
+    fact: 'Lament nad Beogradom, najlepšu pesmu o tom gradu, napisao je kao izgnanik u Engleskoj, kada nije znao da li će ga ikada više videti.'
+  },
+  {
+    tag: '1898–1993',
+    title: 'Desanka Maksimović',
+    sub: 'Pesnikinja koju znaju tri generacije',
+    f: 'posleratni',
+    info: 'Krvava bajka, Tražim pomilovanje, Strepnja, Pokošena livada',
+    desc: 'Desanka je bila profesorka iz okoline Valjeva i pisala je tako jednostavno da izgleda lako, dok ne probate. „Ne, nemoj mi prići“ je početak Strepnje, pesme koju zna pola zemlje. U knjizi Tražim pomilovanje razgovara sa Dušanovim zakonikom i moli za sve one koje zakon zaboravi. Pisala je do poslednjih godina, a doživela je devedeset četiri.',
+    fact: 'Krvava bajka govori o streljanju u Kragujevcu u oktobru 1941. Napisala ju je kada je čula za događaj, a objavljena je tek posle oslobođenja.'
+  },
+  {
+    tag: '1910–1982',
+    title: 'Meša Selimović',
+    sub: 'Jedna sumnja i dva velika romana',
+    f: 'posleratni',
+    info: 'Derviš i smrt, Tvrđava',
+    desc: 'Derviš Ahmed Nurudin živi mirno dok mu ne uhapse brata, a onda mora da odluči na čijoj je strani. Taj roman iz 1966. doneo je Selimoviću NIN-ovu nagradu i mesto među najvećima. Tvrđava je njegov svetliji par: tamo ljubav ipak nešto spasava. Rođen je u Tuzli, a govorio je da pripada i bosanskoj tradiciji i srpskoj književnosti.',
+    fact: 'Priča o bratu nije izmišljena. Njegovog rođenog brata streljali su partizani, na čijoj strani se i sam borio, i to ga je proganjalo dvadeset godina.'
+  },
+  {
+    tag: '1915–1984',
+    title: 'Branko Ćopić',
+    sub: 'Ježurka, Nikoletina i seta',
+    f: 'posleratni',
+    info: 'Ježeva kućica, Orlovi rano lete, Magareće godine, Bašta sljezove boje, Nikoletina Bursać',
+    desc: 'Uz Ćopića su odrasle čitave generacije: Ježurka Ježić brani svoju kućicu, a Jovančetova družina svoj logor u šumi. Odrasli su dobili Baštu sljezove boje, knjigu o dedi Radetu i detinjstvu koje se ne vraća. Iako je bio partizan, 1950. je objavio Jeretičku priču, satiru o novoj gospodi, pa ga je javno kritikovao i Tito.',
+    fact: 'Baštu sljezove boje otvara pismo Ziji Dizdareviću, prijatelju piscu koji je ubijen u Jasenovcu.'
+  },
+  {
+    tag: '1922–1991',
+    title: 'Vasko Popa',
+    sub: 'Male reči, veliki svet',
+    f: 'posleratni',
+    info: 'Kora, Nepočin-polje, Sporedno nebo, Uspravna zemlja',
+    desc: 'Popa je izbacio iz pesme sve što može da se izbaci. Ostali su predmeti, kosti, kamen i igre u kojima pravila nisu bezazlena. Kora je 1953. mnogima bila nečitljiva, a danas se uzima kao početak posleratne moderne poezije kod nas, zajedno sa Pavlovićevih 87 pesama. Rođen je u Grebencu, u Banatu.',
+    fact: 'Spada među najprevođenije srpske pesnike. U engleskom prevodu predstavio ga je Ted Hjuz.'
+  },
+  {
+    tag: '1929–2009',
+    title: 'Milorad Pavić',
+    sub: 'Roman koji se čita kako hoćete',
+    f: 'posleratni',
+    info: 'Hazarski rečnik, Predeo slikan čajem, Unutrašnja strana vetra',
+    desc: 'Hazarski rečnik iz 1984. nema početak i kraj nego odrednice, kao pravi rečnik. Možete ga čitati redom, nasumice ili po jednoj boji. Pavić je smislio knjigu koja radi kao internet pre nego što su ljudi imali internet kod kuće. Dobio je NIN-ovu nagradu, a roman je preveden na desetine jezika.',
+    fact: 'Knjiga postoji u muškom i ženskom primerku. Razlikuju se u jednom kratkom odlomku.'
+  },
+  {
+    tag: '1930–1992',
+    title: 'Borislav Pekić',
+    sub: 'Istorija sa ironijom',
+    f: 'posleratni',
+    info: 'Vreme čuda, Hodočašće Arsenija Njegovana, Zlatno runo, Besnilo, Atlantida, 1999',
+    desc: 'Pekić je tek završio gimnaziju kada je osuđen na petnaest godina zatvora zbog tajnog udruženja, a odslužio je pet. Od tada ga je zanimalo kako velike ideje melju obične ljude. Arsenije Njegovan je kućevlasnik koji decenijama ne izlazi iz stana i ne zna da kuće više nisu njegove. Pisao je i ozbiljne žanrovske romane: Besnilo je triler o zarazi na londonskom aerodromu.',
+    fact: 'Živeo je u Londonu od 1971, a posle 1989. bio je među osnivačima Demokratske stranke.'
+  },
+  {
+    tag: '1934–1961',
+    title: 'Branko Miljković',
+    sub: 'Princ poezije',
+    f: 'posleratni',
+    info: 'Uzalud je budim, Vatra i ništa, Poreklo nade',
+    desc: 'Miljković je rođen u Nišu, a studirao filozofiju u Beogradu i to se u stihovima vidi. „Budim je zbog sunca koje objašnjava sebe biljkama“ jedan je od najpoznatijih početaka u našoj poeziji. Verovao je da će poeziju svi pisati, i to je i zapisao. Umro je u Zagrebu sa samo dvadeset sedam godina.',
+    fact: 'Stih „Ubi me prejaka reč“ napisao je kao epitaf. Posle njegove smrti počeo je da se čita kao da govori o njemu.'
+  },
+  {
+    tag: '1935–1989',
+    title: 'Danilo Kiš',
+    sub: 'Pisac koji je pamtio nestale',
+    f: 'posleratni',
+    info: 'Bašta, pepeo, Rani jadi, Peščanik, Grobnica za Borisa Davidoviča, Enciklopedija mrtvih',
+    desc: 'Kišov otac je 1944. odveden u Aušvic, a sin je celog života pokušavao da ga vrati bar na papiru. Tako su nastali Rani jadi, Bašta, pepeo i Peščanik. Grobnica za Borisa Davidoviča, o žrtvama staljinizma, izazvala je optužbe za plagijat. Kiš je odgovorio celom knjigom, Čas anatomije, posle koje se kod nas drugačije govori o književnosti.',
+    fact: 'Za Peščanik je dobio NIN-ovu nagradu, pa ju je kasnije vratio. Umro je u Parizu, a sahranjen je u Beogradu.'
+  }
+];
+
+// "Šopen" i "sopen" treba da nađu isto
+function bezKvacica(s) {
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'dj');
+}
+
+var filter = '';
+
+function buildItem(d) {
+  return '<details class="item"><summary>' +
+    '<span class="item-tag">' + d.tag + '</span>' +
+    '<span class="item-title">' + d.title + '</span>' +
+    '<span class="item-sub">' + d.sub + '</span></summary>' +
+    '<div class="item-body">' +
+      (d.info ? '<p class="item-info">' + d.info + '</p>' : '') +
+      '<p>' + d.desc + '</p>' +
+      (d.fact ? '<p class="item-fact">' + d.fact + '</p>' : '') +
+    '</div></details>';
+}
+
+function render() {
+  var q = bezKvacica(document.getElementById('search').value.trim());
+  var found = DATA.filter(function(d) {
+    var text = bezKvacica([d.tag, d.title, d.sub, d.info || '', d.desc, d.fact || ''].join(' '));
+    return (!filter || d.f === filter) && text.indexOf(q) >= 0;
+  });
+  document.getElementById('count').textContent = 'Pisaca: ' + found.length;
+  document.getElementById('list').innerHTML = found.map(buildItem).join('') || '<p class="empty">Nema rezultata. Probaj kraću reč.</p>';
+}
+
+document.getElementById('search').addEventListener('input', render);
+document.getElementById('controls').addEventListener('click', function(e) {
+  var btn = e.target.closest('.btn');
+  if (!btn) return;
+  this.querySelectorAll('.btn').forEach(function(b) { b.classList.toggle('active', b === btn); });
+  filter = btn.dataset.f;
+  render();
+});
+render();
+</script>
+</body>
+</html>
