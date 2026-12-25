@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Svetski rekordi — Pub Quiz</title>
+<link rel="manifest" href="../../manifest.json">
+<meta name="theme-color" content="#d6c6fa">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pub Quiz">
+<link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+:root {
+  --bg: #d6c6fa;
+  --tint: #f2edfd;
+  --tamnija: #b49cf0;
+  --surface: #ffffff;
+  --surface2: #f2edfd;
+  --surface3: #f2edfd;
+  --accent: #2b2340;
+  --accent-dark: #15102a;
+  --accent-tint: #f2edfd;
+  --text: #1f1830;
+  --muted: #564e66;
+  --border: rgba(43, 35, 64, 0.14);
+  --border2: rgba(43, 35, 64, 0.26);
+  --hover: #f2edfd;
+  --sirina: 1180px;
+}
+body { background: var(--bg); color: var(--text); font-family: 'Libre Franklin', system-ui, sans-serif; min-height: 100vh; line-height: 1.5; }
+button, input { font-family: inherit; }
+
+.wrap { max-width: var(--sirina); margin: 0 auto; padding: 24px 20px 60px; }
+.intro { font-size: 16px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; max-width: 65ch; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+.search { flex: 1 1 220px; background: var(--surface); border: 1px solid var(--border2); border-radius: 6px; padding: 10px 14px; color: var(--text); font-size: 16px; }
+.search::placeholder { color: var(--muted); }
+.btn { background: none; border: 1px solid var(--border2); border-radius: 6px; color: var(--muted); padding: 9px 13px; font-size: 15px; cursor: pointer; }
+.btn:hover { color: var(--text); border-color: var(--accent); }
+.btn.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.count { font-size: 15px; color: var(--muted); margin-bottom: 12px; }
+.empty { color: var(--muted); padding: 40px 0; text-align: center; }
+footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2); font-size: 15px; color: var(--muted); }
+footer a { color: var(--accent); }
+
+@media (max-width: 600px) {
+
+  .wrap { padding: 18px 14px 48px; }
+  .search { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ── ZAJEDNIČKO: zaglavlje, dugmad, fokus ── */
+body { line-height: 1.5; background: var(--bg); color: var(--text); }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.topbar, .page-head { padding-inline: max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.topbar { position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; min-height: 54px; background: var(--bg); }
+.topbar a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; font-weight: 600; }
+.topbar a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 6px; padding-bottom: 20px; }
+.page-head h1 { font-size: 60px; line-height: 1.02; font-weight: 800; letter-spacing: -2.4px; text-wrap: balance; }
+.page-head p { font-size: 20px; line-height: 1.35; margin-top: 8px; }
+.page-head img { width: 124px; height: 124px; flex-shrink: 0; }
+@media (max-width: 600px) { .page-head { gap: 14px; padding-bottom: 14px; } .page-head h1 { font-size: 36px; letter-spacing: -1.4px; } .page-head p { font-size: 17px; } .page-head img { width: 88px; height: 88px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.karte { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; gap: 14px; align-items: start; }
+.item { background: var(--surface); border-radius: 28px; }
+.item[open] { grid-column: 1 / -1; }
+.item summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) 14px; gap: 0 14px; padding: 22px 24px 24px; border-radius: 28px; }
+.item summary::-webkit-details-marker { display: none; }
+.item summary::after { content: ''; grid-column: 2; grid-row: 1 / span 4; align-self: center; width: 10px; height: 10px; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform 0.15s; }
+.item[open] summary::after { transform: rotate(225deg); }
+.item-q { grid-column: 1; color: var(--muted); font-size: 16px; line-height: 1.35; font-weight: 500; }
+.item-title { grid-column: 1; font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -1.8px; margin: 6px 0 5px; overflow-wrap: break-word; }
+.item-title.duze { font-size: 32px; line-height: 1.05; letter-spacing: -1.1px; }
+.item-sub { grid-column: 1; font-size: 19px; line-height: 1.3; font-weight: 700; }
+.item-tag { grid-column: 1; color: var(--muted); font-size: 16px; margin-top: 2px; }
+.item-body { padding: 0 24px 26px; }
+.item-body p { font-size: 18px; line-height: 1.6; max-width: 68ch; }
+.item-info { font-weight: 600; margin-bottom: 8px; }
+.item-fact { background: var(--tint); border-radius: 20px; padding: 16px 20px; margin-top: 16px; }
+@media (max-width: 1000px) { .karte { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .karte { grid-template-columns: minmax(0, 1fr); gap: 10px; } .item-title.duze { font-size: 34px; } .item-body p { font-size: 17px; } }
+/* ── ZAJEDNIČKO: raspored, filteri, oznake ── */
+.wrap, .main, .main-wrap, .intro-wrap, .stats-bar { padding-inline: 20px !important; }
+.wrap, .main { padding-top: 14px !important; }
+.controls, .filters-wrap, .cat-tabs, .tabs, .tab-bar { background: none; border: 0; padding: 4px max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.wrap .controls { padding: 0; margin-bottom: 14px; }
+.intro, .intro-text { font-size: 18px; line-height: 1.6; color: var(--text); text-align: left; border: 0; padding: 0; max-width: 68ch; }
+.intro { margin-bottom: 18px; }
+.intro a { color: inherit; font-weight: 600; }
+.search-box, .search { min-height: 50px; padding: 0 20px; background: var(--surface); border: 1px solid transparent; border-radius: 24px; font-size: 17px; }
+.filter-btn, .fbtn, .filter button, .filters button { min-height: 44px; padding: 0 16px; background: var(--surface); border: 0; border-radius: 22px; color: var(--text); font-size: 16px; font-weight: 600; }
+.filter-btn:hover, .fbtn:hover { background: var(--accent-tint); }
+.filter-btn.active, .fbtn.active, .filter-btn[aria-pressed="true"] { background: var(--accent) !important; color: #fff !important; font-weight: 600; }
+.filter-label { font-size: 16px; }
+.results-count, .stats-count, .count { font-size: 16px; color: var(--text); }
+th { color: var(--text); }
+thead tr { background: none; border-bottom: 2px solid var(--text); }
+tr.highlight td, tr.nasi td { background: var(--accent-tint) !important; }
+.filter-label, .results-count, .count { color: var(--text); }
+footer { color: var(--text) !important; border: 0 !important; background: none !important; }
+footer a { color: inherit; font-weight: 600; }
+/* Tabele su na beloj ploči */
+table { background: var(--surface); border-collapse: separate !important; border-spacing: 0; border-radius: 28px; overflow: hidden; }
+th { padding-block: 16px !important; }
+thead tr { border: 0; }
+td { border-bottom: 1px solid var(--border); }
+tbody tr { border: 0 !important; }
+tbody tr:last-child td { border-bottom: 0; }
+th:first-child, td:first-child { padding-left: 24px !important; }
+/* Podaci: ime i broj su najveći */
+.btn { min-height: 44px; border-radius: 22px !important; padding: 0 16px; background: var(--surface); border: 0; color: var(--text); font-size: 16px; font-weight: 600; }
+.tab-nav { background: none; border-bottom: 2px solid var(--border); padding: 0 max(4px, calc((100% - var(--sirina)) / 2 + 4px)); }
+.cat-tabs { border-bottom: 2px solid var(--border); padding-block: 0; }
+.tab-btn, .cat-tab { font-size: 16px; font-weight: 600; }
+td { font-size: 16px; }
+td.winner, td.film-title, .td-winner, .td-champ, .td-country { font-size: 21px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; }
+td.year, .td-season, .td-year, .td-score { font-size: 17px; font-weight: 800; }
+.td-gold, .td-silver, .td-bronze, .td-total { font-size: 18px; font-weight: 700; color: var(--text); }
+.td-total { color: var(--accent); }
+.nin-card, .m-card, .ath-card, .mob-card, .wc-card, .winner-card, .stat-card, .leg-card, .promena-card, .figure-card, .sport-card, .club-card, .record-card, .league-header, .city-card, .card { border-color: transparent !important; border-radius: 28px !important; }
+.m-card.highlight, .m-card.nasi, .mob-card.highlight, .mob-card.nasi, .winner-card.nasi-card, .nin-card.highlight, .ath-card.highlight { background: var(--accent-tint) !important; }
+.nin-card-winner, .m-winner, .m-champ, .m-name, .mob-winner, .ath-name { font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -1.1px; color: var(--accent); }
+.nin-card-year, .m-season, .mob-year { font-size: 17px; font-weight: 700; color: var(--text); }
+.nin-card-roman { font-size: 18px; font-weight: 700; }
+.nin-card-meta, .m-runner, .m-mvp, .m-scorer, .m-fact, .mob-detail, .mob-fact, .card-fact, .card-athletes { font-size: 16px; }
+.m-score, .ath-sport { font-size: 18px; font-weight: 700; color: var(--text); }
+.ath-desc { font-size: 16px; }
+.wc-name { font-size: 17px; }
+.wc-count, .stat-card .stat-value { font-size: 48px; line-height: 1; font-weight: 800; letter-spacing: -1px; }
+.section-title { font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -1.1px; color: var(--text); border: 0; }
+.note { font-size: 16px; border: 0; padding-inline: 0; }
+.cat-badge, .era-tag, .season-tag, .pos-tag, .tag-season, .status-tag, .promena-tag, .figure-tag, .tag, .region-tag { background: var(--tint) !important; border: 0 !important; border-radius: 14px !important; padding: 3px 10px !important; color: var(--text) !important; font-weight: 500; }
+.year-badge { background: none; border: 0; padding: 0; font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -1.6px; color: var(--text); }
+.card-list { gap: 10px !important; }
+.tab-btn, .cat-tab { color: var(--text); }
+.no-results, .empty { color: var(--text); }
+.wrap h2, .main h2 { font-size: 32px; line-height: 1.1; font-weight: 800; letter-spacing: -1.1px; color: var(--text); }
+.empty { grid-column: 1 / -1; }
+.btn[aria-pressed="true"], .btn.active, .btn.on { background: var(--accent); color: #fff; }
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Navigacija">
+  <a href="../../index.html" class="header-back">&#8592; Pub Quiz</a>
+  <a href="../../index.html#svastara1">Svaštara I</a>
+</nav>
+<header class="page-head">
+  <div>
+    <h1>Svetski rekordi</h1>
+    <p>Najviše, najduže, najstarije i najskuplje</p>
+  </div>
+  <img src="../../assets/img/crtezi/svastara1.svg" alt="" width="124" height="124">
+</header>
+
+<main class="wrap">
+  <p class="intro">Zgrade, priroda, ljudi i kultura. Podaci su provereni u decembru 2026. Za životinje postoji <a href="../zivotinje/index.html">posebna stranica</a>.</p>
+  <div class="controls" id="controls">
+    <input type="search" class="search" id="search" placeholder="Pretraži rekord" aria-label="Pretraži rekord">
+    <button class="btn active" data-f="">Sve</button>
+    <button class="btn" data-f="gradnja">Građevine</button>
+    <button class="btn" data-f="zemlja">Zemlja</button>
+    <button class="btn" data-f="ljudi">Ljudi</button>
+    <button class="btn" data-f="istorija">Istorija</button>
+    <button class="btn" data-f="kultura">Kultura</button>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="karte" id="list"></div>
+</main>
+
+<footer><a href="../../kviz/index.html?k=svastara1">Kviz iz ove runde</a></footer>
+
+<script>
+var DATA = [
+  {
+    tag: 'dubai zgrada',
+    q: 'Koja je najviša zgrada na svetu?', title: 'Burdž Kalifa',
+    sub: '828 metara, Dubai',
+    f: 'gradnja',
+    info: 'Otvorena 4. januara 2010.',
+    desc: 'Ima 163 sprata. Tokom gradnje se zvala Burdž Dubai, a ime je promenila na otvaranju, u čast predsednika Emirata čiji je novac pomogao da se završi.',
+    fact: 'U Džedi u Saudijskoj Arabiji raste kula koja treba da pređe kilometar. U septembru 2026. je imala 113 spratova, a završetak se očekuje 2028.'
+  },
+  {
+    tag: 'patel indija statua',
+    q: 'Koji je najviši kip na svetu?', title: 'Kip jedinstva',
+    sub: '182 metra, Indija',
+    f: 'gradnja',
+    info: 'Država Gudžarat, 2018.',
+    desc: 'Prikazuje Valabaja Patela, borca za nezavisnost koji je posle 1947. stotine kneževina objedinio u jednu Indiju.',
+    fact: 'Skoro je dvostruko viši od Kipa slobode, čak i kad se kod Kipa slobode uračuna postolje.'
+  },
+  {
+    tag: 'danjang kunsan kina most',
+    q: 'U kojoj zemlji je najduži most na svetu?', title: 'Kina',
+    sub: 'Danjang–Kunšan, oko 165 kilometara',
+    f: 'gradnja',
+    info: 'Pruga Peking–Šangaj, 2010.',
+    desc: 'Most je zapravo dugačak vijadukt po kom ide brza pruga, preko pirinčanih polja, kanala i jezera.',
+    fact: 'Skoro je dugačak kao put od Beograda do Subotice.'
+  },
+  {
+    tag: 'svajcarska voz tunel',
+    q: 'Koji je najduži železnički tunel na svetu?', title: 'Gotard',
+    sub: '57 kilometara, Švajcarska',
+    f: 'gradnja',
+    info: 'Otvoren 2016.',
+    desc: 'Bazni tunel Gotard prolazi ispod Alpa i spaja sever i jug Evrope. Kopao se 17 godina.',
+    fact: 'Najduži tunel uopšte nije za vozove, nego za vodu: akvadukt Delaver snabdeva Njujork i dugačak je 137 kilometara.'
+  },
+  {
+    tag: 'norveska laerdal put',
+    q: 'U kojoj zemlji je najduži drumski tunel?', title: 'Norveška',
+    sub: 'Lerdal, 24,5 kilometara',
+    f: 'gradnja',
+    info: 'Otvoren 2000.',
+    desc: 'Vožnja traje oko 20 minuta. Da vozači ne bi zaspali, na nekoliko mesta su napravljene pećine osvetljene plavo i žuto, kao da sviće.',
+    fact: 'Izgrađen je da put između Osla i Bergena ne zavisi od trajekta i snega.'
+  },
+  {
+    tag: 'cholula colula meksiko piramida',
+    q: 'U kojoj zemlji je piramida najveća po zapremini?', title: 'Meksiko',
+    sub: 'Čolula, oko 4,45 miliona kubika',
+    f: 'gradnja',
+    info: 'Država Puebla',
+    desc: 'Mnogo je niža od Keopsove, ali je u osnovi toliko široka da je skoro dvostruko veća po zapremini.',
+    fact: 'Zarasla je u travu, pa izgleda kao brdo. Španci su na vrhu 1594. sagradili crkvu.'
+  },
+  {
+    tag: 'modi ahmedabad kriket',
+    q: 'Za koji sport je izgrađen najveći stadion na svetu?', title: 'Kriket',
+    sub: '„Narendra Modi“, 132.000 mesta',
+    f: 'gradnja',
+    info: 'Ahmedabad, Indija',
+    desc: 'Nosi ime indijskog premijera, i to dok je on na vlasti. Drugi je stadion „Prvi maj“ u Pjongjangu, sa oko 113.000 mesta.',
+    fact: 'Na njemu je Indija 2023. pred punim tribinama izgubila finale Svetskog prvenstva u kriketu, od Australije.'
+  },
+  {
+    tag: 'atlanta aerodrom',
+    q: 'Koji aerodrom ima najviše putnika na svetu?', title: 'Atlanta',
+    sub: '106 miliona putnika u 2025.',
+    f: 'gradnja',
+    info: 'Hartsfild-Džekson, SAD',
+    desc: 'Atlanta je čvorište kompanije Delta, pa kroz nju presedaju putnici sa svih strana Amerike. Drugi je Dubai, sa 95 miliona.',
+    fact: 'Dubai je prvi kad se broje samo međunarodni putnici.'
+  },
+  {
+    tag: 'kola rusija rupa',
+    q: 'U kojoj zemlji je najdublja rupa koju je čovek izbušio?', title: 'Rusija',
+    sub: 'Kolska bušotina, 12.262 metra',
+    f: 'gradnja',
+    info: 'Poluostrvo Kola, od 1970. do devedesetih',
+    desc: 'Sovjeti su bušili iz čiste nauke, da vide šta je u Zemljinoj kori. Stali su jer je bilo mnogo toplije nego što su računali, oko 180 stepeni.',
+    fact: 'Rupa je široka samo 23 centimetra i danas je zatvorena metalnim poklopcem.'
+  },
+  {
+    tag: 'voz magnetni japan',
+    q: 'Kojoj zemlji pripada brzinski rekord za voz, 603 km/h?', title: 'Japan',
+    sub: 'Magnetni voz, 2015.',
+    f: 'gradnja',
+    info: 'Probna pruga Jamanaši',
+    desc: 'Maglev lebdi iznad šina na magnetima, pa trenja skoro nema. Među vozovima sa točkovima rekord je francuski: TGV je 2007. išao 574,8 km/h.',
+    fact: 'Francuski voz je tako, na običnim šinama, bio samo trideset kilometara na sat sporiji od onog koji lebdi.'
+  },
+  {
+    tag: 'transsibirska moskva vladivostok',
+    q: 'Koja je najduža železnička pruga na svetu?', title: 'Transsibirska',
+    sub: '9.289 kilometara',
+    f: 'gradnja',
+    info: 'Od Moskve do Vladivostoka',
+    desc: 'Gradnja je počela 1891. Voz prolazi kroz osam vremenskih zona, a put traje oko šest dana.',
+    fact: 'Tako je moguće šest dana sedeti u vozu, a da se ne izađe iz iste države.'
+  },
+  {
+    tag: 'dzakarta tokio',
+    q: 'Koji grad ima najviše stanovnika po proceni UN iz 2025?', title: 'Džakarta',
+    sub: 'Oko 42 miliona, Indonezija',
+    f: 'zemlja',
+    info: 'Druga je Daka, treći Tokio',
+    desc: 'Tokio je decenijama bio prvi, pa je ovo pitanje na kome se sada greši. Ujedinjene nacije su promenile način na koji određuju granice gradova, i Džakarta je izbila na vrh.',
+    fact: 'Grad tone jer se ispod njega crpi voda, pa Indonezija gradi novi glavni grad Nusantaru na Borneu.'
+  },
+  {
+    tag: 'andjeo venecuela vodopad',
+    q: 'Koji je najviši vodopad na svetu?', title: 'Anđeoski',
+    sub: '979 metara, Venecuela',
+    f: 'zemlja',
+    info: 'Nacionalni park Kanaima',
+    desc: 'Voda pada sa stene Aujan Tepui toliko visoko da se u sušnoj sezoni pretvori u maglu pre dna.',
+    fact: 'Sa anđelima nema veze. Zove se po američkom pilotu Džimiju Ejndželu, koji ga je preleteo 1933, a četiri godine kasnije se prinudno spustio na vrh stene.'
+  },
+  {
+    tag: 'vostok antarktik hladnoca',
+    q: 'Na kom kontinentu je izmerena najniža temperatura vazduha?', title: 'Antarktik',
+    sub: 'Minus 89,2 stepena',
+    f: 'zemlja',
+    info: 'Stanica Vostok, 21. jul 1983.',
+    desc: 'Merenje je sa sovjetske istraživačke stanice, usred antarktičke zime.',
+    fact: 'Najhladnije stalno naseljeno mesto je Ojmjakon u Jakutiji, sa zvaničnih minus 67,7 iz 1933.'
+  },
+  {
+    tag: 'dolina smrti kalifornija vrucina',
+    q: 'Gde je izmerena najviša zvanična temperatura vazduha?', title: 'Dolina smrti',
+    sub: '56,7 stepeni, Kalifornija',
+    f: 'zemlja',
+    info: 'Fernas Krik, 10. jul 1913.',
+    desc: 'Svetska meteorološka organizacija i dalje priznaje taj rekord. Deo stručnjaka misli da je merenje bilo pogrešno.',
+    fact: 'Dugo je rekord bio libijski, 58 stepeni iz 1922, ali je 2012. poništen zbog greške pri očitavanju.'
+  },
+  {
+    tag: 'australija koral greben',
+    q: 'Koja je najveća građevina koju su napravila živa bića?', title: 'Veliki koralni greben',
+    sub: 'Preko 2.300 kilometara, Australija',
+    f: 'zemlja',
+    info: 'Skoro 3.000 grebena i oko 900 ostrva',
+    desc: 'Grade ga milijarde korala, životinjica manjih od nokta. Površina mu je veća od površine Italije.',
+    fact: 'Korale ubija topla voda: tada izbace alge od kojih žive i pobele.'
+  },
+  {
+    tag: 'peru la rinkonada zlato',
+    q: 'U kojoj zemlji je najviši stalno naseljeni grad?', title: 'Peru',
+    sub: 'La Rinkonada, oko 5.000 metara',
+    f: 'zemlja',
+    info: 'Andi',
+    desc: 'Ljudi su tu zbog zlata, uglavnom u malim i često nelegalnim rudnicima. Vazduh ima upola manje kiseonika nego na moru.',
+    fact: 'Grad je viši od Mon Blana.'
+  },
+  {
+    tag: 'novi zeland taumata ime',
+    q: 'U kojoj zemlji je mesto sa najdužim imenom, od 85 slova?', title: 'Novi Zeland',
+    sub: 'Brdo Taumata…, na maorskom',
+    f: 'zemlja',
+    info: 'Severno ostrvo',
+    desc: 'Ime prepričava kako je junak Tamatea, čovek velikih kolena, tu svirao flautu svojoj voljenoj.',
+    fact: 'Najduže u Evropi je velško selo Lanfairpul…, sa 58 slova. Ime mu je veštački produženo u 19. veku, da privuče putnike sa voza.'
+  },
+  {
+    tag: 'kalman zan francuska starost',
+    q: 'Iz koje zemlje je bila žena koja je živela 122 godine?', title: 'Francuska',
+    sub: 'Žan Kalman, 1875–1997.',
+    f: 'ljudi',
+    info: '122 godine i 164 dana',
+    desc: 'Živela je u Arlu. Niko drugi pouzdano nije dočekao ni 120. rođendan.',
+    fact: 'Sa 90 je prodala stan advokatu uz doživotnu rentu. On je plaćao trideset godina i umro pre nje.'
+  },
+  {
+    tag: 'kimura japan najstariji muskarac',
+    q: 'Iz koje zemlje je bio najstariji muškarac ikad?', title: 'Japan',
+    sub: 'Džiroemon Kimura, 116 godina',
+    f: 'ljudi',
+    info: '1897–2013.',
+    desc: 'Živeo je u tri veka i radio u pošti do penzije.',
+    fact: 'Među najstarijim ljudima su skoro sve same žene. Kimura je jedini muškarac koji je pouzdano dočekao 116.'
+  },
+  {
+    tag: 'vadlou visina amerikanac',
+    q: 'Koliko je bio visok Robert Vadlou, najviši čovek ikad?', title: '272 cm',
+    sub: 'SAD, 1918–1940.',
+    f: 'ljudi',
+    info: 'Umro sa 22 godine, i još je rastao',
+    desc: 'Hipofiza mu je lučila previše hormona rasta. Umro je od infekcije, od žulja koji mu je napravila proteza za nogu.',
+    fact: 'Najviši živi čovek je Turčin Sultan Kosen, sa 251 centimetrom, a najviša žena Rumejsa Gelgi, takođe iz Turske, sa 215.'
+  },
+  {
+    tag: 'save maraton kenija dva sata',
+    q: 'Ko je prvi istrčao zvanični maraton ispod dva sata?', title: 'Sabastijan Save',
+    sub: '1:59:30, London, 26. april 2026.',
+    f: 'ljudi',
+    info: 'Kenija',
+    desc: 'Granica od dva sata je važila za nedostižnu. Svetska atletika je rekord priznala.',
+    fact: 'Eliud Kipčoge je 2019. u Beču trčao 1:59:40, ali se to ne računa. Nije bila prava trka i pejsmejkeri su se smenjivali.'
+  },
+  {
+    tag: 'bolt sprint sto metara',
+    q: 'Čiji je svetski rekord na 100 metara, 9,58?', title: 'Jusein Bolt',
+    sub: 'Berlin, 2009.',
+    f: 'ljudi',
+    info: 'Jamajka',
+    desc: 'Na istom prvenstvu je postavio i rekord na 200 metara, 19,19. Oba i dalje važe.',
+    fact: 'U najbržem delu trke išao je oko 44 kilometra na sat. Domaća mačka bi ga ipak stigla.'
+  },
+  {
+    tag: 'poljakov svemir mir',
+    q: 'Koliko je trajao najduži neprekidan boravak u svemiru?', title: '437 dana',
+    sub: 'Valerij Poljakov, stanica Mir',
+    f: 'ljudi',
+    info: 'Od januara 1994. do marta 1995.',
+    desc: 'Poljakov je bio lekar i hteo je da pokaže da čovek može da izdrži put do Marsa.',
+    fact: 'Po sletanju je sam prešao nekoliko koraka od kapsule do stolice.'
+  },
+  {
+    tag: 'luj francuska kralj sunce',
+    q: 'Koji vladar je najduže sedeo na prestolu?', title: 'Luj XIV',
+    sub: '72 godine i 110 dana',
+    f: 'ljudi',
+    info: 'Francuska, 1643–1715.',
+    desc: 'Kralj Sunce je krunu dobio sa četiri godine. Druga je Elizabeta II, sa 70 godina i 214 dana.',
+    fact: 'Vladao je toliko dugo da ga je nasledio praunuk.'
+  },
+  {
+    tag: 'britanija carstvo imperija',
+    q: 'Koje carstvo je bilo najveće u istoriji?', title: 'Britansko',
+    sub: '35,5 miliona kvadrata, oko 1920.',
+    f: 'istorija',
+    info: 'Četvrtina kopna na planeti',
+    desc: 'Drugo je Mongolsko, sa oko 24 miliona. Mongolsko je i najveće među onima kojima je sva teritorija u jednom komadu.',
+    fact: 'Za njega se govorilo da nad njim sunce nikad ne zalazi, i to je bilo bukvalno tačno: negde u carstvu je uvek bio dan.'
+  },
+  {
+    tag: 'zanzibar rat 1896',
+    q: 'Koliko je trajao najkraći rat u istoriji?', title: 'Oko 40 minuta',
+    sub: 'Britanija i Zanzibar, 1896.',
+    f: 'istorija',
+    info: 'Najčešće se navodi 38 minuta',
+    desc: 'Na Zanzibaru je na presto seo sultan koga Britanci nisu hteli. Dali su mu rok do devet ujutru, a onda su brodovi gađali palatu.',
+    fact: 'Izvori se ne slažu, pa se sreće sve između 38 i 45 minuta.'
+  },
+  {
+    tag: 'kongo gumi japan firma',
+    q: 'U kojoj zemlji je najstarija firma na svetu, iz 578. godine?', title: 'Japan',
+    sub: 'Kongo Gumi, gradi hramove',
+    f: 'istorija',
+    info: 'Osaka',
+    desc: 'Istu firmu je vodilo četrdesetak naraštaja jedne porodice. Od 2006. je deo veće građevinske kompanije.',
+    fact: 'I najstariji hotel na svetu je u Japanu, iz 705. godine. Najstariji restoran u Evropi je u Salcburgu, iz 803.'
+  },
+  {
+    tag: 'avatar kameron zarada',
+    q: 'Koji film je zaradio najviše novca u bioskopima?', title: 'Avatar',
+    sub: '2,92 milijarde dolara',
+    f: 'kultura',
+    info: 'Džejms Kameron, 2009.',
+    desc: 'Drugi je „Osvetnici: Kraj igre“ sa 2,88 milijardi. Kameron u prvih deset ima i drugi „Avatar“ i „Titanik“.',
+    fact: 'Kad se uračuna inflacija, prvi je „Prohujalo s vihorom“ iz 1939, sa preko 4,5 milijardi današnjih dolara.'
+  },
+  {
+    tag: 'da vinci salvator mundi slika',
+    q: 'Koja slika je prodata za najviše novca, 450 miliona dolara?', title: 'Salvator Mundi',
+    sub: 'Pripisuje se Leonardu da Vinčiju',
+    f: 'kultura',
+    info: 'Kristi, Njujork, 2017.',
+    desc: 'Hristos sa kristalnom kuglom u ruci. Kupio ju je saudijski princ Badr bin Abdulah, i otada nije javno izložena.',
+    fact: 'Nisu svi sigurni da ju je naslikao Leonardo. Godine 1958. je na aukciji prodata za 45 funti.'
+  },
+  {
+    tag: 'luvr pariz muzej',
+    q: 'Koji muzej ima najviše posetilaca na svetu?', title: 'Luvr',
+    sub: 'Oko 9 miliona u 2025.',
+    f: 'kultura',
+    info: 'Pariz',
+    desc: 'Bio je kraljevska palata, a muzej je od 1793. Staklenu piramidu na ulazu projektovao je Jo Ming Pej.',
+    fact: 'Među 38.000 izloženih predmeta, većina posetilaca prvo ide ka jednom: „Mona Lizi“.'
+  },
+  {
+    tag: 'biblija guteneberg knjiga',
+    q: 'Koja je najprodavanija knjiga svih vremena?', title: 'Biblija',
+    sub: 'Između 5 i 7 milijardi primeraka',
+    f: 'kultura',
+    info: 'Procena Ginisove knjige rekorda',
+    desc: 'Kod romana su brojke nesigurne. Najčešće se navode „Mali princ“ i „Priča o dva grada“, sa oko 200 miliona.',
+    fact: 'Najprodavaniji serijal je „Hari Poter“, sa 600 miliona knjiga.'
+  },
+  {
+    tag: 'dzekson thriller triler album',
+    q: 'Koji je najprodavaniji album na svetu?', title: 'Triler',
+    sub: 'Majkl Džekson, 1982.',
+    f: 'kultura',
+    info: 'Oko 70 miliona primeraka',
+    desc: 'Sa njega su „Billie Jean“, „Beat It“ i naslovna pesma sa spotom u kom plešu zombiji.',
+    fact: 'Drugi je rok album, „Back in Black“ grupe AC/DC, sa oko 50 miliona.'
+  },
+  {
+    tag: 'baby shark despacito jutjub',
+    q: 'Koji video ima najviše pregleda na Jutjubu?', title: 'Baby Shark',
+    sub: 'Preko 17 milijardi pregleda',
+    f: 'kultura',
+    info: 'Pinkfong, Južna Koreja',
+    desc: 'Dečja pesma o porodici ajkula je u novembru 2020. pretekla „Despasito“. Drugi je opet dečji video, „Wheels on the Bus“.',
+    fact: 'Pregleda ima dvostruko više nego što ima ljudi na svetu. Prvi video sa milijardu bio je „Gangnam Style“, 2012.'
+  }
+];
+
+// "Šopen" i "sopen" treba da nađu isto
+function bezKvacica(s) {
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'dj');
+}
+
+var filter = '';
+
+function buildItem(d) {
+  return '<details class="item"><summary>' +
+    '<span class="item-q">' + d.q + '</span>' +
+    '<span class="item-title' + (d.title.length > 11 ? ' duze' : '') + '">' + d.title + '</span>' +
+    '<span class="item-sub">' + d.sub + '</span></summary>' +
+    '<div class="item-body">' +
+      (d.info ? '<p class="item-info">' + d.info + '</p>' : '') +
+      '<p>' + d.desc + '</p>' +
+      (d.fact ? '<p class="item-fact">' + d.fact + '</p>' : '') +
+    '</div></details>';
+}
+
+function render() {
+  var q = bezKvacica(document.getElementById('search').value.trim());
+  var found = DATA.filter(function(d) {
+    var text = bezKvacica([d.q, d.tag, d.title, d.sub, d.info || '', d.desc, d.fact || ''].join(' '));
+    return (!filter || d.f === filter) && text.indexOf(q) >= 0;
+  });
+  document.getElementById('count').textContent = 'Rekorda: ' + found.length;
+  document.getElementById('list').innerHTML = found.map(buildItem).join('') || '<p class="empty">Nema rezultata. Probaj kraću reč.</p>';
+}
+
+document.getElementById('search').addEventListener('input', render);
+document.getElementById('controls').addEventListener('click', function(e) {
+  var btn = e.target.closest('.btn');
+  if (!btn) return;
+  this.querySelectorAll('.btn').forEach(function(b) { b.classList.toggle('active', b === btn); });
+  filter = btn.dataset.f;
+  render();
+});
+render();
+</script>
+</body>
+</html>

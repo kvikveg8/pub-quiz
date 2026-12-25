@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brendovi i logotipi — Pub Quiz</title>
+<link rel="manifest" href="../../manifest.json">
+<meta name="theme-color" content="#d6c6fa">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pub Quiz">
+<link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+:root {
+  --bg: #d6c6fa;
+  --tint: #f2edfd;
+  --tamnija: #b49cf0;
+  --surface: #ffffff;
+  --surface2: #f2edfd;
+  --surface3: #f2edfd;
+  --accent: #2b2340;
+  --accent-dark: #15102a;
+  --accent-tint: #f2edfd;
+  --text: #1f1830;
+  --muted: #564e66;
+  --border: rgba(43, 35, 64, 0.14);
+  --border2: rgba(43, 35, 64, 0.26);
+  --hover: #f2edfd;
+  --sirina: 1180px;
+}
+body { background: var(--bg); color: var(--text); font-family: 'Libre Franklin', system-ui, sans-serif; min-height: 100vh; line-height: 1.5; }
+button, input { font-family: inherit; }
+
+.wrap { max-width: var(--sirina); margin: 0 auto; padding: 24px 20px 60px; }
+.intro { font-size: 16px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; max-width: 65ch; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+.search { flex: 1 1 220px; background: var(--surface); border: 1px solid var(--border2); border-radius: 6px; padding: 10px 14px; color: var(--text); font-size: 16px; }
+.search::placeholder { color: var(--muted); }
+.btn { background: none; border: 1px solid var(--border2); border-radius: 6px; color: var(--muted); padding: 9px 13px; font-size: 15px; cursor: pointer; }
+.btn:hover { color: var(--text); border-color: var(--accent); }
+.btn.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.count { font-size: 15px; color: var(--muted); margin-bottom: 12px; }
+.empty { color: var(--muted); padding: 40px 0; text-align: center; }
+footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2); font-size: 15px; color: var(--muted); }
+footer a { color: var(--accent); }
+
+@media (max-width: 600px) {
+
+  .wrap { padding: 18px 14px 48px; }
+  .search { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ── ZAJEDNIČKO: zaglavlje, dugmad, fokus ── */
+body { line-height: 1.5; background: var(--bg); color: var(--text); }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.topbar, .page-head { padding-inline: max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.topbar { position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; min-height: 54px; background: var(--bg); }
+.topbar a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; font-weight: 600; }
+.topbar a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 6px; padding-bottom: 20px; }
+.page-head h1 { font-size: 60px; line-height: 1.02; font-weight: 800; letter-spacing: -2.4px; text-wrap: balance; }
+.page-head p { font-size: 20px; line-height: 1.35; margin-top: 8px; }
+.page-head img { width: 124px; height: 124px; flex-shrink: 0; }
+@media (max-width: 600px) { .page-head { gap: 14px; padding-bottom: 14px; } .page-head h1 { font-size: 36px; letter-spacing: -1.4px; } .page-head p { font-size: 17px; } .page-head img { width: 88px; height: 88px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.karte { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; gap: 14px; align-items: start; }
+.item { background: var(--surface); border-radius: 28px; }
+.item[open] { grid-column: 1 / -1; }
+.item summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) 14px; gap: 0 14px; padding: 22px 24px 24px; border-radius: 28px; }
+.item summary::-webkit-details-marker { display: none; }
+.item summary::after { content: ''; grid-column: 2; grid-row: 1 / span 4; align-self: center; width: 10px; height: 10px; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform 0.15s; }
+.item[open] summary::after { transform: rotate(225deg); }
+.item-q { grid-column: 1; color: var(--muted); font-size: 16px; line-height: 1.35; font-weight: 500; }
+.item-title { grid-column: 1; font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -1.8px; margin: 6px 0 5px; overflow-wrap: break-word; }
+.item-title.duze { font-size: 32px; line-height: 1.05; letter-spacing: -1.1px; }
+.item-sub { grid-column: 1; font-size: 19px; line-height: 1.3; font-weight: 700; }
+.item-tag { grid-column: 1; color: var(--muted); font-size: 16px; margin-top: 2px; }
+.item-body { padding: 0 24px 26px; }
+.item-body p { font-size: 18px; line-height: 1.6; max-width: 68ch; }
+.item-info { font-weight: 600; margin-bottom: 8px; }
+.item-fact { background: var(--tint); border-radius: 20px; padding: 16px 20px; margin-top: 16px; }
+@media (max-width: 1000px) { .karte { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .karte { grid-template-columns: minmax(0, 1fr); gap: 10px; } .item-title.duze { font-size: 34px; } .item-body p { font-size: 17px; } }
+/* ── ZAJEDNIČKO: raspored, filteri, oznake ── */
+.wrap, .main, .main-wrap, .intro-wrap, .stats-bar { padding-inline: 20px !important; }
+.wrap, .main { padding-top: 14px !important; }
+.controls, .filters-wrap, .cat-tabs, .tabs, .tab-bar { background: none; border: 0; padding: 4px max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.wrap .controls { padding: 0; margin-bottom: 14px; }
+.intro, .intro-text { font-size: 18px; line-height: 1.6; color: var(--text); text-align: left; border: 0; padding: 0; max-width: 68ch; }
+.intro { margin-bottom: 18px; }
+.intro a { color: inherit; font-weight: 600; }
+.search-box, .search { min-height: 50px; padding: 0 20px; background: var(--surface); border: 1px solid transparent; border-radius: 24px; font-size: 17px; }
+.filter-btn, .fbtn, .filter button, .filters button { min-height: 44px; padding: 0 16px; background: var(--surface); border: 0; border-radius: 22px; color: var(--text); font-size: 16px; font-weight: 600; }
+.filter-btn:hover, .fbtn:hover { background: var(--accent-tint); }
+.filter-btn.active, .fbtn.active, .filter-btn[aria-pressed="true"] { background: var(--accent) !important; color: #fff !important; font-weight: 600; }
+.filter-label { font-size: 16px; }
+.results-count, .stats-count, .count { font-size: 16px; color: var(--text); }
+th { color: var(--text); }
+thead tr { background: none; border-bottom: 2px solid var(--text); }
+tr.highlight td, tr.nasi td { background: var(--accent-tint) !important; }
+.filter-label, .results-count, .count { color: var(--text); }
+footer { color: var(--text) !important; border: 0 !important; background: none !important; }
+footer a { color: inherit; font-weight: 600; }
+/* Tabele su na beloj ploči */
+table { background: var(--surface); border-collapse: separate !important; border-spacing: 0; border-radius: 28px; overflow: hidden; }
+th { padding-block: 16px !important; }
+thead tr { border: 0; }
+td { border-bottom: 1px solid var(--border); }
+tbody tr { border: 0 !important; }
+tbody tr:last-child td { border-bottom: 0; }
+th:first-child, td:first-child { padding-left: 24px !important; }
+/* Podaci: ime i broj su najveći */
+.btn { min-height: 44px; border-radius: 22px !important; padding: 0 16px; background: var(--surface); border: 0; color: var(--text); font-size: 16px; font-weight: 600; }
+.tab-nav { background: none; border-bottom: 2px solid var(--border); padding: 0 max(4px, calc((100% - var(--sirina)) / 2 + 4px)); }
+.cat-tabs { border-bottom: 2px solid var(--border); padding-block: 0; }
+.tab-btn, .cat-tab { font-size: 16px; font-weight: 600; }
+td { font-size: 16px; }
+td.winner, td.film-title, .td-winner, .td-champ, .td-country { font-size: 21px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; }
+td.year, .td-season, .td-year, .td-score { font-size: 17px; font-weight: 800; }
+.td-gold, .td-silver, .td-bronze, .td-total { font-size: 18px; font-weight: 700; color: var(--text); }
+.td-total { color: var(--accent); }
+.nin-card, .m-card, .ath-card, .mob-card, .wc-card, .winner-card, .stat-card, .leg-card, .promena-card, .figure-card, .sport-card, .club-card, .record-card, .league-header, .city-card, .card { border-color: transparent !important; border-radius: 28px !important; }
+.m-card.highlight, .m-card.nasi, .mob-card.highlight, .mob-card.nasi, .winner-card.nasi-card, .nin-card.highlight, .ath-card.highlight { background: var(--accent-tint) !important; }
+.nin-card-winner, .m-winner, .m-champ, .m-name, .mob-winner, .ath-name { font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -1.1px; color: var(--accent); }
+.nin-card-year, .m-season, .mob-year { font-size: 17px; font-weight: 700; color: var(--text); }
+.nin-card-roman { font-size: 18px; font-weight: 700; }
+.nin-card-meta, .m-runner, .m-mvp, .m-scorer, .m-fact, .mob-detail, .mob-fact, .card-fact, .card-athletes { font-size: 16px; }
+.m-score, .ath-sport { font-size: 18px; font-weight: 700; color: var(--text); }
+.ath-desc { font-size: 16px; }
+.wc-name { font-size: 17px; }
+.wc-count, .stat-card .stat-value { font-size: 48px; line-height: 1; font-weight: 800; letter-spacing: -1px; }
+.section-title { font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -1.1px; color: var(--text); border: 0; }
+.note { font-size: 16px; border: 0; padding-inline: 0; }
+.cat-badge, .era-tag, .season-tag, .pos-tag, .tag-season, .status-tag, .promena-tag, .figure-tag, .tag, .region-tag { background: var(--tint) !important; border: 0 !important; border-radius: 14px !important; padding: 3px 10px !important; color: var(--text) !important; font-weight: 500; }
+.year-badge { background: none; border: 0; padding: 0; font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -1.6px; color: var(--text); }
+.card-list { gap: 10px !important; }
+.tab-btn, .cat-tab { color: var(--text); }
+.no-results, .empty { color: var(--text); }
+.wrap h2, .main h2 { font-size: 32px; line-height: 1.1; font-weight: 800; letter-spacing: -1.1px; color: var(--text); }
+.empty { grid-column: 1 / -1; }
+.btn[aria-pressed="true"], .btn.active, .btn.on { background: var(--accent); color: #fff; }
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Navigacija">
+  <a href="../../index.html" class="header-back">&#8592; Pub Quiz</a>
+  <a href="../../index.html#svastara1">Svaštara I</a>
+</nav>
+<header class="page-head">
+  <div>
+    <h1>Brendovi i logotipi</h1>
+    <p>Šta znači ime i šta se krije u znaku</p>
+  </div>
+  <img src="../../assets/img/crtezi/svastara1.svg" alt="" width="124" height="124">
+</header>
+
+<main class="wrap">
+  <p class="intro">Pitanja o brendovima su najčešće o znaku, o značenju imena ili o tome šta je firma pravila na početku.</p>
+  <div class="controls" id="controls">
+    <input type="search" class="search" id="search" placeholder="Pretraži brend" aria-label="Pretraži brend">
+    <button class="btn active" data-f="">Sve</button>
+    <button class="btn" data-f="auto">Automobili</button>
+    <button class="btn" data-f="hrana">Hrana i piće</button>
+    <button class="btn" data-f="odeca">Odeća i obuća</button>
+    <button class="btn" data-f="tehnika">Tehnika i ostalo</button>
+    <button class="btn" data-f="nasi">Naši</button>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="karte" id="list"></div>
+</main>
+
+<footer><a href="../../kviz/index.html?k=svastara1">Kviz iz ove runde</a></footer>
+
+<script>
+var DATA = [
+  {
+    tag: 'nike svus dejvidson',
+    q: 'Koji sportski brend je logo platio studentkinji 35 dolara?', title: 'Najki',
+    sub: 'Kvačica po imenu svuš, 1971.',
+    f: 'odeca',
+    info: 'SAD',
+    desc: 'Logo je nacrtala Kerolin Dejvidson, studentkinja dizajna iz Portlanda. Firma se do tada zvala Blue Ribbon Sports, a novo ime je uzela od Nike, grčke boginje pobede.',
+    fact: 'Osnivač Fil Najt joj se 1983. odužio zlatnim prstenom sa dijamantom i sa 500 akcija firme.'
+  },
+  {
+    tag: 'adidas puma dasler',
+    q: 'Koja dva brenda su osnovala posvađana braća Dasler?', title: 'Adidas i Puma',
+    sub: 'Adi i Rudi, Hercogenaurah u Nemačkoj',
+    f: 'odeca',
+    info: 'Razišli su se 1948.',
+    desc: 'Adolf, zvani Adi, od nadimka i prezimena je napravio Adidas. Rudolf je na isti način prvo napravio Rudu, pa je preimenovao u Pumu.',
+    fact: 'Obe fabrike su u istom gradiću, sa dve strane reke, i svađa braće je podelila i meštane.'
+  },
+  {
+    tag: 'lacoste krokodil teniser',
+    q: 'Koji brend na majici ima krokodila?', title: 'Lakost',
+    sub: 'Po teniseru Reneu Lakostu',
+    f: 'odeca',
+    info: 'Francuska, 1933.',
+    desc: 'Lakosta su novine 1923. nazvale Krokodilom, zbog upornosti na terenu i opklade u kofer od krokodilske kože. Prijatelj mu je nacrtao krokodila, a on ga je nosio na belom sakou.',
+    fact: 'Firmu je osnovao pošto je već osvojio sedam grend slem titula u singlu.'
+  },
+  {
+    tag: 'levis strauss farmerke dzins',
+    q: 'Koji brend je 1873. patentirao pantalone sa bakarnim nitnama?', title: 'Levis',
+    sub: 'Prve farmerke, San Francisko',
+    f: 'odeca',
+    info: 'Livaj Štraus i krojač Džejkob Dejvis',
+    desc: 'Krojač Dejvis je nitnama ojačao džepove da se ne cepaju radnicima. Novac za patent nije imao, pa je pozvao Štrausa, od koga je kupovao platno.',
+    fact: 'Reč džins dolazi od imena Đenove, a denim od francuskog grada Nima: „de Nîmes“.'
+  },
+  {
+    tag: 'mercedes benc zvezda jelinek',
+    q: 'Koji automobil nosi ime ćerke jednog trgovca?', title: 'Mercedes',
+    sub: 'Po Mercedes Jelinek',
+    f: 'auto',
+    info: 'Nemačka, ime od 1901.',
+    desc: 'Emil Jelinek je prodavao i naručivao Dajmlerova kola i tražio da se model zove po njegovoj ćerki. Pod imenom Mercedes-Benc prodaju se od 1926, kad su se firme spojile.',
+    fact: 'Tri kraka zvezde su kopno, voda i vazduh, dakle mesta gde je Dajmler želeo da vidi svoje motore.'
+  },
+  {
+    tag: 'audi horch auto union',
+    q: 'Koji automobil ima četiri spojena kruga?', title: 'Audi',
+    sub: 'Četiri kruga za četiri spojene firme',
+    f: 'auto',
+    info: 'Audi, DKW, Horh i Vanderer, 1932.',
+    desc: 'August Horh je izgubio pravo na svoje ime, a ono na nemačkom liči na „čuj“. Zato ga je preveo na latinski: audi.',
+    fact: 'Rešenje je na sastanku predložio sin njegovog prijatelja, koji je učio latinski.'
+  },
+  {
+    tag: 'bmw bavarska propeler',
+    q: 'Čiji logo mnogi greškom smatraju propelerom?', title: 'BMW',
+    sub: 'Plavo i belo su boje Bavarske',
+    f: 'auto',
+    info: 'Bayerische Motoren Werke, Bavarska fabrika motora',
+    desc: 'Zabunu je napravila reklama iz 1929, na kojoj je znak stavljen preko elise. Sam znak je tada već imao 12 godina.',
+    fact: 'BMW zaista jeste počeo od aviona: prvi proizvod su mu bili avionski motori u Prvom svetskom ratu.'
+  },
+  {
+    tag: 'ferari konj baraka',
+    q: 'Koji brend ima crnog propetog konja na žutoj podlozi?', title: 'Ferari',
+    sub: 'Konj pilota Frančeska Barake',
+    f: 'auto',
+    info: 'Italija',
+    desc: 'Baraka je bio italijanski as iz Prvog svetskog rata i konja je nosio na avionu. Njegova majka je predložila Encu Ferariju da ga uzme za sreću.',
+    fact: 'Žuta podloga je boja Modene, Ferarijevog grada.'
+  },
+  {
+    tag: 'lamborgini bik traktor',
+    q: 'Koji proizvođač sportskih kola je počeo sa traktorima?', title: 'Lamborgini',
+    sub: 'U znaku je bik',
+    f: 'auto',
+    info: 'Italija, 1963.',
+    desc: 'Feručo Lamborgini je već prodavao traktore kad je odlučio da parira Ferariju. Bika je izabrao posle posete čuvenoj odgajivačnici bikova kod Sevilje.',
+    fact: 'Mnogi modeli nose imena bikova za borbu, kao Miura i Diablo. Kuntaš je izuzetak: to je uzvik divljenja iz Pijemonta.'
+  },
+  {
+    tag: 'volvo svedska latinski',
+    q: 'Koji automobil se na latinskom zove „kotrljam se“?', title: 'Volvo',
+    sub: 'Švedska',
+    f: 'auto',
+    info: 'Od 2010. je u vlasništvu kineskog Džilija',
+    desc: 'Ime je 1911. prvo registrovano za kuglične ležajeve, i tu ima najviše smisla.',
+    fact: 'Volvo je 1959. uveo pojas sa tri tačke, izum inženjera Nilsa Bolina, i dozvolio da ga koriste i drugi proizvođači.'
+  },
+  {
+    tag: 'subaru vlasici zvezde',
+    q: 'Koji automobil u znaku ima zvezdano jato Vlašići, odnosno Plejade?', title: 'Subaru',
+    sub: 'Šest zvezda',
+    f: 'auto',
+    info: 'Japan',
+    desc: 'Subaru je japansko ime za to jato. Zvezde podsećaju i na firme koje su se spojile u matičnu kompaniju.',
+    fact: 'Plejade zovu i Sedam sestara. U znaku ih je šest, jer se za sedmu priča da je nevidljiva.'
+  },
+  {
+    tag: 'micubisi tri dijamanta',
+    q: 'Koja japanska firma ima ime koje znači „tri dijamanta“?', title: 'Micubiši',
+    sub: 'Tri romba u znaku',
+    f: 'auto',
+    info: 'Osnovao je Jataro Ivasaki, 1870.',
+    desc: 'Počela je kao brodarska firma. „Micu“ je tri, a „hiši“ vodeni orašac, pa po njegovom obliku i romb.',
+    fact: 'Tri romba stižu iz porodičnih grbova: vlastelinska porodica kod koje je osnivač radio imala je tri hrastova lista.'
+  },
+  {
+    tag: 'jugo koral zastava',
+    q: 'Koji jugoslovenski auto se prodavao u Americi za 3.990 dolara?', title: 'Jugo',
+    sub: 'Zastava, Kragujevac',
+    f: 'auto',
+    info: 'Od 1980. do 2008. godine',
+    desc: 'Napravljen je na osnovu Fijata 128. Od 1985. do 1992. u SAD je prodat 141.651 komad, a kod nas je mnogim porodicama bio prvi auto.',
+    fact: 'Ukupno ih je napravljeno skoro 800 hiljada. Poslednji je sišao s trake 11. novembra 2008.'
+  },
+  {
+    tag: 'majklin mislen bibendum zvezdice',
+    q: 'Koja firma pravi gume i deli zvezdice restoranima?', title: 'Mišlen',
+    sub: 'Čovek od guma zove se Bibendum',
+    f: 'auto',
+    info: 'Francuska',
+    desc: 'Prvi vodič je izašao 1900. i delio se besplatno. Tada je u Francuskoj bilo manje od 3.000 automobila, a ideja je bila da ljudi više voze i brže troše gume.',
+    fact: 'Bibendum je beo jer su prve gume bile svetle. Crne su postale tek kad je u njih dodat ugljenik.'
+  },
+  {
+    tag: 'coca cola pemberton',
+    q: 'Koje piće je 1886. smislio apotekar iz Atlante?', title: 'Koka-kola',
+    sub: 'Džon Pemberton',
+    f: 'hrana',
+    info: 'Atlanta, SAD',
+    desc: 'Prodavala se kao lek za varenje i nerve, i kao piće bez alkohola. Ime i čuveni rukopis smislio je Pembertonov knjigovođa Frenk Robinson.',
+    fact: 'Dve zemlje su poznate po tome što je u njima zvanično nema: Kuba i Severna Koreja.'
+  },
+  {
+    tag: 'fanta nemacka rat',
+    q: 'Koje piće je nastalo u ratnoj Nemačkoj, kad nije bilo sirupa za koka-kolu?', title: 'Fanta',
+    sub: 'Nemačka, 1940.',
+    f: 'hrana',
+    info: 'Ime je od nemačke reči za maštu',
+    desc: 'Zbog blokade nemačka filijala nije mogla da uveze sirup, pa je direktor Maks Kajt smislio piće od onoga čega je bilo: surutke, šećerne repe i ostataka jabuka.',
+    fact: 'Prva fanta zato uopšte nije bila od pomorandže.'
+  },
+  {
+    tag: 'red bull energetsko tajland',
+    q: 'Koji energetski napitak je austrijski, a poreklom sa Tajlanda?', title: 'Red Bul',
+    sub: 'U Austriji od 1. aprila 1987.',
+    f: 'hrana',
+    info: 'Ditrih Matešic i Čaleo Judvidija',
+    desc: 'Matešic je na Tajlandu probao Krating Deng, piće tamošnjih kamiondžija. Dodao je mehuriće i prilagodio ukus Evropi.',
+    fact: 'Na originalu su, kao i na limenci, dva gaura, azijska divlja goveda. Krating Deng i znači „crveni gaur“.'
+  },
+  {
+    tag: 'toblerone cokolada bern',
+    q: 'Koja čokolada u znaku krije medveda?', title: 'Toblerone',
+    sub: 'Medved je simbol Berna',
+    f: 'hrana',
+    info: 'Bern, Švajcarska, 1908.',
+    desc: 'Ime je spoj prezimena Tobler i italijanske reči torrone, nugat. Na planini iz znaka se vidi obris propetog medveda.',
+    fact: 'Vrh Materhorn je skinut s kutije kad je deo proizvodnje preseljen u Slovačku, jer švajcarski zakon ne dozvoljava takve simbole na robi koja nije odatle.'
+  },
+  {
+    tag: 'haribo gumene bombone bon',
+    q: 'Koji brend gumenih bombona je skraćenica od „Hans Rigel, Bon“?', title: 'Haribo',
+    sub: 'Gumene mede od 1922.',
+    f: 'hrana',
+    info: 'Nemačka',
+    desc: 'Rigel je firmu osnovao u Bonu i dve godine kasnije napravio prvog gumenog medu, po uzoru na medvede koji su igrali po vašarima.',
+    fact: 'Po istom principu je nastalo ime Adidas, a kod nas mnoge privatne firme iz devedesetih.'
+  },
+  {
+    tag: 'chupa chups lizalica dali',
+    q: 'Kojoj lizalici je logo nacrtao Salvador Dali?', title: 'Ćupa ćups',
+    sub: 'Španija, logo iz 1969.',
+    f: 'hrana',
+    info: 'Osnovao Enrik Bernat, 1958.',
+    desc: 'Ime je od španskog glagola chupar, sisati. Dali je natpis stavio u cvet, i to na vrh omota, da se uvek vidi ceo.',
+    fact: 'Tako je jedan od najskupljih umetnika na svetu završio u svakoj trafici.'
+  },
+  {
+    tag: 'starbucks sirena mobi dik',
+    q: 'Koji lanac kafića ima sirenu sa dva repa u znaku?', title: 'Starbaks',
+    sub: 'Sijetl, 1971.',
+    f: 'hrana',
+    info: 'SAD',
+    desc: 'Ime je po Starbaku, prvom oficiru iz romana „Mobi Dik“. U početku je radnja prodavala samo zrna kafe.',
+    fact: 'Na prvom logu je sirena bila gola do pojasa. Kako je lanac rastao, tako ju je kosa sve više pokrivala.'
+  },
+  {
+    tag: 'plazma bambi keks pozarevac',
+    q: 'Koji je najpoznatiji proizvod požarevačkog „Bambija“?', title: 'Plazma',
+    sub: 'Keks od 1967.',
+    f: 'nasi',
+    info: 'Požarevac, Srbija',
+    desc: 'Mleveni ili ceo, u mleku, u torti ili u palačinki, Plazma je kod nas skoro posebna grupa namirnica.',
+    fact: '„Bambi“ je od 2019. u vlasništvu Koka-kola HBC, dakle punionice koka-kole.'
+  },
+  {
+    tag: 'smoki stark kikiriki flips',
+    q: 'Koja grickalica od kikirikija je iz „Soko Štarka“ stigla 1972?', title: 'Smoki',
+    sub: 'Kukuruzni flips sa kikirikijem',
+    f: 'nasi',
+    info: 'Beograd, Srbija',
+    desc: 'Predstavljen je u oktobru 1972. u Zemunu. Kukuruzna krupica se naduva, pa se prelije kikirikijem i posoli.',
+    fact: 'Ime je postalo naziv za sve slične grickalice, kao što je kaladont postao ime za pastu za zube.'
+  },
+  {
+    tag: 'cockta kokta slovenija sipak',
+    q: 'Koji je jugoslovenski odgovor na koka-kolu, sa šipkom?', title: 'Kokta',
+    sub: 'Slovenija, 1953.',
+    f: 'nasi',
+    info: 'Predstavljena na Planici, 8. marta 1953.',
+    desc: 'Smislio ju je hemičar Emerik Zelinka. U njoj su šipak i još 11 trava i začina, a u originalu nema kofeina.',
+    fact: 'Prvi put je ponuđena publici na skijaškim skokovima.'
+  },
+  {
+    tag: 'vegeta podravka koprivnica',
+    q: 'Koji začin je 1959. stigao iz koprivničke „Podravke“?', title: 'Vegeta',
+    sub: 'Smislila ju je Zlata Bartl',
+    f: 'nasi',
+    info: 'Koprivnica, Hrvatska',
+    desc: 'Zlata Bartl, hemičarka iz Bosne, sa timom je 1958. spojila so, sušeno povrće i pojačivač ukusa.',
+    fact: 'Danas se prodaje u desetinama zemalja, i van bivše Jugoslavije je mnogi smatraju svojom.'
+  },
+  {
+    tag: 'lego kocke danska',
+    q: 'Koje igračke imaju danski naziv za „igraj se dobro“?', title: 'Lego',
+    sub: 'Leg godt, Danska',
+    f: 'tehnika',
+    info: 'Bilund, Danska',
+    desc: 'Stolar Ole Kirk Kristijansen je 1932. počeo sa drvenim igračkama, a ime je smislio 1934. Kocka kakvu znamo patentirana je 1958.',
+    fact: 'Kocka iz 1958. i danas se uklapa sa novom.'
+  },
+  {
+    tag: 'ikea namestaj svedska kamprad',
+    q: 'Koju firmu je sa 17 godina osnovao Ingvar Kamprad?', title: 'Ikea',
+    sub: 'Švedska, 1943.',
+    f: 'tehnika',
+    info: 'I i K su inicijali, E i A imanje i selo',
+    desc: 'Imanje je Elmtarid, a selo Agunarid. Kamprad je bio dislektičar i teže je pamtio šifre, pa proizvodi imaju imena.',
+    fact: 'Imena imaju sistem: sofe se zovu po mestima u Švedskoj, kreveti po norveškim, a lampe po morima i jezerima.'
+  },
+  {
+    tag: 'apple epl jabuka dzobs',
+    q: 'Koja firma je na prvom logu imala Isaka Njutna?', title: 'Epl',
+    sub: 'Zagrizena jabuka od 1977.',
+    f: 'tehnika',
+    info: 'SAD, 1. april 1976.',
+    desc: 'Prvi znak je nacrtao Ronald Vejn: Njutn sedi ispod jabuke. Već sledeće godine ga je zamenila jabuka u duginim bojama, rad Roba Janofa.',
+    fact: 'Vejn je bio treći osnivač, uz Džobsa i Voznijaka. Svoj deo od 10 odsto prodao je posle dvanaest dana, za 800 dolara.'
+  },
+  {
+    tag: 'google gugl gugol',
+    q: 'Koja firma ima ime po pogrešno napisanom broju sa sto nula?', title: 'Gugl',
+    sub: 'Broj se zove gugol',
+    f: 'tehnika',
+    info: 'SAD, Leri Pejdž i Sergej Brin',
+    desc: 'Gugol je broj 1 sa sto nula. Ime je trebalo da kaže koliko strana pretraživač može da pretraži.',
+    fact: 'Reč gugol je oko 1920. smislio devetogodišnji Milton Sirota, sestrić matematičara Edvarda Kasnera.'
+  },
+  {
+    tag: 'amazon knjizara bezos',
+    q: 'Koji internet div je 1995. počeo kao prodavnica knjiga?', title: 'Amazon',
+    sub: 'Osnovao ga je Džef Bezos',
+    f: 'tehnika',
+    info: 'SAD, 1994.',
+    desc: 'Prvo ime je bilo Kadabra, ali je zvučalo kao kadaver. Strelica u znaku ide od slova A do slova Z, jer se prodaje sve, a usput liči na osmeh.',
+    fact: 'Ime je izabrano i zato što počinje na A, pa je u spiskovima bilo pri vrhu.'
+  },
+  {
+    tag: 'fedex strelica',
+    q: 'Koja kurirska firma u logu krije belu strelicu?', title: 'Fedeks',
+    sub: 'Između slova E i x',
+    f: 'tehnika',
+    info: 'SAD, logo iz 1994.',
+    desc: 'Dizajner Lindon Lider je namestio razmak između slova tako da praznina postane strelica. Kad je jednom vidite, više ne možete da je ne vidite.',
+    fact: 'Logo ima dve boje, a narandžasto „Ex“ je na početku značilo ekspres dostavu.'
+  },
+  {
+    tag: 'nintendo karte kjoto',
+    q: 'Koji proizvođač video-igara je 1889. počeo sa kartama za igranje?', title: 'Nintendo',
+    sub: 'Kjoto, Japan',
+    f: 'tehnika',
+    info: 'Osnovao Fusadžiro Jamauči',
+    desc: 'Karte se zovu hanafuda i na njima je cveće. Firma je bila stara skoro sto godina kad je stigao Super Mario.',
+    fact: 'Vršnjak je Ajfelove kule: i ona je iz 1889, otvorena pola godine ranije.'
+  },
+  {
+    tag: 'nokia finska celuloza papir',
+    q: 'Koji proizvođač telefona je 1865. počeo kao fabrika celuloze?', title: 'Nokija',
+    sub: 'Po gradu Nokija u Finskoj',
+    f: 'tehnika',
+    info: 'Finska',
+    desc: 'Osnovao ju je inženjer Fredrik Idestam kod Tamperea. Pre telefona je pravila i papir, kablove i gumene čizme.',
+    fact: 'Finska je tada bila deo Ruskog carstva, pa je firma starija od svoje države.'
+  },
+  {
+    tag: 'samsung tri zvezde koreja',
+    q: 'Koja firma je 1938. počela trgovinom suvom ribom i rezancima?', title: 'Samsung',
+    sub: 'Ime znači „tri zvezde“',
+    f: 'tehnika',
+    info: 'Južna Koreja',
+    desc: 'Osnovao ju je Li Bjung-čul u gradu Tegu. Tri znači nešto veliko i brojno, a zvezde ono što traje.',
+    fact: 'Samsungova građevinska firma je radila i na Burdž Kalifi, najvišoj zgradi na svetu.'
+  },
+  {
+    tag: 'wd-40 sprej rakete',
+    q: 'Koji sprej u imenu nosi podatak da je uspeo iz 40. pokušaja?', title: 'WD-40',
+    sub: 'Water Displacement, 40. formula',
+    f: 'tehnika',
+    info: 'SAD, 1953.',
+    desc: 'Ime znači „istiskivanje vode“. Napravljen je da zaštiti oplatu rakete Atlas od rđe, a radnici su počeli da ga nose kući.',
+    fact: 'Formula nije patentirana, jer bi patent morao da otkrije sastav.'
+  }
+];
+
+// "Šopen" i "sopen" treba da nađu isto
+function bezKvacica(s) {
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'dj');
+}
+
+var filter = '';
+
+function buildItem(d) {
+  return '<details class="item"><summary>' +
+    '<span class="item-q">' + d.q + '</span>' +
+    '<span class="item-title' + (d.title.length > 11 ? ' duze' : '') + '">' + d.title + '</span>' +
+    '<span class="item-sub">' + d.sub + '</span></summary>' +
+    '<div class="item-body">' +
+      (d.info ? '<p class="item-info">' + d.info + '</p>' : '') +
+      '<p>' + d.desc + '</p>' +
+      (d.fact ? '<p class="item-fact">' + d.fact + '</p>' : '') +
+    '</div></details>';
+}
+
+function render() {
+  var q = bezKvacica(document.getElementById('search').value.trim());
+  var found = DATA.filter(function(d) {
+    var text = bezKvacica([d.q, d.tag, d.title, d.sub, d.info || '', d.desc, d.fact || ''].join(' '));
+    return (!filter || d.f === filter) && text.indexOf(q) >= 0;
+  });
+  document.getElementById('count').textContent = 'Brendova: ' + found.length;
+  document.getElementById('list').innerHTML = found.map(buildItem).join('') || '<p class="empty">Nema rezultata. Probaj kraću reč.</p>';
+}
+
+document.getElementById('search').addEventListener('input', render);
+document.getElementById('controls').addEventListener('click', function(e) {
+  var btn = e.target.closest('.btn');
+  if (!btn) return;
+  this.querySelectorAll('.btn').forEach(function(b) { b.classList.toggle('active', b === btn); });
+  filter = btn.dataset.f;
+  render();
+});
+render();
+</script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 // Povećaj broj verzije kad dodaš novu stranicu na spisak ili promeniš ovaj fajl.
-var CACHE = 'pubquiz-v10';
+var CACHE = 'pubquiz-v11';
 var PRECACHE = [
   './',
   'manifest.json',
@@ -68,6 +68,11 @@ var PRECACHE = [
   'sport/zlatneekipe/index.html',
   'svastara1/elementi/index.html',
   'svastara1/zivotinje/index.html',
+  'svastara1/hrana/index.html',
+  'svastara1/mitologija/index.html',
+  'svastara1/brendovi/index.html',
+  'svastara1/rekordi/index.html',
+  'svastara1/jezici/index.html',
   'svastara2/bogovi/index.html',
   'svastara2/pronalasci/index.html',
   'assets/img/mape/europe.svg',

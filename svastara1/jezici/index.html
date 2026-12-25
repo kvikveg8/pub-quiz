@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jezici i valute — Pub Quiz</title>
+<link rel="manifest" href="../../manifest.json">
+<meta name="theme-color" content="#d6c6fa">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pub Quiz">
+<link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+:root {
+  --bg: #d6c6fa;
+  --tint: #f2edfd;
+  --tamnija: #b49cf0;
+  --surface: #ffffff;
+  --surface2: #f2edfd;
+  --surface3: #f2edfd;
+  --accent: #2b2340;
+  --accent-dark: #15102a;
+  --accent-tint: #f2edfd;
+  --text: #1f1830;
+  --muted: #564e66;
+  --border: rgba(43, 35, 64, 0.14);
+  --border2: rgba(43, 35, 64, 0.26);
+  --hover: #f2edfd;
+  --sirina: 1180px;
+}
+body { background: var(--bg); color: var(--text); font-family: 'Libre Franklin', system-ui, sans-serif; min-height: 100vh; line-height: 1.5; }
+button, input { font-family: inherit; }
+
+.wrap { max-width: var(--sirina); margin: 0 auto; padding: 24px 20px 60px; }
+.intro { font-size: 16px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; max-width: 65ch; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+.search { flex: 1 1 220px; background: var(--surface); border: 1px solid var(--border2); border-radius: 6px; padding: 10px 14px; color: var(--text); font-size: 16px; }
+.search::placeholder { color: var(--muted); }
+.btn { background: none; border: 1px solid var(--border2); border-radius: 6px; color: var(--muted); padding: 9px 13px; font-size: 15px; cursor: pointer; }
+.btn:hover { color: var(--text); border-color: var(--accent); }
+.btn.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.count { font-size: 15px; color: var(--muted); margin-bottom: 12px; }
+.empty { color: var(--muted); padding: 40px 0; text-align: center; }
+footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2); font-size: 15px; color: var(--muted); }
+footer a { color: var(--accent); }
+
+@media (max-width: 600px) {
+
+  .wrap { padding: 18px 14px 48px; }
+  .search { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ── ZAJEDNIČKO: zaglavlje, dugmad, fokus ── */
+body { line-height: 1.5; background: var(--bg); color: var(--text); }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.topbar, .page-head { padding-inline: max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.topbar { position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; min-height: 54px; background: var(--bg); }
+.topbar a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; font-weight: 600; }
+.topbar a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 6px; padding-bottom: 20px; }
+.page-head h1 { font-size: 60px; line-height: 1.02; font-weight: 800; letter-spacing: -2.4px; text-wrap: balance; }
+.page-head p { font-size: 20px; line-height: 1.35; margin-top: 8px; }
+.page-head img { width: 124px; height: 124px; flex-shrink: 0; }
+@media (max-width: 600px) { .page-head { gap: 14px; padding-bottom: 14px; } .page-head h1 { font-size: 36px; letter-spacing: -1.4px; } .page-head p { font-size: 17px; } .page-head img { width: 88px; height: 88px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.karte { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; gap: 14px; align-items: start; }
+.item { background: var(--surface); border-radius: 28px; }
+.item[open] { grid-column: 1 / -1; }
+.item summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) 14px; gap: 0 14px; padding: 22px 24px 24px; border-radius: 28px; }
+.item summary::-webkit-details-marker { display: none; }
+.item summary::after { content: ''; grid-column: 2; grid-row: 1 / span 4; align-self: center; width: 10px; height: 10px; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform 0.15s; }
+.item[open] summary::after { transform: rotate(225deg); }
+.item-q { grid-column: 1; color: var(--muted); font-size: 16px; line-height: 1.35; font-weight: 500; }
+.item-title { grid-column: 1; font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -1.8px; margin: 6px 0 5px; overflow-wrap: break-word; }
+.item-title.duze { font-size: 32px; line-height: 1.05; letter-spacing: -1.1px; }
+.item-sub { grid-column: 1; font-size: 19px; line-height: 1.3; font-weight: 700; }
+.item-tag { grid-column: 1; color: var(--muted); font-size: 16px; margin-top: 2px; }
+.item-body { padding: 0 24px 26px; }
+.item-body p { font-size: 18px; line-height: 1.6; max-width: 68ch; }
+.item-info { font-weight: 600; margin-bottom: 8px; }
+.item-fact { background: var(--tint); border-radius: 20px; padding: 16px 20px; margin-top: 16px; }
+@media (max-width: 1000px) { .karte { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .karte { grid-template-columns: minmax(0, 1fr); gap: 10px; } .item-title.duze { font-size: 34px; } .item-body p { font-size: 17px; } }
+/* ── ZAJEDNIČKO: raspored, filteri, oznake ── */
+.wrap, .main, .main-wrap, .intro-wrap, .stats-bar { padding-inline: 20px !important; }
+.wrap, .main { padding-top: 14px !important; }
+.controls, .filters-wrap, .cat-tabs, .tabs, .tab-bar { background: none; border: 0; padding: 4px max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.wrap .controls { padding: 0; margin-bottom: 14px; }
+.intro, .intro-text { font-size: 18px; line-height: 1.6; color: var(--text); text-align: left; border: 0; padding: 0; max-width: 68ch; }
+.intro { margin-bottom: 18px; }
+.intro a { color: inherit; font-weight: 600; }
+.search-box, .search { min-height: 50px; padding: 0 20px; background: var(--surface); border: 1px solid transparent; border-radius: 24px; font-size: 17px; }
+.filter-btn, .fbtn, .filter button, .filters button { min-height: 44px; padding: 0 16px; background: var(--surface); border: 0; border-radius: 22px; color: var(--text); font-size: 16px; font-weight: 600; }
+.filter-btn:hover, .fbtn:hover { background: var(--accent-tint); }
+.filter-btn.active, .fbtn.active, .filter-btn[aria-pressed="true"] { background: var(--accent) !important; color: #fff !important; font-weight: 600; }
+.filter-label { font-size: 16px; }
+.results-count, .stats-count, .count { font-size: 16px; color: var(--text); }
+th { color: var(--text); }
+thead tr { background: none; border-bottom: 2px solid var(--text); }
+tr.highlight td, tr.nasi td { background: var(--accent-tint) !important; }
+.filter-label, .results-count, .count { color: var(--text); }
+footer { color: var(--text) !important; border: 0 !important; background: none !important; }
+footer a { color: inherit; font-weight: 600; }
+/* Tabele su na beloj ploči */
+table { background: var(--surface); border-collapse: separate !important; border-spacing: 0; border-radius: 28px; overflow: hidden; }
+th { padding-block: 16px !important; }
+thead tr { border: 0; }
+td { border-bottom: 1px solid var(--border); }
+tbody tr { border: 0 !important; }
+tbody tr:last-child td { border-bottom: 0; }
+th:first-child, td:first-child { padding-left: 24px !important; }
+/* Podaci: ime i broj su najveći */
+.btn { min-height: 44px; border-radius: 22px !important; padding: 0 16px; background: var(--surface); border: 0; color: var(--text); font-size: 16px; font-weight: 600; }
+.tab-nav { background: none; border-bottom: 2px solid var(--border); padding: 0 max(4px, calc((100% - var(--sirina)) / 2 + 4px)); }
+.cat-tabs { border-bottom: 2px solid var(--border); padding-block: 0; }
+.tab-btn, .cat-tab { font-size: 16px; font-weight: 600; }
+td { font-size: 16px; }
+td.winner, td.film-title, .td-winner, .td-champ, .td-country { font-size: 21px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; }
+td.year, .td-season, .td-year, .td-score { font-size: 17px; font-weight: 800; }
+.td-gold, .td-silver, .td-bronze, .td-total { font-size: 18px; font-weight: 700; color: var(--text); }
+.td-total { color: var(--accent); }
+.nin-card, .m-card, .ath-card, .mob-card, .wc-card, .winner-card, .stat-card, .leg-card, .promena-card, .figure-card, .sport-card, .club-card, .record-card, .league-header, .city-card, .card { border-color: transparent !important; border-radius: 28px !important; }
+.m-card.highlight, .m-card.nasi, .mob-card.highlight, .mob-card.nasi, .winner-card.nasi-card, .nin-card.highlight, .ath-card.highlight { background: var(--accent-tint) !important; }
+.nin-card-winner, .m-winner, .m-champ, .m-name, .mob-winner, .ath-name { font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -1.1px; color: var(--accent); }
+.nin-card-year, .m-season, .mob-year { font-size: 17px; font-weight: 700; color: var(--text); }
+.nin-card-roman { font-size: 18px; font-weight: 700; }
+.nin-card-meta, .m-runner, .m-mvp, .m-scorer, .m-fact, .mob-detail, .mob-fact, .card-fact, .card-athletes { font-size: 16px; }
+.m-score, .ath-sport { font-size: 18px; font-weight: 700; color: var(--text); }
+.ath-desc { font-size: 16px; }
+.wc-name { font-size: 17px; }
+.wc-count, .stat-card .stat-value { font-size: 48px; line-height: 1; font-weight: 800; letter-spacing: -1px; }
+.section-title { font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -1.1px; color: var(--text); border: 0; }
+.note { font-size: 16px; border: 0; padding-inline: 0; }
+.cat-badge, .era-tag, .season-tag, .pos-tag, .tag-season, .status-tag, .promena-tag, .figure-tag, .tag, .region-tag { background: var(--tint) !important; border: 0 !important; border-radius: 14px !important; padding: 3px 10px !important; color: var(--text) !important; font-weight: 500; }
+.year-badge { background: none; border: 0; padding: 0; font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -1.6px; color: var(--text); }
+.card-list { gap: 10px !important; }
+.tab-btn, .cat-tab { color: var(--text); }
+.no-results, .empty { color: var(--text); }
+.wrap h2, .main h2 { font-size: 32px; line-height: 1.1; font-weight: 800; letter-spacing: -1.1px; color: var(--text); }
+.empty { grid-column: 1 / -1; }
+.btn[aria-pressed="true"], .btn.active, .btn.on { background: var(--accent); color: #fff; }
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Navigacija">
+  <a href="../../index.html" class="header-back">&#8592; Pub Quiz</a>
+  <a href="../../index.html#svastara1">Svaštara I</a>
+</nav>
+<header class="page-head">
+  <div>
+    <h1>Jezici i valute</h1>
+    <p>Ko kako govori, piše i plaća</p>
+  </div>
+  <img src="../../assets/img/crtezi/svastara1.svg" alt="" width="124" height="124">
+</header>
+
+<main class="wrap">
+  <p class="intro">Najveći jezici, neobična pisma, reči koje su obišle svet i novac po zemljama.</p>
+  <div class="controls" id="controls">
+    <input type="search" class="search" id="search" placeholder="Pretraži jezik, reč ili valutu" aria-label="Pretraži jezik, reč ili valutu">
+    <button class="btn active" data-f="">Sve</button>
+    <button class="btn" data-f="jezici">Jezici</button>
+    <button class="btn" data-f="pisma">Pisma</button>
+    <button class="btn" data-f="reci">Poreklo reči</button>
+    <button class="btn" data-f="valute">Valute</button>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="karte" id="list"></div>
+</main>
+
+<footer><a href="../../kviz/index.html?k=svastara1">Kviz iz ove runde</a></footer>
+
+<script>
+var DATA = [
+  {
+    tag: 'engleski mandarinski kineski govornici',
+    q: 'Koji jezik govori najviše ljudi, kad se računa i naučeni?', title: 'Engleski',
+    sub: 'Oko 1,5 milijardi ljudi',
+    f: 'jezici',
+    info: 'Drugi je mandarinski, treći hindi',
+    desc: 'Za većinu njih je to drugi jezik: maternji je za samo oko 370 miliona. Zato ovakvo pitanje uvek slušajte do kraja.',
+    fact: 'Francuski i arapski su u ukupnom zbiru skoro izjednačeni, sa oko 335 miliona.'
+  },
+  {
+    tag: 'kineski mandarinski maternji',
+    q: 'Koji jezik je maternji za najviše ljudi?', title: 'Mandarinski',
+    sub: 'Skoro milijardu izvornih govornika',
+    f: 'jezici',
+    info: 'Drugi je španski, treći engleski',
+    desc: 'Mandarinski je najveći od kineskih jezika i ima četiri tona. Isti slog, izgovoren drugačije, znači nešto sasvim drugo.',
+    fact: 'Čuveni primer je slog „ma“: zavisno od tona je majka, konoplja, konj ili grditi.'
+  },
+  {
+    tag: 'papua nova gvineja',
+    q: 'U kojoj zemlji se govori najviše različitih jezika?', title: 'Papua Nova Gvineja',
+    sub: 'Oko 840 jezika',
+    f: 'jezici',
+    info: 'Okeanija',
+    desc: 'Planine i prašuma su sela vekovima držale odvojena, pa svaka dolina ima svoj jezik. Mnoge govori samo po nekoliko stotina ljudi.',
+    fact: 'Sporazumevaju se na tok pisinu, jeziku nastalom od engleskog. Ima ga i u parlamentu.'
+  },
+  {
+    tag: 'baskija euskara spanija francuska',
+    q: 'Koji jezik u Evropi nema nijednog poznatog živog rođaka?', title: 'Baskijski',
+    sub: 'Sever Španije i jugozapad Francuske',
+    f: 'jezici',
+    info: 'Sami ga zovu euskara',
+    desc: 'Stariji je od dolaska indoevropskih jezika u taj deo Evrope. Naučnici su ga poredili sa svim mogućim, od gruzijskog do berberskog, i nisu našli uverljivu vezu.',
+    fact: 'Mađarski i finski takođe zvuče usamljeno, ali su oni rođaci, iako daleki.'
+  },
+  {
+    tag: 'esperanto zamenhof poljska bjalistok',
+    q: 'Koji veštački jezik je smislio lekar Ludvik Zamenhof?', title: 'Esperanto',
+    sub: 'Prvi udžbenik je iz 1887.',
+    f: 'jezici',
+    info: 'Bjalistok, danas Poljska',
+    desc: 'U Zamenhofovom gradu su se mešali poljski, ruski, jidiš i nemački, i svađe su bile česte. Verovao je da bi zajednički jezik pomogao.',
+    fact: 'Knjigu je potpisao kao Doktor Esperanto, „onaj koji se nada“, i nadimak je postao ime jezika.'
+  },
+  {
+    tag: 'malta malteski arapski semitski',
+    q: 'Koji službeni jezik Evropske unije je semitski?', title: 'Malteški',
+    sub: 'Rođak arapskog, piše se latinicom',
+    f: 'jezici',
+    info: 'Malta',
+    desc: 'Razvio se iz arapskog kojim se u srednjem veku govorilo na Siciliji, a zatim je primio mnogo italijanskih reči.',
+    fact: '„Dobar dan“ je na malteškom „bonġu“, a „hvala“ je „grazzi“, dok su brojevi skoro arapski.'
+  },
+  {
+    tag: 'svajcarska retoromanski nemacki francuski italijanski',
+    q: 'Koji je četvrti jezik Švajcarske, uz nemački, francuski i italijanski?', title: 'Retoromanski',
+    sub: 'Kanton Graubinden',
+    f: 'jezici',
+    info: 'Govori ga oko pola odsto stanovnika',
+    desc: 'Potomak je latinskog koji se sačuvao u alpskim dolinama.',
+    fact: 'Da nijedan jezik ne bi bio povlašćen, Švajcarska na novcu i tablicama koristi latinski: CH je Confoederatio Helvetica.'
+  },
+  {
+    tag: 'portugalski brazil',
+    q: 'Koji je službeni jezik Brazila?', title: 'Portugalski',
+    sub: 'Sve ostale veće zemlje oko njega govore španski',
+    f: 'jezici',
+    info: 'Granicu je povukao sporazum u Tordesiljasu, 1494.',
+    desc: 'Španija i Portugalija su podelile nova otkrića linijom po mapi, uz papin blagoslov. Istok Južne Amerike je tako pripao Portugaliji.',
+    fact: 'Portugalski je maternji za oko 250 miliona ljudi, a u samom Portugalu ih živi tek oko deset miliona.'
+  },
+  {
+    tag: 'surinam holandski',
+    q: 'U kojoj zemlji Južne Amerike je službeni jezik holandski?', title: 'Surinam',
+    sub: 'Bivša Holandska Gvajana',
+    f: 'jezici',
+    info: 'Nezavisan od 1975.',
+    desc: 'Odatle su poreklom mnogi čuveni holandski fudbaleri: Klarens Sedorf i Edgar Davids su rođeni u glavnom gradu, Paramaribu.',
+    fact: 'Susedna Gvajana je jedina u Južnoj Americi sa engleskim kao službenim jezikom.'
+  },
+  {
+    tag: 'gomera kanarska ostrva zvizdanje silbo',
+    q: 'Kako se sporazumevaju preko klisura na ostrvu Gomera?', title: 'Zviždanjem',
+    sub: 'Silbo gomero, Kanarska ostrva',
+    f: 'jezici',
+    info: 'Na Uneskovoj listi od 2009.',
+    desc: 'To je španski preveden u zvižduke. Zvižduk ode i nekoliko kilometara daleko, mnogo dalje od vike.',
+    fact: 'Obavezan je predmet u školama na ostrvu.'
+  },
+  {
+    tag: 'ujedinjene nacije sluzbeni jezici',
+    q: 'Koliko službenih jezika imaju Ujedinjene nacije?', title: 'Šest',
+    sub: 'Engleski, francuski, španski, ruski, kineski i arapski',
+    f: 'jezici',
+    info: 'Arapski je dodat poslednji, 1973.',
+    desc: 'Prvih pet je tu od početka. Sekretarijat svakodnevno radi na dva, engleskom i francuskom.',
+    fact: 'Nema nemačkog, portugalskog ni hindija, iako hindi govori više ljudi nego ruski i francuski.'
+  },
+  {
+    tag: 'cirilica bugarska kliment ohridski',
+    q: 'Koje pismo je nastalo u Bugarskoj, a nosi ime svetog Ćirila?', title: 'Ćirilica',
+    sub: 'Kraj 9. i početak 10. veka',
+    f: 'pisma',
+    info: 'Preslavska škola',
+    desc: 'Ćiril je zapravo sastavio glagoljicu. Ćirilicu su, po grčkom uzoru, razvili učenici njega i Metodija i nazvali je po učitelju.',
+    fact: 'Ulaskom Bugarske 2007. ćirilica je postala treće zvanično pismo Evropske unije, uz latinicu i grčko pismo.'
+  },
+  {
+    tag: 'glagoljica cirilo metodije',
+    q: 'Koje je najstarije slovensko pismo?', title: 'Glagoljica',
+    sub: 'Ćirilo, 9. vek',
+    f: 'pisma',
+    info: 'Sastavljena za misiju u Moravskoj',
+    desc: 'Najduže se zadržala u Hrvatskoj, na Kvarneru i u Istri, gde se u crkvi koristila sve do novijeg doba.',
+    fact: 'Najpoznatiji spomenik je Bašćanska ploča sa Krka, iz oko 1100. godine.'
+  },
+  {
+    tag: 'koreja hangul sedzong',
+    q: 'Koje pismo je u 15. veku dao da se napravi kralj Sedžong?', title: 'Hangul',
+    sub: 'Korejsko pismo, 1443.',
+    f: 'pisma',
+    info: '24 osnovna slova',
+    desc: 'Do tada se pisalo kineskim znacima, koje je običan svet teško mogao da nauči. Oblici suglasnika pokazuju položaj jezika i usta kad se glas izgovara.',
+    fact: 'Južna Koreja mu je posvetila državni praznik, 9. oktobar.'
+  },
+  {
+    tag: 'braj slepi tackice',
+    q: 'Ko je kao tinejdžer smislio pismo za slepe?', title: 'Luj Braj',
+    sub: 'Šest tačaka, Francuska, 1824.',
+    f: 'pisma',
+    info: 'Oslepeo je kao trogodišnjak, u očevoj radionici',
+    desc: 'Imao je petnaest godina kad je uprostio „noćno pismo“, kojim su vojnici trebalo da čitaju poruke u mraku. Sa šest tačaka može da se napravi 63 znaka.',
+    fact: 'Isti sistem služi i za note, a Braj je bio orguljaš.'
+  },
+  {
+    tag: 'japan kandzi hiragana katakana',
+    q: 'Koliko pisama istovremeno koristi japanski?', title: 'Tri',
+    sub: 'Hiragana, katakana i kandži',
+    f: 'pisma',
+    info: 'Kandži su znaci preuzeti iz Kine',
+    desc: 'Hiragana je za domaće reči i nastavke, katakana za strane reči i imena, a kandži za osnovna značenja. Sva tri se mešaju u istoj rečenici.',
+    fact: 'Škola uči nešto više od dve hiljade kandžija, i toliko je dovoljno za novine.'
+  },
+  {
+    tag: 'arapski hebrejski desno levo',
+    q: 'U kom smeru se pišu arapski i hebrejski?', title: 'Zdesna nalevo',
+    sub: 'I knjige se otvaraju sa druge strane',
+    f: 'pisma',
+    info: 'Isto važi za persijski i urdu',
+    desc: 'Oba pisma uglavnom beleže suglasnike, a samoglasnike čitalac zna iz konteksta.',
+    fact: 'Brojevi se u arapskom tekstu ipak pišu sleva nadesno.'
+  },
+  {
+    tag: 'robot capek ceski',
+    q: 'Iz kog jezika je reč robot?', title: 'Češki',
+    sub: 'Karel Čapek, drama „R. U. R.“, 1920.',
+    f: 'reci',
+    info: 'Od reči robota, kuluk',
+    desc: 'Čapek je u drami smislio veštačke radnike. Reč mu je predložio brat, slikar Josef.',
+    fact: 'Čapekovi roboti nisu bili od metala. Pravili su ih od veštačkog mesa, pa bi ih danas zvali kloni ili androidi.'
+  },
+  {
+    tag: 'vampir srpski blagojevic paole',
+    q: 'Koja srpska reč se koristi u skoro celom svetu?', title: 'Vampir',
+    sub: 'U zapadnu štampu ušla oko 1725.',
+    f: 'reci',
+    info: 'Petar Blagojević iz Kisiljeva',
+    desc: 'Austrijski činovnici su posle 1718. upravljali severnom Srbijom i zapisivali kako seljaci otkopavaju pokojnike. Izveštaje su prenele bečke novine i reč je obišla Evropu.',
+    fact: 'Drakula je stigao tek 1897, a najpoznatiji srpski vampir, Sava Savanović, ušao je u književnost 1880, kod Milovana Glišića.'
+  },
+  {
+    tag: 'cunami japanski talas',
+    q: 'Iz kog jezika je reč cunami?', title: 'Japanski',
+    sub: 'Znači „lučki talas“',
+    f: 'reci',
+    info: 'Cu je luka, a nami talas',
+    desc: 'Ribari na pučini talas nisu ni osetili, a kad bi se vratili, luka je bila uništena. Na dubokoj vodi je visok manje od metra.',
+    fact: 'Iz japanskog su i karaoke, „prazan orkestar“, i emodži. Emodži nema veze sa emocijom: e je slika, a modži slovo.'
+  },
+  {
+    tag: 'sauna finski',
+    q: 'Koja finska reč je ušla u skoro sve jezike?', title: 'Sauna',
+    sub: 'Na oko 5,5 miliona Finaca ima ih oko tri miliona',
+    f: 'reci',
+    info: 'Na Uneskovoj listi od 2020.',
+    desc: 'Saune ima i parlament, i skoro svaka zgrada, i mnoge ambasade. Nekada su se u njima žene i porađale, jer je to bila najčistija prostorija u kući.',
+    fact: 'Finski ima 15 padeža, pa se naših sedam odjednom čini malo.'
+  },
+  {
+    tag: 'jogurt turski kajmak carapa',
+    q: 'Iz kog jezika je reč jogurt?', title: 'Turski',
+    sub: 'Od glagola koji znači zgusnuti',
+    f: 'reci',
+    info: 'Ima je skoro ceo svet',
+    desc: 'U srpskom su iz turskog i čarapa, jastuk, šećer, kajmak, čekić, boja i hiljade drugih. Neke su turski Osmanlije i same uzele iz arapskog i persijskog.',
+    fact: 'I reč „top“ je iz turskog, pa imamo „top“ i u ratu i u šahu.'
+  },
+  {
+    tag: 'sah mat persijski sah',
+    q: 'Iz kog jezika potiče izraz šah-mat?', title: 'Persijski',
+    sub: 'Kralj je bespomoćan',
+    f: 'reci',
+    info: 'Šah je kralj',
+    desc: 'Često se prevodi kao „kralj je mrtav“, jer tako zvuči na arapskom. Po persijskom tumačenju kralj je samo zarobljen i nema kuda.',
+    fact: 'Igra je starija od izraza: nastala je u Indiji kao čaturanga, a preko Persije i Arapa stigla u Evropu.'
+  },
+  {
+    tag: 'algoritam al horezmi algebra',
+    q: 'Koja računarska reč nosi ime naučnika Al Horezmija?', title: 'Algoritam',
+    sub: 'Persijski matematičar, 9. vek',
+    f: 'reci',
+    info: 'Radio je u Bagdadu',
+    desc: 'Latinski prevodi njegove knjige o računanju počinjali su sa „Algoritmi“, što je bilo njegovo ime. Vremenom je postalo naziv za svaki postupak korak po korak.',
+    fact: 'I reč algebra je njegova, iz naslova druge knjige: al-džabr je vraćanje, odnosno sređivanje jednačine.'
+  },
+  {
+    tag: 'kravata hrvati luj',
+    q: 'Koji odevni predmet ima ime po Hrvatima?', title: 'Kravata',
+    sub: 'Od francuskog imena za Hrvate',
+    f: 'reci',
+    info: 'Francuska, 17. vek',
+    desc: 'Hrvatski plaćenici u Tridesetogodišnjem ratu nosili su vezane marame oko vrata. Parizu su se dopale, a mladi Luj XIV ih je uveo u modu.',
+    fact: 'U Hrvatskoj se Dan kravate obeležava 18. oktobra. Pulska arena je 2003. dobila kravatu od 808 metara.'
+  },
+  {
+    tag: 'evro bugarska lev euro',
+    q: 'Koja zemlja je poslednja uvela evro, 1. januara 2026?', title: 'Bugarska',
+    sub: 'Dvadeset prva članica evrozone',
+    f: 'valute',
+    info: 'Zamenila je lev',
+    desc: 'Pre nje je to uradila Hrvatska, 1. januara 2023, i zamenila kunu. Danska, Švedska, Poljska, Češka, Mađarska i Rumunija imaju svoje valute.',
+    fact: 'Crna Gora i Kosovo koriste evro iako nisu u EU i nemaju sporazum o tome.'
+  },
+  {
+    tag: 'lav rumunija moldavija leu lev',
+    q: 'Koja životinja je u imenu rumunske valute?', title: 'Lav',
+    sub: 'Rumunski leu, množina lei',
+    f: 'valute',
+    info: 'Isto ime ima i moldavski leu',
+    desc: 'U ovim krajevima je u 17. veku kružio holandski talir sa lavom. Narod ga je zvao po slici, i ime je ostalo. Isto poreklo je imao i bugarski lev.',
+    fact: 'I kuna je bila životinja: u srednjem veku se u Slavoniji porez plaćao kuninim krznom.'
+  },
+  {
+    tag: 'kuvajt dinar najvredniji',
+    q: 'Koja zemlja ima najvredniju valutu na svetu?', title: 'Kuvajt',
+    sub: 'Dinar vredi preko tri dolara',
+    f: 'valute',
+    info: 'Slede Bahrein i Oman',
+    desc: 'Kuvajtski dinar je uveden 1961. umesto zalivske rupije. Vrednost mu održavaju nafta i vezivanje za korpu valuta.',
+    fact: 'Vrednija valuta ne znači bogatiju zemlju. Japan ima jednu od najvećih privreda, a jen vredi manje od centa.'
+  },
+  {
+    tag: 'jen japan juan von okruglo',
+    q: 'Šta doslovno znače jen, juan i von?', title: 'Okruglo',
+    sub: 'Valute Japana, Kine i Koreje',
+    f: 'valute',
+    info: 'Sve tri dolaze od istog kineskog znaka',
+    desc: 'Ime je dato po okruglim srebrnjacima, najviše po španskim i meksičkim, kojima se trgovalo po Aziji.',
+    fact: 'Jen i juan imaju čak i isti simbol, ¥.'
+  },
+  {
+    tag: 'dolar talir joahimstal jahimov ceska',
+    q: 'U kojoj današnjoj zemlji je rudnik po kome je dolar dobio ime?', title: 'Češka',
+    sub: 'Jahimov, nekad Joahimstal',
+    f: 'valute',
+    info: 'Srebrnjaci iz 16. veka',
+    desc: 'Novčić se zvao joahimstaler, pa skraćeno taler, kod nas talir. Preko holandskog je stigao do engleskog i postao dolar.',
+    fact: 'Iz istog rudnika je kasnije Marija Kiri dobila rudu u kojoj je otkrila radijum i polonijum.'
+  },
+  {
+    tag: 'funta sterlinga britanija',
+    q: 'Koja valuta se najduže neprekidno koristi?', title: 'Britanska funta',
+    sub: 'Oko 1.200 godina',
+    f: 'valute',
+    info: 'Poreklom iz anglosaksonske Engleske',
+    desc: 'Prvobitno je vredela funtu srebra, a od te količine se kovalo 240 penija. Tek 1971. je podeljena na sto penija.',
+    fact: 'Do 1971. funta je imala 20 šilinga, a šiling 12 penija. Račun u prodavnici je bio mali ispit iz matematike.'
+  },
+  {
+    tag: 'dinar denar rim denarijus',
+    q: 'Po kom rimskom novcu je dinar dobio ime?', title: 'Po denariju',
+    sub: 'Rimski srebrnjak',
+    f: 'valute',
+    info: 'Srpski dinar se prvi put pominje 1214.',
+    desc: 'Isto poreklo imaju dinari od Alžira do Iraka i makedonski denar. Prvi srpski je kovao Stefan Prvovenčani, a pre Nemanjića se ovde koristio vizantijski novac.',
+    fact: 'I reč za novac u španskom, dinero, i u portugalskom, dinheiro, potiče od denarija.'
+  },
+  {
+    tag: 'zmaj 500 milijardi hiperinflacija banknota',
+    q: 'Koji pesnik je na novčanici od 500 milijardi dinara iz 1993?', title: 'Jovan Jovanović Zmaj',
+    sub: 'Najveći iznos u istoriji naše valute',
+    f: 'valute',
+    info: 'Hiperinflacija 1992–1994.',
+    desc: 'U januaru 1994. mesečna inflacija je bila 313 miliona odsto, i cene su se udvostručavale za manje od dva dana. Zaustavio ju je Dragoslav Avramović novim dinarom, vezanim za nemačku marku.',
+    fact: 'Svetski rekord ipak drži Mađarska iz 1946: cene su se udvostručavale na oko 15 sati, a štampana je novčanica od sto triliona pengea, dakle jedinica sa 20 nula.'
+  },
+  {
+    tag: 'novcanica tesla sto dinara',
+    q: 'Ko je na novčanici od 100 dinara?', title: 'Nikola Tesla',
+    sub: '10 je Vuk, 20 je Njegoš',
+    f: 'valute',
+    info: 'Srbija',
+    desc: 'Dalje idu: 50 Stevan Mokranjac, 200 Nadežda Petrović, 500 Jovan Cvijić, 1.000 Đorđe Vajfert, 2.000 Milutin Milanković i 5.000 Slobodan Jovanović.',
+    fact: 'Vajfert je pivar i prvi guverner Narodne banke Kraljevine SHS, pa se na hiljadarki našao i njegov portret i kapital.'
+  },
+  {
+    tag: 'rand juznoafricka republika mandela zlato',
+    q: 'Koja zemlja plaća random?', title: 'Južna Afrika',
+    sub: 'Po zlatonosnom grebenu Vitvatersrand',
+    f: 'valute',
+    info: 'Od 1961.',
+    desc: 'Na tom grebenu je Johanesburg, a u njemu je iskopan ogroman deo svetskog zlata. Na prednjoj strani svih novčanica je Nelson Mandela.',
+    fact: 'Južna Afrika ima 12 službenih jezika. Dvanaesti je od 2023. znakovni.'
+  },
+  {
+    tag: 'forinta madjarska firenca fjorino',
+    q: 'Koja današnja evropska valuta nosi ime po Firenci?', title: 'Forinta',
+    sub: 'Mađarska',
+    f: 'valute',
+    info: 'Od 1. avgusta 1946.',
+    desc: 'Zlatnik iz Firence, fjorino, bio je u srednjem veku novac od poverenja u celoj Evropi, pa su ga drugi kopirali zajedno sa imenom.',
+    fact: 'I holandski gulden se skraćivao kao „fl“, po istom florinu.'
+  },
+  {
+    tag: 'poljska zlot zlato',
+    q: 'Koja evropska valuta u prevodu znači „zlatni“?', title: 'Zlot',
+    sub: 'Poljska',
+    f: 'valute',
+    info: 'Deli se na sto groša',
+    desc: 'Tako su Poljaci prvo zvali strane zlatnike, a onda i svoj novac.',
+    fact: 'Na novčanicama su poljski vladari, od kneza Mješka do kralja Jana Sobjeskog, koji je 1683. odbranio Beč.'
+  },
+  {
+    tag: 'izrael sekel',
+    q: 'Koja zemlja plaća šekelima?', title: 'Izrael',
+    sub: 'Ime je biblijsko',
+    f: 'valute',
+    info: 'Današnji novi šekel je od 1985.',
+    desc: 'Šekel je u starom veku bio mera za težinu srebra u Mesopotamiji i Kanaanu, pa tek onda novac.',
+    fact: 'Juda je Isusa izdao za trideset srebrnjaka, a to su po mnogima bili šekeli iz Tira.'
+  }
+];
+
+// "Šopen" i "sopen" treba da nađu isto
+function bezKvacica(s) {
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'dj');
+}
+
+var filter = '';
+
+function buildItem(d) {
+  return '<details class="item"><summary>' +
+    '<span class="item-q">' + d.q + '</span>' +
+    '<span class="item-title' + (d.title.length > 11 ? ' duze' : '') + '">' + d.title + '</span>' +
+    '<span class="item-sub">' + d.sub + '</span></summary>' +
+    '<div class="item-body">' +
+      (d.info ? '<p class="item-info">' + d.info + '</p>' : '') +
+      '<p>' + d.desc + '</p>' +
+      (d.fact ? '<p class="item-fact">' + d.fact + '</p>' : '') +
+    '</div></details>';
+}
+
+function render() {
+  var q = bezKvacica(document.getElementById('search').value.trim());
+  var found = DATA.filter(function(d) {
+    var text = bezKvacica([d.q, d.tag, d.title, d.sub, d.info || '', d.desc, d.fact || ''].join(' '));
+    return (!filter || d.f === filter) && text.indexOf(q) >= 0;
+  });
+  document.getElementById('count').textContent = 'Kartica: ' + found.length;
+  document.getElementById('list').innerHTML = found.map(buildItem).join('') || '<p class="empty">Nema rezultata. Probaj kraću reč.</p>';
+}
+
+document.getElementById('search').addEventListener('input', render);
+document.getElementById('controls').addEventListener('click', function(e) {
+  var btn = e.target.closest('.btn');
+  if (!btn) return;
+  this.querySelectorAll('.btn').forEach(function(b) { b.classList.toggle('active', b === btn); });
+  filter = btn.dataset.f;
+  render();
+});
+render();
+</script>
+</body>
+</html>
