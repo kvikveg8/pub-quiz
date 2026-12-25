@@ -148,7 +148,8 @@ header {
 .mapa path { fill: var(--kopno); stroke: var(--more); stroke-width: 1; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .mapa path[data-x] { fill: var(--boja); cursor: pointer; }
 .mapa path[data-x]:hover { filter: brightness(1.2); }
-.mapa path.izabrana { fill: var(--gold2); }
+.mapa path.teritorija { fill-opacity: .6; }
+.mapa path.izabrana { fill: var(--gold2); fill-opacity: 1; }
 .mapa path.sporna-podloga, .mapa path.sporna { fill: none; pointer-events: none; }
 .mapa path.sporna-podloga { stroke: var(--boja); stroke-width: 2; }
 .mapa path.sporna { stroke-dasharray: 4 3; stroke-width: 1.5; }
@@ -322,6 +323,14 @@ var KONTINENTI = [
       {kod: 'ua', ime: 'Ukrajina', grad: 'Kijev', region: 'Istočna Evropa', stan: '39 miliona', jezik: 'Ukrajinski', valuta: 'Grivna'},
       {kod: 'va', ime: 'Vatikan', grad: 'Vatikan', region: 'Južna Evropa', stan: '882', jezik: 'Italijanski, latinski', valuta: 'Euro', alias: 'sveta stolica'},
       {kod: 'gb', ime: 'Velika Britanija', grad: 'London', region: 'Severna Evropa', stan: '69 miliona', jezik: 'Engleski', valuta: 'Funta', alias: 'engleska britanija ujedinjeno kraljevstvo skotska vels'}
+    ],
+    teritorije: [
+      {kod: 'fo', ime: 'Farska Ostrva', pripada: 'Danska (autonomna oblast)', grad: 'Toršavn', stan: '55.000', jezik: 'Farski, danski', valuta: 'Farska i danska kruna'},
+      {kod: 'gi', ime: 'Gibraltar', pripada: 'Velika Britanija (prekomorska teritorija)', grad: 'Gibraltar', stan: '40.000', jezik: 'Engleski', valuta: 'Gibraltarska funta'},
+      {kod: 'im', ime: 'Ostrvo Man', pripada: 'Velika Britanija (krunski posed)', grad: 'Daglas', stan: '84.000', jezik: 'Engleski, manski', valuta: 'Manska funta'},
+      {kod: 'je', ime: 'Džerzi', pripada: 'Velika Britanija (krunski posed)', grad: 'Sent Helijer', jezik: 'Engleski, francuski', valuta: 'Džerzijska funta'},
+      {kod: 'gg', ime: 'Gernzi', pripada: 'Velika Britanija (krunski posed)', grad: 'Sent Piter Port', jezik: 'Engleski', valuta: 'Gernzijska funta'},
+      {kod: 'ax', ime: 'Olandska Ostrva', pripada: 'Finska (autonomna oblast)', grad: 'Marijehamn', jezik: 'Švedski', valuta: 'Euro'}
     ]
   },
   {
@@ -376,6 +385,10 @@ var KONTINENTI = [
       {kod: 'ae', ime: 'Ujedinjeni Arapski Emirati', grad: 'Abu Dabi', region: 'Bliski istok', stan: '12 miliona', jezik: 'Arapski', valuta: 'Dirham', alias: 'uae emirati'},
       {kod: 'uz', ime: 'Uzbekistan', grad: 'Taškent', region: 'Centralna Azija', stan: '37 miliona', jezik: 'Uzbečki', valuta: 'Som'},
       {kod: 'vn', ime: 'Vijetnam', grad: 'Hanoi', region: 'Jugoistočna Azija', stan: '102 miliona', jezik: 'Vijetnamski', valuta: 'Dong'}
+    ],
+    teritorije: [
+      {kod: 'hk', ime: 'Hongkong', pripada: 'Kina (posebna upravna oblast)', stan: '7,5 mil.', jezik: 'Kineski, engleski', valuta: 'Hongkonški dolar'},
+      {kod: 'mo', ime: 'Makao', pripada: 'Kina (posebna upravna oblast)', stan: '686.000', jezik: 'Kineski, portugalski', valuta: 'Makaoska pataka'}
     ]
   },
   {
@@ -436,6 +449,12 @@ var KONTINENTI = [
       {kod: 'zm', ime: 'Zambija', grad: 'Lusaka', region: 'Južna Afrika', stan: '22 miliona', jezik: 'Engleski', valuta: 'Kvača'},
       {kod: 'cv', ime: 'Zelenortska Ostrva', grad: 'Praja', region: 'Zapadna Afrika', stan: '527.000', jezik: 'Portugalski', valuta: 'Eskudo'},
       {kod: 'zw', ime: 'Zimbabve', grad: 'Harare', region: 'Južna Afrika', stan: '17 miliona', jezik: 'Engleski', valuta: 'ZiG i dolar SAD'}
+    ],
+    teritorije: [
+      {kod: 'eh', ime: 'Zapadna Sahara', grad: 'Lajun', jezik: 'Arapski, španski', valuta: 'Marokanski dirham', zastava: '-', status: 'Sporna teritorija. Maroko drži veći deo, a pokret Polisario je 1976. proglasio Saharsku Republiku. Ovde je zato bez zastave.'},
+      {kod: 're', ime: 'Reinion', pripada: 'Francuska (prekomorski departman)', grad: 'Sen Deni', jezik: 'Francuski, reinionski kreolski', valuta: 'Euro', zastava: 'fr', alias: 'reunion', status: 'Zvanična zastava je francuska.'},
+      {kod: 'yt', ime: 'Majot', pripada: 'Francuska (prekomorski departman)', grad: 'Mamudzu', stan: '323.000', jezik: 'Francuski, šimaore', valuta: 'Euro', zastava: 'fr', alias: 'mayotte', status: 'Zvanična zastava je francuska.'},
+      {kod: 'sh', ime: 'Sveta Jelena', pripada: 'Velika Britanija (prekomorska teritorija)', grad: 'Džejmstaun', jezik: 'Engleski', valuta: 'Svetojelenska funta', zastava: 'gb', alias: 'napoleon'}
     ]
   },
   {
@@ -465,6 +484,25 @@ var KONTINENTI = [
       {kod: 'lc', ime: 'Sveta Lucija', grad: 'Kastris', region: 'Karibi', stan: '180.000', jezik: 'Engleski', valuta: 'Dolar EC'},
       {kod: 'vc', ime: 'Sveti Vinsent i Grenadini', grad: 'Kingstaun', region: 'Karibi', stan: '100.000', jezik: 'Engleski', valuta: 'Dolar EC'},
       {kod: 'tt', ime: 'Trinidad i Tobago', grad: 'Port of Spejn', region: 'Karibi', stan: '1,4 mil.', jezik: 'Engleski', valuta: 'Dolar'}
+    ],
+    teritorije: [
+      {kod: 'gl', ime: 'Grenland', pripada: 'Danska (autonomna oblast)', grad: 'Nuk', stan: '57.000', jezik: 'Grenlandski', valuta: 'Danska kruna'},
+      {kod: 'pr', ime: 'Portoriko', pripada: 'SAD (pridružena teritorija)', grad: 'San Huan', stan: '3,2 mil.', jezik: 'Španski, engleski', valuta: 'Dolar SAD', alias: 'puerto rico'},
+      {kod: 'bm', ime: 'Bermuda', pripada: 'Velika Britanija (prekomorska teritorija)', grad: 'Hamilton', stan: '65.000', jezik: 'Engleski', valuta: 'Bermudski dolar'},
+      {kod: 'ky', ime: 'Kajmanska Ostrva', pripada: 'Velika Britanija (prekomorska teritorija)', grad: 'Džordžtaun', stan: '76.000', jezik: 'Engleski', valuta: 'Kajmanski dolar'},
+      {kod: 'tc', ime: 'Terks i Kajkos', pripada: 'Velika Britanija (prekomorska teritorija)', grad: 'Kokbern Taun', stan: '47.000', jezik: 'Engleski', valuta: 'Dolar SAD'},
+      {kod: 'vg', ime: 'Britanska Devičanska Ostrva', pripada: 'Velika Britanija (prekomorska teritorija)', grad: 'Roud Taun', stan: '40.000', jezik: 'Engleski', valuta: 'Dolar SAD'},
+      {kod: 'vi', ime: 'Američka Devičanska Ostrva', pripada: 'SAD (teritorija)', grad: 'Šarlota Amalija', stan: '104.000', jezik: 'Engleski', valuta: 'Dolar SAD'},
+      {kod: 'ai', ime: 'Angvila', pripada: 'Velika Britanija (prekomorska teritorija)', grad: 'Vali', jezik: 'Engleski', valuta: 'Istočnokaripski dolar'},
+      {kod: 'ms', ime: 'Montserat', pripada: 'Velika Britanija (prekomorska teritorija)', grad: 'Plimut (napušten zbog vulkana), uprava je u Brejdsu', jezik: 'Engleski', valuta: 'Istočnokaripski dolar'},
+      {kod: 'aw', ime: 'Aruba', pripada: 'Holandija (država u sastavu Kraljevine Holandije)', grad: 'Oranjestad', stan: '109.000', jezik: 'Holandski, papijamento', valuta: 'Arubanski florin'},
+      {kod: 'cw', ime: 'Kurasao', pripada: 'Holandija (država u sastavu Kraljevine Holandije)', grad: 'Vilemstad', stan: '156.000', jezik: 'Papijamentu, holandski, engleski', valuta: 'Karipski gulden', alias: 'curacao'},
+      {kod: 'sx', ime: 'Sveti Martin (holandski deo)', pripada: 'Holandija (država u sastavu Kraljevine Holandije)', grad: 'Filipsburg', stan: '44.000', jezik: 'Holandski, engleski', valuta: 'Karipski gulden', alias: 'sint marten'},
+      {kod: 'mf', ime: 'Sveti Martin (francuski deo)', pripada: 'Francuska (prekomorska zajednica)', grad: 'Marigo', stan: '25.000', jezik: 'Francuski', valuta: 'Euro', zastava: 'fr', alias: 'saint martin', status: 'Zvanična zastava je francuska.'},
+      {kod: 'bl', ime: 'Sveti Bartolomej', pripada: 'Francuska (prekomorska zajednica)', grad: 'Gustavija', jezik: 'Francuski', valuta: 'Euro', zastava: 'fr', alias: 'saint barthelemy', status: 'Zvanična zastava je francuska.'},
+      {kod: 'pm', ime: 'Sveti Pjer i Mikelon', pripada: 'Francuska (prekomorska zajednica)', grad: 'Sen Pjer', jezik: 'Francuski', valuta: 'Euro', zastava: 'fr', status: 'Zvanična zastava je francuska.'},
+      {kod: 'gp', ime: 'Gvadelup', pripada: 'Francuska (prekomorski departman)', grad: 'Bas Ter', jezik: 'Francuski, kreolski', valuta: 'Euro', zastava: 'fr', alias: 'guadeloupe', status: 'Zvanična zastava je francuska.'},
+      {kod: 'mq', ime: 'Martinik', pripada: 'Francuska (prekomorski departman)', grad: 'For de Frans', jezik: 'Francuski, kreolski', valuta: 'Euro', zastava: 'fr', alias: 'martinique'}
     ]
   },
   {
@@ -483,6 +521,10 @@ var KONTINENTI = [
       {kod: 'sr', ime: 'Surinam', grad: 'Paramaribo', region: 'Severna J. Amerika', stan: '640.000', jezik: 'Holandski', valuta: 'Dolar'},
       {kod: 'uy', ime: 'Urugvaj', grad: 'Montevideo', region: 'Južni konus', stan: '3,4 mil.', jezik: 'Španski', valuta: 'Peso'},
       {kod: 've', ime: 'Venecuela', grad: 'Karakas', region: 'Severna J. Amerika', stan: '29 miliona', jezik: 'Španski', valuta: 'Bolivar'}
+    ],
+    teritorije: [
+      {kod: 'gf', ime: 'Francuska Gvajana', pripada: 'Francuska (prekomorski departman)', grad: 'Kajen', stan: 'oko 300.000', jezik: 'Francuski, kreolski', valuta: 'Euro', zastava: 'fr', alias: 'guyane gijana', status: 'Zvanična zastava je francuska.'},
+      {kod: 'fk', ime: 'Foklandska Ostrva', pripada: 'Velika Britanija (prekomorska teritorija)', grad: 'Stenli', jezik: 'Engleski', valuta: 'Foklandska funta', alias: 'malvini falkland', status: 'Argentina ih smatra svojim i zove Malvini.'}
     ]
   },
   {
@@ -503,6 +545,16 @@ var KONTINENTI = [
       {kod: 'to', ime: 'Tonga', grad: 'Nukualofa', region: 'Polinezija', stan: '104.000', jezik: 'Tonganški', valuta: 'Paanga'},
       {kod: 'tv', ime: 'Tuvalu', grad: 'Funafuti', region: 'Polinezija', stan: '9.500', jezik: 'Tuvalanski', valuta: 'Australijski dolar'},
       {kod: 'vu', ime: 'Vanuatu', grad: 'Port Vila', region: 'Melanezija', stan: '335.000', jezik: 'Bislama', valuta: 'Vatu'}
+    ],
+    teritorije: [
+      {kod: 'nc', ime: 'Nova Kaledonija', pripada: 'Francuska (prekomorska teritorija)', grad: 'Numea', stan: '295.000', jezik: 'Francuski', valuta: 'Pacifički franak', zastava: 'fr', status: 'Uz francusku se ističe i kanačka zastava.'},
+      {kod: 'pf', ime: 'Francuska Polinezija', pripada: 'Francuska (prekomorska zajednica)', grad: 'Papete', stan: '282.000', jezik: 'Francuski, tahićanski', valuta: 'Pacifički franak', alias: 'tahiti bora'},
+      {kod: 'gu', ime: 'Guam', pripada: 'SAD (teritorija)', grad: 'Hagatnja', stan: '169.000', jezik: 'Engleski, čamoro', valuta: 'Dolar SAD'},
+      {kod: 'as', ime: 'Američka Samoa', pripada: 'SAD (teritorija)', grad: 'Pago Pago', stan: '46.000', jezik: 'Samoanski, engleski', valuta: 'Dolar SAD'},
+      {kod: 'mp', ime: 'Severna Marijanska Ostrva', pripada: 'SAD (pridružena teritorija)', grad: 'Sajpan', stan: '44.000', jezik: 'Engleski, čamoro, karolinski', valuta: 'Dolar SAD'},
+      {kod: 'ck', ime: 'Kukova Ostrva', pripada: 'Novi Zeland (samouprava u slobodnom savezu)', grad: 'Avarua', jezik: 'Engleski, kukoostrvski maorski', valuta: 'Novozelandski dolar'},
+      {kod: 'nu', ime: 'Niue', pripada: 'Novi Zeland (samouprava u slobodnom savezu)', grad: 'Alofi', jezik: 'Niue, engleski', valuta: 'Novozelandski dolar'},
+      {kod: 'wf', ime: 'Valis i Futuna', pripada: 'Francuska (prekomorska zajednica)', grad: 'Mata Utu', jezik: 'Francuski, valiski, futunski', valuta: 'Pacifički franak', zastava: 'fr', status: 'Zvanična zastava je francuska.'}
     ]
   }
 ];
@@ -513,7 +565,7 @@ var DELOVI = {
   africa: [['Zapadna Afrika', [86, 240, 363, 426]], ['Velika jezera', [634, 410, 815, 689]]],
   namerica: [['Karibi', [681, 744, 1017, 938]], ['Mali Antili', [923, 808, 1002, 923]], ['Srednja Amerika', [516, 867, 716, 1038]]],
   samerica: [],
-  oceania: [['Melanezija', [232, 220, 745, 457]], ['Mikronezija', [129, 59, 649, 246]], ['Polinezija', [663, 244, 859, 501]]]
+  oceania: [['Melanezija', [214, 204, 703, 432]], ['Mikronezija', [118, 53, 613, 234]], ['Polinezija', [620, 226, 809, 474]]]
 };
 
 // ─── STANJE ─────────────────────────────────────────────────────────────────
@@ -535,13 +587,16 @@ var izabrana = null;
 
 function nadji(kod) {
   for (var i = 0; i < KONTINENTI.length; i++) {
-    for (var j = 0; j < KONTINENTI[i].drzave.length; j++) {
-      if (KONTINENTI[i].drzave[j].kod === kod) return { kontinent: KONTINENTI[i], drzava: KONTINENTI[i].drzave[j] };
+    var sve = KONTINENTI[i].drzave.concat(KONTINENTI[i].teritorije);
+    for (var j = 0; j < sve.length; j++) {
+      if (sve[j].kod === kod) return { kontinent: KONTINENTI[i], drzava: sve[j], teritorija: j >= KONTINENTI[i].drzave.length };
     }
   }
   return null;
 }
-function slikaZastave(kod) { return '../../assets/img/zastave/' + kod + '.webp'; }
+// zastava: 'fr' = koristi se zastava druge države, '-' = nema zastave
+function slikaZastave(d) { return '../../assets/img/zastave/' + (d.zastava || d.kod) + '.webp'; }
+function imaZastavu(d) { return d.zastava !== '-'; }
 
 // ─── CRTANJE ────────────────────────────────────────────────────────────────
 function osnovnaRazmera() {
@@ -588,6 +643,7 @@ function nacrtaj() {
       return zauzeto.some(function(z) { return p[0] < z[2] && p[2] > z[0] && p[1] < z[3] && p[3] > z[1]; });
     }
     if (staje && sudar(pravougaonik)) staje = false;
+    if (!o.zastava) staje = false;
     var vidi = true;
     if (staje) zauzeto.push(pravougaonik);
     else vidi = !sudar([x - 5, y - 5, x + 5, y + 5]);
@@ -599,8 +655,8 @@ function nacrtaj() {
 
 function poredjajOznake() {
   oznake.sort(function(a, b) {
-    // Izabrana država ima prednost, pa Srbija, pa veće ispred manjih
-    return (b.kod === izabrana) - (a.kod === izabrana) || (b.kod === 'rs') - (a.kod === 'rs') || b.povrsina - a.povrsina;
+    // Prednost: izabrana, Srbija, države ispred teritorija, veće ispred manjih
+    return (b.kod === izabrana) - (a.kod === izabrana) || (b.kod === 'rs') - (a.kod === 'rs') || a.teritorija - b.teritorija || b.povrsina - a.povrsina;
   });
 }
 
@@ -660,9 +716,10 @@ function postaviMapu(tekst) {
     dugme.type = 'button';
     dugme.dataset.kod = kod;
     dugme.setAttribute('aria-label', nadjeno.drzava.ime);
-    dugme.innerHTML = '<img src="' + slikaZastave(kod) + '" alt="" draggable="false">';
+    if (imaZastavu(nadjeno.drzava)) dugme.innerHTML = '<img src="' + slikaZastave(nadjeno.drzava) + '" alt="" draggable="false">';
+    p.classList.toggle('teritorija', nadjeno.teritorija);
     slojZastava.appendChild(dugme);
-    oznake.push({ kod: kod, x: +p.dataset.x, y: +p.dataset.y, r: +p.dataset.r, povrsina: +p.dataset.a, ostrvo: OSTRVA.indexOf(kod) >= 0, dugme: dugme, oblik: p });
+    oznake.push({ kod: kod, x: +p.dataset.x, y: +p.dataset.y, r: +p.dataset.r, povrsina: +p.dataset.a, ostrvo: OSTRVA.indexOf(kod) >= 0, teritorija: nadjeno.teritorija, zastava: imaZastavu(nadjeno.drzava), dugme: dugme, oblik: p });
   });
   poredjajOznake();
   pogled = { k: 1, x: 0, y: 0 };
@@ -698,7 +755,8 @@ function priblizi(o) {
 function praznaTabla() {
   var k = KONTINENTI.filter(function(x) { return x.id === trenutni; })[0];
   podaci.innerHTML = '<div class="uvod"><strong>' + k.ime + '</strong>' + k.drzave.length +
-    ' država. Gde nema mesta za zastavu stoji tačka: uvećaj mapu i zastava će se pojaviti.' +
+    ' država i ' + k.teritorije.length + (k.teritorije.length > 1 && k.teritorije.length < 5 ? ' teritorije' : ' teritorija') +
+    ' koje nisu samostalne države (bleđa boja). Gde nema mesta za zastavu stoji tačka: uvećaj mapu i zastava će se pojaviti.' +
     (k.id === 'europe' || k.id === 'africa' ? ' Isprekidana linija je sporna granica.' : '') + '</div>';
 }
 
@@ -710,10 +768,10 @@ function izaberi(kod) {
   poredjajOznake();
   osvezi();
   var d = n.drzava;
-  function red(naziv, v) { return '<div><dt>' + naziv + '</dt><dd>' + v + '</dd></div>'; }
+  function red(naziv, v) { return !v ? '' : '<div><dt>' + naziv + '</dt><dd>' + v + '</dd></div>'; }
   podaci.innerHTML =
-    '<div class="glava"><img src="' + slikaZastave(kod) + '" alt="Zastava: ' + d.ime + '"><h2>' + d.ime + '</h2></div>' +
-    '<dl>' + red('Glavni grad', d.grad) + red('Region', d.region) + red('Stanovnika', d.stan) +
+    '<div class="glava">' + (imaZastavu(d) ? '<img src="' + slikaZastave(d) + '" alt="Zastava: ' + d.ime + '">' : '') + '<h2>' + d.ime + '</h2></div>' +
+    '<dl>' + red('Pripada', d.pripada) + red('Glavni grad', d.grad) + red('Region', d.region) + red('Stanovnika', d.stan) +
     red('Jezik', d.jezik) + red('Valuta', d.valuta) + '</dl>' +
     (d.status ? '<p class="status">' + d.status + '</p>' : '');
 }
@@ -803,8 +861,8 @@ function trazi() {
   if (!q) return;
   var nadjeno = [];
   KONTINENTI.forEach(function(k) {
-    k.drzave.forEach(function(d) {
-      var ime = uprosti(d.ime), grad = uprosti(d.grad), jos = d.alias || '';
+    k.drzave.concat(k.teritorije).forEach(function(d) {
+      var ime = uprosti(d.ime), grad = uprosti(d.grad || ''), jos = d.alias || '';
       var red = ime.indexOf(q) === 0 ? 0 : (' ' + ime).indexOf(' ' + q) >= 0 ? 1 : (' ' + jos).indexOf(' ' + q) >= 0 ? 2 : (' ' + grad).indexOf(' ' + q) >= 0 ? 3 : -1;
       if (red >= 0) nadjeno.push({ red: red, d: d, k: k });
     });
@@ -813,7 +871,7 @@ function trazi() {
   nadjeno.slice(0, 6).forEach(function(n) {
     var b = document.createElement('button');
     b.type = 'button';
-    b.innerHTML = '<img src="' + slikaZastave(n.d.kod) + '" alt="">' + n.d.ime + '<span>' + n.k.ime + '</span>';
+    b.innerHTML = (imaZastavu(n.d) ? '<img src="' + slikaZastave(n.d) + '" alt="">' : '') + n.d.ime + '<span>' + n.k.ime + '</span>';
     b.addEventListener('click', function() {
       unos.value = '';
       unos.blur();
