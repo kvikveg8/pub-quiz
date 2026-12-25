@@ -62,6 +62,9 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 
 /* ── POČETNA ─────────────────────────────────────────── */
 .home-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 36px; align-items: start; }
+.plan-link { display: flex; align-items: center; gap: 18px; margin-top: 16px; padding: 18px 26px; background: var(--surface); color: var(--text); text-decoration: none; border-radius: 28px; font-size: 17px; line-height: 1.35; }
+.plan-link:hover { background: var(--tint); }
+.plan-link strong { display: block; font-size: 26px; line-height: 1.15; font-weight: 800; letter-spacing: -0.8px; }
 .btn-main { display: flex; align-items: center; justify-content: center; min-height: 68px; margin-top: 16px; background: var(--accent); color: #fff; text-decoration: none; font-size: 21px; font-weight: 700; border-radius: 34px; }
 .btn-main:hover { background: var(--accent-dark); }
 .btn-row { display: flex; gap: 10px; margin-top: 10px; }
@@ -187,6 +190,10 @@ footer { text-align: center; padding: 20px; font-size: 16px; }
     <div class="home-grid">
       <section>
         <div class="daily" id="daily"></div>
+        <a href="plan/index.html" class="plan-link">
+          <img src="assets/img/crtezi/plan.svg" alt="" width="56" height="56">
+          <span><strong>Plan pred kviz</strong><span id="planOpis"></span></span>
+        </a>
         <a href="kviz/index.html" class="btn-main">Počni kviz</a>
         <div class="btn-row">
           <a href="kviz/index.html?k=ekipa">Kviz za ekipu</a>
@@ -768,6 +775,24 @@ function search() {
 searchInput.addEventListener('input', search);
 searchClear.addEventListener('click', function() { searchInput.value = ''; search(); searchInput.focus(); });
 search();
+
+// ── PLAN PRED KVIZ ────────────────────────────────────
+// Kviz je svake druge srede; pq-plan čuva plan/index.html
+function opisPlana() {
+  var plan = {}, d = new Date();
+  try { plan = JSON.parse(localStorage.getItem('pq-plan')) || {}; } catch (e) {}
+  var dan = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000;
+  var gotovo = plan.kviz && plan.kviz.dan === dan;
+  var opis = gotovo ? 'Današnja pitanja su gotova.' : '15 minuta dnevno';
+  if (plan.sreda) {
+    var jos = plan.sreda >= dan ? plan.sreda - dan : (14 - (dan - plan.sreda) % 14) % 14;
+    opis = (jos === 0 ? 'Kviz je danas.' : jos === 1 ? 'Kviz je sutra.' : 'Kviz je za ' + jos + ' dana.') +
+      (gotovo ? ' Današnja pitanja su gotova.' : jos ? ' Danas 15 minuta.' : ' Danas kratko zagrevanje.');
+  }
+  document.getElementById('planOpis').textContent = opis;
+}
+opisPlana();
+window.addEventListener('pageshow', opisPlana);
 
 // ── PITANJE DANA ──────────────────────────────────────
 // Prvi ponuđeni odgovor je tačan; redosled se meša pri prikazu.
