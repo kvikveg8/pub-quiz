@@ -35,6 +35,8 @@ pub-quiz/
 ├── assets/
 │   └── img/
 │       ├── icon-180/192/512.png  # PWA icons, rendered from icon.svg
+│       ├── mape/                 # Continent maps (SVG), loaded by geografija/zastave
+│       ├── zastave/              # One flag per country, <ISO code>.webp
 │       ├── egipat/ grcka/ rim/ kina/
 │       └── mesopotamija/         # Locally hosted images (avoid Wikimedia hotlinking)
 │           ├── mapa.svg
@@ -53,7 +55,7 @@ pub-quiz/
 │   └── oskarovci/index.html      # Oscar winners reference table
 │
 ├── geografija/
-│   ├── zastave/index.html        # World flags
+│   ├── zastave/index.html        # Flags on continent maps
 │   └── suncevSistem/index.html   # Solar system data
 │
 ├── knjizevnost/
@@ -194,6 +196,15 @@ Topic cards are real links. A topic that does not exist yet is a `<div class="to
 - Exactly one answer may be correct, and all four must differ.
 - `kviz/index.html?k=sport` opens with that round selected.
 - Best results are kept in `localStorage` under `pq-najbolji`.
+
+## Zastave na mapi
+
+`geografija/zastave/index.html` loads one map at a time from `assets/img/mape/<id>.svg` and puts flags over it as HTML buttons.
+
+- The ISO code (`kod`) ties together the data in `KONTINENTI`, the flag `assets/img/zastave/<kod>.webp` and the shape `data-iso` in the SVG. A new country needs all three, plus the code in `ZASTAVE` in `sw.js`.
+- `data-x`/`data-y` is where the flag stands, `data-r` is the radius of the largest circle that fits in the country, `data-a` its area.
+- Borders: Natural Earth 1:10m, `ne_10m_admin_0_countries_deu` (public domain; Crimea is shown in Ukraine, Northern Cyprus in Cyprus). Serbia–Kosovo and Morocco–Western Sahara are drawn dashed (`.sporna`).
+- Flags: `hjnilsson/country-flags` (public domain), true proportions. Population: World Bank 2025.
 
 ## Service Worker
 
@@ -415,7 +426,7 @@ Za svaku: ~10–13 događaja, lokalno hostovane slike, mapa na vrhu, "pametan pr
 
 ## Podaci koji zastarevaju
 
-Proveriti jednom godišnje: NBA, Liga šampiona, evropske lige, FIBA, Nobel, NIN, Oskari, olimpijske medalje (`medalje`, `nasi`), broj meseca u `suncevSistem`. Poslednja provera: decembar 2026. Rezultate uvek potvrditi u izvoru, nikad po sećanju.
+Proveriti jednom godišnje: NBA, Liga šampiona, evropske lige, FIBA, Nobel, NIN, Oskari, olimpijske medalje (`medalje`, `nasi`), broj meseca u `suncevSistem`, stanovništvo, glavni gradovi, valute i zastave u `zastave`. Poslednja provera: decembar 2026. Rezultate uvek potvrditi u izvoru, nikad po sećanju.
 
 ---
 

@@ -4,32 +4,34 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="../../manifest.json">
-<meta name="theme-color" content="#241508">
+<meta name="theme-color" content="#1c1408">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pub Quiz">
 <link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
-<title>Zastave — Pub Quiz</title>
+<title>Zastave na mapi — Pub Quiz</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --bg: #1a0f05;
-  --surface: #241508;
-  --surface2: #2e1c0a;
-  --border: #3a2a12;
-  --text: #f0e6d0;
-  --muted: #b39b78;
+  --bg: #0e0a04;
+  --surface: #1c1408;
+  --surface2: #261c0a;
   --gold: #c9a227;
   --gold2: #e8c84a;
   --gold-dim: #a58a3c;
-  --europe: #c9a227;
-  --asia: #e07b39;
-  --africa: #5cb85c;
-  --namerica: #c0392b;
-  --samerica: #9b59b6;
-  --oceania: #2980b9;
-  --tooltip-bg: rgba(26,15,5,0.97);
+  --text: #f0e6d0;
+  --muted: #b39b78;
+  --border: #2a1e08;
+  --border2: #3a2a0c;
+  --more: #0c1418;
+  --kopno: #2b2519;
+  --europe: #8a7228;
+  --asia: #94592f;
+  --africa: #4c7a45;
+  --namerica: #8f4038;
+  --samerica: #70507e;
+  --oceania: #36708c;
 }
 
 body {
@@ -37,949 +39,815 @@ body {
   color: var(--text);
   font-family: Georgia, 'Times New Roman', serif;
   min-height: 100vh;
-  background-image: radial-gradient(ellipse at 20% 0%, rgba(201,162,39,0.06) 0%, transparent 60%);
+  display: flex;
+  flex-direction: column;
 }
+button, input { font-family: inherit; color: inherit; }
+[hidden] { display: none !important; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
 
-/* HEADER */
-.header {
-  text-align: center;
-  padding: 28px 20px 18px;
-  border-bottom: 2px solid var(--border);
-  background: linear-gradient(180deg, #0e0803 0%, transparent 100%);
-  position: relative;
+header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 20px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border2);
 }
 .header-back {
-  position: absolute;
-  left: 20px;
-  top: 50%;
-  transform: translateY(-50%);
+  flex-shrink: 0;
   color: var(--gold-dim);
-  font-size: 13px;
+  font-size: 14px;
   text-decoration: none;
-  border: 1px solid var(--border);
-  padding: 6px 12px;
+  border: 1px solid var(--border2);
+  padding: 9px 12px;
   border-radius: 6px;
-  transition: all 0.2s;
-  font-family: Georgia, 'Times New Roman', serif;
 }
-.header-back:hover { color: var(--gold); border-color: var(--gold-dim); }
-.header h1 {
-  font-size: clamp(22px, 4vw, 36px);
-  font-weight: normal;
-  color: var(--gold2);
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  text-shadow: 0 0 40px rgba(201,162,39,0.3);
-}
-.header p { color: var(--muted); font-size: 13px; margin-top: 6px; letter-spacing: 1px; }
+.header-back:hover { color: var(--gold2); border-color: var(--gold-dim); }
+.header-title h1 { font-size: 24px; font-weight: normal; color: var(--gold2); letter-spacing: 1px; line-height: 1.2; }
+.header-title p { font-size: 14px; color: var(--muted); margin-top: 2px; }
 
-/* LEGEND */
-.legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  justify-content: center;
-  padding: 14px 20px;
-  border-bottom: 1px solid var(--border);
-}
-.legend-item {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  cursor: pointer;
-  padding: 4px 10px;
-  border-radius: 20px;
-  border: 1px solid transparent;
-  transition: all 0.2s;
-  color: var(--muted);
-}
-.legend-item:hover, .legend-item.active {
-  border-color: currentColor;
-  color: var(--text);
-}
-.legend-dot {
-  width: 10px; height: 10px;
-  border-radius: 50%;
-}
-
-/* MAIN LAYOUT */
-.main {
-  display: flex;
-  height: calc(100vh - 130px);
-}
-
-/* MAP AREA */
-.map-area {
-  flex: 1;
-  overflow-y: auto;
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-/* CONTINENT SECTION */
-.continent-section {
+/* IZBOR KONTINENTA I PRETRAGA */
+.alati { display: flex; flex-wrap: wrap; gap: 10px 20px; padding: 12px 20px; align-items: center; }
+.kontinenti { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.kontinenti::-webkit-scrollbar { display: none; }
+.kontinenti button, .delovi button {
+  flex-shrink: 0;
+  min-height: 40px;
+  padding: 0 14px;
+  font-size: 15px;
   background: var(--surface);
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  overflow: hidden;
-  transition: border-color 0.3s;
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  color: var(--muted);
+  cursor: pointer;
 }
-.continent-section.hidden { display: none; }
-.continent-section:hover { border-color: var(--accent-color); }
+.kontinenti button:hover, .delovi button:hover { color: var(--text); border-color: var(--gold-dim); }
+.kontinenti button[aria-pressed="true"] { background: var(--boja); border-color: var(--boja); color: var(--text); }
 
-.continent-header {
+.pretraga { position: relative; flex: 1 1 240px; max-width: 420px; }
+.pretraga input {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 14px;
+  font-size: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+}
+.pretraga input::placeholder { color: var(--muted); }
+.rezultati {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  margin-top: 4px;
+  background: var(--surface2);
+  border: 1px solid var(--gold-dim);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.rezultati button {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 14px 18px;
-  border-bottom: 1px solid var(--border);
-  background: var(--surface2);
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 14px;
+  font-size: 15px;
+  text-align: left;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--border2);
   cursor: pointer;
+}
+.rezultati button:hover, .rezultati button:focus-visible { background: var(--border2); }
+.rezultati img { width: 30px; height: 20px; object-fit: contain; }
+.rezultati span { margin-left: auto; color: var(--muted); font-size: 13px; }
+.rezultati p { padding: 12px 14px; color: var(--muted); font-size: 14px; }
+
+/* MAPA */
+.raspored { flex: 1; display: flex; min-height: 0; border-top: 1px solid var(--border2); }
+.mapa {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: calc(100vh - 138px);
+  min-height: 420px;
+  overflow: hidden;
+  background: var(--more);
+  cursor: grab;
+  touch-action: pan-y;
   user-select: none;
+  -webkit-user-select: none;
 }
-.continent-header:hover { background: #3a2410; }
-.continent-dot {
-  width: 12px; height: 12px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-.continent-name {
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-.continent-count {
-  margin-left: auto;
-  font-size: 12px;
-  color: var(--muted);
-  background: var(--bg);
-  padding: 2px 8px;
-  border-radius: 10px;
-}
-.continent-toggle {
-  font-size: 12px;
-  color: var(--muted);
-  margin-left: 8px;
-  transition: transform 0.2s;
-}
-.continent-section.collapsed .continent-toggle { transform: rotate(-90deg); }
+.mapa.uvecana { touch-action: none; }
+.mapa.vuce { cursor: grabbing; }
+.mapa svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.mapa path { fill: var(--kopno); stroke: var(--more); stroke-width: 1; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.mapa path[data-x] { fill: var(--boja); cursor: pointer; }
+.mapa path[data-x]:hover { filter: brightness(1.2); }
+.mapa path.izabrana { fill: var(--gold2); }
+.mapa path.sporna-podloga, .mapa path.sporna { fill: none; pointer-events: none; }
+.mapa path.sporna-podloga { stroke: var(--boja); stroke-width: 2; }
+.mapa path.sporna { stroke-dasharray: 4 3; stroke-width: 1.5; }
 
-.flags-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding: 14px 18px;
-}
-.continent-section.collapsed .flags-grid { display: none; }
-
-.flag-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+.zastave { position: absolute; inset: 0; pointer-events: none; }
+.zastave button {
+  position: absolute;
+  left: 0;
+  top: 0;
   width: 44px;
   height: 36px;
-  font-size: 26px;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  cursor: pointer;
-  transition: all 0.15s;
-  position: relative;
-  line-height: 1;
-}
-.flag-btn:hover {
-  transform: scale(1.2) translateY(-2px);
-  z-index: 5;
-  border-color: var(--accent-color);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
-}
-.flag-btn.active {
-  border-color: var(--accent-color);
-  background: var(--surface2);
-  box-shadow: 0 0 0 2px var(--accent-color);
-}
-
-/* TOOLTIP */
-.tooltip {
-  position: fixed;
-  pointer-events: none;
-  z-index: 1000;
-  background: var(--tooltip-bg);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 10px 14px;
-  min-width: 140px;
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.15s, transform 0.15s;
-  backdrop-filter: blur(8px);
-}
-.tooltip.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-.tooltip-flag { font-size: 32px; display: block; text-align: center; margin-bottom: 6px; }
-.tooltip-country { font-size: 14px; font-weight: 600; color: var(--text); text-align: center; }
-.tooltip-continent {
-  font-size: 12px;
-  text-align: center;
-  margin-top: 4px;
-  padding: 2px 8px;
-  border-radius: 10px;
-  display: inline-block;
-  width: 100%;
-}
-
-/* DETAIL PANEL */
-.detail-panel {
-  width: 300px;
-  background: var(--surface);
-  border-left: 1px solid var(--border);
-  flex-shrink: 0;
+  margin: -18px 0 0 -22px;
   display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-.detail-empty {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  color: var(--muted);
-  font-size: 13px;
-  text-align: center;
-  padding: 30px;
-}
-.detail-empty .globe { font-size: 52px; opacity: 0.3; }
-
-.detail-content {
-  display: none;
-  flex-direction: column;
-  height: 100%;
-  overflow-y: auto;
-}
-.detail-content.visible { display: flex; }
-
-.detail-flag-banner {
-  padding: 30px 20px 20px;
-  text-align: center;
-  background: var(--surface2);
-  border-bottom: 1px solid var(--border);
-  position: relative;
-}
-.detail-flag-banner .big-flag { font-size: 72px; display: block; margin-bottom: 10px; }
-.detail-flag-banner h2 { font-size: 18px; font-weight: 600; }
-.detail-flag-banner .continent-badge {
-  display: inline-block;
-  margin-top: 8px;
-  font-size: 12px;
-  padding: 3px 12px;
-  border-radius: 20px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-.close-detail {
-  position: absolute;
-  top: 12px; right: 12px;
   background: none;
-  border: 1px solid var(--border);
-  color: var(--muted);
-  width: 26px; height: 26px;
-  border-radius: 50%;
+  border: none;
   cursor: pointer;
-  font-size: 12px;
-  display: flex; align-items: center; justify-content: center;
+  pointer-events: auto;
+  touch-action: inherit;
 }
-.close-detail:hover { color: var(--text); border-color: var(--text); }
+.zastave img {
+  max-width: 34px;
+  max-height: 24px;
+  filter: drop-shadow(0 0 1px var(--bg)) drop-shadow(0 1px 2px var(--bg));
+  pointer-events: none;
+}
+.zastave .tacka { width: 24px; height: 24px; margin: -12px 0 0 -12px; }
+.zastave .tacka img { display: none; }
+.zastave .tacka::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--text);
+  border: 2px solid var(--bg);
+  box-sizing: content-box;
+}
+.zastave .izabrana { z-index: 3; }
+.zastave .izabrana img { max-width: 51px; max-height: 36px; }
+.zastave button:hover { z-index: 4; }
 
-.detail-body { padding: 18px; }
-.detail-row {
-  display: flex;
-  justify-content: space-between;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--border);
-  font-size: 13px;
-}
-.detail-row:last-child { border-bottom: none; }
-.detail-row label { color: var(--muted); }
-.detail-row span { font-weight: 500; text-align: right; max-width: 180px; }
-
-/* SEARCH */
-.search-bar {
-  padding: 12px 20px;
-  border-bottom: 1px solid var(--border);
-}
-.search-input {
-  width: 100%;
-  background: var(--surface2);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 8px 12px;
-  color: var(--text);
-  font-size: 13px;
-  outline: none;
-}
-.search-input::placeholder { color: var(--muted); }
-.search-input:focus { border-color: var(--gold-dim); }
-.detail-flag-banner h2 { font-size: 18px; font-weight: normal; color: var(--gold2); }
-
-/* ZOOM OVERLAY */
-.zoom-overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 2000;
-  background: rgba(10,6,2,0.92);
-  backdrop-filter: blur(6px);
-  overflow-y: auto;
-  padding: 24px 20px 40px;
-}
-.zoom-overlay.visible { display: block; }
-
-.zoom-inner {
-  max-width: 1100px;
-  margin: 0 auto;
-}
-.zoom-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 24px;
-  padding-bottom: 16px;
-  border-bottom: 2px solid var(--border);
-}
-.zoom-title {
+.delovi { position: absolute; left: 12px; top: 12px; right: 70px; display: flex; flex-wrap: wrap; gap: 6px; pointer-events: none; }
+.delovi button { pointer-events: auto; min-height: 36px; font-size: 14px; }
+.zum { position: absolute; right: 12px; top: 12px; display: flex; flex-direction: column; gap: 6px; }
+.zum button {
+  width: 44px;
+  height: 44px;
   font-size: 22px;
-  font-weight: 600;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-.zoom-close {
-  margin-left: auto;
+  line-height: 1;
   background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--muted);
-  padding: 6px 14px;
+  border: 1px solid var(--border2);
   border-radius: 6px;
   cursor: pointer;
-  font-size: 13px;
-  font-family: Georgia, serif;
-  transition: all 0.2s;
 }
-.zoom-close:hover { color: var(--text); border-color: var(--gold-dim); }
+.zum button:hover { border-color: var(--gold-dim); color: var(--gold2); }
+.zum button:disabled { color: var(--gold-dim); opacity: .5; cursor: default; }
+.poruka { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 30px; text-align: center; color: var(--muted); pointer-events: none; }
 
-.zoom-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  justify-content: flex-start;
-}
-.zoom-flag-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 12px 10px 10px;
-  width: 90px;
-  cursor: pointer;
-  transition: all 0.15s;
-}
-.zoom-flag-item:hover {
-  border-color: var(--accent-color, var(--gold));
-  background: var(--surface2);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 14px rgba(0,0,0,0.5);
-}
-.zoom-flag-item.active {
-  border-color: var(--accent-color, var(--gold));
-  box-shadow: 0 0 0 2px var(--accent-color, var(--gold));
-}
-.zoom-flag-emoji { font-size: 40px; line-height: 1; }
-.zoom-flag-name {
-  font-size: 12px;
-  color: var(--muted);
-  text-align: center;
-  line-height: 1.3;
-  word-break: break-word;
-}
+/* PODACI O DRŽAVI */
+.podaci { width: 340px; flex-shrink: 0; background: var(--surface); border-left: 1px solid var(--border2); padding: 24px; }
+.podaci .uvod { color: var(--muted); font-size: 15px; line-height: 1.6; }
+.podaci .uvod strong { display: block; color: var(--gold2); font-weight: normal; font-size: 20px; margin-bottom: 8px; }
+.glava img { display: block; width: 100%; max-height: 190px; object-fit: contain; object-position: left; }
+.glava h2 { font-size: 24px; font-weight: normal; color: var(--gold2); margin-top: 16px; line-height: 1.25; }
+.podaci dl { margin-top: 14px; font-size: 15px; line-height: 1.4; }
+.podaci dl div { display: flex; gap: 14px; padding: 9px 0; border-bottom: 1px solid var(--border2); }
+.podaci dt { flex: 0 0 92px; color: var(--muted); }
+.podaci .status { margin-top: 14px; font-size: 14px; line-height: 1.5; color: var(--muted); }
 
-.zoom-btn {
-  margin-left: 6px;
-  background: none;
-  border: 1px solid var(--border);
-  color: var(--muted);
-  border-radius: 4px;
-  padding: 2px 7px;
-  font-size: 13px;
-  cursor: pointer;
-  transition: all 0.15s;
-  line-height: 1.4;
-}
-.zoom-btn:hover { color: var(--gold); border-color: var(--gold-dim); }
-
-/* SCROLLBAR */
-::-webkit-scrollbar { width: 5px; height: 5px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
-
-@media (max-width: 768px) {
-  .main { flex-direction: column; height: auto; }
-  .detail-panel { width: 100%; border-left: none; border-top: 1px solid var(--border); max-height: 50vh; }
-  .controls { padding: 10px 12px; gap: 8px; flex-wrap: wrap; }
-  .search-box { min-width: 0; flex: 1; }
-  .flags-grid { grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 8px; }
-  .flag-item { padding: 8px 4px 6px; }
-  .flag-emoji { font-size: 32px; }
-  .flag-name { font-size: 12px; }
-}
-@media (max-width: 480px) {
-  .header { padding: 10px 12px; }
-  .header-title h1 { font-size: 18px; }
-  .continent-header { padding: 10px 12px; font-size: 14px; }
-  .flags-grid { grid-template-columns: repeat(auto-fill, minmax(68px, 1fr)); }
-}
-
-/* ── ZAJEDNIČKO: zaglavlje na telefonu, fokus ── */
-a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
-.header-title h1 { font-weight: normal; letter-spacing: 1px; }
-@media (max-width: 600px) {
+@media (max-width: 760px) {
   header { padding: 10px 14px; gap: 12px; }
-  header .header-back { flex-shrink: 0; font-size: 14px; padding: 9px 12px; }
-  header .header-title { text-align: left; min-width: 0; }
-  header .header-title h1 { font-size: 18px; line-height: 1.2; }
-  header .header-title p { font-size: 13px; line-height: 1.3; letter-spacing: 0; text-transform: none; }
-  header .header-spacer, header .header-title ~ span { display: none; }
+  .header-title h1 { font-size: 19px; }
+  .header-title p { font-size: 13px; }
+  .alati { padding: 10px 14px; }
+  .kontinenti { margin: 0 -14px; padding: 0 14px; width: calc(100% + 28px); }
+  .pretraga { max-width: none; flex-basis: 100%; }
+  .raspored { flex-direction: column; }
+  .mapa { flex: none; height: 52vh; min-height: 340px; }
+  .zastave img { max-width: 28px; max-height: 20px; }
+  .podaci { width: 100%; border-left: none; border-top: 1px solid var(--border2); padding: 16px 14px 28px; }
+  .glava { display: flex; align-items: center; gap: 16px; }
+  .glava img { width: 132px; max-height: 88px; flex-shrink: 0; }
+  .glava h2 { margin: 0; font-size: 22px; }
+  .podaci dl { margin-top: 10px; }
 }
-@media (max-width: 600px) {
-  .header { text-align: left; padding: 10px 14px 14px; }
-  .header::before { display: none; }
-  .header .header-back { position: static; transform: none; display: inline-block; margin-bottom: 12px; font-size: 14px; padding: 9px 12px; }
-  .header h1 { font-size: 24px; letter-spacing: 2px; }
-  .header p { letter-spacing: 0; }
-}
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
 
-<div class="header">
+<header>
   <a href="../../index.html" class="header-back">&#8592; Pub Quiz</a>
-  <h1>Zastave</h1>
-  <p>Hover ili klik na zastavu &#8212; prikazuje se naziv i kontinent</p>
-</div>
-
-<div class="legend" id="legend"></div>
-
-<div class="main">
-  <div class="map-area">
-    <div class="search-bar">
-      <input type="text" class="search-input" id="searchInput" placeholder="&#128269; Pretraži državu...">
-    </div>
-    <div id="continentsContainer"></div>
+  <div class="header-title">
+    <h1>Zastave na mapi</h1>
+    <p>Dodirni zastavu ili državu za podatke</p>
   </div>
+</header>
 
-  <div class="detail-panel">
-    <div class="detail-empty" id="detailEmpty">
-      <span class="globe">&#127760;</span>
-      <span>Klikni na zastavu da vidiš detalje</span>
-    </div>
-    <div class="detail-content" id="detailContent">
-      <div class="detail-flag-banner">
-        <button class="close-detail" onclick="closeDetail()">&#10005;</button>
-        <span class="big-flag" id="detailFlag"></span>
-        <h2 id="detailName"></h2>
-        <span class="continent-badge" id="detailBadge"></span>
-      </div>
-      <div class="detail-body">
-        <div class="detail-row"><label>Kontinent</label><span id="detailContinent"></span></div>
-        <div class="detail-row"><label>Prestonica</label><span id="detailCapital"></span></div>
-        <div class="detail-row"><label>Region</label><span id="detailRegion"></span></div>
-        <div class="detail-row"><label>Stanovnika</label><span id="detailPop"></span></div>
-        <div class="detail-row"><label>Jezik</label><span id="detailLang"></span></div>
-        <div class="detail-row"><label>Valuta</label><span id="detailCurrency"></span></div>
-      </div>
-    </div>
+<div class="alati">
+  <div class="kontinenti" id="kontinenti"></div>
+  <div class="pretraga">
+    <input type="search" id="unos" placeholder="Pronađi državu ili glavni grad" aria-label="Pronađi državu ili glavni grad" autocomplete="off">
+    <div class="rezultati" id="rezultati" hidden></div>
   </div>
 </div>
 
-<div class="zoom-overlay" id="zoomOverlay">
-  <div class="zoom-inner">
-    <div class="zoom-header">
-      <div class="continent-dot" id="zoomDot" style="width:14px;height:14px;border-radius:50%;flex-shrink:0"></div>
-      <span class="zoom-title" id="zoomTitle"></span>
-      <button class="zoom-close" onclick="closeZoom()">✕ Zatvori</button>
+<div class="raspored">
+  <div class="mapa" id="mapa">
+    <div id="crtez"></div>
+    <div class="zastave" id="zastave"></div>
+    <div class="delovi" id="delovi"></div>
+    <div class="zum">
+      <button type="button" id="plus" aria-label="Uvećaj">+</button>
+      <button type="button" id="minus" aria-label="Umanji">&#8722;</button>
     </div>
-    <div class="zoom-grid" id="zoomGrid"></div>
+    <div class="poruka" id="poruka" hidden></div>
   </div>
-</div>
-
-<div class="tooltip" id="tooltip">
-  <span class="tooltip-flag" id="ttFlag"></span>
-  <div class="tooltip-country" id="ttCountry"></div>
-  <div class="tooltip-continent" id="ttContinent"></div>
+  <aside class="podaci" id="podaci" aria-live="polite"></aside>
 </div>
 
 <script>
-var continents = [
+// kod = ISO oznaka: povezuje podatke, zastavu (assets/img/zastave/kod.webp) i oblik na mapi (data-iso)
+var KONTINENTI = [
   {
     id: 'europe',
-    name: 'Europa',
-    color: '#3b82f6',
-    countries: [
-      { flag: '\uD83C\uDDE6\uD83C\uDDF1', name: 'Albanija',        capital: 'Tirana',      region: 'Jugoistočna Europa', pop: '2.9M', lang: 'Albanski', currency: 'Lek' },
-      { flag: '\uD83C\uDDE6\uD83C\uDDE9', name: 'Andora',          capital: 'Andora la Velja', region: 'Zapadna Europa', pop: '77K', lang: 'Katalonski', currency: 'Euro' },
-      { flag: '\uD83C\uDDE6\uD83C\uDDF9', name: 'Austrija',        capital: 'Beč',         region: 'Centralna Europa', pop: '9M',   lang: 'Nemački', currency: 'Euro' },
-      { flag: '\uD83C\uDDE7\uD83C\uDDFE', name: 'Belorusija',      capital: 'Minsk',       region: 'Istočna Europa',  pop: '9.4M', lang: 'Beloruski', currency: 'Beloruska rublja' },
-      { flag: '\uD83C\uDDE7\uD83C\uDDEA', name: 'Belgija',         capital: 'Brisel',      region: 'Zapadna Europa',  pop: '11.6M',lang: 'Francuski/Flamanski', currency: 'Euro' },
-      { flag: '\uD83C\uDDE7\uD83C\uDDE6', name: 'Bosna i Hercegovina', capital: 'Sarajevo', region: 'Jugoistočna Europa', pop: '3.3M', lang: 'Bosanski', currency: 'KM' },
-      { flag: '\uD83C\uDDE7\uD83C\uDDEC', name: 'Bugarska',        capital: 'Sofija',      region: 'Jugoistočna Europa', pop: '6.9M', lang: 'Bugarski', currency: 'Lev' },
-      { flag: '\uD83C\uDDE8\uD83C\uDDFE', name: 'Kipar',           capital: 'Nikozija',    region: 'Jugoistočna Europa', pop: '1.2M', lang: 'Grčki', currency: 'Euro' },
-      { flag: '\uD83C\uDDE8\uD83C\uDDFF', name: 'Češka',           capital: 'Prag',        region: 'Centralna Europa', pop: '10.9M',lang: 'Češki', currency: 'Kruna' },
-      { flag: '\uD83C\uDDED\uD83C\uDDF7', name: 'Hrvatska',        capital: 'Zagreb',      region: 'Jugoistočna Europa', pop: '3.9M', lang: 'Hrvatski', currency: 'Euro' },
-      { flag: '\uD83C\uDDE9\uD83C\uDDF0', name: 'Danska',          capital: 'Kopenhagen',  region: 'Severna Europa',   pop: '5.9M', lang: 'Danski', currency: 'Danska kruna' },
-      { flag: '\uD83C\uDDEA\uD83C\uDDEA', name: 'Estonija',        capital: 'Talin',       region: 'Severna Europa',   pop: '1.3M', lang: 'Estonski', currency: 'Euro' },
-      { flag: '\uD83C\uDDEB\uD83C\uDDEE', name: 'Finska',          capital: 'Helsinki',    region: 'Severna Europa',   pop: '5.5M', lang: 'Finski', currency: 'Euro' },
-      { flag: '\uD83C\uDDEB\uD83C\uDDF7', name: 'Francuska',       capital: 'Pariz',       region: 'Zapadna Europa',   pop: '67M',  lang: 'Francuski', currency: 'Euro' },
-      { flag: '\uD83C\uDDE9\uD83C\uDDEA', name: 'Nemačka',         capital: 'Berlin',      region: 'Centralna Europa', pop: '83M',  lang: 'Nemački', currency: 'Euro' },
-      { flag: '\uD83C\uDDEC\uD83C\uDDF7', name: 'Grčka',           capital: 'Atina',       region: 'Jugoistočna Europa', pop: '10.7M', lang: 'Grčki', currency: 'Euro' },
-      { flag: '\uD83C\uDDED\uD83C\uDDFA', name: 'Mađarska',        capital: 'Budimpešta',  region: 'Centralna Europa', pop: '9.7M', lang: 'Mađarski', currency: 'Forinta' },
-      { flag: '\uD83C\uDDEE\uD83C\uDDEA', name: 'Irska',           capital: 'Dublin',      region: 'Severna Europa',   pop: '5M',   lang: 'Irski/Engleski', currency: 'Euro' },
-      { flag: '\uD83C\uDDEE\uD83C\uDDF8', name: 'Island',          capital: 'Rejkjavik',   region: 'Severna Europa',   pop: '370K', lang: 'Islandski', currency: 'Islandska kruna' },
-      { flag: '\uD83C\uDDEE\uD83C\uDDF9', name: 'Italija',         capital: 'Rim',         region: 'Južna Europa',     pop: '60M',  lang: 'Italijanski', currency: 'Euro' },
-      { flag: '\uD83C\uDDFD\uD83C\uDDF0', name: 'Kosovo',          capital: 'Priština',    region: 'Jugoistočna Europa', pop: '1.8M', lang: 'Albanski/Srpski', currency: 'Euro' },
-      { flag: '\uD83C\uDDF1\uD83C\uDDFB', name: 'Latvija',         capital: 'Riga',        region: 'Severna Europa',   pop: '1.8M', lang: 'Latvijski', currency: 'Euro' },
-      { flag: '\uD83C\uDDF1\uD83C\uDDEE', name: 'Lihtenštajn',     capital: 'Vaduz',       region: 'Centralna Europa', pop: '38K',  lang: 'Nemački', currency: 'Švajcarski franak' },
-      { flag: '\uD83C\uDDF1\uD83C\uDDF9', name: 'Litvanija',       capital: 'Vilnjus',     region: 'Severna Europa',   pop: '2.8M', lang: 'Litvanski', currency: 'Euro' },
-      { flag: '\uD83C\uDDF1\uD83C\uDDFA', name: 'Luksemburg',      capital: 'Luksemburg',  region: 'Zapadna Europa',   pop: '640K', lang: 'Luksemburški', currency: 'Euro' },
-      { flag: '\uD83C\uDDF2\uD83C\uDDF0', name: 'Severna Makedonija', capital: 'Skoplje', region: 'Jugoistočna Europa', pop: '2.1M', lang: 'Makedonski', currency: 'Denar' },
-      { flag: '\uD83C\uDDF2\uD83C\uDDF9', name: 'Malta',           capital: 'Valeta',      region: 'Južna Europa',     pop: '520K', lang: 'Malteški', currency: 'Euro' },
-      { flag: '\uD83C\uDDF2\uD83C\uDDE9', name: 'Moldavija',       capital: 'Kišinjev',    region: 'Istočna Europa',   pop: '2.6M', lang: 'Rumunski', currency: 'Leja' },
-      { flag: '\uD83C\uDDF2\uD83C\uDDE8', name: 'Monako',          capital: 'Monako',      region: 'Zapadna Europa',   pop: '40K',  lang: 'Francuski', currency: 'Euro' },
-      { flag: '\uD83C\uDDF2\uD83C\uDDEA', name: 'Crna Gora',       capital: 'Podgorica',   region: 'Jugoistočna Europa', pop: '620K', lang: 'Crnogorski', currency: 'Euro' },
-      { flag: '\uD83C\uDDF3\uD83C\uDDF1', name: 'Holandija',       capital: 'Amsterdam',   region: 'Zapadna Europa',   pop: '17.6M',lang: 'Holandski', currency: 'Euro' },
-      { flag: '\uD83C\uDDF3\uD83C\uDDF4', name: 'Norveška',        capital: 'Oslo',        region: 'Severna Europa',   pop: '5.4M', lang: 'Norveški', currency: 'Norveška kruna' },
-      { flag: '\uD83C\uDDF5\uD83C\uDDF1', name: 'Poljska',         capital: 'Varšava',     region: 'Centralna Europa', pop: '37.9M',lang: 'Poljski', currency: 'Zlota' },
-      { flag: '\uD83C\uDDF5\uD83C\uDDF9', name: 'Portugalija',     capital: 'Lisabon',     region: 'Južna Europa',     pop: '10.3M',lang: 'Portugalski', currency: 'Euro' },
-      { flag: '\uD83C\uDDF7\uD83C\uDDF4', name: 'Rumunija',        capital: 'Bukurešt',    region: 'Jugoistočna Europa', pop: '19.2M', lang: 'Rumunski', currency: 'Leja' },
-      { flag: '\uD83C\uDDF7\uD83C\uDDFA', name: 'Rusija',          capital: 'Moskva',      region: 'Istočna Europa',   pop: '144M', lang: 'Ruski', currency: 'Rublja' },
-      { flag: '\uD83C\uDDF8\uD83C\uDDF2', name: 'San Marino',      capital: 'San Marino',  region: 'Južna Europa',     pop: '34K',  lang: 'Italijanski', currency: 'Euro' },
-      { flag: '\uD83C\uDDF7\uD83C\uDDF8', name: 'Srbija',          capital: 'Beograd',     region: 'Jugoistočna Europa', pop: '6.9M', lang: 'Srpski', currency: 'Dinar' },
-      { flag: '\uD83C\uDDF8\uD83C\uDDF0', name: 'Slovačka',        capital: 'Bratislava',  region: 'Centralna Europa', pop: '5.5M', lang: 'Slovački', currency: 'Euro' },
-      { flag: '\uD83C\uDDF8\uD83C\uDDEE', name: 'Slovenija',       capital: 'Ljubljana',   region: 'Centralna Europa', pop: '2.1M', lang: 'Slovenački', currency: 'Euro' },
-      { flag: '\uD83C\uDDEA\uD83C\uDDF8', name: 'Španija',         capital: 'Madrid',      region: 'Južna Europa',     pop: '47.4M',lang: 'Španski', currency: 'Euro' },
-      { flag: '\uD83C\uDDF8\uD83C\uDDEA', name: 'Švedska',         capital: 'Stokholm',    region: 'Severna Europa',   pop: '10.5M',lang: 'Švedski', currency: 'Švedska kruna' },
-      { flag: '\uD83C\uDDE8\uD83C\uDDED', name: 'Švajcarska',      capital: 'Bern',        region: 'Centralna Europa', pop: '8.7M', lang: 'Nemački/Francuski', currency: 'Franak' },
-      { flag: '\uD83C\uDDFA\uD83C\uDDE6', name: 'Ukrajina',        capital: 'Kijev',       region: 'Istočna Europa',   pop: '43.5M',lang: 'Ukrajinski', currency: 'Grivna' },
-      { flag: '\uD83C\uDDEC\uD83C\uDDE7', name: 'Velika Britanija', capital: 'London',     region: 'Severna Europa',   pop: '67M',  lang: 'Engleski', currency: 'Funta' },
-      { flag: '\uD83C\uDDFB\uD83C\uDDE6', name: 'Vatikan',         capital: 'Vatikan',     region: 'Južna Europa',     pop: '800',  lang: 'Latinski/Italijanski', currency: 'Euro' }
+    ime: 'Evropa',
+    drzave: [
+      {kod: 'al', ime: 'Albanija', grad: 'Tirana', region: 'Jugoistočna Evropa', stan: '2,3 mil.', jezik: 'Albanski', valuta: 'Lek'},
+      {kod: 'ad', ime: 'Andora', grad: 'Andora la Velja', region: 'Zapadna Evropa', stan: '83.000', jezik: 'Katalonski', valuta: 'Euro'},
+      {kod: 'at', ime: 'Austrija', grad: 'Beč', region: 'Centralna Evropa', stan: '9,2 mil.', jezik: 'Nemački', valuta: 'Euro'},
+      {kod: 'be', ime: 'Belgija', grad: 'Brisel', region: 'Zapadna Evropa', stan: '12 miliona', jezik: 'Holandski, francuski, nemački', valuta: 'Euro'},
+      {kod: 'by', ime: 'Belorusija', grad: 'Minsk', region: 'Istočna Evropa', stan: '9,1 mil.', jezik: 'Beloruski, ruski', valuta: 'Beloruska rublja', alias: 'bjelorusija'},
+      {kod: 'ba', ime: 'Bosna i Hercegovina', grad: 'Sarajevo', region: 'Jugoistočna Evropa', stan: '3,1 mil.', jezik: 'Bosanski, srpski, hrvatski', valuta: 'Konvertibilna marka'},
+      {kod: 'bg', ime: 'Bugarska', grad: 'Sofija', region: 'Jugoistočna Evropa', stan: '6,4 mil.', jezik: 'Bugarski', valuta: 'Euro'},
+      {kod: 'me', ime: 'Crna Gora', grad: 'Podgorica', region: 'Jugoistočna Evropa', stan: '623.000', jezik: 'Crnogorski', valuta: 'Euro', alias: 'montenegro'},
+      {kod: 'cz', ime: 'Češka', grad: 'Prag', region: 'Centralna Evropa', stan: '11 miliona', jezik: 'Češki', valuta: 'Kruna', alias: 'ceska republika'},
+      {kod: 'dk', ime: 'Danska', grad: 'Kopenhagen', region: 'Severna Evropa', stan: '6,0 mil.', jezik: 'Danski', valuta: 'Danska kruna'},
+      {kod: 'ee', ime: 'Estonija', grad: 'Talin', region: 'Severna Evropa', stan: '1,4 mil.', jezik: 'Estonski', valuta: 'Euro'},
+      {kod: 'fi', ime: 'Finska', grad: 'Helsinki', region: 'Severna Evropa', stan: '5,6 mil.', jezik: 'Finski', valuta: 'Euro'},
+      {kod: 'fr', ime: 'Francuska', grad: 'Pariz', region: 'Zapadna Evropa', stan: '69 miliona', jezik: 'Francuski', valuta: 'Euro'},
+      {kod: 'gr', ime: 'Grčka', grad: 'Atina', region: 'Jugoistočna Evropa', stan: '10 miliona', jezik: 'Grčki', valuta: 'Euro'},
+      {kod: 'nl', ime: 'Holandija', grad: 'Amsterdam', region: 'Zapadna Evropa', stan: '18 miliona', jezik: 'Holandski', valuta: 'Euro', alias: 'nizozemska'},
+      {kod: 'hr', ime: 'Hrvatska', grad: 'Zagreb', region: 'Jugoistočna Evropa', stan: '3,9 mil.', jezik: 'Hrvatski', valuta: 'Euro'},
+      {kod: 'ie', ime: 'Irska', grad: 'Dublin', region: 'Severna Evropa', stan: '5,5 mil.', jezik: 'Irski, engleski', valuta: 'Euro'},
+      {kod: 'is', ime: 'Island', grad: 'Rejkjavik', region: 'Severna Evropa', stan: '392.000', jezik: 'Islandski', valuta: 'Islandska kruna'},
+      {kod: 'it', ime: 'Italija', grad: 'Rim', region: 'Južna Evropa', stan: '59 miliona', jezik: 'Italijanski', valuta: 'Euro'},
+      {kod: 'cy', ime: 'Kipar', grad: 'Nikozija', region: 'Jugoistočna Evropa', stan: '1,4 mil.', jezik: 'Grčki, turski', valuta: 'Euro', alias: 'cipar'},
+      {kod: 'xk', ime: 'Kosovo', grad: 'Priština', region: 'Jugoistočna Evropa', stan: '1,6 mil.', jezik: 'Albanski, srpski', valuta: 'Euro', status: 'Proglasilo nezavisnost 2008. Srbija ga ne priznaje, kao ni deo država sveta.'},
+      {kod: 'lv', ime: 'Letonija', grad: 'Riga', region: 'Severna Evropa', stan: '1,8 mil.', jezik: 'Letonski', valuta: 'Euro', alias: 'latvija'},
+      {kod: 'li', ime: 'Lihtenštajn', grad: 'Vaduz', region: 'Centralna Evropa', stan: '41.000', jezik: 'Nemački', valuta: 'Švajcarski franak'},
+      {kod: 'lt', ime: 'Litvanija', grad: 'Vilnjus', region: 'Severna Evropa', stan: '2,9 mil.', jezik: 'Litvanski', valuta: 'Euro'},
+      {kod: 'lu', ime: 'Luksemburg', grad: 'Luksemburg', region: 'Zapadna Evropa', stan: '687.000', jezik: 'Luksemburški', valuta: 'Euro'},
+      {kod: 'hu', ime: 'Mađarska', grad: 'Budimpešta', region: 'Centralna Evropa', stan: '9,5 mil.', jezik: 'Mađarski', valuta: 'Forinta'},
+      {kod: 'mt', ime: 'Malta', grad: 'Valeta', region: 'Južna Evropa', stan: '580.000', jezik: 'Malteški, engleski', valuta: 'Euro'},
+      {kod: 'md', ime: 'Moldavija', grad: 'Kišinjev', region: 'Istočna Evropa', stan: '2,4 mil.', jezik: 'Rumunski', valuta: 'Leja'},
+      {kod: 'mc', ime: 'Monako', grad: 'Monako', region: 'Zapadna Evropa', stan: '38.000', jezik: 'Francuski', valuta: 'Euro'},
+      {kod: 'de', ime: 'Nemačka', grad: 'Berlin', region: 'Centralna Evropa', stan: '83 miliona', jezik: 'Nemački', valuta: 'Euro'},
+      {kod: 'no', ime: 'Norveška', grad: 'Oslo', region: 'Severna Evropa', stan: '5,6 mil.', jezik: 'Norveški', valuta: 'Norveška kruna'},
+      {kod: 'pl', ime: 'Poljska', grad: 'Varšava', region: 'Centralna Evropa', stan: '36 miliona', jezik: 'Poljski', valuta: 'Zlota'},
+      {kod: 'pt', ime: 'Portugalija', grad: 'Lisabon', region: 'Južna Evropa', stan: '11 miliona', jezik: 'Portugalski', valuta: 'Euro'},
+      {kod: 'ro', ime: 'Rumunija', grad: 'Bukurešt', region: 'Jugoistočna Evropa', stan: '19 miliona', jezik: 'Rumunski', valuta: 'Leja', alias: 'rumunjska'},
+      {kod: 'ru', ime: 'Rusija', grad: 'Moskva', region: 'Istočna Evropa', stan: '144 miliona', jezik: 'Ruski', valuta: 'Rublja'},
+      {kod: 'sm', ime: 'San Marino', grad: 'San Marino', region: 'Južna Evropa', stan: '34.000', jezik: 'Italijanski', valuta: 'Euro'},
+      {kod: 'mk', ime: 'Severna Makedonija', grad: 'Skoplje', region: 'Jugoistočna Evropa', stan: '1,8 mil.', jezik: 'Makedonski', valuta: 'Denar'},
+      {kod: 'sk', ime: 'Slovačka', grad: 'Bratislava', region: 'Centralna Evropa', stan: '5,4 mil.', jezik: 'Slovački', valuta: 'Euro'},
+      {kod: 'si', ime: 'Slovenija', grad: 'Ljubljana', region: 'Centralna Evropa', stan: '2,1 mil.', jezik: 'Slovenački', valuta: 'Euro'},
+      {kod: 'rs', ime: 'Srbija', grad: 'Beograd', region: 'Jugoistočna Evropa', stan: '6,5 mil.', jezik: 'Srpski', valuta: 'Dinar'},
+      {kod: 'es', ime: 'Španija', grad: 'Madrid', region: 'Južna Evropa', stan: '49 miliona', jezik: 'Španski', valuta: 'Euro'},
+      {kod: 'ch', ime: 'Švajcarska', grad: 'Bern', region: 'Centralna Evropa', stan: '9,1 mil.', jezik: 'Nemački, francuski, italijanski, retoromanski', valuta: 'Švajcarski franak'},
+      {kod: 'se', ime: 'Švedska', grad: 'Stokholm', region: 'Severna Evropa', stan: '11 miliona', jezik: 'Švedski', valuta: 'Švedska kruna'},
+      {kod: 'ua', ime: 'Ukrajina', grad: 'Kijev', region: 'Istočna Evropa', stan: '39 miliona', jezik: 'Ukrajinski', valuta: 'Grivna'},
+      {kod: 'va', ime: 'Vatikan', grad: 'Vatikan', region: 'Južna Evropa', stan: '882', jezik: 'Italijanski, latinski', valuta: 'Euro', alias: 'sveta stolica'},
+      {kod: 'gb', ime: 'Velika Britanija', grad: 'London', region: 'Severna Evropa', stan: '69 miliona', jezik: 'Engleski', valuta: 'Funta', alias: 'engleska britanija ujedinjeno kraljevstvo skotska vels'}
     ]
   },
   {
     id: 'asia',
-    name: 'Azija',
-    color: '#f59e0b',
-    countries: [
-      { flag: '\uD83C\uDDE6\uD83C\uDDEB', name: 'Avganistan',     capital: 'Kabul',       region: 'Centralna Azija',  pop: '40M',  lang: 'Pašto/Dari', currency: 'Afgani' },
-      { flag: '\uD83C\uDDE6\uD83C\uDDF2', name: 'Jermenija',      capital: 'Jerevan',     region: 'Kavkaz',           pop: '3M',   lang: 'Jermenski', currency: 'Dram' },
-      { flag: '\uD83C\uDDE6\uD83C\uDDFF', name: 'Azerbejdžan',    capital: 'Baku',        region: 'Kavkaz',           pop: '10.1M',lang: 'Azerbejdžanski', currency: 'Manat' },
-      { flag: '\uD83C\uDDE7\uD83C\uDDED', name: 'Bahrein',        capital: 'Manama',      region: 'Bliski istok',     pop: '1.7M', lang: 'Arapski', currency: 'Dinar' },
-      { flag: '\uD83C\uDDE7\uD83C\uDDE9', name: 'Bangladeš',      capital: 'Daka',        region: 'Južna Azija',      pop: '170M', lang: 'Bengalski', currency: 'Taka' },
-      { flag: '\uD83C\uDDE7\uD83C\uDDF9', name: 'Butan',          capital: 'Timpu',       region: 'Južna Azija',      pop: '780K', lang: 'Dzongka', currency: 'Ngultrum' },
-      { flag: '\uD83C\uDDE7\uD83C\uDDF3', name: 'Brunej',         capital: 'Bandar Seri Begavan', region: 'Jugoistočna Azija', pop: '440K', lang: 'Malajski', currency: 'Dolar Bruneja' },
-      { flag: '\uD83C\uDDF0\uD83C\uDDED', name: 'Kambodža',       capital: 'Pnom Pen',    region: 'Jugoistočna Azija', pop: '16.7M', lang: 'Kmerski', currency: 'Riel' },
-      { flag: '\uD83C\uDDE8\uD83C\uDDF3', name: 'Kina',           capital: 'Peking',      region: 'Istočna Azija',    pop: '1.4B', lang: 'Mandarinski', currency: 'Juan' },
-      { flag: '\uD83C\uDDEC\uD83C\uDDEA', name: 'Gruzija',        capital: 'Tbilisi',     region: 'Kavkaz',           pop: '3.7M', lang: 'Gruzijski', currency: 'Lari' },
-      { flag: '\uD83C\uDDEE\uD83C\uDDF3', name: 'Indija',         capital: 'Nju Delhi',   region: 'Južna Azija',      pop: '1.4B', lang: 'Hindi/Engleski', currency: 'Rupija' },
-      { flag: '\uD83C\uDDEE\uD83C\uDDE9', name: 'Indonezija',     capital: 'Džakarta',    region: 'Jugoistočna Azija', pop: '276M', lang: 'Indonežanski', currency: 'Rupija' },
-      { flag: '\uD83C\uDDEE\uD83C\uDDF7', name: 'Iran',           capital: 'Teheran',     region: 'Bliski istok',     pop: '86M',  lang: 'Persijski', currency: 'Rijal' },
-      { flag: '\uD83C\uDDEE\uD83C\uDDF6', name: 'Irak',           capital: 'Bagdad',      region: 'Bliski istok',     pop: '40M',  lang: 'Arapski', currency: 'Dinar' },
-      { flag: '\uD83C\uDDEE\uD83C\uDDF1', name: 'Izrael',         capital: 'Jerusalem',   region: 'Bliski istok',     pop: '9.4M', lang: 'Hebrejski', currency: 'Šekel' },
-      { flag: '\uD83C\uDDEF\uD83C\uDDF5', name: 'Japan',          capital: 'Tokio',       region: 'Istočna Azija',    pop: '126M', lang: 'Japanski', currency: 'Jen' },
-      { flag: '\uD83C\uDDEF\uD83C\uDDF4', name: 'Jordan',         capital: 'Aman',        region: 'Bliski istok',     pop: '10.2M',lang: 'Arapski', currency: 'Dinar' },
-      { flag: '\uD83C\uDDF0\uD83C\uDDFF', name: 'Kazahstan',      capital: 'Astana',      region: 'Centralna Azija',  pop: '19M',  lang: 'Kazaški', currency: 'Tenge' },
-      { flag: '\uD83C\uDDF0\uD83C\uDDFC', name: 'Kuvajt',         capital: 'Kuvajt Siti', region: 'Bliski istok',     pop: '4.3M', lang: 'Arapski', currency: 'Dinar' },
-      { flag: '\uD83C\uDDF0\uD83C\uDDEC', name: 'Kirgistan',      capital: 'Biškek',      region: 'Centralna Azija',  pop: '6.6M', lang: 'Kirgiski', currency: 'Som' },
-      { flag: '\uD83C\uDDF1\uD83C\uDDE6', name: 'Laos',           capital: 'Vijentan',    region: 'Jugoistočna Azija', pop: '7.3M', lang: 'Laoski', currency: 'Kip' },
-      { flag: '\uD83C\uDDF1\uD83C\uDDE7', name: 'Liban',          capital: 'Bejrut',      region: 'Bliski istok',     pop: '5.4M', lang: 'Arapski', currency: 'Funta' },
-      { flag: '\uD83C\uDDF2\uD83C\uDDFE', name: 'Malezija',       capital: 'Kuala Lumpur',region: 'Jugoistočna Azija', pop: '32.4M', lang: 'Malajski', currency: 'Ringgit' },
-      { flag: '\uD83C\uDDF2\uD83C\uDDFB', name: 'Maldivi',        capital: 'Malé',        region: 'Južna Azija',      pop: '540K', lang: 'Divehi', currency: 'Rufija' },
-      { flag: '\uD83C\uDDF2\uD83C\uDDF3', name: 'Mongolija',      capital: 'Ulan Bator',  region: 'Istočna Azija',    pop: '3.3M', lang: 'Mongolski', currency: 'Tugrug' },
-      { flag: '\uD83C\uDDF2\uD83C\uDDF2', name: 'Mjanmar',        capital: 'Nejpjido',    region: 'Jugoistočna Azija', pop: '54M',  lang: 'Burmanski', currency: 'Kjat' },
-      { flag: '\uD83C\uDDF3\uD83C\uDDF5', name: 'Nepal',          capital: 'Katmandu',    region: 'Južna Azija',      pop: '29.1M',lang: 'Nepalski', currency: 'Rupija' },
-      { flag: '\uD83C\uDDF0\uD83C\uDDF5', name: 'Severna Koreja', capital: 'Pjongjang',   region: 'Istočna Azija',    pop: '25.9M',lang: 'Korejski', currency: 'Von' },
-      { flag: '\uD83C\uDDF4\uD83C\uDDF2', name: 'Oman',           capital: 'Muskat',      region: 'Bliski istok',     pop: '4.5M', lang: 'Arapski', currency: 'Rijal' },
-      { flag: '\uD83C\uDDF5\uD83C\uDDF0', name: 'Pakistan',       capital: 'Islamabad',   region: 'Južna Azija',      pop: '220M', lang: 'Urdu', currency: 'Rupija' },
-      { flag: '\uD83C\uDDF5\uD83C\uDDED', name: 'Filipini',       capital: 'Manila',      region: 'Jugoistočna Azija', pop: '110M', lang: 'Filipinski', currency: 'Peso' },
-      { flag: '\uD83C\uDDF6\uD83C\uDDE6', name: 'Katar',          capital: 'Doha',        region: 'Bliski istok',     pop: '2.9M', lang: 'Arapski', currency: 'Rijal' },
-      { flag: '\uD83C\uDDF8\uD83C\uDDE6', name: 'Saudijska Arabija', capital: 'Rijad',    region: 'Bliski istok',     pop: '35M',  lang: 'Arapski', currency: 'Rijal' },
-      { flag: '\uD83C\uDDF8\uD83C\uDDEC', name: 'Singapur',       capital: 'Singapur',    region: 'Jugoistočna Azija', pop: '5.9M', lang: 'Engleski/Mandarinski', currency: 'Dolar' },
-      { flag: '\uD83C\uDDF0\uD83C\uDDF7', name: 'Južna Koreja',   capital: 'Seul',        region: 'Istočna Azija',    pop: '51.7M',lang: 'Korejski', currency: 'Von' },
-      { flag: '\uD83C\uDDF1\uD83C\uDDF0', name: 'Šri Lanka',      capital: 'Kolombo',     region: 'Južna Azija',      pop: '21.9M',lang: 'Singaleski', currency: 'Rupija' },
-      { flag: '\uD83C\uDDF8\uD83C\uDDFE', name: 'Sirija',         capital: 'Damask',      region: 'Bliski istok',     pop: '17.5M',lang: 'Arapski', currency: 'Funta' },
-      { flag: '\uD83C\uDDF9\uD83C\uDDFC', name: 'Tajvan',         capital: 'Tajpej',      region: 'Istočna Azija',    pop: '23.5M',lang: 'Mandarinski', currency: 'Dolar' },
-      { flag: '\uD83C\uDDF9\uD83C\uDDEF', name: 'Tadžikistan',    capital: 'Dušanbe',     region: 'Centralna Azija',  pop: '9.7M', lang: 'Tadžički', currency: 'Somoni' },
-      { flag: '\uD83C\uDDF9\uD83C\uDDED', name: 'Tajland',        capital: 'Bangkok',     region: 'Jugoistočna Azija', pop: '70M',  lang: 'Tajski', currency: 'Bat' },
-      { flag: '\uD83C\uDDF9\uD83C\uDDF1', name: 'Istočni Timor',  capital: 'Dili',        region: 'Jugoistočna Azija', pop: '1.3M', lang: 'Tetum', currency: 'Dolar SAD' },
-      { flag: '\uD83C\uDDF9\uD83C\uDDF7', name: 'Turska',         capital: 'Ankara',      region: 'Zapadna Azija',    pop: '84M',  lang: 'Turski', currency: 'Lira' },
-      { flag: '\uD83C\uDDF9\uD83C\uDDF2', name: 'Turkmenistan',   capital: 'Ašhabad',     region: 'Centralna Azija',  pop: '6M',   lang: 'Turkmenski', currency: 'Manat' },
-      { flag: '\uD83C\uDDE6\uD83C\uDDEA', name: 'UAE',            capital: 'Abu Dabi',    region: 'Bliski istok',     pop: '9.9M', lang: 'Arapski', currency: 'Dirham' },
-      { flag: '\uD83C\uDDFA\uD83C\uDDFF', name: 'Uzbekistan',     capital: 'Taškent',     region: 'Centralna Azija',  pop: '35M',  lang: 'Uzbekistanski', currency: 'Som' },
-      { flag: '\uD83C\uDDFB\uD83C\uDDF3', name: 'Vijetnam',       capital: 'Hanoi',       region: 'Jugoistočna Azija', pop: '97.3M', lang: 'Vijetnamski', currency: 'Dong' },
-      { flag: '\uD83C\uDDFE\uD83C\uDDEA', name: 'Jemen',          capital: 'Sana',        region: 'Bliski istok',     pop: '33M',  lang: 'Arapski', currency: 'Rijal' }
+    ime: 'Azija',
+    drzave: [
+      {kod: 'af', ime: 'Avganistan', grad: 'Kabul', region: 'Centralna Azija', stan: '44 miliona', jezik: 'Pašto, dari', valuta: 'Afgani'},
+      {kod: 'az', ime: 'Azerbejdžan', grad: 'Baku', region: 'Kavkaz', stan: '10 miliona', jezik: 'Azerbejdžanski', valuta: 'Manat'},
+      {kod: 'bh', ime: 'Bahrein', grad: 'Manama', region: 'Bliski istok', stan: '1,6 mil.', jezik: 'Arapski', valuta: 'Dinar'},
+      {kod: 'bd', ime: 'Bangladeš', grad: 'Daka', region: 'Južna Azija', stan: '176 miliona', jezik: 'Bengalski', valuta: 'Taka'},
+      {kod: 'bn', ime: 'Brunej', grad: 'Bandar Seri Begavan', region: 'Jugoistočna Azija', stan: '466.000', jezik: 'Malajski', valuta: 'Dolar Bruneja'},
+      {kod: 'bt', ime: 'Butan', grad: 'Timpu', region: 'Južna Azija', stan: '797.000', jezik: 'Dzongka', valuta: 'Ngultrum'},
+      {kod: 'ph', ime: 'Filipini', grad: 'Manila', region: 'Jugoistočna Azija', stan: '117 miliona', jezik: 'Filipinski', valuta: 'Peso'},
+      {kod: 'ge', ime: 'Gruzija', grad: 'Tbilisi', region: 'Kavkaz', stan: '3,9 mil.', jezik: 'Gruzijski', valuta: 'Lari'},
+      {kod: 'in', ime: 'Indija', grad: 'Nju Delhi', region: 'Južna Azija', stan: '1,46 mlrd', jezik: 'Hindi, engleski', valuta: 'Rupija'},
+      {kod: 'id', ime: 'Indonezija', grad: 'Džakarta', region: 'Jugoistočna Azija', stan: '286 miliona', jezik: 'Indonežanski', valuta: 'Rupija'},
+      {kod: 'iq', ime: 'Irak', grad: 'Bagdad', region: 'Bliski istok', stan: '47 miliona', jezik: 'Arapski', valuta: 'Dinar'},
+      {kod: 'ir', ime: 'Iran', grad: 'Teheran', region: 'Bliski istok', stan: '92 miliona', jezik: 'Persijski', valuta: 'Rijal'},
+      {kod: 'tl', ime: 'Istočni Timor', grad: 'Dili', region: 'Jugoistočna Azija', stan: '1,4 mil.', jezik: 'Tetum', valuta: 'Dolar SAD'},
+      {kod: 'il', ime: 'Izrael', grad: 'Jerusalim (status sporan)', region: 'Bliski istok', stan: '10 miliona', jezik: 'Hebrejski', valuta: 'Šekel'},
+      {kod: 'jp', ime: 'Japan', grad: 'Tokio', region: 'Istočna Azija', stan: '123 miliona', jezik: 'Japanski', valuta: 'Jen'},
+      {kod: 'ye', ime: 'Jemen', grad: 'Sana', region: 'Bliski istok', stan: '42 miliona', jezik: 'Arapski', valuta: 'Rijal'},
+      {kod: 'am', ime: 'Jermenija', grad: 'Jerevan', region: 'Kavkaz', stan: '3,1 mil.', jezik: 'Jermenski', valuta: 'Dram'},
+      {kod: 'jo', ime: 'Jordan', grad: 'Aman', region: 'Bliski istok', stan: '12 miliona', jezik: 'Arapski', valuta: 'Dinar'},
+      {kod: 'kr', ime: 'Južna Koreja', grad: 'Seul', region: 'Istočna Azija', stan: '52 miliona', jezik: 'Korejski', valuta: 'Von'},
+      {kod: 'kh', ime: 'Kambodža', grad: 'Pnom Pen', region: 'Jugoistočna Azija', stan: '18 miliona', jezik: 'Kmerski', valuta: 'Riel'},
+      {kod: 'qa', ime: 'Katar', grad: 'Doha', region: 'Bliski istok', stan: '3,0 mil.', jezik: 'Arapski', valuta: 'Rijal'},
+      {kod: 'kz', ime: 'Kazahstan', grad: 'Astana', region: 'Centralna Azija', stan: '21 miliona', jezik: 'Kazaški', valuta: 'Tenge'},
+      {kod: 'cn', ime: 'Kina', grad: 'Peking', region: 'Istočna Azija', stan: '1,41 mlrd', jezik: 'Mandarinski', valuta: 'Juan'},
+      {kod: 'kg', ime: 'Kirgistan', grad: 'Biškek', region: 'Centralna Azija', stan: '7,3 mil.', jezik: 'Kirgiski', valuta: 'Som'},
+      {kod: 'kw', ime: 'Kuvajt', grad: 'Kuvajt', region: 'Bliski istok', stan: '4,9 mil.', jezik: 'Arapski', valuta: 'Dinar'},
+      {kod: 'la', ime: 'Laos', grad: 'Vijentan', region: 'Jugoistočna Azija', stan: '7,9 mil.', jezik: 'Laoski', valuta: 'Kip'},
+      {kod: 'lb', ime: 'Liban', grad: 'Bejrut', region: 'Bliski istok', stan: '5,8 mil.', jezik: 'Arapski', valuta: 'Funta'},
+      {kod: 'mv', ime: 'Maldivi', grad: 'Male', region: 'Južna Azija', stan: '530.000', jezik: 'Divehi', valuta: 'Rufija'},
+      {kod: 'my', ime: 'Malezija', grad: 'Kuala Lumpur', region: 'Jugoistočna Azija', stan: '36 miliona', jezik: 'Malajski', valuta: 'Ringgit'},
+      {kod: 'mm', ime: 'Mjanmar', grad: 'Nejpjido', region: 'Jugoistočna Azija', stan: '55 miliona', jezik: 'Burmanski', valuta: 'Kjat', alias: 'burma'},
+      {kod: 'mn', ime: 'Mongolija', grad: 'Ulan Bator', region: 'Istočna Azija', stan: '3,6 mil.', jezik: 'Mongolski', valuta: 'Tugrug'},
+      {kod: 'np', ime: 'Nepal', grad: 'Katmandu', region: 'Južna Azija', stan: '30 miliona', jezik: 'Nepalski', valuta: 'Rupija'},
+      {kod: 'om', ime: 'Oman', grad: 'Muskat', region: 'Bliski istok', stan: '5,5 mil.', jezik: 'Arapski', valuta: 'Rijal'},
+      {kod: 'pk', ime: 'Pakistan', grad: 'Islamabad', region: 'Južna Azija', stan: '255 miliona', jezik: 'Urdu', valuta: 'Rupija'},
+      {kod: 'ps', ime: 'Palestina', grad: 'Istočni Jerusalim (proglašen), sedište vlasti Ramala', region: 'Bliski istok', stan: '5,4 mil.', jezik: 'Arapski', valuta: 'Izraelski šekel', status: 'Država posmatrač u Ujedinjenim nacijama.'},
+      {kod: 'sa', ime: 'Saudijska Arabija', grad: 'Rijad', region: 'Bliski istok', stan: '37 miliona', jezik: 'Arapski', valuta: 'Rijal'},
+      {kod: 'kp', ime: 'Severna Koreja', grad: 'Pjongjang', region: 'Istočna Azija', stan: '27 miliona', jezik: 'Korejski', valuta: 'Von'},
+      {kod: 'sg', ime: 'Singapur', grad: 'Singapur', region: 'Jugoistočna Azija', stan: '6,1 mil.', jezik: 'Engleski, mandarinski', valuta: 'Dolar'},
+      {kod: 'sy', ime: 'Sirija', grad: 'Damask', region: 'Bliski istok', stan: '26 miliona', jezik: 'Arapski', valuta: 'Funta'},
+      {kod: 'lk', ime: 'Šri Lanka', grad: 'Šri Džajavardenepura Kote (Kolombo je najveći grad)', region: 'Južna Azija', stan: '22 miliona', jezik: 'Singaleski', valuta: 'Rupija'},
+      {kod: 'tj', ime: 'Tadžikistan', grad: 'Dušanbe', region: 'Centralna Azija', stan: '11 miliona', jezik: 'Tadžički', valuta: 'Somoni'},
+      {kod: 'th', ime: 'Tajland', grad: 'Bangkok', region: 'Jugoistočna Azija', stan: '72 miliona', jezik: 'Tajski', valuta: 'Bat'},
+      {kod: 'tw', ime: 'Tajvan', grad: 'Tajpej', region: 'Istočna Azija', stan: '23 miliona', jezik: 'Mandarinski', valuta: 'Dolar', status: 'Priznaje ga mali broj država, a Kina ga smatra svojim delom.'},
+      {kod: 'tm', ime: 'Turkmenistan', grad: 'Ašhabad', region: 'Centralna Azija', stan: '7,6 mil.', jezik: 'Turkmenski', valuta: 'Manat'},
+      {kod: 'tr', ime: 'Turska', grad: 'Ankara', region: 'Zapadna Azija', stan: '86 miliona', jezik: 'Turski', valuta: 'Lira'},
+      {kod: 'ae', ime: 'Ujedinjeni Arapski Emirati', grad: 'Abu Dabi', region: 'Bliski istok', stan: '12 miliona', jezik: 'Arapski', valuta: 'Dirham', alias: 'uae emirati'},
+      {kod: 'uz', ime: 'Uzbekistan', grad: 'Taškent', region: 'Centralna Azija', stan: '37 miliona', jezik: 'Uzbečki', valuta: 'Som'},
+      {kod: 'vn', ime: 'Vijetnam', grad: 'Hanoi', region: 'Jugoistočna Azija', stan: '102 miliona', jezik: 'Vijetnamski', valuta: 'Dong'}
     ]
   },
   {
     id: 'africa',
-    name: 'Afrika',
-    color: '#10b981',
-    countries: [
-      { flag: '\uD83C\uDDE9\uD83C\uDDFF', name: 'Alžir',           capital: 'Alžir',       region: 'Severna Afrika',   pop: '44M',  lang: 'Arapski', currency: 'Dinar' },
-      { flag: '\uD83C\uDDE6\uD83C\uDDF4', name: 'Angola',          capital: 'Luanda',      region: 'Centralna Afrika', pop: '32.9M',lang: 'Portugalski', currency: 'Kvanza' },
-      { flag: '\uD83C\uDDE7\uD83C\uDDEF', name: 'Benin',           capital: 'Porto-Novo',  region: 'Zapadna Afrika',   pop: '12.1M',lang: 'Francuski', currency: 'CFA franak' },
-      { flag: '\uD83C\uDDE7\uD83C\uDDFC', name: 'Bocvana',         capital: 'Gaborne',     region: 'Južna Afrika',     pop: '2.6M', lang: 'Engleski', currency: 'Pula' },
-      { flag: '\uD83C\uDDE7\uD83C\uDDEB', name: 'Burkina Faso',    capital: 'Vagadugu',    region: 'Zapadna Afrika',   pop: '21.5M',lang: 'Francuski', currency: 'CFA franak' },
-      { flag: '\uD83C\uDDE7\uD83C\uDDEE', name: 'Burundi',         capital: 'Gitega',      region: 'Centralna Afrika', pop: '11.9M',lang: 'Kirundi', currency: 'Frank' },
-      { flag: '\uD83C\uDDE8\uD83C\uDDFB', name: 'Zelenortska Ostrva', capital: 'Praja',   region: 'Zapadna Afrika',   pop: '560K', lang: 'Portugalski', currency: 'Eskudo' },
-      { flag: '\uD83C\uDDE8\uD83C\uDDF2', name: 'Kamerun',         capital: 'Jaunde',      region: 'Centralna Afrika', pop: '26.5M',lang: 'Francuski', currency: 'CFA franak' },
-      { flag: '\uD83C\uDDE8\uD83C\uDDEB', name: 'Centralnoafrička Republika', capital: 'Bangui', region: 'Centralna Afrika', pop: '4.8M', lang: 'Sango', currency: 'CFA franak' },
-      { flag: '\uD83C\uDDF9\uD83C\uDDE9', name: 'Čad',             capital: 'Ndžamena',    region: 'Centralna Afrika', pop: '16.4M',lang: 'Arapski/Francuski', currency: 'CFA franak' },
-      { flag: '\uD83C\uDDF0\uD83C\uDDF2', name: 'Komorska Ostrva', capital: 'Moroni',      region: 'Istočna Afrika',   pop: '870K', lang: 'Komorski', currency: 'Frank' },
-      { flag: '\uD83C\uDDE8\uD83C\uDDE9', name: 'Demokratska Republika Kongo', capital: 'Kinšasa', region: 'Centralna Afrika', pop: '89.6M', lang: 'Svahili', currency: 'Frank' },
-      { flag: '\uD83C\uDDE8\uD83C\uDDEC', name: 'Republika Kongo', capital: 'Brazavil',   region: 'Centralna Afrika', pop: '5.8M', lang: 'Francuski', currency: 'CFA franak' },
-      { flag: '\uD83C\uDDE8\uD83C\uDDEE', name: 'Obala Slonovače', capital: 'Jamousukro', region: 'Zapadna Afrika',   pop: '26M',  lang: 'Francuski', currency: 'CFA franak' },
-      { flag: '\uD83C\uDDE9\uD83C\uDDEF', name: 'Džibuti',         capital: 'Džibuti',     region: 'Istočna Afrika',   pop: '1M',   lang: 'Somali/Arapski', currency: 'Frank' },
-      { flag: '\uD83C\uDDEA\uD83C\uDDEC', name: 'Egipat',          capital: 'Kairo',       region: 'Severna Afrika',   pop: '102M', lang: 'Arapski', currency: 'Funta' },
-      { flag: '\uD83C\uDDEC\uD83C\uDDF6', name: 'Ekvatorijalna Gvineja', capital: 'Malabo', region: 'Centralna Afrika', pop: '1.4M', lang: 'Španski', currency: 'CFA franak' },
-      { flag: '\uD83C\uDDEA\uD83C\uDDF7', name: 'Eritreja',        capital: 'Asmara',      region: 'Istočna Afrika',   pop: '3.6M', lang: 'Tigrinja', currency: 'Nakfa' },
-      { flag: '\uD83C\uDDF8\uD83C\uDDFF', name: 'Esvatini (Svazilend)', capital: 'Mbabane',     region: 'Južna Afrika',     pop: '1.2M', lang: 'Svati', currency: 'Lilangeni' },
-      { flag: '\uD83C\uDDEA\uD83C\uDDF9', name: 'Etiopija',        capital: 'Adis Abeba',  region: 'Istočna Afrika',   pop: '115M', lang: 'Amharski', currency: 'Bir' },
-      { flag: '\uD83C\uDDEC\uD83C\uDDE6', name: 'Gabon',           capital: 'Libreville',  region: 'Centralna Afrika', pop: '2.2M', lang: 'Francuski', currency: 'CFA franak' },
-      { flag: '\uD83C\uDDEC\uD83C\uDDF2', name: 'Gambija',         capital: 'Bandžul',     region: 'Zapadna Afrika',   pop: '2.4M', lang: 'Engleski', currency: 'Dalasi' },
-      { flag: '\uD83C\uDDEC\uD83C\uDDED', name: 'Gana',            capital: 'Akra',        region: 'Zapadna Afrika',   pop: '31.1M',lang: 'Engleski', currency: 'Cedi' },
-      { flag: '\uD83C\uDDEC\uD83C\uDDF3', name: 'Gvineja',         capital: 'Konakri',     region: 'Zapadna Afrika',   pop: '13.1M',lang: 'Francuski', currency: 'Frank' },
-      { flag: '\uD83C\uDDEC\uD83C\uDDFC', name: 'Gvineja Bisau',   capital: 'Bisau',       region: 'Zapadna Afrika',   pop: '2M',   lang: 'Portugalski', currency: 'CFA franak' },
-      { flag: '\uD83C\uDDF0\uD83C\uDDEA', name: 'Kenija',          capital: 'Najrobi',     region: 'Istočna Afrika',   pop: '53.8M',lang: 'Svahili/Engleski', currency: 'Šiling' },
-      { flag: '\uD83C\uDDF1\uD83C\uDDF8', name: 'Lesoto',          capital: 'Maseru',      region: 'Južna Afrika',     pop: '2.2M', lang: 'Sesoto', currency: 'Loti' },
-      { flag: '\uD83C\uDDF1\uD83C\uDDF7', name: 'Liberija',        capital: 'Monrovija',   region: 'Zapadna Afrika',   pop: '5.1M', lang: 'Engleski', currency: 'Dolar' },
-      { flag: '\uD83C\uDDF1\uD83C\uDDFE', name: 'Libija',          capital: 'Tripoli',     region: 'Severna Afrika',   pop: '6.9M', lang: 'Arapski', currency: 'Dinar' },
-      { flag: '\uD83C\uDDF2\uD83C\uDDEC', name: 'Madagaskar',      capital: 'Antananarivo',region: 'Istočna Afrika',   pop: '27.7M',lang: 'Malagaški', currency: 'Ariari' },
-      { flag: '\uD83C\uDDF2\uD83C\uDDFC', name: 'Malavi',          capital: 'Lilogve',     region: 'Istočna Afrika',   pop: '19.1M',lang: 'Čičeva', currency: 'Kvača' },
-      { flag: '\uD83C\uDDF2\uD83C\uDDF1', name: 'Mali',            capital: 'Bamako',      region: 'Zapadna Afrika',   pop: '21.9M',lang: 'Francuski', currency: 'CFA franak' },
-      { flag: '\uD83C\uDDF2\uD83C\uDDF7', name: 'Mauritanija',     capital: 'Nuakšot',     region: 'Zapadna Afrika',   pop: '4.6M', lang: 'Arapski', currency: 'Ugija' },
-      { flag: '\uD83C\uDDF2\uD83C\uDDFA', name: 'Mauricijus',      capital: 'Port Luis',   region: 'Istočna Afrika',   pop: '1.3M', lang: 'Engleski', currency: 'Rupija' },
-      { flag: '\uD83C\uDDF2\uD83C\uDDE6', name: 'Maroko',          capital: 'Rabat',       region: 'Severna Afrika',   pop: '36.9M',lang: 'Arapski', currency: 'Dirham' },
-      { flag: '\uD83C\uDDF2\uD83C\uDDFF', name: 'Mozambik',        capital: 'Maputo',      region: 'Istočna Afrika',   pop: '31.3M',lang: 'Portugalski', currency: 'Metical' },
-      { flag: '\uD83C\uDDF3\uD83C\uDDE6', name: 'Namibija',        capital: 'Vindhuk',     region: 'Južna Afrika',     pop: '2.6M', lang: 'Engleski', currency: 'Dolar' },
-      { flag: '\uD83C\uDDF3\uD83C\uDDEA', name: 'Niger',           capital: 'Nijamej',     region: 'Zapadna Afrika',   pop: '24.2M',lang: 'Francuski', currency: 'CFA franak' },
-      { flag: '\uD83C\uDDF3\uD83C\uDDEC', name: 'Nigerija',        capital: 'Abudža',      region: 'Zapadna Afrika',   pop: '206M', lang: 'Engleski', currency: 'Naira' },
-      { flag: '\uD83C\uDDF7\uD83C\uDDFC', name: 'Ruanda',          capital: 'Kigali',      region: 'Centralna Afrika', pop: '13.3M',lang: 'Kinjarvanda', currency: 'Frank' },
-      { flag: '\uD83C\uDDF8\uD83C\uDDF9', name: 'Sao Tome i Principe', capital: 'Sao Tome', region: 'Centralna Afrika', pop: '220K', lang: 'Portugalski', currency: 'Dobra' },
-      { flag: '\uD83C\uDDF8\uD83C\uDDF3', name: 'Senegal',         capital: 'Dakar',       region: 'Zapadna Afrika',   pop: '16.7M',lang: 'Francuski', currency: 'CFA franak' },
-      { flag: '\uD83C\uDDF8\uD83C\uDDE8', name: 'Sejšeli',         capital: 'Viktorija',   region: 'Istočna Afrika',   pop: '0.1M', lang: 'Sejšelski kreolski', currency: 'Sejšelska rupija' },
-      { flag: '\uD83C\uDDF8\uD83C\uDDF1', name: 'Sijera Leone',    capital: 'Fritaun',     region: 'Zapadna Afrika',   pop: '7.9M', lang: 'Engleski', currency: 'Leone' },
-      { flag: '\uD83C\uDDF8\uD83C\uDDF4', name: 'Somalija',        capital: 'Mogadiš',     region: 'Istočna Afrika',   pop: '15.4M',lang: 'Somali', currency: 'Šiling' },
-      { flag: '\uD83C\uDDFF\uD83C\uDDE6', name: 'Južna Afrika',    capital: 'Pretorija',   region: 'Južna Afrika',     pop: '59.3M',lang: 'Zulu/Kosa', currency: 'Rand' },
-      { flag: '\uD83C\uDDF8\uD83C\uDDF8', name: 'Južni Sudan',     capital: 'Džuba',       region: 'Centralna Afrika', pop: '11.1M',lang: 'Engleski', currency: 'Funta' },
-      { flag: '\uD83C\uDDF8\uD83C\uDDE9', name: 'Sudan',           capital: 'Kartum',      region: 'Severna Afrika',   pop: '43.8M',lang: 'Arapski', currency: 'Funta' },
-      { flag: '\uD83C\uDDF9\uD83C\uDDFF', name: 'Tanzanija',       capital: 'Dodoma',      region: 'Istočna Afrika',   pop: '61.5M',lang: 'Svahili', currency: 'Šiling' },
-      { flag: '\uD83C\uDDF9\uD83C\uDDEC', name: 'Togo',            capital: 'Lome',        region: 'Zapadna Afrika',   pop: '8.3M', lang: 'Francuski', currency: 'CFA franak' },
-      { flag: '\uD83C\uDDF9\uD83C\uDDF3', name: 'Tunis',           capital: 'Tunis',       region: 'Severna Afrika',   pop: '11.8M',lang: 'Arapski', currency: 'Dinar' },
-      { flag: '\uD83C\uDDFA\uD83C\uDDEC', name: 'Uganda',          capital: 'Kampala',     region: 'Centralna Afrika', pop: '45.7M',lang: 'Engleski', currency: 'Šiling' },
-      { flag: '\uD83C\uDDFF\uD83C\uDDF2', name: 'Zambija',         capital: 'Lusaka',      region: 'Južna Afrika',     pop: '18.4M',lang: 'Engleski', currency: 'Kvača' },
-      { flag: '\uD83C\uDDFF\uD83C\uDDFC', name: 'Zimbabve',        capital: 'Harare',      region: 'Južna Afrika',     pop: '14.8M',lang: 'Engleski', currency: 'Dolar SAD' }
+    ime: 'Afrika',
+    drzave: [
+      {kod: 'dz', ime: 'Alžir', grad: 'Alžir', region: 'Severna Afrika', stan: '47 miliona', jezik: 'Arapski', valuta: 'Dinar'},
+      {kod: 'ao', ime: 'Angola', grad: 'Luanda', region: 'Centralna Afrika', stan: '39 miliona', jezik: 'Portugalski', valuta: 'Kvanza'},
+      {kod: 'bj', ime: 'Benin', grad: 'Porto-Novo', region: 'Zapadna Afrika', stan: '15 miliona', jezik: 'Francuski', valuta: 'CFA franak'},
+      {kod: 'bw', ime: 'Bocvana', grad: 'Gaborne', region: 'Južna Afrika', stan: '2,6 mil.', jezik: 'Engleski', valuta: 'Pula'},
+      {kod: 'bf', ime: 'Burkina Faso', grad: 'Vagadugu', region: 'Zapadna Afrika', stan: '24 miliona', jezik: 'More i drugi, francuski je radni', valuta: 'CFA franak'},
+      {kod: 'bi', ime: 'Burundi', grad: 'Gitega', region: 'Centralna Afrika', stan: '14 miliona', jezik: 'Kirundi', valuta: 'Franak'},
+      {kod: 'cf', ime: 'Centralnoafrička Republika', grad: 'Bangui', region: 'Centralna Afrika', stan: '5,5 mil.', jezik: 'Sango, francuski', valuta: 'CFA franak'},
+      {kod: 'td', ime: 'Čad', grad: 'Ndžamena', region: 'Centralna Afrika', stan: '21 miliona', jezik: 'Arapski, francuski', valuta: 'CFA franak'},
+      {kod: 'cd', ime: 'Demokratska Republika Kongo', grad: 'Kinšasa', region: 'Centralna Afrika', stan: '113 miliona', jezik: 'Francuski, svahili, lingala', valuta: 'Franak', alias: 'kinsasa zair'},
+      {kod: 'dj', ime: 'Džibuti', grad: 'Džibuti', region: 'Istočna Afrika', stan: '1,2 mil.', jezik: 'Francuski, arapski', valuta: 'Franak'},
+      {kod: 'eg', ime: 'Egipat', grad: 'Kairo', region: 'Severna Afrika', stan: '118 miliona', jezik: 'Arapski', valuta: 'Funta'},
+      {kod: 'gq', ime: 'Ekvatorijalna Gvineja', grad: 'Siudad de la Pas (do 2026. Malabo)', region: 'Centralna Afrika', stan: '1,9 mil.', jezik: 'Španski', valuta: 'CFA franak'},
+      {kod: 'er', ime: 'Eritreja', grad: 'Asmara', region: 'Istočna Afrika', stan: '3,6 mil.', jezik: 'Tigrinja', valuta: 'Nakfa'},
+      {kod: 'sz', ime: 'Esvatini (Svazilend)', grad: 'Mbabane', region: 'Južna Afrika', stan: '1,3 mil.', jezik: 'Svati', valuta: 'Lilangeni'},
+      {kod: 'et', ime: 'Etiopija', grad: 'Adis Abeba', region: 'Istočna Afrika', stan: '135 miliona', jezik: 'Amharski', valuta: 'Bir'},
+      {kod: 'ga', ime: 'Gabon', grad: 'Libreville', region: 'Centralna Afrika', stan: '2,6 mil.', jezik: 'Francuski', valuta: 'CFA franak'},
+      {kod: 'gm', ime: 'Gambija', grad: 'Bandžul', region: 'Zapadna Afrika', stan: '2,8 mil.', jezik: 'Engleski', valuta: 'Dalasi'},
+      {kod: 'gh', ime: 'Gana', grad: 'Akra', region: 'Zapadna Afrika', stan: '35 miliona', jezik: 'Engleski', valuta: 'Cedi'},
+      {kod: 'gn', ime: 'Gvineja', grad: 'Konakri', region: 'Zapadna Afrika', stan: '15 miliona', jezik: 'Francuski', valuta: 'Franak'},
+      {kod: 'gw', ime: 'Gvineja Bisau', grad: 'Bisau', region: 'Zapadna Afrika', stan: '2,2 mil.', jezik: 'Portugalski', valuta: 'CFA franak'},
+      {kod: 'ss', ime: 'Južni Sudan', grad: 'Džuba', region: 'Centralna Afrika', stan: '12 miliona', jezik: 'Engleski', valuta: 'Funta'},
+      {kod: 'za', ime: 'Južnoafrička Republika', grad: 'Pretorija, Kejptaun i Blumfontejn', region: 'Južna Afrika', stan: '65 miliona', jezik: 'Zulu, kosa, afrikans, engleski i još osam', valuta: 'Rand', alias: 'juzna afrika'},
+      {kod: 'cm', ime: 'Kamerun', grad: 'Jaunde', region: 'Centralna Afrika', stan: '30 miliona', jezik: 'Francuski, engleski', valuta: 'CFA franak'},
+      {kod: 'ke', ime: 'Kenija', grad: 'Najrobi', region: 'Istočna Afrika', stan: '58 miliona', jezik: 'Svahili, engleski', valuta: 'Šiling'},
+      {kod: 'km', ime: 'Komorska Ostrva', grad: 'Moroni', region: 'Istočna Afrika', stan: '883.000', jezik: 'Komorski', valuta: 'Franak'},
+      {kod: 'ls', ime: 'Lesoto', grad: 'Maseru', region: 'Južna Afrika', stan: '2,4 mil.', jezik: 'Sesoto', valuta: 'Loti'},
+      {kod: 'lr', ime: 'Liberija', grad: 'Monrovija', region: 'Zapadna Afrika', stan: '5,7 mil.', jezik: 'Engleski', valuta: 'Dolar'},
+      {kod: 'ly', ime: 'Libija', grad: 'Tripoli', region: 'Severna Afrika', stan: '7,5 mil.', jezik: 'Arapski', valuta: 'Dinar'},
+      {kod: 'mg', ime: 'Madagaskar', grad: 'Antananarivo', region: 'Istočna Afrika', stan: '33 miliona', jezik: 'Malagaški', valuta: 'Ariari'},
+      {kod: 'mw', ime: 'Malavi', grad: 'Lilogve', region: 'Istočna Afrika', stan: '22 miliona', jezik: 'Čičeva', valuta: 'Kvača'},
+      {kod: 'ml', ime: 'Mali', grad: 'Bamako', region: 'Zapadna Afrika', stan: '25 miliona', jezik: 'Bambara i drugi, francuski je radni', valuta: 'CFA franak'},
+      {kod: 'ma', ime: 'Maroko', grad: 'Rabat', region: 'Severna Afrika', stan: '38 miliona', jezik: 'Arapski', valuta: 'Dirham'},
+      {kod: 'mu', ime: 'Mauricijus', grad: 'Port Luis', region: 'Istočna Afrika', stan: '1,2 mil.', jezik: 'Engleski', valuta: 'Rupija'},
+      {kod: 'mr', ime: 'Mauritanija', grad: 'Nuakšot', region: 'Zapadna Afrika', stan: '5,3 mil.', jezik: 'Arapski', valuta: 'Ugija'},
+      {kod: 'mz', ime: 'Mozambik', grad: 'Maputo', region: 'Istočna Afrika', stan: '36 miliona', jezik: 'Portugalski', valuta: 'Metical'},
+      {kod: 'na', ime: 'Namibija', grad: 'Vindhuk', region: 'Južna Afrika', stan: '3,1 mil.', jezik: 'Engleski', valuta: 'Dolar'},
+      {kod: 'ne', ime: 'Niger', grad: 'Nijamej', region: 'Zapadna Afrika', stan: '28 miliona', jezik: 'Hausa, francuski je radni', valuta: 'CFA franak'},
+      {kod: 'ng', ime: 'Nigerija', grad: 'Abudža', region: 'Zapadna Afrika', stan: '238 miliona', jezik: 'Engleski', valuta: 'Naira'},
+      {kod: 'ci', ime: 'Obala Slonovače', grad: 'Jamusukro', region: 'Zapadna Afrika', stan: '33 miliona', jezik: 'Francuski', valuta: 'CFA franak'},
+      {kod: 'cg', ime: 'Republika Kongo', grad: 'Brazavil', region: 'Centralna Afrika', stan: '6,5 mil.', jezik: 'Francuski', valuta: 'CFA franak', alias: 'brazavil kongo'},
+      {kod: 'rw', ime: 'Ruanda', grad: 'Kigali', region: 'Centralna Afrika', stan: '15 miliona', jezik: 'Kinjarvanda, engleski, francuski, svahili', valuta: 'Franak'},
+      {kod: 'st', ime: 'Sao Tome i Principe', grad: 'Sao Tome', region: 'Centralna Afrika', stan: '240.000', jezik: 'Portugalski', valuta: 'Dobra'},
+      {kod: 'sc', ime: 'Sejšeli', grad: 'Viktorija', region: 'Istočna Afrika', stan: '123.000', jezik: 'Sejšelski kreolski', valuta: 'Sejšelska rupija'},
+      {kod: 'sn', ime: 'Senegal', grad: 'Dakar', region: 'Zapadna Afrika', stan: '19 miliona', jezik: 'Francuski', valuta: 'CFA franak'},
+      {kod: 'sl', ime: 'Sijera Leone', grad: 'Fritaun', region: 'Zapadna Afrika', stan: '8,8 mil.', jezik: 'Engleski', valuta: 'Leone'},
+      {kod: 'so', ime: 'Somalija', grad: 'Mogadiš', region: 'Istočna Afrika', stan: '20 miliona', jezik: 'Somalijski, arapski', valuta: 'Šiling'},
+      {kod: 'sd', ime: 'Sudan', grad: 'Kartum', region: 'Severna Afrika', stan: '52 miliona', jezik: 'Arapski', valuta: 'Funta'},
+      {kod: 'tz', ime: 'Tanzanija', grad: 'Dodoma', region: 'Istočna Afrika', stan: '71 miliona', jezik: 'Svahili, engleski', valuta: 'Šiling'},
+      {kod: 'tg', ime: 'Togo', grad: 'Lome', region: 'Zapadna Afrika', stan: '8,6 mil.', jezik: 'Francuski', valuta: 'CFA franak'},
+      {kod: 'tn', ime: 'Tunis', grad: 'Tunis', region: 'Severna Afrika', stan: '12 miliona', jezik: 'Arapski', valuta: 'Dinar'},
+      {kod: 'ug', ime: 'Uganda', grad: 'Kampala', region: 'Istočna Afrika', stan: '51 miliona', jezik: 'Engleski', valuta: 'Šiling'},
+      {kod: 'zm', ime: 'Zambija', grad: 'Lusaka', region: 'Južna Afrika', stan: '22 miliona', jezik: 'Engleski', valuta: 'Kvača'},
+      {kod: 'cv', ime: 'Zelenortska Ostrva', grad: 'Praja', region: 'Zapadna Afrika', stan: '527.000', jezik: 'Portugalski', valuta: 'Eskudo'},
+      {kod: 'zw', ime: 'Zimbabve', grad: 'Harare', region: 'Južna Afrika', stan: '17 miliona', jezik: 'Engleski', valuta: 'ZiG i dolar SAD'}
     ]
   },
   {
     id: 'namerica',
-    name: 'Severna Amerika',
-    color: '#ef4444',
-    countries: [
-      { flag: '\uD83C\uDDE6\uD83C\uDDEC', name: 'Antigva i Barbuda', capital: 'Sent Džons', region: 'Karibi',         pop: '98K',  lang: 'Engleski', currency: 'Dolar EC' },
-      { flag: '\uD83C\uDDE7\uD83C\uDDF8', name: 'Bahami',           capital: 'Nasau',       region: 'Karibi',           pop: '393K', lang: 'Engleski', currency: 'Dolar' },
-      { flag: '\uD83C\uDDE7\uD83C\uDDE7', name: 'Barbados',         capital: 'Bridžtaun',   region: 'Karibi',           pop: '287K', lang: 'Engleski', currency: 'Dolar' },
-      { flag: '\uD83C\uDDE7\uD83C\uDDFF', name: 'Belize',           capital: 'Belmospan',   region: 'Centralna Amerika',pop: '400K', lang: 'Engleski', currency: 'Dolar' },
-      { flag: '\uD83C\uDDE8\uD83C\uDDE6', name: 'Kanada',           capital: 'Otava',       region: 'Severna Amerika',  pop: '38M',  lang: 'Engleski/Francuski', currency: 'Dolar' },
-      { flag: '\uD83C\uDDE8\uD83C\uDDF7', name: 'Kostarika',        capital: 'San Hose',    region: 'Centralna Amerika',pop: '5.1M', lang: 'Španski', currency: 'Kolon' },
-      { flag: '\uD83C\uDDE8\uD83C\uDDFA', name: 'Kuba',             capital: 'Havana',      region: 'Karibi',           pop: '11.3M',lang: 'Španski', currency: 'Peso' },
-      { flag: '\uD83C\uDDE9\uD83C\uDDF2', name: 'Dominika',         capital: 'Rozo',        region: 'Karibi',           pop: '72K',  lang: 'Engleski', currency: 'Dolar EC' },
-      { flag: '\uD83C\uDDE9\uD83C\uDDF4', name: 'Dominikanska Republika', capital: 'Santo Domingo', region: 'Karibi', pop: '10.8M',lang: 'Španski', currency: 'Peso' },
-      { flag: '\uD83C\uDDF8\uD83C\uDDFB', name: 'El Salvador',      capital: 'San Salvador',region: 'Centralna Amerika',pop: '6.5M', lang: 'Španski', currency: 'Kolon' },
-      { flag: '\uD83C\uDDEC\uD83C\uDDE9', name: 'Grenada',          capital: 'Sent Džordžs',region: 'Karibi',           pop: '113K', lang: 'Engleski', currency: 'Dolar EC' },
-      { flag: '\uD83C\uDDEC\uD83C\uDDF9', name: 'Gvatemala',        capital: 'Gvatemala Siti', region: 'Centralna Amerika', pop: '17.1M', lang: 'Španski', currency: 'Kecal' },
-      { flag: '\uD83C\uDDED\uD83C\uDDF9', name: 'Haiti',            capital: 'Port-o-Prens',region: 'Karibi',           pop: '11.4M',lang: 'Haićanski kreolski', currency: 'Gurd' },
-      { flag: '\uD83C\uDDED\uD83C\uDDF3', name: 'Honduras',         capital: 'Tegusigalpa', region: 'Centralna Amerika',pop: '9.9M', lang: 'Španski', currency: 'Lempira' },
-      { flag: '\uD83C\uDDEF\uD83C\uDDF2', name: 'Jamajka',          capital: 'Kingston',    region: 'Karibi',           pop: '2.9M', lang: 'Engleski', currency: 'Dolar' },
-      { flag: '\uD83C\uDDF2\uD83C\uDDFD', name: 'Meksiko',          capital: 'Meksiko Siti',region: 'Severna Amerika',  pop: '130M', lang: 'Španski', currency: 'Peso' },
-      { flag: '\uD83C\uDDF3\uD83C\uDDEE', name: 'Nikaragva',        capital: 'Managva',     region: 'Centralna Amerika',pop: '6.6M', lang: 'Španski', currency: 'Kordoba' },
-      { flag: '\uD83C\uDDF5\uD83C\uDDE6', name: 'Panama',           capital: 'Panama Siti', region: 'Centralna Amerika',pop: '4.4M', lang: 'Španski', currency: 'Balboa' },
-      { flag: '\uD83C\uDDF0\uD83C\uDDF3', name: 'Sent Kits i Nevis',capital: 'Baseter',     region: 'Karibi',           pop: '53K',  lang: 'Engleski', currency: 'Dolar EC' },
-      { flag: '\uD83C\uDDF1\uD83C\uDDE8', name: 'Sveta Lucija',     capital: 'Kastris',     region: 'Karibi',           pop: '180K', lang: 'Engleski', currency: 'Dolar EC' },
-      { flag: '\uD83C\uDDFB\uD83C\uDDE8', name: 'Sveti Vinsent',    capital: 'Kingstaun',   region: 'Karibi',           pop: '111K', lang: 'Engleski', currency: 'Dolar EC' },
-      { flag: '\uD83C\uDDF9\uD83C\uDDF9', name: 'Trinidad i Tobago',capital: 'Port of Spejn', region: 'Karibi',         pop: '1.4M', lang: 'Engleski', currency: 'Dolar' },
-      { flag: '\uD83C\uDDFA\uD83C\uDDF8', name: 'SAD',              capital: 'Vašington D.C.', region: 'Severna Amerika', pop: '331M', lang: 'Engleski', currency: 'Dolar' }
+    ime: 'Severna Amerika',
+    drzave: [
+      {kod: 'ag', ime: 'Antigva i Barbuda', grad: 'Sent Džons', region: 'Karibi', stan: '94.000', jezik: 'Engleski', valuta: 'Dolar EC'},
+      {kod: 'bs', ime: 'Bahami', grad: 'Nasau', region: 'Karibi', stan: '403.000', jezik: 'Engleski', valuta: 'Dolar'},
+      {kod: 'bb', ime: 'Barbados', grad: 'Bridžtaun', region: 'Karibi', stan: '283.000', jezik: 'Engleski', valuta: 'Dolar'},
+      {kod: 'bz', ime: 'Belize', grad: 'Belmopan', region: 'Centralna Amerika', stan: '423.000', jezik: 'Engleski', valuta: 'Dolar'},
+      {kod: 'dm', ime: 'Dominika', grad: 'Rozo', region: 'Karibi', stan: '66.000', jezik: 'Engleski', valuta: 'Dolar EC'},
+      {kod: 'do', ime: 'Dominikanska Republika', grad: 'Santo Domingo', region: 'Karibi', stan: '12 miliona', jezik: 'Španski', valuta: 'Peso'},
+      {kod: 'sv', ime: 'El Salvador', grad: 'San Salvador', region: 'Centralna Amerika', stan: '6,4 mil.', jezik: 'Španski', valuta: 'Dolar SAD'},
+      {kod: 'gd', ime: 'Grenada', grad: 'Sent Džordžs', region: 'Karibi', stan: '117.000', jezik: 'Engleski', valuta: 'Dolar EC'},
+      {kod: 'gt', ime: 'Gvatemala', grad: 'Gvatemala Siti', region: 'Centralna Amerika', stan: '19 miliona', jezik: 'Španski', valuta: 'Kecal'},
+      {kod: 'ht', ime: 'Haiti', grad: 'Port-o-Prens', region: 'Karibi', stan: '12 miliona', jezik: 'Haićanski kreolski, francuski', valuta: 'Gurd'},
+      {kod: 'hn', ime: 'Honduras', grad: 'Tegusigalpa', region: 'Centralna Amerika', stan: '11 miliona', jezik: 'Španski', valuta: 'Lempira'},
+      {kod: 'jm', ime: 'Jamajka', grad: 'Kingston', region: 'Karibi', stan: '2,8 mil.', jezik: 'Engleski', valuta: 'Dolar'},
+      {kod: 'ca', ime: 'Kanada', grad: 'Otava', region: 'Severna Amerika', stan: '42 miliona', jezik: 'Engleski, francuski', valuta: 'Dolar'},
+      {kod: 'cr', ime: 'Kostarika', grad: 'San Hose', region: 'Centralna Amerika', stan: '5,2 mil.', jezik: 'Španski', valuta: 'Kolon'},
+      {kod: 'cu', ime: 'Kuba', grad: 'Havana', region: 'Karibi', stan: '11 miliona', jezik: 'Španski', valuta: 'Peso'},
+      {kod: 'mx', ime: 'Meksiko', grad: 'Meksiko Siti', region: 'Severna Amerika', stan: '132 miliona', jezik: 'Španski', valuta: 'Peso'},
+      {kod: 'ni', ime: 'Nikaragva', grad: 'Managva', region: 'Centralna Amerika', stan: '7,0 mil.', jezik: 'Španski', valuta: 'Kordoba'},
+      {kod: 'pa', ime: 'Panama', grad: 'Panama Siti', region: 'Centralna Amerika', stan: '4,6 mil.', jezik: 'Španski', valuta: 'Balboa'},
+      {kod: 'us', ime: 'SAD', grad: 'Vašington D.C.', region: 'Severna Amerika', stan: '342 miliona', jezik: 'Engleski', valuta: 'Dolar', alias: 'amerika sjedinjene'},
+      {kod: 'kn', ime: 'Sent Kits i Nevis', grad: 'Baseter', region: 'Karibi', stan: '47.000', jezik: 'Engleski', valuta: 'Dolar EC'},
+      {kod: 'lc', ime: 'Sveta Lucija', grad: 'Kastris', region: 'Karibi', stan: '180.000', jezik: 'Engleski', valuta: 'Dolar EC'},
+      {kod: 'vc', ime: 'Sveti Vinsent i Grenadini', grad: 'Kingstaun', region: 'Karibi', stan: '100.000', jezik: 'Engleski', valuta: 'Dolar EC'},
+      {kod: 'tt', ime: 'Trinidad i Tobago', grad: 'Port of Spejn', region: 'Karibi', stan: '1,4 mil.', jezik: 'Engleski', valuta: 'Dolar'}
     ]
   },
   {
     id: 'samerica',
-    name: 'Južna Amerika',
-    color: '#8b5cf6',
-    countries: [
-      { flag: '\uD83C\uDDE6\uD83C\uDDF7', name: 'Argentina',       capital: 'Buenos Ajres',region: 'Južni konus',      pop: '45.2M',lang: 'Španski', currency: 'Peso' },
-      { flag: '\uD83C\uDDE7\uD83C\uDDF4', name: 'Bolivija',         capital: 'Sukre',       region: 'Zapadna J. Amerika', pop: '11.8M', lang: 'Španski', currency: 'Boliviano' },
-      { flag: '\uD83C\uDDE7\uD83C\uDDF7', name: 'Brazil',           capital: 'Brazilija',   region: 'Istočna J. Amerika', pop: '214M', lang: 'Portugalski', currency: 'Real' },
-      { flag: '\uD83C\uDDE8\uD83C\uDDF1', name: 'Čile',             capital: 'Santjago',    region: 'Južni konus',      pop: '19.1M',lang: 'Španski', currency: 'Peso' },
-      { flag: '\uD83C\uDDE8\uD83C\uDDF4', name: 'Kolumbija',        capital: 'Bogota',      region: 'Severna J. Amerika', pop: '51M',  lang: 'Španski', currency: 'Peso' },
-      { flag: '\uD83C\uDDEA\uD83C\uDDE8', name: 'Ekvador',          capital: 'Kito',        region: 'Zapadna J. Amerika', pop: '17.7M', lang: 'Španski', currency: 'Dolar SAD' },
-      { flag: '\uD83C\uDDEC\uD83C\uDDFE', name: 'Gvajana',          capital: 'Džordžtaun',  region: 'Severna J. Amerika', pop: '787K', lang: 'Engleski', currency: 'Dolar' },
-      { flag: '\uD83C\uDDF5\uD83C\uDDFE', name: 'Paragvaj',         capital: 'Asunsion',    region: 'Centralna J. Amerika', pop: '7.1M', lang: 'Španski', currency: 'Guarani' },
-      { flag: '\uD83C\uDDF5\uD83C\uDDEA', name: 'Peru',             capital: 'Lima',        region: 'Zapadna J. Amerika', pop: '32.5M', lang: 'Španski', currency: 'Sol' },
-      { flag: '\uD83C\uDDF8\uD83C\uDDF7', name: 'Surinam',          capital: 'Paramaribo',  region: 'Severna J. Amerika', pop: '587K', lang: 'Holandski', currency: 'Dolar' },
-      { flag: '\uD83C\uDDFA\uD83C\uDDFE', name: 'Urugvaj',          capital: 'Montevideo',  region: 'Južni konus',      pop: '3.5M', lang: 'Španski', currency: 'Peso' },
-      { flag: '\uD83C\uDDFB\uD83C\uDDEA', name: 'Venecuela',        capital: 'Karakas',     region: 'Severna J. Amerika', pop: '28.4M', lang: 'Španski', currency: 'Bolivar' }
+    ime: 'Južna Amerika',
+    drzave: [
+      {kod: 'ar', ime: 'Argentina', grad: 'Buenos Ajres', region: 'Južni konus', stan: '46 miliona', jezik: 'Španski', valuta: 'Peso'},
+      {kod: 'bo', ime: 'Bolivija', grad: 'Sukre (sedište vlade La Paz)', region: 'Zapadna J. Amerika', stan: '13 miliona', jezik: 'Španski', valuta: 'Boliviano'},
+      {kod: 'br', ime: 'Brazil', grad: 'Brazilija', region: 'Istočna J. Amerika', stan: '213 miliona', jezik: 'Portugalski', valuta: 'Real'},
+      {kod: 'cl', ime: 'Čile', grad: 'Santjago', region: 'Južni konus', stan: '20 miliona', jezik: 'Španski', valuta: 'Peso'},
+      {kod: 'ec', ime: 'Ekvador', grad: 'Kito', region: 'Zapadna J. Amerika', stan: '18 miliona', jezik: 'Španski', valuta: 'Dolar SAD'},
+      {kod: 'gy', ime: 'Gvajana', grad: 'Džordžtaun', region: 'Severna J. Amerika', stan: '836.000', jezik: 'Engleski', valuta: 'Dolar'},
+      {kod: 'co', ime: 'Kolumbija', grad: 'Bogota', region: 'Severna J. Amerika', stan: '53 miliona', jezik: 'Španski', valuta: 'Peso'},
+      {kod: 'py', ime: 'Paragvaj', grad: 'Asunsion', region: 'Centralna J. Amerika', stan: '7,0 mil.', jezik: 'Španski, gvarani', valuta: 'Gvarani'},
+      {kod: 'pe', ime: 'Peru', grad: 'Lima', region: 'Zapadna J. Amerika', stan: '35 miliona', jezik: 'Španski', valuta: 'Sol'},
+      {kod: 'sr', ime: 'Surinam', grad: 'Paramaribo', region: 'Severna J. Amerika', stan: '640.000', jezik: 'Holandski', valuta: 'Dolar'},
+      {kod: 'uy', ime: 'Urugvaj', grad: 'Montevideo', region: 'Južni konus', stan: '3,4 mil.', jezik: 'Španski', valuta: 'Peso'},
+      {kod: 've', ime: 'Venecuela', grad: 'Karakas', region: 'Severna J. Amerika', stan: '29 miliona', jezik: 'Španski', valuta: 'Bolivar'}
     ]
   },
   {
     id: 'oceania',
-    name: 'Okeanija',
-    color: '#06b6d4',
-    countries: [
-      { flag: '\uD83C\uDDE6\uD83C\uDDFA', name: 'Australija',      capital: 'Kanbera',     region: 'Australazija',     pop: '25.7M',lang: 'Engleski', currency: 'Dolar' },
-      { flag: '\uD83C\uDDEB\uD83C\uDDEF', name: 'Fidži',           capital: 'Suva',        region: 'Melanezija',       pop: '896K', lang: 'Engleski', currency: 'Dolar' },
-      { flag: '\uD83C\uDDF0\uD83C\uDDEE', name: 'Kiribati',        capital: 'Tarawa',      region: 'Mikronezija',      pop: '119K', lang: 'Engleski', currency: 'Australijski dolar' },
-      { flag: '\uD83C\uDDF2\uD83C\uDDED', name: 'Maršalska Ostrva',capital: 'Madžuro',     region: 'Mikronezija',      pop: '42K',  lang: 'Maršalski', currency: 'Dolar SAD' },
-      { flag: '\uD83C\uDDEB\uD83C\uDDF2', name: 'Mikronezija',     capital: 'Palikir',     region: 'Mikronezija',      pop: '115K', lang: 'Engleski', currency: 'Dolar SAD' },
-      { flag: '\uD83C\uDDF3\uD83C\uDDF7', name: 'Nauru',           capital: 'Jaren',       region: 'Mikronezija',      pop: '10.8K',lang: 'Naurski', currency: 'Australijski dolar' },
-      { flag: '\uD83C\uDDF3\uD83C\uDDFF', name: 'Novi Zeland',     capital: 'Velington',   region: 'Australazija',     pop: '5M',   lang: 'Engleski', currency: 'Dolar' },
-      { flag: '\uD83C\uDDF5\uD83C\uDDFC', name: 'Palau',           capital: 'Ngerulmud',   region: 'Mikronezija',      pop: '18K',  lang: 'Palauski', currency: 'Dolar SAD' },
-      { flag: '\uD83C\uDDF5\uD83C\uDDEC', name: 'Papua Nova Gvineja', capital: 'Port Morsbi', region: 'Melanezija',  pop: '9.1M', lang: 'Tok Pisin', currency: 'Kina' },
-      { flag: '\uD83C\uDDFC\uD83C\uDDF8', name: 'Samoa',           capital: 'Apija',       region: 'Polinezija',       pop: '218K', lang: 'Samoanski', currency: 'Tala' },
-      { flag: '\uD83C\uDDF8\uD83C\uDDE7', name: 'Solomonska Ostrva', capital: 'Honiara',   region: 'Melanezija',       pop: '686K', lang: 'Engleski', currency: 'Dolar' },
-      { flag: '\uD83C\uDDF9\uD83C\uDDF4', name: 'Tonga',           capital: 'Nukualofa',   region: 'Polinezija',       pop: '100K', lang: 'Tonganški', currency: 'Paanga' },
-      { flag: '\uD83C\uDDF9\uD83C\uDDFB', name: 'Tuvalu',          capital: 'Funafuti',    region: 'Polinezija',       pop: '11K',  lang: 'Tuvalanski', currency: 'Australijski dolar' },
-      { flag: '\uD83C\uDDFB\uD83C\uDDFA', name: 'Vanuatu',         capital: 'Port Vila',   region: 'Melanezija',       pop: '320K', lang: 'Bislama', currency: 'Vatu' }
+    ime: 'Okeanija',
+    drzave: [
+      {kod: 'au', ime: 'Australija', grad: 'Kanbera', region: 'Australazija', stan: '28 miliona', jezik: 'Engleski', valuta: 'Dolar'},
+      {kod: 'fj', ime: 'Fidži', grad: 'Suva', region: 'Melanezija', stan: '933.000', jezik: 'Engleski', valuta: 'Dolar'},
+      {kod: 'ki', ime: 'Kiribati', grad: 'Južna Tarava', region: 'Mikronezija', stan: '136.000', jezik: 'Engleski', valuta: 'Australijski dolar'},
+      {kod: 'mh', ime: 'Maršalska Ostrva', grad: 'Madžuro', region: 'Mikronezija', stan: '36.000', jezik: 'Maršalski', valuta: 'Dolar SAD'},
+      {kod: 'fm', ime: 'Mikronezija', grad: 'Palikir', region: 'Mikronezija', stan: '114.000', jezik: 'Engleski', valuta: 'Dolar SAD'},
+      {kod: 'nr', ime: 'Nauru', grad: 'Jaren', region: 'Mikronezija', stan: '12.000', jezik: 'Naurski', valuta: 'Australijski dolar'},
+      {kod: 'nz', ime: 'Novi Zeland', grad: 'Velington', region: 'Australazija', stan: '5,3 mil.', jezik: 'Engleski', valuta: 'Dolar'},
+      {kod: 'pw', ime: 'Palau', grad: 'Ngerulmud', region: 'Mikronezija', stan: '18.000', jezik: 'Palauski', valuta: 'Dolar SAD'},
+      {kod: 'pg', ime: 'Papua Nova Gvineja', grad: 'Port Morsbi', region: 'Melanezija', stan: '11 miliona', jezik: 'Tok Pisin', valuta: 'Kina'},
+      {kod: 'ws', ime: 'Samoa', grad: 'Apija', region: 'Polinezija', stan: '219.000', jezik: 'Samoanski', valuta: 'Tala'},
+      {kod: 'sb', ime: 'Solomonska Ostrva', grad: 'Honiara', region: 'Melanezija', stan: '839.000', jezik: 'Engleski', valuta: 'Dolar'},
+      {kod: 'to', ime: 'Tonga', grad: 'Nukualofa', region: 'Polinezija', stan: '104.000', jezik: 'Tonganški', valuta: 'Paanga'},
+      {kod: 'tv', ime: 'Tuvalu', grad: 'Funafuti', region: 'Polinezija', stan: '9.500', jezik: 'Tuvalanski', valuta: 'Australijski dolar'},
+      {kod: 'vu', ime: 'Vanuatu', grad: 'Port Vila', region: 'Melanezija', stan: '335.000', jezik: 'Bislama', valuta: 'Vatu'}
     ]
   }
 ];
+// Delovi mape sa mnogo malih država: [levo, gore, desno, dole] u koordinatama mape
+var DELOVI = {
+  europe: [['Balkan', [470, 632, 748, 865]], ['Alpi i Italija', [330, 587, 556, 824]], ['Beneluks', [309, 455, 410, 608]]],
+  asia: [['Bliski istok', [-5, 61, 195, 391]], ['Kavkaz', [103, 63, 174, 145]], ['Jugoistočna Azija', [482, 312, 885, 675]]],
+  africa: [['Zapadna Afrika', [86, 240, 363, 426]], ['Velika jezera', [634, 410, 815, 689]]],
+  namerica: [['Karibi', [681, 744, 1017, 938]], ['Mali Antili', [923, 808, 1002, 923]], ['Srednja Amerika', [516, 867, 716, 1038]]],
+  samerica: [],
+  oceania: [['Melanezija', [232, 220, 745, 457]], ['Mikronezija', [129, 59, 649, 246]], ['Polinezija', [663, 244, 859, 501]]]
+};
 
-// ─── BUILD UI ────────────────────────────────────────────────────────────────
-var tooltip = document.getElementById('tooltip');
-var ttFlag = document.getElementById('ttFlag');
-var ttCountry = document.getElementById('ttCountry');
-var ttContinent = document.getElementById('ttContinent');
-var activeFlag = null;
-var filterContinent = null;
+// ─── STANJE ─────────────────────────────────────────────────────────────────
+var NAJVECI_ZUM = 24;
+var mapa = document.getElementById('mapa');
+var crtez = document.getElementById('crtez');
+var slojZastava = document.getElementById('zastave');
+var podaci = document.getElementById('podaci');
+var poruka = document.getElementById('poruka');
+var unos = document.getElementById('unos');
+var rezultati = document.getElementById('rezultati');
+var ucitano = {};       // id kontinenta -> tekst SVG-a
+var trenutni = null;    // izabrani kontinent
+var grupa = null;       // <g> koji se pomera i uvećava
+var okvir = [1000, 1000];
+var pogled = { k: 1, x: 0, y: 0 };  // k je uvećanje u odnosu na celu mapu
+var oznake = [];        // zastave na mapi, od najveće države ka najmanjoj
+var izabrana = null;
 
-function buildLegend() {
-  var legend = document.getElementById('legend');
-  continents.forEach(function(c) {
-    var item = document.createElement('div');
-    item.className = 'legend-item';
-    item.style.color = c.color;
-    item.innerHTML = '<div class="legend-dot" style="background:' + c.color + '"></div>' + c.name;
-    item.addEventListener('click', function() {
-      if (filterContinent === c.id) {
-        filterContinent = null;
-        item.classList.remove('active');
-        document.querySelectorAll('.legend-item').forEach(function(l){ l.style.opacity = '1'; });
-        document.querySelectorAll('.continent-section').forEach(function(s){ s.classList.remove('hidden'); });
-      } else {
-        filterContinent = c.id;
-        document.querySelectorAll('.legend-item').forEach(function(l){ l.classList.remove('active'); l.style.opacity = '0.4'; });
-        item.classList.add('active');
-        item.style.opacity = '1';
-        document.querySelectorAll('.continent-section').forEach(function(s){
-          s.classList.toggle('hidden', s.dataset.id !== c.id);
-        });
-      }
-    });
-    legend.appendChild(item);
+function nadji(kod) {
+  for (var i = 0; i < KONTINENTI.length; i++) {
+    for (var j = 0; j < KONTINENTI[i].drzave.length; j++) {
+      if (KONTINENTI[i].drzave[j].kod === kod) return { kontinent: KONTINENTI[i], drzava: KONTINENTI[i].drzave[j] };
+    }
+  }
+  return null;
+}
+function slikaZastave(kod) { return '../../assets/img/zastave/' + kod + '.webp'; }
+
+// ─── CRTANJE ────────────────────────────────────────────────────────────────
+function osnovnaRazmera() {
+  return Math.min(mapa.clientWidth / okvir[0], mapa.clientHeight / okvir[1]) * 0.92;
+}
+
+function ogranici() {
+  pogled.k = Math.max(1, Math.min(NAJVECI_ZUM, pogled.k));
+  var s = osnovnaRazmera() * pogled.k;
+  [['x', mapa.clientWidth, okvir[0] * s], ['y', mapa.clientHeight, okvir[1] * s]].forEach(function(o) {
+    var osa = o[0], prozor = o[1], sadrzaj = o[2];
+    if (sadrzaj <= prozor) pogled[osa] = (prozor - sadrzaj) / 2;
+    else pogled[osa] = Math.min(60, Math.max(prozor - sadrzaj - 60, pogled[osa]));  // 60px preko ivice, zbog država uz rub
   });
 }
 
-function buildContinents() {
-  var container = document.getElementById('continentsContainer');
-  continents.forEach(function(c) {
-    var section = document.createElement('div');
-    section.className = 'continent-section';
-    section.dataset.id = c.id;
-    section.style.setProperty('--accent-color', c.color);
+var zakazano = false;
+function osvezi() {
+  if (zakazano) return;
+  zakazano = true;
+  requestAnimationFrame(function() { zakazano = false; nacrtaj(); });
+}
 
-    var header = document.createElement('div');
-    header.className = 'continent-header';
-    header.innerHTML =
-      '<div class="continent-dot" style="background:' + c.color + '"></div>' +
-      '<span class="continent-name" style="color:' + c.color + '">' + c.name + '</span>' +
-      '<span class="continent-count">' + c.countries.length + ' država</span>' +
-      '<button class="zoom-btn" title="Uvećaj zastave">⛶</button>' +
-      '<span class="continent-toggle">&#9660;</span>';
-    header.addEventListener('click', function(e) {
-      if (e.target.classList.contains('zoom-btn')) return;
-      section.classList.toggle('collapsed');
-    });
-    header.querySelector('.zoom-btn').addEventListener('click', function(e) {
-      e.stopPropagation();
-      openZoom(c);
-    });
+function nacrtaj() {
+  if (!grupa) return;
+  ogranici();
+  var s = osnovnaRazmera() * pogled.k;
+  grupa.setAttribute('transform', 'translate(' + pogled.x + ' ' + pogled.y + ') scale(' + s + ')');
+  mapa.classList.toggle('uvecana', pogled.k > 1.01);
+  document.getElementById('plus').disabled = pogled.k >= NAJVECI_ZUM;
+  document.getElementById('minus').disabled = pogled.k <= 1.01;
 
-    var grid = document.createElement('div');
-    grid.className = 'flags-grid';
-
-    c.countries.forEach(function(country) {
-      var btn = document.createElement('span');
-      btn.className = 'flag-btn';
-      btn.setAttribute('title', country.name);
-      btn.dataset.country = country.name;
-      btn.dataset.continent = c.name;
-      btn.textContent = country.flag;
-
-      btn.addEventListener('mouseenter', function(e) {
-        showTooltip(e, country, c);
-      });
-      btn.addEventListener('mousemove', function(e) {
-        positionTooltip(e);
-      });
-      btn.addEventListener('mouseleave', function() {
-        hideTooltip();
-      });
-      btn.addEventListener('click', function(e) {
-        e.stopPropagation();
-        if (activeFlag) activeFlag.classList.remove('active');
-        btn.classList.add('active');
-        activeFlag = btn;
-        showDetail(country, c);
-      });
-
-      grid.appendChild(btn);
-    });
-
-    section.appendChild(header);
-    section.appendChild(grid);
-    container.appendChild(section);
+  // Zastava stoji ako ima mesta, a inače je tačka dok se mapa ne uveća
+  var telefon = window.innerWidth <= 760;
+  var sir = telefon ? 28 : 34, vis = telefon ? 20 : 24;
+  var zauzeto = [];
+  oznake.forEach(function(o) {
+    var x = o.x * s + pogled.x, y = o.y * s + pogled.y;
+    var jeIzabrana = izabrana === o.kod;
+    var w = jeIzabrana ? sir * 1.5 : sir, h = jeIzabrana ? vis * 1.5 : vis;
+    var staje = jeIzabrana || o.kod === 'rs' || o.ostrvo || o.r * s * 2 > vis * 0.6 || pogled.k >= 4;
+    var pravougaonik = [x - w / 2 - 2, y - h / 2 - 2, x + w / 2 + 2, y + h / 2 + 2];
+    function sudar(p) {
+      return zauzeto.some(function(z) { return p[0] < z[2] && p[2] > z[0] && p[1] < z[3] && p[3] > z[1]; });
+    }
+    if (staje && sudar(pravougaonik)) staje = false;
+    var vidi = true;
+    if (staje) zauzeto.push(pravougaonik);
+    else vidi = !sudar([x - 5, y - 5, x + 5, y + 5]);
+    o.dugme.className = (staje ? '' : 'tacka') + (jeIzabrana ? ' izabrana' : '');
+    o.dugme.style.visibility = vidi ? '' : 'hidden';
+    o.dugme.style.transform = 'translate(' + x + 'px,' + y + 'px)';
   });
 }
 
-function showTooltip(e, country, continent) {
-  ttFlag.textContent = country.flag;
-  ttCountry.textContent = country.name;
-  ttContinent.textContent = continent.name;
-  ttContinent.style.background = continent.color + '22';
-  ttContinent.style.color = continent.color;
-  tooltip.style.borderColor = continent.color + '44';
-  tooltip.classList.add('visible');
-  positionTooltip(e);
-}
-
-function positionTooltip(e) {
-  var x = e.clientX + 14;
-  var y = e.clientY - 20;
-  if (x + 160 > window.innerWidth) x = e.clientX - 160;
-  if (y + 100 > window.innerHeight) y = e.clientY - 100;
-  tooltip.style.left = x + 'px';
-  tooltip.style.top = y + 'px';
-}
-
-function hideTooltip() {
-  tooltip.classList.remove('visible');
-}
-
-function showDetail(country, continent) {
-  document.getElementById('detailEmpty').style.display = 'none';
-  var content = document.getElementById('detailContent');
-  content.classList.add('visible');
-  document.getElementById('detailFlag').textContent = country.flag;
-  document.getElementById('detailName').textContent = country.name;
-  var badge = document.getElementById('detailBadge');
-  badge.textContent = continent.name;
-  badge.style.background = continent.color + '22';
-  badge.style.color = continent.color;
-  badge.style.border = '1px solid ' + continent.color + '44';
-  document.getElementById('detailContinent').textContent = continent.name;
-  document.getElementById('detailCapital').textContent = country.capital;
-  document.getElementById('detailRegion').textContent = country.region;
-  document.getElementById('detailPop').textContent = country.pop;
-  document.getElementById('detailLang').textContent = country.lang;
-  document.getElementById('detailCurrency').textContent = country.currency;
-}
-
-function closeDetail() {
-  document.getElementById('detailEmpty').style.display = '';
-  document.getElementById('detailContent').classList.remove('visible');
-  if (activeFlag) { activeFlag.classList.remove('active'); activeFlag = null; }
-}
-
-// ZOOM
-var zoomContinent = null;
-var zoomActiveFlag = null;
-
-function openZoom(c) {
-  zoomContinent = c;
-  zoomActiveFlag = null;
-  document.getElementById('zoomTitle').textContent = c.name;
-  document.getElementById('zoomTitle').style.color = c.color;
-  document.getElementById('zoomDot').style.background = c.color;
-
-  var grid = document.getElementById('zoomGrid');
-  grid.style.setProperty('--accent-color', c.color);
-  grid.innerHTML = '';
-
-  c.countries.forEach(function(country) {
-    var item = document.createElement('div');
-    item.className = 'zoom-flag-item';
-    item.innerHTML =
-      '<span class="zoom-flag-emoji">' + country.flag + '</span>' +
-      '<span class="zoom-flag-name">' + country.name + '</span>';
-    item.addEventListener('click', function() {
-      if (zoomActiveFlag) zoomActiveFlag.classList.remove('active');
-      item.classList.add('active');
-      zoomActiveFlag = item;
-      showDetail(country, c);
-    });
-    grid.appendChild(item);
+function poredjajOznake() {
+  oznake.sort(function(a, b) {
+    // Izabrana država ima prednost, pa Srbija, pa veće ispred manjih
+    return (b.kod === izabrana) - (a.kod === izabrana) || (b.kod === 'rs') - (a.kod === 'rs') || b.povrsina - a.povrsina;
   });
-
-  document.getElementById('zoomOverlay').classList.add('visible');
-  document.body.style.overflow = 'hidden';
 }
 
-function closeZoom() {
-  document.getElementById('zoomOverlay').classList.remove('visible');
-  document.body.style.overflow = '';
-  zoomContinent = null;
-  zoomActiveFlag = null;
+// ─── KONTINENT ──────────────────────────────────────────────────────────────
+function prikaziKontinent(id, posle) {
+  if (trenutni === id && grupa) { if (posle) posle(); return; }
+  trenutni = id;
+  grupa = null;
+  izabrana = null;
+  oznake = [];
+  crtez.innerHTML = '';
+  slojZastava.innerHTML = '';
+  mapa.style.setProperty('--boja', 'var(--' + id + ')');
+  document.querySelectorAll('#kontinenti button').forEach(function(b) {
+    var on = b.dataset.id === id;
+    b.setAttribute('aria-pressed', on);
+    if (on) b.scrollIntoView({ block: 'nearest', inline: 'center' });
+  });
+  history.replaceState(null, '', '#' + id);
+  praznaTabla();
+  nacrtajDelove();
+  poruka.textContent = 'Učitavam mapu…';
+  poruka.hidden = false;
+
+  var tekst = ucitano[id] ? Promise.resolve(ucitano[id]) :
+    fetch('../../assets/img/mape/' + id + '.svg').then(function(r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.text();
+    });
+  tekst.then(function(t) {
+    ucitano[id] = t;
+    if (trenutni !== id) return;
+    postaviMapu(t);
+    poruka.hidden = true;
+    if (posle) posle();
+  }).catch(function() {
+    if (trenutni !== id) return;
+    trenutni = null;
+    poruka.textContent = 'Mapa nije učitana. Proveri internet vezu, pa ponovo izaberi kontinent.';
+  });
 }
 
-document.getElementById('zoomOverlay').addEventListener('click', function(e) {
-  if (e.target === this) closeZoom();
+function postaviMapu(tekst) {
+  crtez.innerHTML = tekst;
+  var svg = crtez.querySelector('svg');
+  var vb = svg.getAttribute('viewBox').split(' ');
+  okvir = [+vb[2], +vb[3]];
+  svg.removeAttribute('viewBox');
+  svg.setAttribute('aria-hidden', 'true');
+  grupa = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  while (svg.firstChild) grupa.appendChild(svg.firstChild);
+  svg.appendChild(grupa);
+  grupa.querySelectorAll('path[data-x]').forEach(function(p) {
+    var kod = p.dataset.iso, nadjeno = nadji(kod);
+    if (!nadjeno) return;
+    var dugme = document.createElement('button');
+    dugme.type = 'button';
+    dugme.dataset.kod = kod;
+    dugme.setAttribute('aria-label', nadjeno.drzava.ime);
+    dugme.innerHTML = '<img src="' + slikaZastave(kod) + '" alt="" draggable="false">';
+    slojZastava.appendChild(dugme);
+    oznake.push({ kod: kod, x: +p.dataset.x, y: +p.dataset.y, r: +p.dataset.r, povrsina: +p.dataset.a, ostrvo: OSTRVA.indexOf(kod) >= 0, dugme: dugme, oblik: p });
+  });
+  poredjajOznake();
+  pogled = { k: 1, x: 0, y: 0 };
+  nacrtaj();
+}
+
+// Male ostrvske države: zastava sme da bude veća od same države
+var OSTRVA = ('mt cy mv cv st km sc mu ag bs bb dm gd kn lc vc tt jm fj ki mh fm nr pw ws sb to tv vu').split(' ');
+
+function nacrtajDelove() {
+  var el = document.getElementById('delovi');
+  el.innerHTML = '';
+  (DELOVI[trenutni] || []).forEach(function(d) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = d[0];
+    b.addEventListener('click', function() { priblizi(d[1]); });
+    el.appendChild(b);
+  });
+}
+
+function priblizi(o) {
+  var w = o[2] - o[0], h = o[3] - o[1];
+  var s = Math.min(mapa.clientWidth / w, mapa.clientHeight / h);
+  pogled.k = Math.max(1, Math.min(NAJVECI_ZUM, s / osnovnaRazmera()));
+  s = osnovnaRazmera() * pogled.k;
+  pogled.x = mapa.clientWidth / 2 - (o[0] + w / 2) * s;
+  pogled.y = mapa.clientHeight / 2 - (o[1] + h / 2) * s;
+  osvezi();
+}
+
+// ─── DRŽAVA ─────────────────────────────────────────────────────────────────
+function praznaTabla() {
+  var k = KONTINENTI.filter(function(x) { return x.id === trenutni; })[0];
+  podaci.innerHTML = '<div class="uvod"><strong>' + k.ime + '</strong>' + k.drzave.length +
+    ' država. Gde nema mesta za zastavu stoji tačka: uvećaj mapu i zastava će se pojaviti.' +
+    (k.id === 'europe' || k.id === 'africa' ? ' Isprekidana linija je sporna granica.' : '') + '</div>';
+}
+
+function izaberi(kod) {
+  var n = nadji(kod);
+  if (!n) return;
+  izabrana = kod;
+  oznake.forEach(function(o) { o.oblik.classList.toggle('izabrana', o.kod === kod); });
+  poredjajOznake();
+  osvezi();
+  var d = n.drzava;
+  function red(naziv, v) { return '<div><dt>' + naziv + '</dt><dd>' + v + '</dd></div>'; }
+  podaci.innerHTML =
+    '<div class="glava"><img src="' + slikaZastave(kod) + '" alt="Zastava: ' + d.ime + '"><h2>' + d.ime + '</h2></div>' +
+    '<dl>' + red('Glavni grad', d.grad) + red('Region', d.region) + red('Stanovnika', d.stan) +
+    red('Jezik', d.jezik) + red('Valuta', d.valuta) + '</dl>' +
+    (d.status ? '<p class="status">' + d.status + '</p>' : '');
+}
+
+function idiNaDrzavu(kod) {
+  var n = nadji(kod);
+  prikaziKontinent(n.kontinent.id, function() {
+    izaberi(kod);
+    var o = oznake.filter(function(x) { return x.kod === kod; })[0];
+    if (!o) return;
+    var b = o.oblik.getBBox();
+    var pola = Math.max(45, Math.min(500, Math.max(b.width, b.height)));
+    if (o.povrsina > 60000) { pogled = { k: 1, x: 0, y: 0 }; osvezi(); return; }
+    priblizi([o.x - pola, o.y - pola, o.x + pola, o.y + pola]);
+  });
+}
+
+// ─── POMERANJE I UVEĆAVANJE ─────────────────────────────────────────────────
+function uvecajOko(px, py, faktor) {
+  var k = Math.max(1, Math.min(NAJVECI_ZUM, pogled.k * faktor));
+  var f = k / pogled.k;
+  pogled.x = px - (px - pogled.x) * f;
+  pogled.y = py - (py - pogled.y) * f;
+  pogled.k = k;
+  osvezi();
+}
+
+var prsti = {}, pomereno = false, pocetak = null;
+function polozaj(e) {
+  var r = mapa.getBoundingClientRect();
+  return { x: e.clientX - r.left, y: e.clientY - r.top };
+}
+mapa.addEventListener('pointerdown', function(e) {
+  if (e.button > 0 || e.target.closest('.zum, .delovi')) return;
+  if (!Object.keys(prsti).length) { pomereno = false; pocetak = polozaj(e); }
+  prsti[e.pointerId] = polozaj(e);
 });
-
-document.addEventListener('keydown', function(e) {
-  if (e.key === 'Escape') closeZoom();
+window.addEventListener('pointermove', function(e) {
+  var staro = prsti[e.pointerId];
+  if (!staro) return;
+  var novo = polozaj(e), id = Object.keys(prsti);
+  if (id.length === 2) {
+    var drugi = prsti[id[0] == e.pointerId ? id[1] : id[0]];
+    var pre = Math.hypot(staro.x - drugi.x, staro.y - drugi.y);
+    var posle = Math.hypot(novo.x - drugi.x, novo.y - drugi.y);
+    pomereno = true;
+    pogled.x += (novo.x - staro.x) / 2;
+    pogled.y += (novo.y - staro.y) / 2;
+    if (pre > 0) uvecajOko((novo.x + drugi.x) / 2, (novo.y + drugi.y) / 2, posle / pre);
+  } else {
+    if (!pomereno && Math.hypot(novo.x - pocetak.x, novo.y - pocetak.y) < 6) return;
+    pomereno = true;
+    mapa.classList.add('vuce');
+    pogled.x += novo.x - staro.x;
+    pogled.y += novo.y - staro.y;
+    osvezi();
+  }
+  prsti[e.pointerId] = novo;
 });
+function pusti(e) { delete prsti[e.pointerId]; if (!Object.keys(prsti).length) mapa.classList.remove('vuce'); }
+window.addEventListener('pointerup', pusti);
+window.addEventListener('pointercancel', pusti);
 
-// SEARCH
-document.getElementById('searchInput').addEventListener('input', function() {
-  var q = this.value.toLowerCase().trim();
-  document.querySelectorAll('.flag-btn').forEach(function(btn) {
-    var match = btn.dataset.country.toLowerCase().includes(q);
-    btn.style.display = (q === '' || match) ? '' : 'none';
-    if (match && q !== '') btn.style.outline = '2px solid #60a5fa';
-    else btn.style.outline = '';
-  });
+mapa.addEventListener('click', function(e) {
+  if (pomereno && e.detail > 0) { pomereno = false; return; }
+  var cilj = e.target.closest('.zastave button, path[data-x]');
+  if (cilj) izaberi(cilj.dataset.kod || cilj.dataset.iso);
 });
+mapa.addEventListener('wheel', function(e) {
+  e.preventDefault();
+  var p = polozaj(e);
+  uvecajOko(p.x, p.y, Math.pow(1.0018, -e.deltaY * (e.deltaMode ? 30 : 1)));
+}, { passive: false });
+function dugmeZum(f) { return function() { uvecajOko(mapa.clientWidth / 2, mapa.clientHeight / 2, f); }; }
+document.getElementById('plus').addEventListener('click', dugmeZum(1.8));
+document.getElementById('minus').addEventListener('click', dugmeZum(1 / 1.8));
+window.addEventListener('resize', osvezi);
 
-if (!document.getElementById('legend').hasChildNodes()) {
-  buildLegend();
-  buildContinents();
+// ─── PRETRAGA ───────────────────────────────────────────────────────────────
+function uprosti(t) {
+  return t.toLowerCase().replace(/đ/g, 'dj').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 }
+function trazi() {
+  var q = uprosti(unos.value.trim());
+  rezultati.innerHTML = '';
+  rezultati.hidden = !q;
+  if (!q) return;
+  var nadjeno = [];
+  KONTINENTI.forEach(function(k) {
+    k.drzave.forEach(function(d) {
+      var ime = uprosti(d.ime), grad = uprosti(d.grad), jos = d.alias || '';
+      var red = ime.indexOf(q) === 0 ? 0 : (' ' + ime).indexOf(' ' + q) >= 0 ? 1 : (' ' + jos).indexOf(' ' + q) >= 0 ? 2 : (' ' + grad).indexOf(' ' + q) >= 0 ? 3 : -1;
+      if (red >= 0) nadjeno.push({ red: red, d: d, k: k });
+    });
+  });
+  nadjeno.sort(function(a, b) { return a.red - b.red; });
+  nadjeno.slice(0, 6).forEach(function(n) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = '<img src="' + slikaZastave(n.d.kod) + '" alt="">' + n.d.ime + '<span>' + n.k.ime + '</span>';
+    b.addEventListener('click', function() {
+      unos.value = '';
+      unos.blur();
+      rezultati.hidden = true;
+      idiNaDrzavu(n.d.kod);
+    });
+    rezultati.appendChild(b);
+  });
+  if (!nadjeno.length) rezultati.innerHTML = '<p>Nema takve države.</p>';
+}
+unos.addEventListener('input', trazi);
+unos.addEventListener('focus', trazi);
+unos.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') { var prvi = rezultati.querySelector('button'); if (prvi) prvi.click(); }
+  if (e.key === 'Escape') rezultati.hidden = true;
+});
+document.addEventListener('click', function(e) { if (!e.target.closest('.pretraga')) rezultati.hidden = true; });
+
+// ─── POČETAK ────────────────────────────────────────────────────────────────
+KONTINENTI.forEach(function(k) {
+  var b = document.createElement('button');
+  b.type = 'button';
+  b.dataset.id = k.id;
+  b.textContent = k.ime;
+  b.style.setProperty('--boja', 'var(--' + k.id + ')');
+  b.addEventListener('click', function() { prikaziKontinent(k.id); });
+  document.getElementById('kontinenti').appendChild(b);
+});
+function izAdrese() {
+  var id = location.hash.slice(1);
+  prikaziKontinent(KONTINENTI.some(function(k) { return k.id === id; }) ? id : 'europe');
+}
+window.addEventListener('hashchange', izAdrese);
+izAdrese();
 </script>
 </body>
 </html>
