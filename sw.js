@@ -1,5 +1,5 @@
 // Povećaj broj verzije kad dodaš novu stranicu na spisak ili promeniš ovaj fajl.
-var CACHE = 'pubquiz-v10';
+var CACHE = 'pubquiz-v11';
 var PRECACHE = [
   './',
   'manifest.json',
@@ -13,6 +13,7 @@ var PRECACHE = [
   'assets/img/crtezi/istorija.svg',
   'assets/img/crtezi/muzika.svg',
   'assets/img/crtezi/svastara2.svg',
+  'assets/img/crtezi/aktuelnosti.svg',
   'assets/img/crtezi/mix.svg',
   'assets/img/crtezi/greske.svg',
   'assets/font/libre-franklin-latin-ext.woff2',

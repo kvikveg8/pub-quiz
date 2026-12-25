@@ -123,6 +123,7 @@ pub-quiz/
 | istorija | `#f3cfa4` | `#fcf1e4` | `#e0a866` |
 | muzika | `#c3cdfb` | `#eef1fe` | `#98a8f2` |
 | svastara2 | `#f9c3dc` | `#fdeef5` | `#ee94bd` |
+| aktuelnosti (samo kviz) | `#b3e4df` | `#e8f7f5` | `#7fcac3` |
 
 - Topic pages set the three variables in `:root`, and the same `--bg` in `meta name="theme-color"`.
 - `index.html` and `kviz/index.html` hold all rounds as `[data-round="..."]`, and JS sets `data-round` on `body`. Without a round the page is yellow (`#fbe08a`).
@@ -240,6 +241,7 @@ Topic cards are real links. A topic that does not exist yet is a `<div class="to
 - Exactly one answer may be correct, and all four must differ.
 - `kviz/index.html?k=sport` opens with that round selected.
 - Best results are kept in `localStorage` under `pq-najbolji`.
+- **Aktuelnosti** (`?k=aktuelnosti`): pitanja iz poslednjih nedelja, u listi `aktuelnosti`, sa datumom događaja u polju `d`. Pri svakoj dopuni: nova pitanja na vrh, činjenice iz izvora na mreži (ne po sećanju), promeniti `AKTUELNO_DO`, izbaciti pitanja starija od tri meseca i ona čiji se odgovor promenio. Što vredi trajno, prebaciti u svoju rundu bez `d`. U kvizu za ekipu ova lista nije unapred izabrana.
 - **Moje greške** (`?k=greske`): a missed question goes to `pq-greske`, keyed by its text, and leaves after two correct answers. Up to a third of every regular quiz is missed questions from the same round. Rewording a question drops it from the list.
 - **Kviz za ekipu** (`?k=ekipa`): one person reads, taps who got it right, 1 point each. Answers are not offered by default, so a question must make sense without its options. The running game is in `pq-ekipa`, questions already read are in `pq-ekipa-bilo`.
 
