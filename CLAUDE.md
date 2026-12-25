@@ -37,7 +37,7 @@ pub-quiz/
 │       ├── icon-180/192/512.png  # PWA icons, rendered from icon.svg
 │       ├── mape/                 # Continent maps (SVG), loaded by geografija/zastave
 │       ├── zastave/              # One flag per country, <ISO code>.webp
-│       ├── egipat/ grcka/ rim/ kina/
+│       ├── egipat/ grcka/ rim/ kina/ indija/
 │       └── mesopotamija/         # Locally hosted images (avoid Wikimedia hotlinking)
 │           ├── mapa.svg
 │           ├── klinasto.jpg
@@ -76,7 +76,16 @@ pub-quiz/
 │       ├── grcka/index.html          ✅ implemented
 │       ├── rim/index.html            ✅ implemented
 │       ├── kina/index.html           ✅ implemented
-│       └── indija/index.html         🔜 pending
+│       └── indija/index.html         ✅ implemented
+│
+├── muzika/
+│   ├── evrovizija/               # Winners, our entries, records
+│   └── kompozitori/
+├── svastara1/
+│   ├── elementi/                 # Periodic table
+│   └── zivotinje/                # Animal records
+├── svastara2/
+│   ├── pronalasci/ bogovi/
 │
 └── sport/
     ├── nba/ kosarkaske/ fiba/ nasi/ medalje/
@@ -206,6 +215,12 @@ Topic cards are real links. A topic that does not exist yet is a `<div class="to
 - `data-x`/`data-y` is where the flag stands, `data-r` is the radius of the largest circle that fits in the country, `data-a` its area.
 - Borders: Natural Earth 1:10m, `ne_10m_admin_0_countries_deu` (public domain; Crimea is shown in Ukraine, Northern Cyprus in Cyprus). Serbia–Kosovo and Morocco–Western Sahara are drawn dashed (`.sporna`).
 - Flags: `hjnilsson/country-flags` (public domain), true proportions. Population: World Bank 2025.
+
+## Stranice sa karticama
+
+`muzika/kompozitori`, `svastara1/zivotinje`, `svastara2/pronalasci` i `svastara2/bogovi` imaju isti kod: `DATA` sa poljima `tag`, `title`, `sub`, `f` (filter), `info`, `desc`, `fact`, a prikaz je `<details>`. Nova stavka je samo nov objekat u `DATA`.
+
+U `muzika/evrovizija` posle svakog takmičenja dodati red u `POBEDNICI` i `NASI` i proveriti karticu Rekordi.
 
 ## Service Worker
 
@@ -381,6 +396,7 @@ document.getElementById('eventCount').textContent = EVENTS.length;
    ```bash
    curl -L -A "Mozilla/5.0" -o naziv.jpg "https://upload.wikimedia.org/wikipedia/commons/..."
    ```
+   Wikimedia odbija originale (429). Koristiti umanjene slike standardne širine: `commons/thumb/a/ab/File.jpg/960px-File.jpg`, sa pauzom između preuzimanja i u skladu sa njihovim pravilima za robote.
 4. Resize ako je veće od 1MB:
    ```bash
    sips -Z 800 slika.jpg --out slika.jpg
@@ -390,7 +406,6 @@ document.getElementById('eventCount').textContent = EVENTS.length;
 
 ### Napomene za URL-ove
 
-- Koristiti **direktne URL-ove bez `/thumb/`** — npr. `commons/a/ab/File.jpg`
 - SVG mape: skinuti kao `.svg` (ne `.svg.png`)
 - Proveriti da fajl nije manji od ~50KB (4KB = HTML greška, ne slika)
 
@@ -419,7 +434,7 @@ Dugme uvek glasi: **`← Pub Quiz`** (ne "← Istorija", ne "← Sport")
 | 3 | Stara Grčka | `istorija/starivek/grcka/index.html` | ✅ done |
 | 4 | Rimsko carstvo | `istorija/starivek/rim/index.html` | ✅ done |
 | 5 | Stara Kina | `istorija/starivek/kina/index.html` | ✅ done |
-| 6 | Stara Indija | `istorija/starivek/indija/index.html` | 🔜 |
+| 6 | Stara Indija | `istorija/starivek/indija/index.html` | ✅ done |
 
 Za svaku: ~10–13 događaja, lokalno hostovane slike, mapa na vrhu, "pametan prijatelj" ton.
 
@@ -427,7 +442,7 @@ Za svaku: ~10–13 događaja, lokalno hostovane slike, mapa na vrhu, "pametan pr
 
 ## Podaci koji zastarevaju
 
-Proveriti jednom godišnje: NBA, Liga šampiona, evropske lige, FIBA, Nobel, NIN, Oskari, olimpijske medalje (`medalje`, `nasi`), broj meseca u `suncevSistem`, stanovništvo, glavni gradovi, valute i zastave u `zastave`. Poslednja provera: decembar 2026. Rezultate uvek potvrditi u izvoru, nikad po sećanju.
+Proveriti jednom godišnje: NBA, Liga šampiona, evropske lige, FIBA, Nobel, NIN, Oskari, Evrovizija, olimpijske medalje (`medalje`, `nasi`), broj meseca u `suncevSistem`, stanovništvo, glavni gradovi, valute i zastave u `zastave`. Poslednja provera: decembar 2026. Rezultate uvek potvrditi u izvoru, nikad po sećanju.
 
 ---
 

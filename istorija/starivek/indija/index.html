@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stara Indija — Stari vek — Pub Quiz</title>
+<link rel="manifest" href="../../../manifest.json">
+<meta name="theme-color" content="#241508">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pub Quiz">
+<link rel="apple-touch-icon" href="../../../assets/img/icon-180.png">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #0c0710;
+  --surface: #1a0f20;
+  --surface2: #24162c;
+  --surface3: #2e1c38;
+  --gold: #c9a227;
+  --gold2: #e8c84a;
+  --gold-dim: #b08abf;
+  --text: #f0e6d0;
+  --muted: #b8a2c0;
+  --border: #2a1a34;
+  --border2: #3e284a;
+  --era-color: #b060c8;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Georgia, 'Times New Roman', serif;
+  min-height: 100vh;
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgba(120,40,150,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 100%, rgba(80,20,110,0.14) 0%, transparent 60%);
+}
+header {
+  background: var(--surface);
+  border-bottom: 2px solid var(--border2);
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-back {
+  color: var(--gold-dim);
+  text-decoration: none;
+  font-size: 13px;
+  padding: 6px 12px;
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.header-back:hover { color: var(--era-color); border-color: var(--gold-dim); }
+.header-title { flex: 1; text-align: center; }
+.header-title h1 { font-size: 20px; color: var(--gold2); font-weight: normal; letter-spacing: 3px; }
+.header-title p { font-size: 12px; color: var(--muted); letter-spacing: 2px; margin-top: 2px; }
+.header-spacer { width: 80px; }
+.intro-wrap { max-width: 860px; margin: 0 auto; padding: 28px 20px 0; }
+.intro-text {
+  font-size: 15px; color: var(--muted); line-height: 1.75;
+  font-style: italic; border-left: 3px solid var(--era-color);
+  padding-left: 16px; margin-bottom: 6px;
+}
+.stats-bar { max-width: 860px; margin: 0 auto; padding: 14px 20px 0; }
+.stats-count { font-size: 12px; color: var(--muted); letter-spacing: 1px; }
+.stats-count span { color: var(--era-color); }
+.main-wrap { max-width: 860px; margin: 0 auto; padding: 16px 20px 60px; }
+.timeline { position: relative; padding-left: 28px; margin-top: 16px; }
+.timeline::before {
+  content: ''; position: absolute; left: 7px; top: 0; bottom: 0;
+  width: 2px; background: var(--border2);
+}
+.event { position: relative; margin-bottom: 12px; cursor: pointer; }
+.event::before {
+  content: ''; position: absolute; left: -24px; top: 18px;
+  width: 12px; height: 12px; border-radius: 50%;
+  border: 2px solid var(--era-color); background: var(--bg);
+  transition: all 0.2s; z-index: 1;
+}
+.event.open::before { background: var(--era-color); transform: scale(1.3); }
+.event-card {
+  background: var(--surface); border: 1px solid var(--border2);
+  border-left: 3px solid var(--era-color); border-radius: 8px;
+  overflow: hidden; transition: box-shadow 0.2s;
+}
+.event:hover .event-card, .event.open .event-card { box-shadow: 0 4px 20px rgba(0,0,0,0.5); }
+.event-head { padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
+.event-thumb-wrap {
+  flex-shrink: 0; width: 64px; height: 52px;
+  border-radius: 5px; overflow: hidden; border: 1px solid var(--border2);
+}
+.event-thumb { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; display: block; }
+.event-date-col { flex-shrink: 0; }
+.event-date { font-size: 12px; color: var(--gold-dim); white-space: nowrap; min-width: 90px; font-style: italic; line-height: 1.4; }
+.event-main { flex: 1; }
+.event-title { font-size: 15px; color: var(--text); line-height: 1.35; }
+.event-arrow { color: var(--muted); font-size: 13px; padding-top: 2px; transition: transform 0.2s, color 0.2s; flex-shrink: 0; }
+.event.open .event-arrow { transform: rotate(90deg); color: var(--era-color); }
+.event-body { display: none; padding: 0 16px 16px; border-top: 1px solid var(--border); }
+.event.open .event-body { display: block; }
+.event-img { width: 100%; max-height: 440px; object-fit: contain; border-radius: 6px; margin-top: 14px; margin-bottom: 12px; opacity: 0.88; }
+.event-img-caption { font-size: 12px; color: var(--gold-dim); text-align: center; margin-top: -8px; margin-bottom: 12px; font-style: italic; }
+.event-desc { font-size: 13.5px; color: var(--muted); line-height: 1.75; margin-top: 12px; margin-bottom: 12px; }
+.event-meta-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin-bottom: 10px; }
+.event-meta-item { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; }
+.event-meta-label { font-size: 12px; color: var(--gold-dim); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; }
+.event-meta-val { font-size: 12px; color: var(--text); line-height: 1.5; }
+.event-fact {
+  margin-top: 4px; padding: 10px 14px;
+  background: rgba(176,96,200,0.08); border: 1px solid rgba(176,96,200,0.25);
+  border-radius: 6px; font-size: 14px; color: var(--text);
+  font-style: italic; line-height: 1.6;
+}
+.event-fact::before { content: '\2605\00A0\00A0'; color: var(--era-color); }
+.map-wrap { max-width: 860px; margin: 20px auto 0; padding: 0 20px; }
+.map-box { border: 1px solid var(--border2); border-radius: 10px; overflow: hidden; background: var(--surface); }
+.map-box img { width: 100%; height: auto; display: block; }
+.map-caption { padding: 8px 14px; font-size: 12px; color: var(--gold-dim); font-style: italic; text-align: center; border-top: 1px solid var(--border); }
+footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2); font-size: 12px; color: var(--gold-dim); letter-spacing: 2px; }
+@media (max-width: 600px) {
+  .header-title h1 { font-size: 15px; letter-spacing: 1px; }
+  .header-spacer { width: 50px; }
+  .event-date { min-width: 80px; font-size: 12px; }
+  .event-title { font-size: 14px; }
+  .event-meta-grid { grid-template-columns: 1fr; }
+  .event-img { max-height: 300px; }
+}
+
+/* ── ZAJEDNIČKO: zaglavlje na telefonu, fokus ── */
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
+.header-title h1 { font-weight: normal; letter-spacing: 1px; }
+@media (max-width: 600px) {
+  header { padding: 10px 14px; gap: 12px; }
+  header .header-back { flex-shrink: 0; font-size: 14px; padding: 9px 12px; }
+  header .header-title { text-align: left; min-width: 0; }
+  header .header-title h1 { font-size: 18px; line-height: 1.2; }
+  header .header-title p { font-size: 13px; line-height: 1.3; letter-spacing: 0; text-transform: none; }
+  header .header-spacer, header .header-title ~ span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="../../../index.html" class="header-back">&#8592; Pub Quiz</a>
+  <div class="header-title">
+    <h1>&#128024; STARA INDIJA</h1>
+    <p>~2600 P.N.E. &#8211; 628 N.E. &nbsp;&#8226;&nbsp; OD INDA DO NULE</p>
+  </div>
+  <div class="header-spacer"></div>
+</header>
+
+<div class="intro-wrap">
+  <p class="intro-text">Kad igrate šah, pišete brojeve ili kažete „karma“, koristite nešto što je krenulo iz Indije. Ovo je priča o gradovima čije pismo niko ne ume da pročita, o caru koji je zažalio zbog svoje najveće pobede i o ljudima koji su praznini dali znak i nazvali je nulom. Mnogo toga je vekovima bilo zaboravljeno, pa ponovo otkriveno skoro slučajno.</p>
+</div>
+
+<div class="map-wrap">
+  <div class="map-box">
+    <img src="../../../assets/img/indija/mapa.svg" alt="Mapa stare Indije sa gradovima iz priča">
+    <p class="map-caption">Mesta iz priča. Gradovi nisu svi postojali u isto vreme &#8226; podloga: Natural Earth</p>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stats-count"><span id="eventCount">13</span> klju&#269;nih doga&#273;aja</div>
+</div>
+
+<div class="main-wrap">
+  <div class="timeline" id="timeline"></div>
+</div>
+
+<footer>&#9830; Stara Indija &#9830; ~2600 p.n.e.&#8211;628 n.e. &#9830;</footer>
+
+<script>
+var EVENTS = [
+  {
+    displayYear: '~2600 p.n.e.',
+    title: 'Mohendžo Daro — grad sa kanalizacijom pre 4.600 godina',
+    img: '../../../assets/img/indija/kupatilo.jpg',
+    imgCaption: 'Veliko kupatilo u Mohendžo Daru, danas Pakistan • foto: Saqib Qayyum, Wikimedia Commons, CC BY-SA',
+    desc: 'U isto vreme kad i piramide u Gizi, u dolini Inda su nicali gradovi od pečene cigle, sa pravim ulicama i pokrivenim odvodnim kanalima. U Mohendžo Daru je živelo možda 40.000 ljudi, a arheolozi su izbrojali više od 700 bunara. Mučilo ih je isto što i svaki veliki grad danas: odakle čista voda i kuda sa prljavom. U sredini gornjeg grada je Veliko kupatilo, bazen dug 12 metara, premazan bitumenom da ne propušta. A onda ono čudno: nijedna zgrada nije sa sigurnošću prepoznata kao palata ni kao hram, pa ne znamo ko je svim tim upravljao.',
+    place: 'Dolina Inda, provincija Sind, danas Pakistan',
+    figures: 'Harapska (indska) civilizacija',
+    fact: 'Niko vam nije rekao da su Britanci gradove doline Inda prvo ugradili u prugu. U 19. veku su cigle iz Harape odvožene kao podloga za šine, i na njima je ležalo oko 160 km pruge između Multana i Lahora. Svet je za ovu civilizaciju saznao tek 1924.'
+  },
+  {
+    displayYear: '~2600–1900 p.n.e.',
+    title: 'Pečati sa Inda — pismo koje niko ne ume da pročita',
+    desc: 'Trgovci sa Inda su robu obeležavali malim kamenim pečatima: životinja, najčešće nalik jednorogu, i iznad nje nekoliko znakova. Takvi pečati su nađeni i u Mesopotamiji, pa znamo da je roba putovala morem hiljadama kilometara. Imali su i usklađene kamene tegove, jer trgovina ne radi ako svako meri po svome. Različitih znakova je najmanje 400, ali je prosečan natpis dug svega pet. Zato pismo ni danas nije pročitano, a neki stručnjaci sumnjaju i da je to pismo u pravom smislu.',
+    place: 'Harapa, Mohendžo Daro, Lotal',
+    figures: 'Harapska civilizacija',
+    fact: 'Egipatske hijeroglife smo pročitali jer je Kamen iz Rozete imao isti tekst i na grčkom. Za pismo sa Inda takav prevod još nije nađen. Zato ne znamo kako su ti ljudi zvali sebe, svoje gradove, pa ni jednog jedinog svog vladara.'
+  },
+  {
+    displayYear: '~1900 p.n.e.',
+    title: 'Kraj gradova na Indu — bez velike bitke',
+    desc: 'Oko 1900. p.n.e. veliki gradovi počinju da se prazne. Nekad se verovalo da su ih srušili osvajači sa severa, na kolima i sa oružjem, ali za takav napad nema pravih dokaza. Danas se najčešće govori o klimi: monsuni su slabili, reke menjale tok i presušivale, a grad bez vode ne može da hrani desetine hiljada ljudi. Stanovnici nisu nestali. Razišli su se u manja sela, prema istoku i jugu. Kraj jedne civilizacije nekad liči na selidbu, a ne na katastrofu iz filma.',
+    place: 'Dolina Inda i severozapad Indije',
+    figures: 'Pozna harapska kultura',
+    fact: 'Ideja o osvajačima se držala i na skeletima nađenim po ulicama Mohendžo Dara, kao dokazu pokolja. Kasnija ispitivanja su pokazala da nisu iz istog vremena i da skoro nemaju povrede iz borbe.'
+  },
+  {
+    displayYear: '~1500–1000 p.n.e.',
+    title: 'Rigveda — knjiga koja je vekovima živela u glavama',
+    desc: 'Vede su najstariji sveti tekstovi hinduizma, a najstarija među njima je Rigveda: 1.028 himni na sanskrtu, sa više od 10.000 stihova. Nastale su kod naroda koji je govorio indoevropskim jezikom, daljim rođakom našeg. Nisu ih zapisivali, nego učili napamet, sa posebnim vežbama u kojima se reči izgovaraju napred, nazad i u parovima da se nijedan slog ne izgubi. To je bila njihova rezervna kopija podataka. Radila je toliko dobro da se tekst vekovima prenosio skoro bez greške.',
+    place: 'Severozapad Indijskog potkontinenta',
+    figures: 'Vedski pesnici i sveštenici (brahmani)',
+    fact: 'Uporedite: vatra je na sanskrtu „agni“, a kod nas „oganj“. Dva je „dva“, tri je „trajas“, a brat „bhratar“. To nije slučajnost, nego zajednički predak. A najstariji sačuvani rukopis Rigvede je iz 11. veka nove ere, bar dve hiljade godina mlađi od himni.'
+  },
+  {
+    displayYear: '~5. vek p.n.e.',
+    title: 'Buda — čovek koji je otišao od kuće',
+    img: '../../../assets/img/indija/buda.jpg',
+    imgCaption: 'Buda drži prvu propoved, skulptura iz 5. veka n.e., muzej u Sarnatu • Wikimedia Commons',
+    desc: 'Sidarta Gautama je po predanju odrastao zaštićen od svega ružnog, a onda video starca, bolesnika i mrtvaca i otišao da traži izlaz iz patnje. Posle godina gladovanja je zaključio da ne vrede ni raskoš ni mučenje, nego srednji put. Prosvetljenje je, kaže predanje, doživeo pod drvetom u Bodgaji, a prvi put propovedao u Sarnatu. Pitanje mu je bilo jednostavno i važi i danas: zašto smo nezadovoljni i kad imamo sve? Odgovor se proširio od Šri Lanke do Japana.',
+    place: 'Lumbini (danas Nepal), Bodgaja, Sarnat, Kušinagar',
+    figures: 'Sidarta Gautama (Buda)',
+    fact: 'Buda verovatno nije bio princ kakvog zamišljamo. Njegov narod Šakja nije imao kralja sa krunom, nego je njime upravljao krug uglednih porodica, a otac mu je bio jedan od prvaka. Ni godine nisu sigurne: danas se smrt obično stavlja oko 400. p.n.e., oko 80 godina kasnije nego u starijim knjigama.'
+  },
+  {
+    displayYear: '326 p.n.e.',
+    title: 'Aleksandar i Por — bitka protiv slonova',
+    desc: 'Aleksandar Makedonski je stigao do reke Hidasp, danas Dželam, a na drugoj obali ga je čekao kralj Por sa ratnim slonovima. Aleksandar je reku prešao noću, po oluji, dvadesetak kilometara uzvodno, i pobedio. Kad je upitao zarobljenog Pora kako želi da se s njim postupa, ovaj je po predanju odgovorio: „Kao s kraljem.“ Dobio je nazad svoje kraljevstvo. Na sledećoj velikoj reci, Hifasisu, umorna vojska je odbila da ide dalje. Kraj osvajanja su tako odredili umorni vojnici, a ne poraz.',
+    place: 'Reka Dželam, Pandžab, danas Pakistan',
+    figures: 'Aleksandar Makedonski, kralj Por',
+    fact: 'Aleksandar je kod bojišta osnovao dva grada. Jedan je nazvao Nikeja, po pobedi, a drugi Bukefala, po svom konju Bukefalu, koji je tu uginuo.'
+  },
+  {
+    displayYear: '~320 p.n.e.',
+    title: 'Čandragupta Maurja — prvo veliko indijsko carstvo',
+    desc: 'Samo nekoliko godina posle Aleksandra, Čandragupta je srušio dinastiju Nanda i napravio carstvo Maurja, sa prestonicom Pataliputrom na Gangu. Aleksandrov naslednik Seleuk je pokušao da vrati istočne krajeve, pa je na kraju sklopio mir: predao je teritorije, a dobio 500 ratnih slonova. Grčki poslanik Megasten je godinama živeo na dvoru i opisao grad, vojsku i činovnike. Držati toliku zemlju na okupu značilo je isto što i danas: putevi, porezi i dobra administracija.',
+    place: 'Pataliputra, danas Patna, Indija',
+    figures: 'Čandragupta Maurja, savetnik Čanakja, Seleuk, Megasten',
+    fact: 'Po džainskom predanju, car se odrekao prestola, postao monah i svesno okončao život postom, na jugu Indije. Zapisi o tome su nastali skoro hiljadu godina kasnije, pa istoričari nisu sigurni da je zaista bilo tako.'
+  },
+  {
+    displayYear: '~260 p.n.e.',
+    title: 'Ašoka — car koji se izvinio zbog rata',
+    img: '../../../assets/img/indija/asoka.jpg',
+    imgCaption: 'Lavlji kapitel Ašokinog stuba iz Sarnata, oko 250. p.n.e. • foto: Chrisi1964, Wikimedia Commons, CC BY-SA 4.0',
+    desc: 'Čandraguptin unuk Ašoka je osvojio Kalingu na istočnoj obali. A onda je uradio nešto što se od osvajača ne očekuje: dao je da se u kamen ukleše koliko je to koštalo. Po njegovom natpisu, 100.000 je poginulo, 150.000 je odvedeno, a još mnogo više je umrlo, i caru je zbog toga žao. Okrenuo se budizmu i po celom carstvu postavljao stubove i natpise o poštenju, milosti i poštovanju tuđe vere. Vojsku nije raspustio, ali je osvajanje proglasio za lošiju vrstu pobede.',
+    place: 'Kalinga, danas država Odiša, Indija',
+    figures: 'Ašoka Maurja',
+    fact: 'Ašokini lavovi su danas grb Indije, a točak sa njegovog stuba je u sredini zastave. Ipak je car bio skoro zaboravljen. Tek kad je Džejms Prinsep u 19. veku pročitao staro pismo brahmi, saznalo se ko je tajanstveni „Mili bogovima“ sa natpisa.'
+  },
+  {
+    displayYear: '~3.–1. vek p.n.e.',
+    title: 'Velika stupa u Sančiju — Buda koga nema na slici',
+    img: '../../../assets/img/indija/sanci.jpg',
+    imgCaption: 'Istočna kapija Velike stupe u Sančiju • Wikimedia Commons',
+    desc: 'Stupa je kupola iznad Budinih moštiju. Vernici u nju ne ulaze, nego hodaju oko nje. Onu u Sančiju je podigao Ašoka od cigle, a sledeći vladari su je obložili kamenom i skoro udvostručili. Kasnije su dodate četiri kapije prekrivene reljefima, kamena slikovnica za ljude koji ne znaju da čitaju. Na njima su slonovi, gradovi, opsade i scene iz Budinog života. Isti problem su imali i graditelji naših manastira: kako ispričati priču nekome ko ne čita.',
+    place: 'Sanči, država Madja Pradeš, Indija',
+    figures: 'Ašoka, dinastije Šunga i Satavahana',
+    fact: 'Potražite Budu na tim reljefima i nećete ga naći. U ranoj umetnosti ga nisu prikazivali kao čoveka: tu je prazan presto, otisak stopala ili konj bez jahača. Kipovi Bude kakve danas znamo javljaju se tek nekoliko vekova posle njegove smrti.'
+  },
+  {
+    displayYear: '~320–550 n.e.',
+    title: 'Carstvo Gupta — šah, pesnici i gvožđe koje ne rđa',
+    desc: 'Pod dinastijom Gupta sever Indije je ponovo ujedinjen, a dvor je voleo pesnike i naučnike. Iz tog doba je verovatno i Kalidasa, koga zovu indijskim Šekspirom. Kineski monah Faksjan je početkom 5. veka prošao carstvo i čudio se blagim kaznama. U 6. veku se javlja i čaturanga, igra na tabli sa pešadijom, konjicom, slonovima i bojnim kolima. Preko Persije i Arapa stigla je u Evropu kao šah. Carstvo su krajem 5. veka uzdrmali napadi Huna, a do sredine 6. se raspalo.',
+    place: 'Severna Indija',
+    figures: 'Čandragupta I, Samudragupta, Čandragupta II, Kalidasa',
+    fact: 'U Delhiju stoji gvozdeni stub iz tog doba, težak oko šest tona, koji posle 1.600 godina na kiši jedva da je zarđao. Nije u pitanju čudo: u gvožđu ima mnogo fosfora, pa se na površini napravio tanak zaštitni sloj.'
+  },
+  {
+    displayYear: '~427 n.e.',
+    title: 'Nalanda — kampus stariji od Oksforda',
+    img: '../../../assets/img/indija/nalanda.jpg',
+    imgCaption: 'Ostaci Nalande u državi Bihar • Wikimedia Commons',
+    desc: 'Nalanda je bila budistički manastir, ali je radila kao univerzitet: učionice, spavaonice, biblioteka i učenici iz Kine, Koreje i sa Tibeta. Osnovana je u doba Gupta, oko 427, šest i po vekova pre prvih predavanja na Oksfordu. Kineski putnik Sjuencang je u 7. veku proveo tu oko dve godine i kući poneo 657 knjiga. Uz budizam su se učile logika, gramatika i medicina. Seljaci iz okolnih sela su davali hranu, a zauzvrat su učenici mogli da misle na knjige. Tako rade i današnje stipendije.',
+    place: 'Nalanda, država Bihar, Indija',
+    figures: 'Kumaragupta I, Sjuencang, Šilabhadra',
+    fact: 'Čućete da je imala 10.000 studenata i da je biblioteka gorela mesecima kad su je oko 1200. spalili osvajači. Oba podatka su sporna: iskopane zgrade ne bi primile toliko ljudi, a u Nalandi je i posle tog napada bilo monaha i učenika.'
+  },
+  {
+    displayYear: '~460–480 n.e.',
+    title: 'Adžanta — oslikane pećine koje je pronašao lovac na tigrove',
+    desc: 'U litici iznad reke, monasi i majstori su vekovima klesali prostorije u steni: ukupno oko 30 pećina, prve još u 2. veku p.n.e. Najlepše su, po mnogim istraživačima, nastale za samo dvadesetak godina, pod carem Harišenom. Zidovi su prekriveni slikama Budinih prošlih života, a uz njih i dvorovima, nakitom, frizurama i strancima. Zato su nam danas i neka vrsta foto-albuma jednog sveta kog više nema. Kada je car umro, novac je presušio i radovi su stali, negde i usred posla.',
+    place: 'Adžanta, država Maharaštra, Indija',
+    figures: 'Car Harišena, dinastija Vakataka',
+    fact: 'Evropljani su za pećine saznali 28. aprila 1819, kad je britanski oficir Džon Smit krenuo u lov na tigra, a pastir mu pokazao ulaz zarastao u džunglu. Smit je oduševljeno urezao svoje ime i datum preko slike stare vekovima. Potpis se vidi i danas.'
+  },
+  {
+    displayYear: '499. i 628. n.e.',
+    title: 'Arjabhata i Brahmagupta — nula ulazi u račun',
+    desc: 'Arjabhata je imao 23 godine u godini 499, koju sam pominje u svom delu. Napisao je da se Zemlja okreće oko svoje ose, da pomračenja prave senke, a ne demoni, i izračunao pi na četiri decimale: 3,1416. Vek i po kasnije je Brahmagupta nulu uzeo za pravi broj i napisao pravila za sabiranje i oduzimanje sa njom. Bez nje nema ni našeg zapisivanja brojeva ni računara, koji zna samo za nulu i jedinicu. Preko arapskih matematičara su indijske cifre stigle u Evropu, pa ih zato zovemo arapskim.',
+    place: 'Kusumapura (verovatno Patna) i Bilamala, Indija',
+    figures: 'Arjabhata, Brahmagupta',
+    fact: 'Reč „cifra“ znači nula. Sanskrtsko „šunja“, prazno, Arapi su preveli kao „sifr“, a odatle su nastale i „cifra“ i italijansko „zefiro“, pa „zero“. Brahmagupta je pokušao i da deli nulom. Tvrdio je da je nula podeljeno nulom nula, i tu je pogrešio.'
+  }
+];
+
+function buildEvent(e, uid) {
+  var thumbHtml = e.img
+    ? '<img src="' + e.img + '" alt="" class="event-thumb" loading="lazy" onerror="this.style.display=\'none\'">'
+    : '';
+  var imgHtml = e.img
+    ? '<img src="' + e.img + '" alt="' + e.title + '" class="event-img" loading="lazy" onerror="this.style.display=\'none\';var c=this.nextElementSibling;if(c)c.style.display=\'none\'">' +
+      '<p class="event-img-caption">' + (e.imgCaption || '') + '</p>'
+    : '';
+  return '<div class="event" id="' + uid + '" onclick="toggleEvent(\'' + uid + '\')">' +
+    '<div class="event-card">' +
+      '<div class="event-head">' +
+        (thumbHtml ? '<div class="event-thumb-wrap">' + thumbHtml + '</div>' : '') +
+        '<div class="event-date-col"><div class="event-date">' + e.displayYear + '</div></div>' +
+        '<div class="event-main"><div class="event-title">' + e.title + '</div></div>' +
+        '<div class="event-arrow">&#9658;</div>' +
+      '</div>' +
+      '<div class="event-body">' +
+        imgHtml +
+        '<div class="event-desc">' + e.desc + '</div>' +
+        '<div class="event-meta-grid">' +
+          (e.place   ? '<div class="event-meta-item"><div class="event-meta-label">Lokacija</div><div class="event-meta-val">' + e.place + '</div></div>' : '') +
+          (e.figures ? '<div class="event-meta-item"><div class="event-meta-label">Li&#269;nosti</div><div class="event-meta-val">' + e.figures + '</div></div>' : '') +
+        '</div>' +
+        (e.fact ? '<div class="event-fact">' + e.fact + '</div>' : '') +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+function toggleEvent(uid) {
+  var el = document.getElementById(uid);
+  if (!el) return;
+  var isOpen = el.classList.contains('open');
+  document.querySelectorAll('.event.open').forEach(function(e) { e.classList.remove('open'); });
+  if (!isOpen) el.classList.add('open');
+}
+
+var tl = document.getElementById('timeline');
+var html = '';
+EVENTS.forEach(function(e, idx) { html += buildEvent(e, 'ev-' + idx); });
+tl.innerHTML = html;
+document.getElementById('eventCount').textContent = EVENTS.length;
+</script>
+</body>
+</html>

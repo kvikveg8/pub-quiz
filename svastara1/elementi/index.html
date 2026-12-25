@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hemijski elementi — Pub Quiz</title>
+<link rel="manifest" href="../../manifest.json">
+<meta name="theme-color" content="#241508">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pub Quiz">
+<link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #1a0f05;
+  --surface: #241508;
+  --surface2: #2e1c0a;
+  --surface3: #3a2410;
+  --gold: #c9a227;
+  --gold2: #e8c84a;
+  --gold-dim: #a58a3c;
+  --text: #f0e6d0;
+  --muted: #b39b78;
+  --border: #3a2a12;
+  --border2: #4a3518;
+  --era-color: #c58ad6;
+}
+body { background: var(--bg); color: var(--text); font-family: Georgia, 'Times New Roman', serif; min-height: 100vh; line-height: 1.5; }
+button, input { font-family: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
+header {
+  background: var(--surface); border-bottom: 2px solid var(--border2);
+  padding: 14px 24px; display: flex; align-items: center; gap: 20px;
+  position: sticky; top: 0; z-index: 100;
+}
+.header-back { color: var(--gold2); text-decoration: none; font-size: 14px; padding: 8px 12px; border: 1px solid var(--border2); border-radius: 6px; white-space: nowrap; }
+.header-back:hover { background: var(--surface3); }
+.header-title { flex: 1; text-align: center; }
+.header-title h1 { font-size: 22px; line-height: 1.2; color: var(--gold2); font-weight: normal; letter-spacing: 1px; }
+.header-title p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.header-spacer { width: 100px; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+.intro { font-size: 16px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; max-width: 65ch; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+.search { flex: 1 1 220px; background: var(--surface); border: 1px solid var(--border2); border-radius: 6px; padding: 10px 14px; color: var(--text); font-size: 16px; }
+.search::placeholder { color: var(--muted); }
+.btn { background: none; border: 1px solid var(--border2); border-radius: 6px; color: var(--muted); padding: 9px 13px; font-size: 14px; cursor: pointer; }
+.btn:hover { color: var(--text); border-color: var(--era-color); }
+.btn.active { background: var(--era-color); border-color: var(--era-color); color: var(--bg); }
+.count { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+.empty { color: var(--muted); padding: 40px 0; text-align: center; }
+footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2); font-size: 13px; color: var(--muted); }
+footer a { color: var(--gold2); }
+.hint { font-size: 14px; color: var(--muted); margin-bottom: 10px; }
+.scroll { overflow-x: auto; padding-bottom: 8px; }
+.table { display: grid; grid-template-columns: repeat(18, minmax(50px, 1fr)); grid-template-rows: repeat(7, auto) 14px auto auto; gap: 4px; min-width: 980px; }
+.el { --boja: var(--muted); background: var(--surface); border: 1px solid var(--border); border-bottom: 3px solid var(--boja); color: var(--text); border-radius: 4px; padding: 5px 2px 6px; text-align: center; cursor: pointer; min-width: 0; }
+.el:hover, .el.on { background: var(--surface3); border-color: var(--boja); }
+.el small { display: block; font-size: 11px; color: var(--muted); }
+.el b { display: block; font-size: 20px; line-height: 1.15; font-weight: normal; }
+.el.dim { opacity: 0.18; }
+.detail .btn { color: var(--gold2); margin-top: 8px; }
+[data-g="nemetal"] { --boja: #6cc07f; }
+[data-g="halogen"] { --boja: #d9b44a; }
+[data-g="plemeniti"] { --boja: #7fa6dc; }
+[data-g="alkalni"] { --boja: #e07a5f; }
+[data-g="zemno"] { --boja: #d99a55; }
+[data-g="prelazni"] { --boja: #a58a3c; }
+[data-g="metal"] { --boja: #5fb0c9; }
+[data-g="metaloid"] { --boja: #58b8a0; }
+[data-g="lantanoid"] { --boja: #c58ad6; }
+[data-g="aktinoid"] { --boja: #e58aa0; }
+.detail { background: var(--surface); border: 1px solid var(--border2); border-radius: 8px; padding: 16px 18px; margin-bottom: 16px; display: grid; grid-template-columns: auto 1fr; gap: 2px 18px; min-height: 118px; align-items: center; }
+.d-s { font-size: 54px; line-height: 1; color: var(--era-color); min-width: 84px; text-align: center; }
+.d-n { font-size: 22px; }
+.d-m { font-size: 14px; color: var(--muted); }
+.d-o { font-size: 16px; line-height: 1.6; max-width: 65ch; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+.legend span::before { content: ''; display: inline-block; width: 12px; height: 12px; border-radius: 2px; background: var(--boja, var(--muted)); margin-right: 6px; }
+h2 { font-weight: normal; font-size: 22px; color: var(--gold2); margin: 32px 0 6px; }
+.traps { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0 20px; }
+.traps div { display: flex; gap: 12px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
+.traps b { font-weight: normal; font-size: 20px; color: var(--era-color); width: 36px; }
+.traps span { color: var(--muted); }
+@media (max-width: 600px) {
+  header { padding: 10px 14px; gap: 12px; }
+  .header-back { flex-shrink: 0; }
+  .header-title { text-align: left; min-width: 0; }
+  .header-title h1 { font-size: 18px; }
+  .header-spacer { display: none; }
+  .wrap { padding: 18px 14px 48px; }
+  .search { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="../../index.html" class="header-back">&#8592; Pub Quiz</a>
+  <div class="header-title">
+    <h1>⚗️ HEMIJSKI ELEMENTI</h1>
+    <p>Periodni sistem i odakle imena</p>
+  </div>
+  <div class="header-spacer"></div>
+</header>
+
+<main class="wrap">
+  <p class="intro">Svih 118 elemenata. Dodirni element da vidiš odakle mu ime, jer se na kvizu najčešće pita baš to. Klikni na „Vežbaj simbole“ i proveri koliko ih znaš.</p>
+  <div class="controls">
+    <input type="search" class="search" id="search" placeholder="Pretraži ime, simbol ili broj" aria-label="Pretraži elemente">
+    <button class="btn" id="vezba">Vežbaj simbole</button>
+  </div>
+  <div class="detail" id="detail" aria-live="polite"></div>
+  <div class="scroll" tabindex="0" aria-label="Periodni sistem"><div class="table" id="table"></div></div>
+  <div class="legend" id="legend"></div>
+  <h2>Simboli koji varaju</h2>
+  <p class="hint">Dolaze od latinskog ili nemačkog imena, pa se iz srpskog ne mogu pogoditi.</p>
+  <div class="traps" id="traps"></div>
+</main>
+
+<footer><a href="../../kviz/index.html?k=svastara1">Kviz iz ove runde</a></footer>
+
+<script>
+// z: atomski broj, s: simbol, g: grupa, r i k: red i kolona u tablici
+var ELEMENTI = [
+  {z: 1, s: 'H', ime: 'Vodonik', g: 'nemetal', r: 1, k: 1, opis: 'Hydrogenium, „onaj koji pravi vodu“. Najlakši i najčešći element u svemiru.'},
+  {z: 2, s: 'He', ime: 'Helijum', g: 'plemeniti', r: 1, k: 18, opis: 'Po grčkom bogu Sunca, Heliju, jer je prvo otkriven u sunčevoj svetlosti, pa tek onda na Zemlji.'},
+  {z: 3, s: 'Li', ime: 'Litijum', g: 'alkalni', r: 2, k: 1, opis: 'Grčki lithos, kamen. Najlakši metal, u svakoj punjivoj bateriji telefona.'},
+  {z: 4, s: 'Be', ime: 'Berilijum', g: 'zemno', r: 2, k: 2, opis: 'Po mineralu berilu, čija je zelena vrsta smaragd.'},
+  {z: 5, s: 'B', ime: 'Bor', g: 'metaloid', r: 2, k: 13, opis: 'Po boraksu.'},
+  {z: 6, s: 'C', ime: 'Ugljenik', g: 'nemetal', r: 2, k: 14, opis: 'Carboneum, od latinske reči za ugalj. Grafit iz olovke i dijamant su oba čist ugljenik.'},
+  {z: 7, s: 'N', ime: 'Azot', g: 'nemetal', r: 2, k: 15, opis: 'Nitrogenium. Čini oko 78% vazduha.'},
+  {z: 8, s: 'O', ime: 'Kiseonik', g: 'nemetal', r: 2, k: 16, opis: 'Oxygenium, „onaj koji pravi kiselinu“. Ime je greška: kiseline ga ne moraju imati.'},
+  {z: 9, s: 'F', ime: 'Fluor', g: 'halogen', r: 2, k: 17, opis: 'Najreaktivniji element od svih.'},
+  {z: 10, s: 'Ne', ime: 'Neon', g: 'plemeniti', r: 2, k: 18, opis: 'Grčki neos, nov. U svetlećim reklamama sija crveno-narandžasto.'},
+  {z: 11, s: 'Na', ime: 'Natrijum', g: 'alkalni', r: 3, k: 1, opis: 'Na engleskom sodium. Simbol je od natrium. Sa hlorom pravi kuhinjsku so.'},
+  {z: 12, s: 'Mg', ime: 'Magnezijum', g: 'zemno', r: 3, k: 2, opis: 'Po oblasti Magnezija u Grčkoj.'},
+  {z: 13, s: 'Al', ime: 'Aluminijum', g: 'metal', r: 3, k: 13, opis: 'Najčešći metal u Zemljinoj kori. U 19. veku je bio skuplji od zlata.'},
+  {z: 14, s: 'Si', ime: 'Silicijum', g: 'metaloid', r: 3, k: 14, opis: 'Latinski silex, kremen. Od njega su čipovi, a po njemu se zove Silicijumska dolina.'},
+  {z: 15, s: 'P', ime: 'Fosfor', g: 'nemetal', r: 3, k: 15, opis: '„Svetlonoša“. Hening Brand ga je 1669. otkrio kuvajući mokraću, tražeći zlato.'},
+  {z: 16, s: 'S', ime: 'Sumpor', g: 'nemetal', r: 3, k: 16, opis: 'Latinski sulphur.'},
+  {z: 17, s: 'Cl', ime: 'Hlor', g: 'halogen', r: 3, k: 17, opis: 'Grčki chloros, žutozelen, kao što je i sam gas.'},
+  {z: 18, s: 'Ar', ime: 'Argon', g: 'plemeniti', r: 3, k: 18, opis: 'Grčki argos, lenj, jer ni sa čim ne reaguje. Skoro 1% vazduha.'},
+  {z: 19, s: 'K', ime: 'Kalijum', g: 'alkalni', r: 4, k: 1, opis: 'Na engleskom potassium. Simbol K je od kalium, iz arapskog al-qali, pepeo biljaka.'},
+  {z: 20, s: 'Ca', ime: 'Kalcijum', g: 'zemno', r: 4, k: 2, opis: 'Latinski calx, kreč. Najviše ga ima u kostima i zubima.'},
+  {z: 21, s: 'Sc', ime: 'Skandijum', g: 'prelazni', r: 4, k: 3, opis: 'Po Skandinaviji.'},
+  {z: 22, s: 'Ti', ime: 'Titanijum', g: 'prelazni', r: 4, k: 4, opis: 'Po Titanima iz grčke mitologije.'},
+  {z: 23, s: 'V', ime: 'Vanadijum', g: 'prelazni', r: 4, k: 5, opis: 'Po Vanadis, drugom imenu nordijske boginje Freje.'},
+  {z: 24, s: 'Cr', ime: 'Hrom', g: 'prelazni', r: 4, k: 6, opis: 'Grčki chroma, boja, jer su mu jedinjenja šarena.'},
+  {z: 25, s: 'Mn', ime: 'Mangan', g: 'prelazni', r: 4, k: 7, opis: 'Ime ima isti koren kao magnezijum.'},
+  {z: 26, s: 'Fe', ime: 'Gvožđe', g: 'prelazni', r: 4, k: 8, opis: 'Latinski ferrum. Najčešći element na Zemlji po masi, i srce hemoglobina.'},
+  {z: 27, s: 'Co', ime: 'Kobalt', g: 'prelazni', r: 4, k: 9, opis: 'Nemački kobold, zli duh iz rudnika.'},
+  {z: 28, s: 'Ni', ime: 'Nikl', g: 'prelazni', r: 4, k: 10, opis: 'Takođe po nemačkom rudarskom duhu, Niklu.'},
+  {z: 29, s: 'Cu', ime: 'Bakar', g: 'prelazni', r: 4, k: 11, opis: 'Latinski cuprum, metal sa Kipra.'},
+  {z: 30, s: 'Zn', ime: 'Cink', g: 'prelazni', r: 4, k: 12, opis: 'Zincum, verovatno od nemačke reči za zubac.'},
+  {z: 31, s: 'Ga', ime: 'Galijum', g: 'metal', r: 4, k: 13, opis: 'Latinski Gallia, Francuska. Topi se na oko 30 °C, dakle u ruci.'},
+  {z: 32, s: 'Ge', ime: 'Germanijum', g: 'metaloid', r: 4, k: 14, opis: 'Po Nemačkoj. Mendeljejev je predvideo da postoji pre nego što je otkriven.'},
+  {z: 33, s: 'As', ime: 'Arsen', g: 'metaloid', r: 4, k: 15, opis: 'Čuveni otrov iz krimića.'},
+  {z: 34, s: 'Se', ime: 'Selen', g: 'nemetal', r: 4, k: 16, opis: 'Po grčkoj boginji Meseca, Seleni.'},
+  {z: 35, s: 'Br', ime: 'Brom', g: 'halogen', r: 4, k: 17, opis: 'Grčki bromos, smrad. Uz živu jedini element tečan na sobnoj temperaturi.'},
+  {z: 36, s: 'Kr', ime: 'Kripton', g: 'plemeniti', r: 4, k: 18, opis: 'Grčki kryptos, skriven. Nema veze sa Supermenom.'},
+  {z: 37, s: 'Rb', ime: 'Rubidijum', g: 'alkalni', r: 5, k: 1, opis: 'Latinski rubidus, tamnocrven, po liniji u spektru.'},
+  {z: 38, s: 'Sr', ime: 'Stroncijum', g: 'zemno', r: 5, k: 2, opis: 'Po škotskom selu Strontijan. Boji vatromet u crveno.'},
+  {z: 39, s: 'Y', ime: 'Itrijum', g: 'prelazni', r: 5, k: 3, opis: 'Prvi od četiri elementa nazvana po švedskom selu Iterbi. Ostali su terbijum, erbijum i iterbijum.'},
+  {z: 40, s: 'Zr', ime: 'Cirkonijum', g: 'prelazni', r: 5, k: 4, opis: 'Po mineralu cirkonu.'},
+  {z: 41, s: 'Nb', ime: 'Niobijum', g: 'prelazni', r: 5, k: 5, opis: 'Po Niobi, Tantalovoj ćerki. U tablici stoji tačno iznad tantala.'},
+  {z: 42, s: 'Mo', ime: 'Molibden', g: 'prelazni', r: 5, k: 6, opis: 'Grčki molybdos, olovo, jer su mu rudu mešali sa olovnom.'},
+  {z: 43, s: 'Tc', ime: 'Tehnecijum', g: 'prelazni', r: 5, k: 7, opis: 'Prvi veštački dobijen element. Ime znači „veštački“.'},
+  {z: 44, s: 'Ru', ime: 'Rutenijum', g: 'prelazni', r: 5, k: 8, opis: 'Po latinskom nazivu za Rusiju.'},
+  {z: 45, s: 'Rh', ime: 'Rodijum', g: 'prelazni', r: 5, k: 9, opis: 'Grčki rhodon, ruža, po boji soli.'},
+  {z: 46, s: 'Pd', ime: 'Paladijum', g: 'prelazni', r: 5, k: 10, opis: 'Po asteroidu Palas.'},
+  {z: 47, s: 'Ag', ime: 'Srebro', g: 'prelazni', r: 5, k: 11, opis: 'Latinski argentum. Po njemu se zove Argentina. Najbolji provodnik struje.'},
+  {z: 48, s: 'Cd', ime: 'Kadmijum', g: 'prelazni', r: 5, k: 12, opis: 'Koristi se u punjivim baterijama nikl-kadmijum.'},
+  {z: 49, s: 'In', ime: 'Indijum', g: 'metal', r: 5, k: 13, opis: 'Po indigo liniji u spektru.'},
+  {z: 50, s: 'Sn', ime: 'Kalaj', g: 'metal', r: 5, k: 14, opis: 'Latinski stannum. Sa bakrom pravi bronzu.'},
+  {z: 51, s: 'Sb', ime: 'Antimon', g: 'metaloid', r: 5, k: 15, opis: 'Latinski stibium. U antici se koristio kao šminka za oči.'},
+  {z: 52, s: 'Te', ime: 'Telur', g: 'metaloid', r: 5, k: 16, opis: 'Latinski tellus, zemlja.'},
+  {z: 53, s: 'I', ime: 'Jod', g: 'halogen', r: 5, k: 17, opis: 'Grčki ioeides, ljubičast. Dodaje se kuhinjskoj soli zbog štitne žlezde.'},
+  {z: 54, s: 'Xe', ime: 'Ksenon', g: 'plemeniti', r: 5, k: 18, opis: 'Grčki xenos, stranac.'},
+  {z: 55, s: 'Cs', ime: 'Cezijum', g: 'alkalni', r: 6, k: 1, opis: 'Po nebeskoplavoj liniji u spektru. Od njega rade atomski satovi, kojima je definisana sekunda.'},
+  {z: 56, s: 'Ba', ime: 'Barijum', g: 'zemno', r: 6, k: 2, opis: 'Grčki barys, težak.'},
+  {z: 57, s: 'La', ime: 'Lantan', g: 'lantanoid', r: 9, k: 3, opis: 'Grčki „biti skriven“.'},
+  {z: 58, s: 'Ce', ime: 'Cerijum', g: 'lantanoid', r: 9, k: 4, opis: 'Po patuljastoj planeti Ceres.'},
+  {z: 59, s: 'Pr', ime: 'Prazeodijum', g: 'lantanoid', r: 9, k: 5, opis: 'Grčki „zeleni blizanac“.'},
+  {z: 60, s: 'Nd', ime: 'Neodijum', g: 'lantanoid', r: 9, k: 6, opis: 'Od njegove legure su najjači stalni magneti.'},
+  {z: 61, s: 'Pm', ime: 'Prometijum', g: 'lantanoid', r: 9, k: 7, opis: 'Po Prometeju.'},
+  {z: 62, s: 'Sm', ime: 'Samarijum', g: 'lantanoid', r: 9, k: 8, opis: 'Po mineralu samarskitu.'},
+  {z: 63, s: 'Eu', ime: 'Evropijum', g: 'lantanoid', r: 9, k: 9, opis: 'Po Evropi. Svetli na novčanicama evra pod UV lampom.'},
+  {z: 64, s: 'Gd', ime: 'Gadolinijum', g: 'lantanoid', r: 9, k: 10, opis: 'Po mineralu gadolinitu. Koristi se kao kontrast za magnetnu rezonancu.'},
+  {z: 65, s: 'Tb', ime: 'Terbijum', g: 'lantanoid', r: 9, k: 11, opis: 'Po švedskom selu Iterbi.'},
+  {z: 66, s: 'Dy', ime: 'Disprozijum', g: 'lantanoid', r: 9, k: 12, opis: 'Grčki „teško dostupan“.'},
+  {z: 67, s: 'Ho', ime: 'Holmijum', g: 'lantanoid', r: 9, k: 13, opis: 'Po latinskom imenu Stokholma, Holmia.'},
+  {z: 68, s: 'Er', ime: 'Erbijum', g: 'lantanoid', r: 9, k: 14, opis: 'Po švedskom selu Iterbi.'},
+  {z: 69, s: 'Tm', ime: 'Tulijum', g: 'lantanoid', r: 9, k: 15, opis: 'Po Tuli, mitskoj zemlji na dalekom severu.'},
+  {z: 70, s: 'Yb', ime: 'Iterbijum', g: 'lantanoid', r: 9, k: 16, opis: 'Po švedskom selu Iterbi.'},
+  {z: 71, s: 'Lu', ime: 'Lutecijum', g: 'lantanoid', r: 9, k: 17, opis: 'Po Luteciji, starom imenu Pariza.'},
+  {z: 72, s: 'Hf', ime: 'Hafnijum', g: 'prelazni', r: 6, k: 4, opis: 'Po Hafniji, latinskom imenu Kopenhagena.'},
+  {z: 73, s: 'Ta', ime: 'Tantal', g: 'prelazni', r: 6, k: 5, opis: 'Po Tantalu, koji je večno žedan stajao u vodi.'},
+  {z: 74, s: 'W', ime: 'Volfram', g: 'prelazni', r: 6, k: 6, opis: 'Simbol od nemačkog Wolfram. Na engleskom tungsten, „težak kamen“ na švedskom. Najviša tačka topljenja od svih metala, oko 3.420 °C.'},
+  {z: 75, s: 'Re', ime: 'Renijum', g: 'prelazni', r: 6, k: 7, opis: 'Po reci Rajni.'},
+  {z: 76, s: 'Os', ime: 'Osmijum', g: 'prelazni', r: 6, k: 8, opis: 'Grčki osme, miris. Najgušći element.'},
+  {z: 77, s: 'Ir', ime: 'Iridijum', g: 'prelazni', r: 6, k: 9, opis: 'Po Iridi, boginji duge. Sloj iridijuma u stenama je trag asteroida iz doba nestanka dinosaurusa.'},
+  {z: 78, s: 'Pt', ime: 'Platina', g: 'prelazni', r: 6, k: 10, opis: 'Španski platina, „srebrce“.'},
+  {z: 79, s: 'Au', ime: 'Zlato', g: 'prelazni', r: 6, k: 11, opis: 'Latinski aurum. Od jednog grama se može izvući oko dva kilometra žice.'},
+  {z: 80, s: 'Hg', ime: 'Živa', g: 'prelazni', r: 6, k: 12, opis: 'Hydrargyrum, „tečno srebro“. Jedini metal tečan na 20 °C.'},
+  {z: 81, s: 'Tl', ime: 'Talijum', g: 'metal', r: 6, k: 13, opis: 'Grčki thallos, zelena grančica. Vrlo otrovan.'},
+  {z: 82, s: 'Pb', ime: 'Olovo', g: 'metal', r: 6, k: 14, opis: 'Latinski plumbum, otuda i englesko plumber, vodoinstalater: cevi su bile olovne.'},
+  {z: 83, s: 'Bi', ime: 'Bizmut', g: 'metal', r: 6, k: 15, opis: 'Zvuči teško, a bizmut je u lekovima za stomak.'},
+  {z: 84, s: 'Po', ime: 'Polonijum', g: 'metal', r: 6, k: 16, opis: 'Marija Kiri ga je nazvala po Poljskoj, koja tada nije postojala na karti.'},
+  {z: 85, s: 'At', ime: 'Astat', g: 'halogen', r: 6, k: 17, opis: 'Grčki astatos, nestabilan. Jedan od najređih elemenata na Zemlji.'},
+  {z: 86, s: 'Rn', ime: 'Radon', g: 'plemeniti', r: 6, k: 18, opis: 'Radioaktivan plemeniti gas koji se skuplja u podrumima.'},
+  {z: 87, s: 'Fr', ime: 'Francijum', g: 'alkalni', r: 7, k: 1, opis: 'Po Francuskoj. Otkrila ga je Margerit Pere 1939.'},
+  {z: 88, s: 'Ra', ime: 'Radijum', g: 'zemno', r: 7, k: 2, opis: 'Latinski radius, zrak. Otkrili su ga Marija i Pjer Kiri 1898.'},
+  {z: 89, s: 'Ac', ime: 'Aktinijum', g: 'aktinoid', r: 10, k: 3, opis: 'Grčki aktis, zrak.'},
+  {z: 90, s: 'Th', ime: 'Torijum', g: 'aktinoid', r: 10, k: 4, opis: 'Po nordijskom bogu Toru.'},
+  {z: 91, s: 'Pa', ime: 'Protaktinijum', g: 'aktinoid', r: 10, k: 5, opis: '„Pre aktinijuma“, jer se raspada u njega.'},
+  {z: 92, s: 'U', ime: 'Uranijum', g: 'aktinoid', r: 10, k: 6, opis: 'Po planeti Uran, otkrivenoj osam godina ranije.'},
+  {z: 93, s: 'Np', ime: 'Neptunijum', g: 'aktinoid', r: 10, k: 7, opis: 'Po Neptunu, planeti posle Urana.'},
+  {z: 94, s: 'Pu', ime: 'Plutonijum', g: 'aktinoid', r: 10, k: 8, opis: 'Po Plutonu. Bomba bačena na Nagasaki bila je plutonijumska.'},
+  {z: 95, s: 'Am', ime: 'Americijum', g: 'aktinoid', r: 10, k: 9, opis: 'Po Americi. Ima ga u nekim detektorima dima.'},
+  {z: 96, s: 'Cm', ime: 'Kirijum', g: 'aktinoid', r: 10, k: 10, opis: 'Po Mariji i Pjeru Kiri.'},
+  {z: 97, s: 'Bk', ime: 'Berklijum', g: 'aktinoid', r: 10, k: 11, opis: 'Po gradu Berkli u Kaliforniji.'},
+  {z: 98, s: 'Cf', ime: 'Kalifornijum', g: 'aktinoid', r: 10, k: 12, opis: 'Po Kaliforniji.'},
+  {z: 99, s: 'Es', ime: 'Ajnštajnijum', g: 'aktinoid', r: 10, k: 13, opis: 'Po Albertu Ajnštajnu. Nađen je u ostacima prve hidrogenske bombe.'},
+  {z: 100, s: 'Fm', ime: 'Fermijum', g: 'aktinoid', r: 10, k: 14, opis: 'Po Enriku Fermiju.'},
+  {z: 101, s: 'Md', ime: 'Mendeljevijum', g: 'aktinoid', r: 10, k: 15, opis: 'Po Dmitriju Mendeljejevu, tvorcu periodnog sistema.'},
+  {z: 102, s: 'No', ime: 'Nobelijum', g: 'aktinoid', r: 10, k: 16, opis: 'Po Alfredu Nobelu.'},
+  {z: 103, s: 'Lr', ime: 'Lorensijum', g: 'aktinoid', r: 10, k: 17, opis: 'Po Ernestu Lorensu, pronalazaču ciklotrona.'},
+  {z: 104, s: 'Rf', ime: 'Raderfordijum', g: 'prelazni', r: 7, k: 4, opis: 'Po Ernestu Raderfordu.'},
+  {z: 105, s: 'Db', ime: 'Dubnijum', g: 'prelazni', r: 7, k: 5, opis: 'Po Dubni, gradu kod Moskve.'},
+  {z: 106, s: 'Sg', ime: 'Siborgijum', g: 'prelazni', r: 7, k: 6, opis: 'Po Glenu Siborgu, koji je tada bio živ.'},
+  {z: 107, s: 'Bh', ime: 'Borijum', g: 'prelazni', r: 7, k: 7, opis: 'Po Nilsu Boru.'},
+  {z: 108, s: 'Hs', ime: 'Hasijum', g: 'prelazni', r: 7, k: 8, opis: 'Po nemačkoj pokrajini Hesen.'},
+  {z: 109, s: 'Mt', ime: 'Majtnerijum', g: 'nepoznato', r: 7, k: 9, opis: 'Po Lizi Majtner, koja za otkriće fisije nije dobila Nobela.'},
+  {z: 110, s: 'Ds', ime: 'Darmštatijum', g: 'nepoznato', r: 7, k: 10, opis: 'Po nemačkom gradu Darmštatu.'},
+  {z: 111, s: 'Rg', ime: 'Rendgenijum', g: 'nepoznato', r: 7, k: 11, opis: 'Po Vilhelmu Rendgenu.'},
+  {z: 112, s: 'Cn', ime: 'Kopernicijum', g: 'prelazni', r: 7, k: 12, opis: 'Po Nikoli Koperniku.'},
+  {z: 113, s: 'Nh', ime: 'Nihonijum', g: 'nepoznato', r: 7, k: 13, opis: 'Po Japanu, Nihon.'},
+  {z: 114, s: 'Fl', ime: 'Flerovijum', g: 'nepoznato', r: 7, k: 14, opis: 'Po fizičaru Georgiju Fljorovu i njegovoj laboratoriji.'},
+  {z: 115, s: 'Mc', ime: 'Moskovijum', g: 'nepoznato', r: 7, k: 15, opis: 'Po Moskovskoj oblasti.'},
+  {z: 116, s: 'Lv', ime: 'Livermorijum', g: 'nepoznato', r: 7, k: 16, opis: 'Po laboratoriji u Livermoru, u Kaliforniji.'},
+  {z: 117, s: 'Ts', ime: 'Tenesin', g: 'nepoznato', r: 7, k: 17, opis: 'Po američkoj državi Tenesi.'},
+  {z: 118, s: 'Og', ime: 'Oganeson', g: 'nepoznato', r: 7, k: 18, opis: 'Po Juriju Oganesjanu, poslednji u tablici za sada.'}
+];
+
+var GRUPE = {
+  nemetal: 'Nemetali', halogen: 'Halogeni', plemeniti: 'Plemeniti gasovi', alkalni: 'Alkalni metali',
+  zemno: 'Zemnoalkalni metali', prelazni: 'Prelazni metali', metal: 'Ostali metali', metaloid: 'Metaloidi',
+  lantanoid: 'Lantanoidi', aktinoid: 'Aktinoidi', nepoznato: 'Osobine nedovoljno poznate'
+};
+
+var VARAJU = [
+  ['Na', 'natrium'], ['K', 'kalium'], ['Fe', 'ferrum'], ['Cu', 'cuprum'], ['Ag', 'argentum'], ['Sn', 'stannum'],
+  ['Sb', 'stibium'], ['W', 'Wolfram'], ['Au', 'aurum'], ['Hg', 'hydrargyrum'], ['Pb', 'plumbum'], ['N', 'nitrogenium']
+];
+
+// "Šopen" i "sopen" treba da nađu isto
+function bezKvacica(s) {
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'dj');
+}
+
+var table = document.getElementById('table');
+table.innerHTML = ELEMENTI.map(function(e) {
+  return '<button class="el" data-g="' + e.g + '" data-z="' + e.z + '" style="grid-row:' + e.r + ';grid-column:' + e.k + '" aria-label="' + e.z + ', ' + e.s + '">' +
+    '<small>' + e.z + '</small><b>' + e.s + '</b></button>';
+}).join('');
+
+function stanje(e) {
+  if (e.s === 'Br' || e.s === 'Hg') return 'tečan na sobnoj temperaturi';
+  if ([1, 2, 7, 8, 9, 10, 17, 18, 36, 54, 86].indexOf(e.z) >= 0) return 'gas na sobnoj temperaturi';
+  return e.z >= 100 || e.z === 85 || e.z === 87 ? 'dobijen samo u tragovima' : 'čvrst na sobnoj temperaturi';
+}
+
+function show(z) {
+  var e = ELEMENTI[z - 1];
+  table.querySelectorAll('.el').forEach(function(b) { b.classList.toggle('on', +b.dataset.z === e.z); });
+  document.getElementById('detail').innerHTML = '<span class="d-s">' + e.s + '</span><div><p class="d-n">' + e.ime + '</p>' +
+    '<p class="d-m">Broj ' + e.z + ' • ' + GRUPE[e.g] + ' • ' + stanje(e) + '</p><p class="d-o">' + e.opis + '</p></div>';
+}
+
+table.addEventListener('click', function(ev) {
+  var b = ev.target.closest('.el');
+  if (b) show(+b.dataset.z);
+});
+
+document.getElementById('search').addEventListener('input', function() {
+  var q = bezKvacica(this.value.trim());
+  var prvi = null;
+  ELEMENTI.forEach(function(e, i) {
+    var tacno = e.s.toLowerCase() === q || String(e.z) === q;
+    var da = !q || tacno || bezKvacica(e.ime).indexOf(q) >= 0;
+    table.children[i].classList.toggle('dim', !da);
+    if (q && da && (!prvi || tacno)) prvi = e.z;
+  });
+  if (prvi) show(prvi);
+});
+
+// Vežbanje: prvo samo simbol, a ime tek na dugme. Teški veštački elementi se preskaču.
+function pitaj() {
+  var e = ELEMENTI[Math.floor(Math.random() * 94)];
+  table.querySelectorAll('.el.on').forEach(function(b) { b.classList.remove('on'); });
+  var detail = document.getElementById('detail');
+  detail.innerHTML = '<span class="d-s">' + e.s + '</span><div><p class="d-o">Koji je ovo element?</p><button class="btn">Pokaži odgovor</button></div>';
+  detail.querySelector('.btn').addEventListener('click', function() {
+    show(e.z);
+    detail.lastElementChild.insertAdjacentHTML('beforeend', '<button class="btn">Sledeći simbol</button>');
+    var dalje = detail.querySelector('.btn');
+    dalje.addEventListener('click', pitaj);
+    dalje.focus();
+  });
+}
+document.getElementById('vezba').addEventListener('click', pitaj);
+
+document.getElementById('legend').innerHTML = Object.keys(GRUPE).map(function(g) {
+  return '<span data-g="' + g + '">' + GRUPE[g] + '</span>';
+}).join('');
+
+document.getElementById('traps').innerHTML = VARAJU.map(function(v) {
+  var e = ELEMENTI.filter(function(x) { return x.s === v[0]; })[0];
+  return '<div><b>' + e.s + '</b>' + e.ime + ' <span>' + v[1] + '</span></div>';
+}).join('');
+
+show(79);
+</script>
+</body>
+</html>

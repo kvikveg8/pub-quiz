@@ -268,14 +268,6 @@ a.topic-card:hover h3 { color: var(--gold2); }
 .topic-card.disabled .topic-card-top { filter: grayscale(1); opacity: 0.6; }
 .topic-card.disabled h3 { color: var(--muted); }
 
-.empty-round {
-  background: var(--surface);
-  border: 1px solid var(--border2);
-  border-radius: 12px;
-  padding: 36px 24px;
-  text-align: center;
-}
-.empty-round p { color: var(--muted); font-size: 16px; max-width: 30em; margin: 0 auto 20px; }
 
 /* ── PRETRAGA ────────────────────────────────────────── */
 .search-wrap { position: relative; margin-bottom: 26px; }
@@ -500,10 +492,23 @@ footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2)
         <h2>Svaštara I</h2>
         <p>Pitanja iz svih oblasti — od nauke do pop kulture</p>
       </div>
+      <a class="round-quiz" href="kviz/index.html?k=svastara1">Kviz iz ove runde</a>
     </div>
-    <div class="empty-round">
-      <p>Nauka, priroda, hrana i pop kultura. Za ovu rundu još nema tema za čitanje, ali kviz je spreman.</p>
-      <a href="kviz/index.html?k=svastara1" class="btn-main">Igraj ovu rundu</a>
+    <div class="topics-grid">
+      <a href="svastara1/elementi/index.html" class="topic-card">
+        <div class="topic-card-top" aria-hidden="true">⚗️</div>
+        <div class="topic-card-body">
+          <h3>Hemijski elementi</h3>
+          <p>Periodni sistem, 118 simbola i odakle im imena</p>
+        </div>
+      </a>
+      <a href="svastara1/zivotinje/index.html" class="topic-card">
+        <div class="topic-card-top" aria-hidden="true">🐋</div>
+        <div class="topic-card-body">
+          <h3>Životinje rekorderi</h3>
+          <p>Najveće, najbrže i najstarije na svetu</p>
+        </div>
+      </a>
     </div>
   </section>
 
@@ -707,13 +712,13 @@ footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2)
           <p>~1600 p.n.e. – 220 n.e. — Kineski zid, Konfučije, put svile</p>
         </div>
       </a>
-      <div class="topic-card disabled" data-sc="starivek">
+      <a href="istorija/starivek/indija/index.html" class="topic-card" data-sc="starivek">
         <div class="topic-card-top" aria-hidden="true">🐘</div>
         <div class="topic-card-body">
           <h3>Stara Indija</h3>
-          <p>Uskoro. ~2600–185 p.n.e. — Mohendžo Daro, Buda, Ašoka</p>
+          <p>~2600 p.n.e. – 628 n.e. — Mohendžo Daro, Buda, Ašoka, nula</p>
         </div>
-      </div>
+      </a>
     </div>
   </section>
 
@@ -725,10 +730,23 @@ footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2)
         <h2>Muzika</h2>
         <p>Od klasike do roka — istorija zvuka</p>
       </div>
+      <a class="round-quiz" href="kviz/index.html?k=muzika">Kviz iz ove runde</a>
     </div>
-    <div class="empty-round">
-      <p>Od Mocarta do Azre. Za ovu rundu još nema tema za čitanje, ali kviz je spreman.</p>
-      <a href="kviz/index.html?k=muzika" class="btn-main">Igraj ovu rundu</a>
+    <div class="topics-grid">
+      <a href="muzika/evrovizija/index.html" class="topic-card">
+        <div class="topic-card-top" aria-hidden="true">🎤</div>
+        <div class="topic-card-body">
+          <h3>Evrovizija</h3>
+          <p>Svi pobednici i svi naši nastupi, od 1956. do danas</p>
+        </div>
+      </a>
+      <a href="muzika/kompozitori/index.html" class="topic-card">
+        <div class="topic-card-top" aria-hidden="true">🎼</div>
+        <div class="topic-card-body">
+          <h3>Veliki kompozitori</h3>
+          <p>Od Vivaldija do Stravinskog, dela i priče</p>
+        </div>
+      </a>
     </div>
   </section>
 
@@ -740,10 +758,23 @@ footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2)
         <h2>Svaštara II</h2>
         <p>Završna runda — teža pitanja za prave znalce</p>
       </div>
+      <a class="round-quiz" href="kviz/index.html?k=svastara2">Kviz iz ove runde</a>
     </div>
-    <div class="empty-round">
-      <p>Najteža pitanja, za kraj večeri. Za ovu rundu još nema tema za čitanje, ali kviz je spreman.</p>
-      <a href="kviz/index.html?k=svastara2" class="btn-main">Igraj ovu rundu</a>
+    <div class="topics-grid">
+      <a href="svastara2/pronalasci/index.html" class="topic-card">
+        <div class="topic-card-top" aria-hidden="true">💡</div>
+        <div class="topic-card-body">
+          <h3>Pronalasci</h3>
+          <p>Ko je šta izmislio, od štamparije do QR koda</p>
+        </div>
+      </a>
+      <a href="svastara2/bogovi/index.html" class="topic-card">
+        <div class="topic-card-top" aria-hidden="true">⚡</div>
+        <div class="topic-card-body">
+          <h3>Bogovi Grčke i Rima</h3>
+          <p>Zevs i Jupiter, Afrodita i Venera: ko je ko</p>
+        </div>
+      </a>
     </div>
   </section>
 
@@ -791,7 +822,7 @@ document.getElementById('roundsList').innerHTML = ROUNDS.map(function(r) {
   return '<button class="round-row" data-round="' + r.id + '" data-goto="' + r.id + '">' +
     '<span class="rr-num">' + r.num + '</span>' +
     '<span><span class="rr-name">' + r.name + '</span>' +
-    '<span class="rr-topics">' + (topics || 'Samo kviz, teme uskoro') + '</span></span>' +
+    '<span class="rr-topics">' + topics + '</span></span>' +
   '</button>';
 }).join('');
 

@@ -1,5 +1,5 @@
 // Povećaj broj verzije kad dodaš novu stranicu na spisak ili promeniš ovaj fajl.
-var CACHE = 'pubquiz-v5';
+var CACHE = 'pubquiz-v6';
 var PRECACHE = [
   './',
   'manifest.json',
@@ -17,6 +17,7 @@ var PRECACHE = [
   'istorija/praistorija/paleolitik/index.html',
   'istorija/starivek/egipat/index.html',
   'istorija/starivek/grcka/index.html',
+  'istorija/starivek/indija/index.html',
   'istorija/starivek/kina/index.html',
   'istorija/starivek/mesopotamija/index.html',
   'istorija/starivek/rim/index.html',
@@ -26,6 +27,8 @@ var PRECACHE = [
   'knjizevnost/nobelovci/index.html',
   'knjizevnost/stilskeFigure/index.html',
   'kviz/index.html',
+  'muzika/evrovizija/index.html',
+  'muzika/kompozitori/index.html',
   'sport/domacini/index.html',
   'sport/evropskelige/index.html',
   'sport/fiba/index.html',
@@ -37,6 +40,10 @@ var PRECACHE = [
   'sport/nba/index.html',
   'sport/sportovi/index.html',
   'sport/svetskikup/index.html',
+  'svastara1/elementi/index.html',
+  'svastara1/zivotinje/index.html',
+  'svastara2/bogovi/index.html',
+  'svastara2/pronalasci/index.html',
   'assets/img/mape/europe.svg',
   'assets/img/mape/asia.svg',
   'assets/img/mape/africa.svg',

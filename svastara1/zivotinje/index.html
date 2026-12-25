@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Životinje rekorderi — Pub Quiz</title>
+<link rel="manifest" href="../../manifest.json">
+<meta name="theme-color" content="#241508">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pub Quiz">
+<link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #1a0f05;
+  --surface: #241508;
+  --surface2: #2e1c0a;
+  --surface3: #3a2410;
+  --gold: #c9a227;
+  --gold2: #e8c84a;
+  --gold-dim: #a58a3c;
+  --text: #f0e6d0;
+  --muted: #b39b78;
+  --border: #3a2a12;
+  --border2: #4a3518;
+  --era-color: #c58ad6;
+}
+body { background: var(--bg); color: var(--text); font-family: Georgia, 'Times New Roman', serif; min-height: 100vh; line-height: 1.5; }
+button, input { font-family: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
+header {
+  background: var(--surface); border-bottom: 2px solid var(--border2);
+  padding: 14px 24px; display: flex; align-items: center; gap: 20px;
+  position: sticky; top: 0; z-index: 100;
+}
+.header-back { color: var(--gold2); text-decoration: none; font-size: 14px; padding: 8px 12px; border: 1px solid var(--border2); border-radius: 6px; white-space: nowrap; }
+.header-back:hover { background: var(--surface3); }
+.header-title { flex: 1; text-align: center; }
+.header-title h1 { font-size: 22px; line-height: 1.2; color: var(--gold2); font-weight: normal; letter-spacing: 1px; }
+.header-title p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.header-spacer { width: 100px; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 24px 20px 60px; }
+.intro { font-size: 16px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; max-width: 65ch; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+.search { flex: 1 1 220px; background: var(--surface); border: 1px solid var(--border2); border-radius: 6px; padding: 10px 14px; color: var(--text); font-size: 16px; }
+.search::placeholder { color: var(--muted); }
+.btn { background: none; border: 1px solid var(--border2); border-radius: 6px; color: var(--muted); padding: 9px 13px; font-size: 14px; cursor: pointer; }
+.btn:hover { color: var(--text); border-color: var(--era-color); }
+.btn.active { background: var(--era-color); border-color: var(--era-color); color: var(--bg); }
+.count { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+.empty { color: var(--muted); padding: 40px 0; text-align: center; }
+footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2); font-size: 13px; color: var(--muted); }
+footer a { color: var(--gold2); }
+.item { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; }
+.item[open] { border-color: var(--era-color); }
+.item summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 116px 1fr 18px; gap: 4px 16px; align-items: baseline; padding: 14px 16px; }
+.item summary::-webkit-details-marker { display: none; }
+.item summary::after { content: '\25B8'; color: var(--muted); grid-column: 3; grid-row: 1; transition: transform 0.15s; }
+.item[open] summary::after { transform: rotate(90deg); color: var(--era-color); }
+.item-tag { color: var(--era-color); font-size: 15px; }
+.item-title { font-size: 18px; line-height: 1.3; }
+.item-sub { grid-column: 2; font-size: 14px; color: var(--muted); }
+.item-body { padding: 0 16px 18px 148px; }
+.item-body p { font-size: 15px; line-height: 1.7; max-width: 65ch; }
+.item-info { color: var(--gold2); margin-bottom: 8px; }
+.item-fact { background: var(--surface2); border-radius: 6px; padding: 12px 14px; margin-top: 12px; }
+@media (max-width: 600px) {
+  .item summary { grid-template-columns: 1fr 18px; }
+  .item summary::after { grid-column: 2; }
+  .item-tag, .item-title, .item-sub { grid-column: 1; }
+  .item-body { padding: 0 16px 16px; }
+}
+@media (max-width: 600px) {
+  header { padding: 10px 14px; gap: 12px; }
+  .header-back { flex-shrink: 0; }
+  .header-title { text-align: left; min-width: 0; }
+  .header-title h1 { font-size: 18px; }
+  .header-spacer { display: none; }
+  .wrap { padding: 18px 14px 48px; }
+  .search { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="../../index.html" class="header-back">&#8592; Pub Quiz</a>
+  <div class="header-title">
+    <h1>🐋 ŽIVOTINJE REKORDERI</h1>
+    <p>Najveće, najbrže, najstarije</p>
+  </div>
+  <div class="header-spacer"></div>
+</header>
+
+<main class="wrap">
+  <p class="intro">Na kvizu uvek padne neko „naj“. Zamka je najčešće u detalju: najteža ili najduža, u letu ili u obrušavanju, na kopnu ili uopšte. Zato uz svaki rekord piše i na šta se tačno odnosi.</p>
+  <div class="controls" id="controls">
+    <input type="search" class="search" id="search" placeholder="Pretraži životinju ili rekord" aria-label="Pretraži životinju ili rekord">
+    <button class="btn active" data-f="">Sve</button>
+    <button class="btn" data-f="velicina">Veličina</button>
+    <button class="btn" data-f="brzina">Brzina</button>
+    <button class="btn" data-f="izdrzljivost">Izdržljivost</button>
+    <button class="btn" data-f="dugovecnost">Dugovečnost</button>
+    <button class="btn" data-f="opasnost">Opasnost</button>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div id="list"></div>
+</main>
+
+<footer><a href="../../kviz/index.html?k=svastara1">Kviz iz ove runde</a></footer>
+
+<script>
+var DATA = [
+  {
+    tag: 'najveća ikad',
+    title: 'Plavi kit',
+    sub: 'Do oko 190 tona',
+    f: 'velicina',
+    info: 'Prosečan ima oko 24 m i 110 t',
+    desc: 'Veći je od svih dinosaurusa čiju težinu pouzdano znamo. Hrani se račićima od nekoliko centimetara, koje cedi iz vode usima umesto zubima.',
+    fact: 'Najteži pouzdano izmeren imao je 190 tona, koliko i tridesetak slonova.'
+  },
+  {
+    tag: 'najveća na kopnu',
+    title: 'Afrički slon',
+    sub: 'Prosečan mužjak oko 6 tona',
+    f: 'velicina',
+    info: 'Najveći zabeležen: više od 10 tona, po proceni',
+    desc: 'Surla ima oko 150.000 snopova mišića i nijednu kost. Trudnoća traje do 22 meseca, najduže od svih sisara.',
+    fact: 'Mozak mu je težak oko 5 kg, tri puta teži od našeg.'
+  },
+  {
+    tag: 'najviša',
+    title: 'Žirafa',
+    sub: 'Do 5,7 m',
+    f: 'velicina',
+    info: 'Mladunče se rodi visoko skoro dva metra',
+    desc: 'Srce mora da stvara oko dvostruko veći pritisak nego naše da bi krv stigla do glave.',
+    fact: 'U vratu ima sedam pršljenova, isto koliko i ti. Samo su mnogo duži.'
+  },
+  {
+    tag: 'najveća ptica',
+    title: 'Noj',
+    sub: 'Oko 100 kg, najteži preko 150',
+    f: 'velicina',
+    info: 'Trči oko 60 km/h, a možda i brže',
+    desc: 'Ne leti, ali je najbrža životinja na dve noge. Snosi i najveće jaje, teško oko kilogram i po.',
+    fact: 'Ne zabija glavu u pesak. Spušta je do zemlje kad jede ili okreće jaja, pa iz daljine tako izgleda.'
+  },
+  {
+    tag: 'najveći raspon krila',
+    title: 'Lutajući albatros',
+    sub: 'Oko 3 m, najviše oko 3,7 m',
+    f: 'velicina',
+    desc: 'Jedri nad okeanom satima skoro bez zamaha krilima, koristeći vetar iznad talasa.',
+    fact: 'Mlada ptica posle prvog leta može godinama da ne stane na kopno.'
+  },
+  {
+    tag: 'najveći gmizavac',
+    title: 'Morski krokodil',
+    sub: 'Preko 6 m, više od tone',
+    f: 'velicina',
+    info: 'Najduži potvrđen: 6,32 m',
+    desc: 'Živi od Indije do Australije, i u rekama i u moru. Vreba nepomično, pa napada iz vode.',
+    fact: 'Mužjaci su ogromni, a mišići koji otvaraju čeljust toliko slabi da je čovek može držati zatvorenu rukama. Ne probaj.'
+  },
+  {
+    tag: 'najduža zmija',
+    title: 'Mrežasti piton',
+    sub: 'Do oko 7 m',
+    f: 'velicina',
+    info: 'Najduži naučno izmeren u divljini: 6,95 m',
+    desc: 'Živi u jugoistočnoj Aziji. Nije otrovan, plen guši stiskom.',
+    fact: 'Najteža zmija je druga vrsta: zelena anakonda iz Južne Amerike.'
+  },
+  {
+    tag: 'najmanji sisar',
+    title: 'Etrurska rovčica',
+    sub: 'Oko 1,8 grama',
+    f: 'velicina',
+    info: 'Po dužini je manji slepi miš bumbar sa Tajlanda, oko 3 cm',
+    desc: 'Srce joj ume da kuca i 1.500 puta u minuti, pa mora da jede skoro bez prestanka.',
+    fact: 'Dnevno pojede oko dva puta više nego što je sama teška. Ima je i na Balkanu, na primer u Crnoj Gori i Bosni.'
+  },
+  {
+    tag: 'najmanja ptica',
+    title: 'Kolibri pčelica',
+    sub: '5,5 cm i oko 2 grama',
+    f: 'velicina',
+    desc: 'Živi samo na Kubi i laka je kao dva spajalice. Kolibriji su jedine ptice koje umeju da lete unazad.',
+    fact: 'Gnezdo mu je veličine šoljice iz lutkine kuće, a jaja veličine zrna kafe.'
+  },
+  {
+    tag: 'najmanji kičmenjak',
+    title: 'Žaba buvara iz Brazila',
+    sub: 'Oko 7 mm',
+    f: 'velicina',
+    info: 'Latinski: Brachycephalus pulex',
+    desc: 'Stane na nokat malog prsta i ostane joj mesta.',
+    fact: 'Pre nje je rekord držala žaba sa Nove Gvineje, takođe manja od 8 mm.'
+  },
+  {
+    tag: 'najbrža',
+    title: 'Sivi soko',
+    sub: '389 km/h u obrušavanju',
+    f: 'brzina',
+    desc: 'Kad se sruči na plen, brži je od formule 1. U običnom, vodoravnom letu mnogo je sporiji.',
+    fact: 'U vodoravnom letu, kad se računa samo mahanje krilima, brže su neke čiope i slepi miševi.'
+  },
+  {
+    tag: 'najbrža na kopnu',
+    title: 'Gepard',
+    sub: 'Pouzdano izmereno 104 km/h',
+    f: 'brzina',
+    info: 'Često se navodi i do 120 km/h',
+    desc: 'Ubrzava kao sportski auto, ali izdrži samo kratko, pa plen mora da stigne za manje od minuta.',
+    fact: 'Ne ume da riče. Prede i cvrkuće, skoro kao ptica.'
+  },
+  {
+    tag: 'najbrža na duge staze',
+    title: 'Američka antilopa pronghorn',
+    sub: 'Do oko 88 km/h',
+    f: 'brzina',
+    desc: 'Od geparda je sporija na startu, ali kilometrima drži brzinu koju niko drugi ne može.',
+    fact: 'Danas u Severnoj Americi nema zveri koja može da je stigne. Moguće objašnjenje je da je toliko brza zbog lovaca koji su izumrli u ledeno doba.'
+  },
+  {
+    tag: 'najjači udarac',
+    title: 'Rak bogomoljka',
+    sub: 'Udara brzinom preko 80 km/h',
+    f: 'brzina',
+    info: 'Kod najbrže vrste oko 110 km/h',
+    desc: 'Kleštima razbija školjke, a ume da napukne i staklo akvarijuma. Udarac je toliko brz da voda oko njega proključa u mehuriće.',
+    fact: 'Ima 12 do 16 vrsta čulnih ćelija za svetlost. Mi za boje imamo tri.'
+  },
+  {
+    tag: 'najduži let bez odmora',
+    title: 'Riđa muljača',
+    sub: '13.560 km, 11 dana',
+    f: 'izdrzljivost',
+    info: 'Od Aljaske do Tasmanije, oktobar 2022',
+    desc: 'Mlada ptica sa satelitskim odašiljačem je preletela Pacifik bez hrane, vode i sletanja.',
+    fact: 'Pre puta udvostruči težinu, a unutrašnji organi joj se smanje da napravi mesta za salo.'
+  },
+  {
+    tag: 'najduža seoba',
+    title: 'Arktička čigra',
+    sub: 'Preko 70.000 km godišnje',
+    f: 'izdrzljivost',
+    info: 'Rekord: 96.000 km',
+    desc: 'Seli se sa Arktika na Antarktik i nazad, pa svake godine ima dva leta.',
+    fact: 'Za tridesetak godina života pređe put kao tri odlaska na Mesec i nazad.'
+  },
+  {
+    tag: 'najduže u vazduhu',
+    title: 'Crna čiopa',
+    sub: 'Do 10 meseci bez sletanja',
+    f: 'izdrzljivost',
+    desc: 'Jede, pije, pari se i spava u letu. Leti je čujete iznad naših gradova.',
+    fact: 'Kad mladunče izleti iz gnezda, moguće je da na čvrsto stane tek kad i samo bude pravilo gnezdo.'
+  },
+  {
+    tag: 'najdublji zaron',
+    title: 'Kivijeov kljunasti kit',
+    sub: '2.992 m',
+    f: 'izdrzljivost',
+    info: 'Najduži zaron: 222 minuta',
+    desc: 'Sisar koji diše vazduh kao mi, a pod vodom izdrži duže od tri i po sata.',
+    fact: 'Eksplozivni zvuk vojnih sonara ga toliko uplaši da se povezuje sa masovnim nasukavanjem ovih kitova.'
+  },
+  {
+    tag: 'najizdržljivija',
+    title: 'Dugoživac (tardigrada)',
+    sub: 'Oko pola milimetra',
+    f: 'izdrzljivost',
+    info: 'Živi u mahovini, verovatno i na tvom krovu',
+    desc: 'Kad se osuši, skupi se u bačvicu i čeka. U tom stanju podnosi temperature blizu apsolutne nule, a kratko i preko 100 stepeni.',
+    fact: 'Godine 2007. su bili u otvorenom svemiru, izloženi vakuumu, i neki su preživeli.'
+  },
+  {
+    tag: 'najstariji kičmenjak',
+    title: 'Grenlandska ajkula',
+    sub: 'Najmanje 272 godine',
+    f: 'dugovecnost',
+    info: 'Procena za najstariju: između 272 i 512 godina',
+    desc: 'Raste oko centimetar godišnje i polno sazri tek posle sto i više godina.',
+    fact: 'Moguće je da neka koja danas pliva pamti vreme pre Karađorđa.'
+  },
+  {
+    tag: 'najstarija na kopnu',
+    title: 'Kornjača Džonatan',
+    sub: 'Rođen oko 1832.',
+    f: 'dugovecnost',
+    info: 'Živi na ostrvu Sveta Jelena',
+    desc: 'Stigao je sa Sejšela 1882, već odrastao. Slep je i ne oseća mirise, ali odlično čuje.',
+    fact: 'U aprilu 2026. je svet obišla vest da je umro. Bila je to prevara: neko se predstavio kao njegov veterinar i tražio donacije u kriptovaluti.'
+  },
+  {
+    tag: 'najstarija sa tačnim brojem godina',
+    title: 'Školjka Ming',
+    sub: '507 godina',
+    f: 'dugovecnost',
+    info: 'Islandska školjka',
+    desc: 'Starost joj je izbrojana po prstenovima na ljušturi, kao kod drveta. Rođena je 1499, u doba kineske dinastije Ming.',
+    fact: 'Umrla je kad su je naučnici izvadili iz mora i zamrzli, da bi saznali koliko je stara.'
+  },
+  {
+    tag: 'besmrtna, skoro',
+    title: 'Besmrtna meduza',
+    sub: 'Oko 4,5 mm',
+    f: 'dugovecnost',
+    info: 'Latinski: Turritopsis dohrnii',
+    desc: 'Kad se povredi ili ostari, može da se vrati u stadijum polipa i počne život iz početka.',
+    fact: 'Besmrtna je samo u teoriji. U moru je većinu neko pojede.'
+  },
+  {
+    tag: 'najsmrtonosnija za ljude',
+    title: 'Komarac',
+    sub: 'Oko 760.000 žrtava godišnje',
+    f: 'opasnost',
+    info: 'Više od 80% od malarije',
+    desc: 'Ne ubija ubodom, nego bolestima koje prenosi. Bode samo ženka, kojoj krv treba za jaja.',
+    fact: 'Ajkule godišnje ubiju manje od deset ljudi. Psi, zbog besnila, desetine hiljada.'
+  },
+  {
+    tag: 'najotrovnija zmija',
+    title: 'Kopneni tajpan',
+    sub: 'Jedan ujed: otrov za preko 100 ljudi',
+    f: 'opasnost',
+    info: 'Živi u unutrašnjosti Australije',
+    desc: 'Titulu nosi po jačini otrova izmerenoj na miševima. U stvarnosti je stidljiv i ljude retko i sreće.',
+    fact: 'Otkad postoji protivotrov, nijedna smrt nije sa sigurnošću pripisana ovoj zmiji. Zmije koje najviše ubijaju su mnogo slabijeg otrova, ali žive pored ljudi.'
+  },
+  {
+    tag: 'najveća pospanka',
+    title: 'Koala',
+    sub: 'Do 20 sati sna dnevno',
+    f: 'izdrzljivost',
+    info: 'Nije medved, nego torbar',
+    desc: 'Jede lišće eukaliptusa, koje je otrovno i skoro bez hranljivih materija, pa štedi energiju tako što spava.',
+    fact: 'Otisci prstiju koale toliko liče na ljudske da ih je i pod mikroskopom teško razlikovati.'
+  }
+];
+
+// "Šopen" i "sopen" treba da nađu isto
+function bezKvacica(s) {
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'dj');
+}
+
+var filter = '';
+
+function buildItem(d) {
+  return '<details class="item"><summary>' +
+    '<span class="item-tag">' + d.tag + '</span>' +
+    '<span class="item-title">' + d.title + '</span>' +
+    '<span class="item-sub">' + d.sub + '</span></summary>' +
+    '<div class="item-body">' +
+      (d.info ? '<p class="item-info">' + d.info + '</p>' : '') +
+      '<p>' + d.desc + '</p>' +
+      (d.fact ? '<p class="item-fact">' + d.fact + '</p>' : '') +
+    '</div></details>';
+}
+
+function render() {
+  var q = bezKvacica(document.getElementById('search').value.trim());
+  var found = DATA.filter(function(d) {
+    var text = bezKvacica([d.tag, d.title, d.sub, d.info || '', d.desc, d.fact || ''].join(' '));
+    return (!filter || d.f === filter) && text.indexOf(q) >= 0;
+  });
+  document.getElementById('count').textContent = 'Rekorda: ' + found.length;
+  document.getElementById('list').innerHTML = found.map(buildItem).join('') || '<p class="empty">Nema rezultata. Probaj kraću reč.</p>';
+}
+
+document.getElementById('search').addEventListener('input', render);
+document.getElementById('controls').addEventListener('click', function(e) {
+  var btn = e.target.closest('.btn');
+  if (!btn) return;
+  this.querySelectorAll('.btn').forEach(function(b) { b.classList.toggle('active', b === btn); });
+  filter = btn.dataset.f;
+  render();
+});
+render();
+</script>
+</body>
+</html>
