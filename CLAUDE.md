@@ -54,6 +54,9 @@ pub-quiz/
 ├── kviz/
 │   └── index.html                # Interactive quiz game
 │
+├── plan/
+│   └── index.html                # Practice plan before the quiz, 15 minutes a day
+│
 ├── film/
 │   ├── oskarovci/index.html      # Oscar winners reference table
 │   ├── reditelji/                # Directors
@@ -62,6 +65,7 @@ pub-quiz/
 ├── geografija/
 │   ├── planineReke/              # Peaks, rivers, lakes
 │   ├── zastave/index.html        # Flags on continent maps
+│   ├── slepeMape/index.html      # Practice: find the country on a blank map
 │   └── suncevSistem/index.html   # Solar system data
 │
 ├── knjizevnost/
@@ -93,7 +97,10 @@ pub-quiz/
 │   └── kompozitori/
 ├── svastara1/
 │   ├── elementi/                 # Periodic table
-│   └── zivotinje/                # Animal records
+│   ├── zivotinje/                # Animal records
+│   ├── hrana/ brendovi/ rekordi/
+│   ├── mitologija/               # Norse, Egyptian, Slavic, Greek heroes (gods are in svastara2/bogovi)
+│   └── jezici/                   # Languages, scripts, word origins, currencies
 ├── svastara2/
 │   ├── pronalasci/ bogovi/
 │
@@ -124,6 +131,7 @@ pub-quiz/
 | istorija | `#f3cfa4` | `#fcf1e4` | `#e0a866` |
 | muzika | `#c3cdfb` | `#eef1fe` | `#98a8f2` |
 | svastara2 | `#f9c3dc` | `#fdeef5` | `#ee94bd` |
+| aktuelnosti (samo kviz) | `#b3e4df` | `#e8f7f5` | `#7fcac3` |
 
 - Topic pages set the three variables in `:root`, and the same `--bg` in `meta name="theme-color"`.
 - `index.html` and `kviz/index.html` hold all rounds as `[data-round="..."]`, and JS sets `data-round` on `body`. Without a round the page is yellow (`#fbe08a`).
@@ -241,6 +249,7 @@ Topic cards are real links. A topic that does not exist yet is a `<div class="to
 - Exactly one answer may be correct, and all four must differ.
 - `kviz/index.html?k=sport` opens with that round selected.
 - Best results are kept in `localStorage` under `pq-najbolji`.
+- **Aktuelnosti** (`?k=aktuelnosti`): pitanja iz poslednjih nedelja, u listi `aktuelnosti`, sa datumom događaja u polju `d`. Pri svakoj dopuni: nova pitanja na vrh, činjenice iz izvora na mreži (ne po sećanju), promeniti `AKTUELNO_DO`, izbaciti pitanja starija od tri meseca i ona čiji se odgovor promenio. Što vredi trajno, prebaciti u svoju rundu bez `d`. U kvizu za ekipu ova lista nije unapred izabrana.
 - **Moje greške** (`?k=greske`): a missed question goes to `pq-greske`, keyed by its text, and leaves after two correct answers. Up to a third of every regular quiz is missed questions from the same round. Rewording a question drops it from the list.
 - **Kviz za ekipu** (`?k=ekipa`): one person reads, taps who got it right, 1 point each. Answers are not offered by default, so a question must make sense without its options. The running game is in `pq-ekipa`, questions already read are in `pq-ekipa-bilo`.
 
@@ -254,7 +263,15 @@ Stoje u `var SLIKE` u `kviz/index.html`, odvojeno od `QB`, i sama se dodaju svoj
 
 - Slika je `assets/img/kviz/<img>.jpg`, najviše 960x800, i ne sme da sadrži natpis sa odgovorom. Ne ide u `PRECACHE`: čuva se kad se prvi put prikaže, a bez interneta obične runde preskaču ova pitanja.
 - `foto` i `izvor` su obavezni. Autora i licencu prepisati sa strane fajla na Wikimedia Commons (`prop=imageinfo&iiprop=extmetadata`), nikad po sećanju.
-- Ista rečenica („Ko je na ovoj fotografiji?“) sme da se ponovi, jer se greške pamte po tekstu i imenu slike (`kljuc()`).
+- Ista rečenica („Ko je na ovoj fotografiji?“) sme da se ponovi, jer se greške pamte po tekstu i imenu slike (`oznaka()`).
+
+## Plan pred kviz
+
+`plan/index.html`: the pub quiz is every other Wednesday. Each day has one topic to read and 20 questions (`kviz/index.html?k=plan&n=20`). The day before the quiz the topic is Svaštara II, on quiz day there are only 10 questions.
+
+- Topics are in `TEME`, only sport and history. **A new page in those rounds must be added there too.** Topics never read come first, in list order, then the ones read longest ago. A missed day shifts the plan, nothing is lost.
+- `pq-plan` holds `sreda` (one quiz day, the others are every 14 days), `procitano` and `preskoceno` (path: day) and `kviz` (last result). Days are numbers, days since 1970-01-01.
+- Questions already asked are in `pq-plan-bilo`. Up to 40% are missed questions, 20% other rounds, the rest half sport, half history.
 
 ## Zastave na mapi
 
@@ -266,9 +283,18 @@ Stoje u `var SLIKE` u `kviz/index.html`, odvojeno od `QB`, i sama se dodaju svoj
 - Borders: Natural Earth 1:10m, `ne_10m_admin_0_countries_deu` (public domain; Crimea is shown in Ukraine, Northern Cyprus in Cyprus). Serbia–Kosovo and Morocco–Western Sahara are drawn dashed (`.sporna`).
 - Flags: `hjnilsson/country-flags` (public domain), true proportions. Population: World Bank 2025.
 
+## Slepe mape
+
+`geografija/slepeMape/index.html` uses the same maps and flags as `zastave`, for practice: a country name, flag or capital is shown and the player taps the country. `#africa-zastava` or `#svet-grad` opens a given choice.
+
+- It has its own short list of countries (`kod`, `ime`, `grad`). A change of name, capital or country in `zastave` must be made here too. No `grad` means the capital is not asked: it has the same name as the country, or is disputed.
+- Territories are not asked and are drawn pale.
+- `pq-mape` in `localStorage` keeps the last result per kind and country. Missed countries come back first, up to half of a round.
+- Countries too small to see get a dot. A finger tap that covers several small countries zooms in first and does not count as an answer.
+
 ## Stranice sa karticama
 
-`film/reditelji`, `film/citati`, `knjizevnost/srpskiPisci`, `muzika/kompozitori`, `svastara1/zivotinje`, `svastara2/pronalasci`, `svastara2/bogovi`, `sport/tenis`, `sport/formula1`, `sport/evropskoprvenstvo`, `sport/zlatneekipe` i `sport/pravila` imaju isti kod: `DATA` sa poljima `q` (pitanje), `tag`, `title` (odgovor), `sub`, `f` (filter), `info`, `desc`, `fact`, a prikaz je `<details>`. Nova stavka je samo nov objekat u `DATA`. Kartica izgleda kao pitanje i odgovor: `q` je manje i sivo, `title` najveći, ispod je `sub`. Pitanje ne sme da sadrži odgovor i mora imati samo jedan tačan. U `film/citati` nema `q`, jer je naslov sam citat. U `film/citati` film sme da stoji samo u `info`, `desc` i `fact`, jer se oni vide tek kad se kartica otvori.
+`film/reditelji`, `film/citati`, `knjizevnost/srpskiPisci`, `muzika/kompozitori`, `svastara1/zivotinje`, `svastara1/hrana`, `svastara1/mitologija`, `svastara1/brendovi`, `svastara1/rekordi`, `svastara1/jezici`, `svastara2/pronalasci`, `svastara2/bogovi`, `sport/tenis`, `sport/formula1`, `sport/evropskoprvenstvo`, `sport/zlatneekipe` i `sport/pravila` imaju isti kod: `DATA` sa poljima `q` (pitanje), `tag`, `title` (odgovor), `sub`, `f` (filter), `info`, `desc`, `fact`, a prikaz je `<details>`. Nova stavka je samo nov objekat u `DATA`. Kartica izgleda kao pitanje i odgovor: `q` je manje i sivo, `title` najveći, ispod je `sub`. Pitanje ne sme da sadrži odgovor i mora imati samo jedan tačan. U `film/citati` nema `q`, jer je naslov sam citat. U `film/citati` film sme da stoji samo u `info`, `desc` i `fact`, jer se oni vide tek kad se kartica otvori.
 
 U `muzika/evrovizija` posle svakog takmičenja dodati red u `POBEDNICI` i `NASI` i proveriti karticu Rekordi.
 
@@ -415,7 +441,7 @@ Za svaku: ~10–13 događaja, lokalno hostovane slike, mapa na vrhu, "pametan pr
 
 ## Podaci koji zastarevaju
 
-Proveriti jednom godišnje: NBA, Liga šampiona, evropske lige, FIBA, Nobel, NIN, Oskari (i u `film/reditelji`), Evrovizija, `sport/tenis` i `sport/formula1` (i spisak šampiona na dnu), `sport/zlatneekipe`, olimpijske medalje (`medalje`, `nasi`), broj meseca u `suncevSistem`, stanovništvo, glavni gradovi, valute i zastave u `zastave`. Poslednja provera: decembar 2026. Rezultate uvek potvrditi u izvoru, nikad po sećanju.
+Proveriti jednom godišnje: NBA, Liga šampiona, evropske lige, FIBA, Nobel, NIN, Oskari (i u `film/reditelji`), Evrovizija, `sport/tenis` i `sport/formula1` (i spisak šampiona na dnu), `sport/zlatneekipe`, olimpijske medalje (`medalje`, `nasi`), broj meseca u `suncevSistem`, `svastara1/rekordi`, broj govornika i evrozona u `svastara1/jezici`, stanovništvo, glavni gradovi, valute i zastave u `zastave`. Poslednja provera: decembar 2026. Rezultate uvek potvrditi u izvoru, nikad po sećanju.
 
 ---
 

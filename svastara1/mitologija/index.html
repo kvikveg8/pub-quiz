@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mitologija sveta — Pub Quiz</title>
+<link rel="manifest" href="../../manifest.json">
+<meta name="theme-color" content="#d6c6fa">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pub Quiz">
+<link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+:root {
+  --bg: #d6c6fa;
+  --tint: #f2edfd;
+  --tamnija: #b49cf0;
+  --surface: #ffffff;
+  --surface2: #f2edfd;
+  --surface3: #f2edfd;
+  --accent: #2b2340;
+  --accent-dark: #15102a;
+  --accent-tint: #f2edfd;
+  --text: #1f1830;
+  --muted: #564e66;
+  --border: rgba(43, 35, 64, 0.14);
+  --border2: rgba(43, 35, 64, 0.26);
+  --hover: #f2edfd;
+  --sirina: 1180px;
+}
+body { background: var(--bg); color: var(--text); font-family: 'Libre Franklin', system-ui, sans-serif; min-height: 100vh; line-height: 1.5; }
+button, input { font-family: inherit; }
+
+.wrap { max-width: var(--sirina); margin: 0 auto; padding: 24px 20px 60px; }
+.intro { font-size: 16px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; max-width: 65ch; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+.search { flex: 1 1 220px; background: var(--surface); border: 1px solid var(--border2); border-radius: 6px; padding: 10px 14px; color: var(--text); font-size: 16px; }
+.search::placeholder { color: var(--muted); }
+.btn { background: none; border: 1px solid var(--border2); border-radius: 6px; color: var(--muted); padding: 9px 13px; font-size: 15px; cursor: pointer; }
+.btn:hover { color: var(--text); border-color: var(--accent); }
+.btn.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.count { font-size: 15px; color: var(--muted); margin-bottom: 12px; }
+.empty { color: var(--muted); padding: 40px 0; text-align: center; }
+footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2); font-size: 15px; color: var(--muted); }
+footer a { color: var(--accent); }
+
+@media (max-width: 600px) {
+
+  .wrap { padding: 18px 14px 48px; }
+  .search { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ── ZAJEDNIČKO: zaglavlje, dugmad, fokus ── */
+body { line-height: 1.5; background: var(--bg); color: var(--text); }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.topbar, .page-head { padding-inline: max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.topbar { position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; min-height: 54px; background: var(--bg); }
+.topbar a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; font-weight: 600; }
+.topbar a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 6px; padding-bottom: 20px; }
+.page-head h1 { font-size: 60px; line-height: 1.02; font-weight: 800; letter-spacing: -2.4px; text-wrap: balance; }
+.page-head p { font-size: 20px; line-height: 1.35; margin-top: 8px; }
+.page-head img { width: 124px; height: 124px; flex-shrink: 0; }
+@media (max-width: 600px) { .page-head { gap: 14px; padding-bottom: 14px; } .page-head h1 { font-size: 36px; letter-spacing: -1.4px; } .page-head p { font-size: 17px; } .page-head img { width: 88px; height: 88px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.karte { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; gap: 14px; align-items: start; }
+.item { background: var(--surface); border-radius: 28px; }
+.item[open] { grid-column: 1 / -1; }
+.item summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) 14px; gap: 0 14px; padding: 22px 24px 24px; border-radius: 28px; }
+.item summary::-webkit-details-marker { display: none; }
+.item summary::after { content: ''; grid-column: 2; grid-row: 1 / span 4; align-self: center; width: 10px; height: 10px; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform 0.15s; }
+.item[open] summary::after { transform: rotate(225deg); }
+.item-q { grid-column: 1; color: var(--muted); font-size: 16px; line-height: 1.35; font-weight: 500; }
+.item-title { grid-column: 1; font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -1.8px; margin: 6px 0 5px; overflow-wrap: break-word; }
+.item-title.duze { font-size: 32px; line-height: 1.05; letter-spacing: -1.1px; }
+.item-sub { grid-column: 1; font-size: 19px; line-height: 1.3; font-weight: 700; }
+.item-tag { grid-column: 1; color: var(--muted); font-size: 16px; margin-top: 2px; }
+.item-body { padding: 0 24px 26px; }
+.item-body p { font-size: 18px; line-height: 1.6; max-width: 68ch; }
+.item-info { font-weight: 600; margin-bottom: 8px; }
+.item-fact { background: var(--tint); border-radius: 20px; padding: 16px 20px; margin-top: 16px; }
+@media (max-width: 1000px) { .karte { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .karte { grid-template-columns: minmax(0, 1fr); gap: 10px; } .item-title.duze { font-size: 34px; } .item-body p { font-size: 17px; } }
+/* ── ZAJEDNIČKO: raspored, filteri, oznake ── */
+.wrap, .main, .main-wrap, .intro-wrap, .stats-bar { padding-inline: 20px !important; }
+.wrap, .main { padding-top: 14px !important; }
+.controls, .filters-wrap, .cat-tabs, .tabs, .tab-bar { background: none; border: 0; padding: 4px max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.wrap .controls { padding: 0; margin-bottom: 14px; }
+.intro, .intro-text { font-size: 18px; line-height: 1.6; color: var(--text); text-align: left; border: 0; padding: 0; max-width: 68ch; }
+.intro { margin-bottom: 18px; }
+.intro a { color: inherit; font-weight: 600; }
+.search-box, .search { min-height: 50px; padding: 0 20px; background: var(--surface); border: 1px solid transparent; border-radius: 24px; font-size: 17px; }
+.filter-btn, .fbtn, .filter button, .filters button { min-height: 44px; padding: 0 16px; background: var(--surface); border: 0; border-radius: 22px; color: var(--text); font-size: 16px; font-weight: 600; }
+.filter-btn:hover, .fbtn:hover { background: var(--accent-tint); }
+.filter-btn.active, .fbtn.active, .filter-btn[aria-pressed="true"] { background: var(--accent) !important; color: #fff !important; font-weight: 600; }
+.filter-label { font-size: 16px; }
+.results-count, .stats-count, .count { font-size: 16px; color: var(--text); }
+th { color: var(--text); }
+thead tr { background: none; border-bottom: 2px solid var(--text); }
+tr.highlight td, tr.nasi td { background: var(--accent-tint) !important; }
+.filter-label, .results-count, .count { color: var(--text); }
+footer { color: var(--text) !important; border: 0 !important; background: none !important; }
+footer a { color: inherit; font-weight: 600; }
+/* Tabele su na beloj ploči */
+table { background: var(--surface); border-collapse: separate !important; border-spacing: 0; border-radius: 28px; overflow: hidden; }
+th { padding-block: 16px !important; }
+thead tr { border: 0; }
+td { border-bottom: 1px solid var(--border); }
+tbody tr { border: 0 !important; }
+tbody tr:last-child td { border-bottom: 0; }
+th:first-child, td:first-child { padding-left: 24px !important; }
+/* Podaci: ime i broj su najveći */
+.btn { min-height: 44px; border-radius: 22px !important; padding: 0 16px; background: var(--surface); border: 0; color: var(--text); font-size: 16px; font-weight: 600; }
+.tab-nav { background: none; border-bottom: 2px solid var(--border); padding: 0 max(4px, calc((100% - var(--sirina)) / 2 + 4px)); }
+.cat-tabs { border-bottom: 2px solid var(--border); padding-block: 0; }
+.tab-btn, .cat-tab { font-size: 16px; font-weight: 600; }
+td { font-size: 16px; }
+td.winner, td.film-title, .td-winner, .td-champ, .td-country { font-size: 21px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; }
+td.year, .td-season, .td-year, .td-score { font-size: 17px; font-weight: 800; }
+.td-gold, .td-silver, .td-bronze, .td-total { font-size: 18px; font-weight: 700; color: var(--text); }
+.td-total { color: var(--accent); }
+.nin-card, .m-card, .ath-card, .mob-card, .wc-card, .winner-card, .stat-card, .leg-card, .promena-card, .figure-card, .sport-card, .club-card, .record-card, .league-header, .city-card, .card { border-color: transparent !important; border-radius: 28px !important; }
+.m-card.highlight, .m-card.nasi, .mob-card.highlight, .mob-card.nasi, .winner-card.nasi-card, .nin-card.highlight, .ath-card.highlight { background: var(--accent-tint) !important; }
+.nin-card-winner, .m-winner, .m-champ, .m-name, .mob-winner, .ath-name { font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -1.1px; color: var(--accent); }
+.nin-card-year, .m-season, .mob-year { font-size: 17px; font-weight: 700; color: var(--text); }
+.nin-card-roman { font-size: 18px; font-weight: 700; }
+.nin-card-meta, .m-runner, .m-mvp, .m-scorer, .m-fact, .mob-detail, .mob-fact, .card-fact, .card-athletes { font-size: 16px; }
+.m-score, .ath-sport { font-size: 18px; font-weight: 700; color: var(--text); }
+.ath-desc { font-size: 16px; }
+.wc-name { font-size: 17px; }
+.wc-count, .stat-card .stat-value { font-size: 48px; line-height: 1; font-weight: 800; letter-spacing: -1px; }
+.section-title { font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -1.1px; color: var(--text); border: 0; }
+.note { font-size: 16px; border: 0; padding-inline: 0; }
+.cat-badge, .era-tag, .season-tag, .pos-tag, .tag-season, .status-tag, .promena-tag, .figure-tag, .tag, .region-tag { background: var(--tint) !important; border: 0 !important; border-radius: 14px !important; padding: 3px 10px !important; color: var(--text) !important; font-weight: 500; }
+.year-badge { background: none; border: 0; padding: 0; font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -1.6px; color: var(--text); }
+.card-list { gap: 10px !important; }
+.tab-btn, .cat-tab { color: var(--text); }
+.no-results, .empty { color: var(--text); }
+.wrap h2, .main h2 { font-size: 32px; line-height: 1.1; font-weight: 800; letter-spacing: -1.1px; color: var(--text); }
+.empty { grid-column: 1 / -1; }
+.btn[aria-pressed="true"], .btn.active, .btn.on { background: var(--accent); color: #fff; }
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Navigacija">
+  <a href="../../index.html" class="header-back">&#8592; Pub Quiz</a>
+  <a href="../../index.html#svastara1">Svaštara I</a>
+</nav>
+<header class="page-head">
+  <div>
+    <h1>Mitologija sveta</h1>
+    <p>Nordijci, Egipat, Sloveni i grčki junaci</p>
+  </div>
+  <img src="../../assets/img/crtezi/svastara1.svg" alt="" width="124" height="124">
+</header>
+
+<main class="wrap">
+  <p class="intro">Bogovi, čudovišta i junaci koji se stalno vraćaju u pitanjima. Grčki i rimski bogovi imaju <a href="../../svastara2/bogovi/index.html">svoju stranicu</a>, a ovde su grčki junaci i čudovišta.</p>
+  <div class="controls" id="controls">
+    <input type="search" class="search" id="search" placeholder="Pretraži lik ili zemlju" aria-label="Pretraži lik ili zemlju">
+    <button class="btn active" data-f="">Sve</button>
+    <button class="btn" data-f="nordijska">Nordijska</button>
+    <button class="btn" data-f="egipatska">Egipatska</button>
+    <button class="btn" data-f="slovenska">Slovenska</button>
+    <button class="btn" data-f="grcki">Grčki mitovi</button>
+    <button class="btn" data-f="svet">Ostatak sveta</button>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="karte" id="list"></div>
+</main>
+
+<footer><a href="../../kviz/index.html?k=svastara1">Kviz iz ove runde</a></footer>
+
+<script>
+var DATA = [
+  {
+    tag: 'nordijski vikinzi odin',
+    q: 'Koji nordijski bog je dao oko za mudrost?', title: 'Odin',
+    sub: 'Vrhovni bog Nordijaca',
+    f: 'nordijska',
+    info: 'Prepoznaje se po: jedno oko, koplje, dva gavrana',
+    desc: 'Oko je ostavio u Mimirovom izvoru da bi iz njega pio. Gavranovi Hugin i Munin, Misao i Pamćenje, svakog dana oblete svet i šapuću mu novosti.',
+    fact: 'Po njemu se na engleskom zove sreda: Wednesday je Vodenov dan, a Voden je njegovo anglosaksonsko ime.'
+  },
+  {
+    tag: 'tor grom cekic mjolnir',
+    q: 'Koji nordijski bog ima čekić Mjolnir?', title: 'Tor',
+    sub: 'Bog groma, Odinov sin',
+    f: 'nordijska',
+    info: 'Prepoznaje se po: čekić, kola sa dva jarca',
+    desc: 'Najomiljeniji među običnim svetom, jer je ljude branio od džinova. Čekić mu se posle svakog bacanja sam vraća u ruku.',
+    fact: 'Četvrtak je njegov dan: engleski Thursday i nemački Donnerstag, dan groma.'
+  },
+  {
+    tag: 'loki varalica',
+    q: 'Ko je nordijski varalica, otac čudovišta?', title: 'Loki',
+    sub: 'Menja oblik, pa i pol',
+    f: 'nordijska',
+    info: 'Deca: vuk Fenrir, zmija Jormungand i Hel, gospodarica mrtvih',
+    desc: 'Živi među bogovima, pravi im nevolje i ponekad ih iz njih vadi. Prevarom je izazvao smrt voljenog boga Baldra i zato je vezan do kraja sveta.',
+    fact: 'Odinovog osmonogog konja Slejpnira nije napravio, nego rodio: pretvorio se u kobilu da odvuče pastuva jednog neimara.'
+  },
+  {
+    tag: 'valhala valkire ratnici',
+    q: 'Gde odlaze vikinški ratnici koji poginu u boju?', title: 'Valhala',
+    sub: 'Odinova dvorana, vode ih valkire',
+    f: 'nordijska',
+    info: 'Asgard',
+    desc: 'Po ceo dan se bore, uveče ožive i goste se. Spremaju se za poslednju bitku, na strani bogova.',
+    fact: 'Ne idu svi tu. Polovinu palih bira boginja Freja, za svoje polje Folkvang.'
+  },
+  {
+    tag: 'igdrasil jasen drvo',
+    q: 'Kako se zove drvo koje u nordijskom mitu spaja devet svetova?', title: 'Igdrasil',
+    sub: 'Ogroman jasen',
+    f: 'nordijska',
+    info: 'U krošnji je orao, u korenu zmaj Nidhog',
+    desc: 'Po stablu trči veverica Ratatosk i prenosi uvrede između orla i zmaja.',
+    fact: 'Odin je na njemu visio devet noći, proboden sopstvenim kopljem, da bi saznao tajnu runa.'
+  },
+  {
+    tag: 'ragnarok smak sveta',
+    q: 'Kako se zove smak sveta u nordijskoj mitologiji?', title: 'Ragnarok',
+    sub: 'Bogovi znaju da će izgubiti',
+    f: 'nordijska',
+    info: 'Odina guta vuk Fenrir',
+    desc: 'Pre bitke dolaze tri zime bez leta. Tor ubije džinovsku zmiju, ali posle devet koraka padne od njenog otrova.',
+    fact: 'Priča se ne završava tu: zemlja ponovo izroni zelena, a preživi i jedan ljudski par.'
+  },
+  {
+    tag: 'ra sunce egipat',
+    q: 'Ko je egipatski bog Sunca, sa glavom sokola?', title: 'Ra',
+    sub: 'Danju plovi nebom, noću kroz podzemlje',
+    f: 'egipatska',
+    info: 'Prepoznaje se po: sokolova glava i sunčev disk',
+    desc: 'Svake noći u podzemlju ga čeka zmija Apop i pokušava da ga proguta. Kad svane, znači da je opet pobedio.',
+    fact: 'Kasnije je spojen sa tebanskim bogom Amonom, pa se piše i Amon-Ra. Faraoni su sebe zvali Raovim sinovima.'
+  },
+  {
+    tag: 'oziris izida set podzemlje',
+    q: 'Koji egipatski bog je ubijen, sastavljen i postao vladar mrtvih?', title: 'Oziris',
+    sub: 'Bog zagrobnog sveta',
+    f: 'egipatska',
+    info: 'Prepoznaje se po: zelena koža, povoji mumije',
+    desc: 'Ubio ga je brat Set i raskomadao. Žena Izida je skupila delove i uvila ih, i tako je po mitu nastala prva mumija.',
+    fact: 'Zelena koža nije znak bolesti, nego rastinja koje se svake godine vraća.'
+  },
+  {
+    tag: 'izida magija majka',
+    q: 'Koja egipatska boginja magije je Horusova majka?', title: 'Izida',
+    sub: 'Ozirisova žena',
+    f: 'egipatska',
+    info: 'Prepoznaje se po: presto na glavi',
+    desc: 'Jedan od najvoljenijih likova starog veka. Hramove je imala i u Rimu, a poštovali su je sve do 6. veka na ostrvu File.',
+    fact: 'Slike Izide sa malim Horusom u krilu liče na kasnije prikaze Bogorodice sa Hristom.'
+  },
+  {
+    tag: 'horus soko oko',
+    q: 'Koji egipatski bog je izgubio oko u borbi sa Setom?', title: 'Horus',
+    sub: 'Sin Izide i Ozirisa',
+    f: 'egipatska',
+    info: 'Prepoznaje se po: soko, dvostruka kruna',
+    desc: 'Tukao se sa stricem za očev presto i pobedio. Svaki živi faraon smatran je Horusom, a mrtvi Ozirisom.',
+    fact: 'Izlečeno Horusovo oko je postalo amajlija. I danas se crta na čamcima po Sredozemlju, da čuva od uroka.'
+  },
+  {
+    tag: 'anubis sakal balsamovanje',
+    q: 'Koji egipatski bog ima glavu šakala?', title: 'Anubis',
+    sub: 'Balsamovanje i put u zagrobni svet',
+    f: 'egipatska',
+    info: 'Prepoznaje se po: crna glava šakala',
+    desc: 'Vodi pokojnika do vage. Na jedan tas ide srce, na drugi pero boginje Mat, dakle istina.',
+    fact: 'Ako je srce teže od pera, proguta ga Amit, zver sa glavom krokodila, i to je konačan kraj.'
+  },
+  {
+    tag: 'tot pisar ibis',
+    q: 'Koji egipatski bog je izumeo pismo i ima glavu ibisa?', title: 'Tot',
+    sub: 'Pisari, mudrost i Mesec',
+    f: 'egipatska',
+    info: 'Prepoznaje se po: ibis, a ponekad pavijan',
+    desc: 'On zapisuje šta pokaže vaga za srce. U svađama bogova je sudija i pregovarač.',
+    fact: 'Grci su ga izjednačili sa Hermesom, pa je grad njegovog kulta nazvan Hermopolj.'
+  },
+  {
+    tag: 'bastet macka',
+    q: 'Koja egipatska boginja ima glavu mačke?', title: 'Bastet',
+    sub: 'Dom, plodnost i zaštita',
+    f: 'egipatska',
+    info: 'Grad Bubastis u delti Nila',
+    desc: 'Ranije je bila lavica, a kasnije se pripitomila, kao i mačke. Njena svečanost je po Herodotu bila najomiljeniji praznik u Egiptu.',
+    fact: 'Uz njene hramove su nađene stotine hiljada mačjih mumija.'
+  },
+  {
+    tag: 'perun slovenski grom',
+    q: 'Ko je slovenski gromovnik?', title: 'Perun',
+    sub: 'Vrhovni bog kod istočnih Slovena',
+    f: 'slovenska',
+    info: 'Prepoznaje se po: munja, sekira, hrast',
+    desc: 'Kijevski knez Vladimir mu je podigao kip sa srebrnom glavom i zlatnim brkovima. Kad je 988. primio hrišćanstvo, kip je bacio u Dnjepar.',
+    fact: 'Posle krštenja je njegove munje nasledio sveti Ilija. Perunika, naša reč za iris, nosi njegovo ime.'
+  },
+  {
+    tag: 'veles volos stoka',
+    q: 'Koji slovenski bog čuva stoku i protivnik je gromovnika?', title: 'Veles',
+    sub: 'Stoka, blago i donji svet',
+    f: 'slovenska',
+    info: 'Zove se i Volos',
+    desc: 'Po rekonstrukciji naučnika, Veles krade stoku, gromovnik ga gađa munjom, a posle borbe pada kiša.',
+    fact: 'Mnoge priče o slovenskim bogovima su kasnija nagađanja, jer Sloveni pre krštenja nisu ostavili zapise.'
+  },
+  {
+    tag: 'svetovid rugen arkona cetiri',
+    q: 'Koji slovenski bog ima četiri glave?', title: 'Svetovid',
+    sub: 'Hram u Arkoni, na ostrvu Rigen',
+    f: 'slovenska',
+    info: 'Danas Nemačka, obala Baltika',
+    desc: 'Hram je čuvao belog konja po čijem se koraku proricalo da li da se krene u rat. Danci su ga srušili 1168.',
+    fact: 'Troglav, još jedan bog polapskih Slovena, imao je tri glave.'
+  },
+  {
+    tag: 'baba jaga ruska koliba',
+    q: 'Koja veštica iz ruskih bajki živi u kolibi na kokošjim nogama?', title: 'Baba Jaga',
+    sub: 'Leti u avanu',
+    f: 'slovenska',
+    info: 'Tučkom vesla, a metlom briše trag',
+    desc: 'Junaku može i da pomogne i da ga pojede, zavisi kako se ponaša. Ograda joj je od ljudskih kostiju.',
+    fact: 'Musorgski joj je posvetio jedan stav u „Slikama sa izložbe“.'
+  },
+  {
+    tag: 'meduza gorgona persej',
+    q: 'Koje čudovište sa zmijama umesto kose pogledom pretvara u kamen?', title: 'Meduza',
+    sub: 'Ubio ju je Persej',
+    f: 'grcki',
+    info: 'Jedna od tri Gorgone, jedina smrtna',
+    desc: 'Persej je gledao samo njen odraz u štitu, pa mu pogled nije naškodio. Iz njenog vrata je iskočio krilati konj Pegaz.',
+    fact: 'Meduza je u znaku modne kuće Versaće.'
+  },
+  {
+    tag: 'minotaur krit lavirint tezej',
+    q: 'Koje čudovište je živelo u lavirintu na Kritu?', title: 'Minotaur',
+    sub: 'Bikova glava, ljudsko telo',
+    f: 'grcki',
+    info: 'Ubio ga je Tezej',
+    desc: 'Lavirint je sagradio Dedal za kralja Minosa. Tezej je našao put nazad jer mu je Arijadna dala klupko konca.',
+    fact: 'Odatle izraz „Arijadnina nit“. Tezej ju je posle ostavio na Naksosu, gde ju je našao Dionis.'
+  },
+  {
+    tag: 'ikar dedal krila',
+    q: 'Ko je pao u more jer je leteo preblizu Suncu?', title: 'Ikar',
+    sub: 'Dedalov sin',
+    f: 'grcki',
+    info: 'Krila od perja i voska',
+    desc: 'Otac i sin su bežali sa Krita. Dedal ga je upozorio da ne leti ni prenisko, zbog vlage, ni previsoko, zbog Sunca.',
+    fact: 'Deo Egejskog mora se po njemu zove Ikarsko more, a ostrvo Ikarija.'
+  },
+  {
+    tag: 'pandora kutija nada',
+    q: 'Ko je otvorio posudu iz koje su izašla sva zla sveta?', title: 'Pandora',
+    sub: 'Na dnu je ostala nada',
+    f: 'grcki',
+    info: 'Prva žena po grčkom mitu',
+    desc: 'Zevs ju je poslao ljudima kao kaznu jer im je Prometej dao vatru.',
+    fact: 'Nije bila kutija nego ćup. Pogrešan prevod se pripisuje Erazmu Roterdamskom, iz 16. veka.'
+  },
+  {
+    tag: 'prometej vatra kavkaz orao',
+    q: 'Ko je ukrao vatru od bogova i dao je ljudima?', title: 'Prometej',
+    sub: 'Titan, okovan na Kavkazu',
+    f: 'grcki',
+    info: 'Oslobodio ga je Herakle',
+    desc: 'Orao mu je svakog dana kljuvao jetru, a ona je preko noći ponovo rasla.',
+    fact: 'Pun naslov „Frankenštajna“ Meri Šeli je „Frankenštajn ili Moderni Prometej“.'
+  },
+  {
+    tag: 'sizif kamen',
+    q: 'Ko večno gura kamen uz brdo?', title: 'Sizif',
+    sub: 'Kralj Korinta',
+    f: 'grcki',
+    info: 'Odatle: sizifov posao',
+    desc: 'Kažnjen je jer je dvaput prevario smrt. Prvi put je okovao samog Tanata, pa neko vreme niko nije mogao da umre.',
+    fact: 'Kami je po njemu nazvao esej koji se završava rečenicom da Sizifa treba zamisliti srećnog.'
+  },
+  {
+    tag: 'tantal glad zedj',
+    q: 'Ko u podzemlju večno stoji do vrata u vodi, a ne može da pije?', title: 'Tantal',
+    sub: 'Odatle: Tantalove muke',
+    f: 'grcki',
+    info: 'Kad se sagne, voda se povuče',
+    desc: 'Iznad glave mu visi voće koje vetar odnese čim pruži ruku. Bogovima je za večeru poslužio rođenog sina, da ih proveri.',
+    fact: 'Po njemu se zove element tantal, a po njegovoj ćerki Niobi niobijum. U periodnom sistemu su jedan ispod drugog.'
+  },
+  {
+    tag: 'narcis eho cvet',
+    q: 'Ko se zaljubio u sopstveni odraz u vodi?', title: 'Narcis',
+    sub: 'Pretvoren u cvet',
+    f: 'grcki',
+    info: 'Odatle: narcizam',
+    desc: 'Odbio je nimfu Eho, koja je mogla samo da ponavlja tuđe reči. Od tuge je od nje ostao glas, dakle eho.',
+    fact: 'Priču kakvu znamo ispričao je Ovidije, u „Metamorfozama“.'
+  },
+  {
+    tag: 'mida zlato kralj frigija',
+    q: 'Koji kralj je sve što dotakne pretvarao u zlato?', title: 'Mida',
+    sub: 'Kralj Frigije',
+    f: 'grcki',
+    info: 'Dar mu je ispunio Dionis',
+    desc: 'Oduševljenje je trajalo do ručka: u zlato su se pretvarali i hleb i vino. Moći se oslobodio kupanjem u reci Paktol.',
+    fact: 'Isti Mida ima magareće uši, kazna od Apolona. Kod nas istu priču pričaju o caru Trojanu i kozjim ušima.'
+  },
+  {
+    tag: 'ahil ahilej peta troja',
+    q: 'Koji junak je mogao da bude ranjen samo u petu?', title: 'Ahilej',
+    sub: 'Najbolji grčki ratnik pod Trojom',
+    f: 'grcki',
+    info: 'Pogodila ga je Parisova strela',
+    desc: 'Majka Tetida ga je kao bebu umočila u reku Stiks, držeći ga za petu.',
+    fact: 'Homer o peti ne govori ništa, ta priča je mnogo mlađa. Ni Ahilejeve smrti nema u „Ilijadi“, ona se završava Hektorovom sahranom.'
+  },
+  {
+    tag: 'sfinga edip zagonetka teba',
+    q: 'Ko je rešio Sfinginu zagonetku?', title: 'Edip',
+    sub: 'Kralj Tebe',
+    f: 'grcki',
+    info: 'Odgovor je bio: čovek',
+    desc: 'Šta ujutru ide na četiri noge, u podne na dve, a uveče na tri? Čovek: beba puzi, a starac hoda sa štapom. Edip je za nagradu dobio presto i kraljicu, a nije znao da mu je majka.',
+    fact: 'Frojd je po njemu nazvao Edipov kompleks.'
+  },
+  {
+    tag: 'jason argonauti zlatno runo medeja kolhida',
+    q: 'Ko je sa Argonautima krenuo po zlatno runo?', title: 'Jason',
+    sub: 'Brod se zvao Argo',
+    f: 'grcki',
+    info: 'Kolhida, danas Gruzija',
+    desc: 'Runo je čuvao zmaj koji nikad ne spava. Uspavala ga je Medeja, kraljeva ćerka i čarobnica, zaljubljena u Jasona.',
+    fact: 'Po jednoj verziji, Argonauti su se vraćali Dunavom i Savom, pa se za njih vezuje i osnivanje Ljubljane.'
+  },
+  {
+    tag: 'orfej euridika lira',
+    q: 'Ko je izgubio ženu jer se okrenuo na izlasku iz podzemlja?', title: 'Orfej',
+    sub: 'Euridika je ostala u Hadu',
+    f: 'grcki',
+    info: 'Pevač sa lirom, iz Trakije',
+    desc: 'Muzikom je ganuo i Hada. Uslov je bio da ne pogleda ženu dok ne izađu na svetlost, i on je pogledao trenutak prerano.',
+    fact: 'Po njima su Gluk i Monteverdi napisali opere, a Ofenbah parodiju iz koje je najčuveniji kan-kan.'
+  },
+  {
+    tag: 'ganesa slon indija siva',
+    q: 'Koji hinduistički bog ima glavu slona?', title: 'Ganeša',
+    sub: 'Uklanja prepreke',
+    f: 'svet',
+    info: 'Sin Šive i Parvati',
+    desc: 'Po najpoznatijoj priči, Šiva mu je u besu odsekao glavu ne znajući da mu je sin, pa mu je stavio glavu prvog bića na koje je naišao.',
+    fact: 'Jedna kljova mu je slomljena. Kažu da je njom zapisivao „Mahabharatu“, jer nije smeo da prekine pisanje.'
+  },
+  {
+    tag: 'trimurti brahma visnu siva',
+    q: 'Koji bog čini hinduističku trojku sa Brahmom i Šivom?', title: 'Višnu',
+    sub: 'Čuvar sveta',
+    f: 'svet',
+    info: 'Brahma stvara, Višnu čuva, Šiva razara',
+    desc: 'Na zemlju silazi kad je svet u nevolji, u obliku avatara. Najpoznatiji su Rama i Krišna.',
+    fact: 'Odatle reč avatar: na sanskritu je to silazak boga, a danas sličica na profilu i plavi junaci iz filma.'
+  },
+  {
+    tag: 'amaterasu japan sunce',
+    q: 'Koja japanska boginja Sunca se sakrila u pećinu?', title: 'Amaterasu',
+    sub: 'Od nje, po predanju, potiču japanski carevi',
+    f: 'svet',
+    info: 'Šintoizam, svetilište Ise',
+    desc: 'Naljutila se na brata, boga oluje, i svet je ostao u mraku. Ostali bogovi su je izmamili smehom i ogledalom.',
+    fact: 'To ogledalo je po predanju jedno od tri carska znamenja Japana, i niko od običnih ljudi nije smeo da ga vidi.'
+  },
+  {
+    tag: 'kecalkoatl kvecalkoatl acteci pernata zmija',
+    q: 'Koji astečki bog je „pernata zmija“?', title: 'Kecalkoatl',
+    sub: 'Vetar i znanje',
+    f: 'svet',
+    info: 'Kod Maja se zove Kukulkan',
+    desc: 'Doneo je ljudima kukuruz. Na piramidi u Čičen Ici, posvećenoj Kukulkanu, za ravnodnevicu senka na stepenicama izgleda kao zmija koja silazi.',
+    fact: 'Priča da su Asteci Kortesa smatrali povratkom ovog boga nastala je verovatno tek posle osvajanja.'
+  },
+  {
+    tag: 'artur ekskalibur merlin',
+    q: 'Koji kralj ima mač Ekskalibur?', title: 'Artur',
+    sub: 'Vitezovi Okruglog stola, Kamelot',
+    f: 'svet',
+    info: 'Velška i britanska legenda',
+    desc: 'Sto je okrugao da niko ne sedi u čelu. Čarobnjak je Merlin, žena Gvinevera, a njen ljubavnik najbolji vitez, Lanselot.',
+    fact: 'Mač iz kamena i Ekskalibur su u mnogim verzijama dva različita mača. Drugi je dobio od Gospe od Jezera.'
+  },
+  {
+    tag: 'gilgames enkidu',
+    q: 'Koji sumerski junak traži besmrtnost, a biljku mu ukrade zmija?', title: 'Gilgameš',
+    sub: 'Kralj Uruka',
+    f: 'svet',
+    info: 'Mesopotamija',
+    desc: 'Na put kreće kad mu umre prijatelj Enkidu. Pronalazi čoveka koji je preživeo veliki potop i od njega saznaje za biljku podmlađivanja.',
+    fact: 'Potop iz tog epa liči na priču o Noju, a zapisan je pre nje.'
+  },
+  {
+    tag: 'zmaj svetog patrika leprikon irska',
+    q: 'Koje malo irsko biće pravi cipele i čuva ćup zlata?', title: 'Leprikon',
+    sub: 'Zlato je na kraju duge',
+    f: 'svet',
+    info: 'Irska',
+    desc: 'Ako ga uhvatite, mora da vam kaže gde je blago. Čim trepnete, nestane.',
+    fact: 'U starijim pričama nosi crveno. Zeleni je postao tek u 20. veku.'
+  }
+];
+
+// "Šopen" i "sopen" treba da nađu isto
+function bezKvacica(s) {
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'dj');
+}
+
+var filter = '';
+
+function buildItem(d) {
+  return '<details class="item"><summary>' +
+    '<span class="item-q">' + d.q + '</span>' +
+    '<span class="item-title' + (d.title.length > 11 ? ' duze' : '') + '">' + d.title + '</span>' +
+    '<span class="item-sub">' + d.sub + '</span></summary>' +
+    '<div class="item-body">' +
+      (d.info ? '<p class="item-info">' + d.info + '</p>' : '') +
+      '<p>' + d.desc + '</p>' +
+      (d.fact ? '<p class="item-fact">' + d.fact + '</p>' : '') +
+    '</div></details>';
+}
+
+function render() {
+  var q = bezKvacica(document.getElementById('search').value.trim());
+  var found = DATA.filter(function(d) {
+    var text = bezKvacica([d.q, d.tag, d.title, d.sub, d.info || '', d.desc, d.fact || ''].join(' '));
+    return (!filter || d.f === filter) && text.indexOf(q) >= 0;
+  });
+  document.getElementById('count').textContent = 'Likova i pojmova: ' + found.length;
+  document.getElementById('list').innerHTML = found.map(buildItem).join('') || '<p class="empty">Nema rezultata. Probaj kraću reč.</p>';
+}
+
+document.getElementById('search').addEventListener('input', render);
+document.getElementById('controls').addEventListener('click', function(e) {
+  var btn = e.target.closest('.btn');
+  if (!btn) return;
+  this.querySelectorAll('.btn').forEach(function(b) { b.classList.toggle('active', b === btn); });
+  filter = btn.dataset.f;
+  render();
+});
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="../../manifest.json">
+<meta name="theme-color" content="#b9dcf7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pub Quiz">
+<link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
+<title>Slepe mape — Pub Quiz</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+:root {
+  --bg: #b9dcf7;
+  --tint: #eaf5fd;
+  --tamnija: #86bfe8;
+  --surface: #ffffff;
+  --accent: #2b2340;
+  --accent-dark: #15102a;
+  --text: #1f1830;
+  --muted: #564e66;
+  --border: rgba(43, 35, 64, 0.14);
+  --border2: rgba(43, 35, 64, 0.26);
+  --more: #dceefb;
+  --kopno: #f7fafc;
+  --sirina: 1180px;
+}
+
+/* ── ZAJEDNIČKO: zaglavlje, dugmad, fokus ── */
+body { line-height: 1.5; background: var(--bg); color: var(--text); font-family: 'Libre Franklin', system-ui, sans-serif; min-height: 100vh; }
+button { font-family: inherit; color: inherit; }
+[hidden] { display: none !important; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.topbar, .page-head, .izbor, .raspored { padding-inline: max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.topbar { position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; min-height: 54px; background: var(--bg); }
+.topbar a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; font-weight: 600; }
+.topbar a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 6px; padding-bottom: 20px; }
+.page-head h1 { font-size: 60px; line-height: 1.02; font-weight: 800; letter-spacing: -2.4px; text-wrap: balance; }
+.page-head p { font-size: 20px; line-height: 1.35; margin-top: 8px; }
+.page-head img { width: 124px; height: 124px; flex-shrink: 0; }
+
+/* ── IZBOR ── */
+.izbor { display: flex; flex-wrap: wrap; gap: 8px 28px; padding-bottom: 16px; }
+.red { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 3px; margin: -3px; }
+.red::-webkit-scrollbar { display: none; }
+.red button { flex-shrink: 0; min-height: 44px; padding: 0 16px; background: var(--surface); border: 0; border-radius: 22px; font-size: 16px; font-weight: 600; cursor: pointer; }
+.red button:hover { background: var(--tint); }
+.red button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+
+/* ── MAPA ── */
+.raspored { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 14px; padding-bottom: 40px; }
+.mapa { position: relative; height: calc(100vh - 290px); min-height: 500px; overflow: hidden; border-radius: 28px; background: var(--more); cursor: pointer; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.mapa.uvecana { touch-action: none; }
+.mapa.vuce { cursor: grabbing; }
+.mapa svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.mapa path { fill: var(--kopno); stroke: var(--more); stroke-width: 1; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.mapa path.uigri { fill: var(--tamnija); }
+.mapa path.pogresna { fill: var(--surface); stroke: var(--accent); stroke-width: 1.5; }
+.mapa path.tacna { fill: var(--accent); }
+.mapa path.sporna-podloga, .mapa path.sporna { fill: none; pointer-events: none; }
+.mapa path.sporna-podloga { stroke: var(--tamnija); stroke-width: 2; }
+.mapa path.sporna { stroke-dasharray: 4 3; stroke-width: 1.5; }
+@media (hover: hover) { .mapa.pitanje path.uigri:hover { filter: brightness(.92); } }
+.tacke { position: absolute; inset: 0; pointer-events: none; }
+.tacke span { position: absolute; left: 0; top: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--tamnija); border: 2px solid var(--accent); }
+.tacke span.pogresna { background: var(--surface); }
+.tacke span.tacna { background: var(--accent); }
+.tacke b { position: absolute; left: 0; top: 0; padding: 4px 12px; border-radius: 16px; background: var(--surface); box-shadow: 0 0 0 1.5px var(--accent); font-size: 16px; line-height: 1.3; font-weight: 700; white-space: nowrap; }
+.tacke b.tacna { background: var(--accent); color: #fff; }
+.zum { position: absolute; right: 12px; top: 12px; display: flex; flex-direction: column; gap: 6px; }
+.zum button { width: 44px; height: 44px; font-size: 22px; line-height: 1; background: var(--surface); border: 0; border-radius: 22px; cursor: pointer; }
+.zum button:disabled { color: var(--muted); opacity: .5; cursor: default; }
+.poruka { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 30px; text-align: center; font-size: 17px; pointer-events: none; }
+
+/* ── PITANJE ── */
+.tabla { display: flex; flex-direction: column; background: var(--surface); border-radius: 28px; padding: 24px 26px 26px; }
+.brojac { display: flex; justify-content: space-between; font-size: 16px; font-weight: 700; }
+.trake { display: flex; gap: 4px; margin: 8px 0 20px; }
+.trake span { flex: 1; height: 8px; border-radius: 4px; background: var(--tint); box-shadow: inset 0 0 0 1px var(--border); }
+.trake .sad { background: var(--tamnija); }
+.trake .da { background: var(--accent); }
+.trake .ne { background: none; box-shadow: inset 0 0 0 2px var(--accent); }
+.upit { font-size: 17px; font-weight: 600; color: var(--muted); }
+.trazi { font-size: 40px; line-height: 1.06; font-weight: 800; letter-spacing: -1.5px; overflow-wrap: break-word; text-wrap: balance; }
+.trazi.duze { font-size: 30px; letter-spacing: -1px; }
+.trazi-zastava { display: block; width: auto; max-width: 100%; height: 150px; object-fit: contain; object-position: left; margin-top: 8px; filter: drop-shadow(0 0 1px var(--muted)); }
+.odgovor { font-size: 17px; line-height: 1.4; margin-top: 14px; }
+.odgovor strong { display: block; font-size: 22px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; }
+.podatak { display: flex; align-items: center; gap: 14px; margin-top: 16px; padding: 14px 16px; background: var(--tint); border-radius: 20px; font-size: 16px; line-height: 1.3; }
+.podatak img { width: 64px; max-height: 48px; object-fit: contain; flex-shrink: 0; filter: drop-shadow(0 0 1px var(--muted)); }
+.podatak strong { display: block; font-size: 20px; line-height: 1.15; font-weight: 800; letter-spacing: -0.5px; }
+.dugmad { display: flex; flex-direction: column; gap: 8px; margin-top: auto; padding-top: 20px; }
+.glavno, .sporedno { min-height: 56px; padding: 0 20px; border: 0; border-radius: 28px; font-size: 18px; font-weight: 700; cursor: pointer; }
+.glavno { background: var(--accent); color: #fff; }
+.glavno:hover { background: var(--accent-dark); }
+.sporedno { background: var(--tint); }
+.sporedno:hover { background: var(--bg); }
+.zbir { font-size: 88px; line-height: 0.95; font-weight: 800; letter-spacing: -4px; }
+.zbir span { font-size: 36px; letter-spacing: -1px; }
+.promaseni { list-style: none; margin-top: 8px; }
+.promaseni li { display: flex; align-items: center; gap: 12px; padding: 7px 0; font-size: 17px; font-weight: 700; line-height: 1.25; }
+.promaseni img { width: 34px; height: 24px; object-fit: contain; flex-shrink: 0; filter: drop-shadow(0 0 1px var(--muted)); }
+.naslovce { font-size: 17px; color: var(--muted); font-weight: 600; margin-top: 18px; }
+
+@media (max-width: 800px) {
+  .page-head { gap: 14px; padding-bottom: 12px; }
+  .page-head h1 { font-size: 36px; letter-spacing: -1.4px; }
+  .page-head p { font-size: 17px; margin-top: 4px; }
+  .page-head { padding-top: 0; }
+  .page-head img { width: 60px; height: 60px; }
+  .topbar, .page-head, .izbor, .raspored { padding-inline: 14px; }
+  .izbor { padding-bottom: 12px; }
+  .red { margin: -3px -14px; padding: 3px 14px; width: calc(100% + 28px); }
+  .raspored { grid-template-columns: minmax(0, 1fr); gap: 10px; padding-bottom: 20px; }
+  .tabla { order: -1; border-radius: 24px; padding: 14px 18px 16px; }
+  /* Pitanje levo, dugme desno, uvek iste visine, da mapa ne skače i da sve stane na ekran */
+  .tabla.igra { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto auto 1fr; column-gap: 12px; height: 168px; }
+  .igra .brojac, .igra .trake, .igra .odgovor, .igra .upit { grid-column: 1 / -1; }
+  .igra .brojac { grid-row: 1; }
+  .igra .trake { grid-row: 2; }
+  .igra .upit, .igra .odgovor { grid-row: 3; font-size: 16px; line-height: 1.3; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .igra .odgovor:empty { display: none; }
+  .igra .upit:has(~ .odgovor:not(:empty)) { visibility: hidden; }
+  .igra .odgovor strong { display: inline; font-size: inherit; letter-spacing: 0; margin-right: 6px; }
+  .igra .trazi, .igra .trazi-zastava, .igra .podatak { grid-column: 1; grid-row: 4; align-self: center; }
+  .igra .podatak { background: none; padding: 0; margin: 0; gap: 12px; font-size: 15px; }
+  .igra .podatak img { width: 48px; }
+  .igra .podatak strong { font-size: 19px; }
+  .igra .dugmad { grid-column: 2; grid-row: 4; align-self: center; padding: 0; margin: 0; }
+  .trake { margin: 6px 0 8px; }
+  .trake span { height: 6px; }
+  .trazi { font-size: 30px; letter-spacing: -1px; }
+  .trazi.duze { font-size: 21px; letter-spacing: -0.5px; }
+  .trazi-zastava { height: 62px; margin: 0; }
+  .dugmad { flex-direction: row; }
+  .dugmad button { flex: 1; min-height: 48px; padding: 0 20px; font-size: 17px; }
+  .mapa { height: calc(100vh - 424px); height: calc(100svh - 424px); min-height: 340px; border-radius: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Navigacija">
+  <a href="../../index.html" class="header-back">&#8592; Pub Quiz</a>
+  <a href="../../index.html#geografija">Geografija</a>
+</nav>
+<header class="page-head">
+  <div>
+    <h1>Slepe mape</h1>
+    <p>Pronađi državu na mapi bez imena</p>
+  </div>
+  <img src="../../assets/img/crtezi/geografija.svg" alt="" width="124" height="124">
+</header>
+
+<div class="izbor">
+  <div class="red" id="mestaDugmad" role="group" aria-label="Kontinent"></div>
+  <div class="red" id="vrsteDugmad" role="group" aria-label="Šta se traži"></div>
+</div>
+
+<main class="raspored">
+  <div class="mapa" id="mapa">
+    <div id="crtez"></div>
+    <div class="tacke" id="tacke"></div>
+    <div class="zum">
+      <button type="button" id="plus" aria-label="Uvećaj">+</button>
+      <button type="button" id="minus" aria-label="Umanji">&#8722;</button>
+    </div>
+    <div class="poruka" id="poruka" hidden></div>
+  </div>
+  <section class="tabla" id="tabla" aria-live="polite"></section>
+</main>
+
+<script>
+// Isti spisak država kao u geografija/zastave, samo sa podacima za vežbanje.
+// Bez polja grad: grad se zove isto kao država, ili je sporan (Izrael, Palestina), pa se ne pita.
+var KONTINENTI = [
+  {id: 'europe', ime: 'Evropa', drzave: [
+    {kod: 'al', ime: 'Albanija', grad: 'Tirana'},
+    {kod: 'ad', ime: 'Andora', grad: 'Andora la Velja'},
+    {kod: 'at', ime: 'Austrija', grad: 'Beč'},
+    {kod: 'be', ime: 'Belgija', grad: 'Brisel'},
+    {kod: 'by', ime: 'Belorusija', grad: 'Minsk'},
+    {kod: 'ba', ime: 'Bosna i Hercegovina', grad: 'Sarajevo'},
+    {kod: 'bg', ime: 'Bugarska', grad: 'Sofija'},
+    {kod: 'me', ime: 'Crna Gora', grad: 'Podgorica'},
+    {kod: 'cz', ime: 'Češka', grad: 'Prag'},
+    {kod: 'dk', ime: 'Danska', grad: 'Kopenhagen'},
+    {kod: 'ee', ime: 'Estonija', grad: 'Talin'},
+    {kod: 'fi', ime: 'Finska', grad: 'Helsinki'},
+    {kod: 'fr', ime: 'Francuska', grad: 'Pariz'},
+    {kod: 'gr', ime: 'Grčka', grad: 'Atina'},
+    {kod: 'nl', ime: 'Holandija', grad: 'Amsterdam'},
+    {kod: 'hr', ime: 'Hrvatska', grad: 'Zagreb'},
+    {kod: 'ie', ime: 'Irska', grad: 'Dublin'},
+    {kod: 'is', ime: 'Island', grad: 'Rejkjavik'},
+    {kod: 'it', ime: 'Italija', grad: 'Rim'},
+    {kod: 'cy', ime: 'Kipar', grad: 'Nikozija'},
+    {kod: 'xk', ime: 'Kosovo', grad: 'Priština'},
+    {kod: 'lv', ime: 'Letonija', grad: 'Riga'},
+    {kod: 'li', ime: 'Lihtenštajn', grad: 'Vaduz'},
+    {kod: 'lt', ime: 'Litvanija', grad: 'Vilnjus'},
+    {kod: 'lu', ime: 'Luksemburg'},
+    {kod: 'hu', ime: 'Mađarska', grad: 'Budimpešta'},
+    {kod: 'mt', ime: 'Malta', grad: 'Valeta'},
+    {kod: 'md', ime: 'Moldavija', grad: 'Kišinjev'},
+    {kod: 'mc', ime: 'Monako'},
+    {kod: 'de', ime: 'Nemačka', grad: 'Berlin'},
+    {kod: 'no', ime: 'Norveška', grad: 'Oslo'},
+    {kod: 'pl', ime: 'Poljska', grad: 'Varšava'},
+    {kod: 'pt', ime: 'Portugalija', grad: 'Lisabon'},
+    {kod: 'ro', ime: 'Rumunija', grad: 'Bukurešt'},
+    {kod: 'ru', ime: 'Rusija', grad: 'Moskva'},
+    {kod: 'sm', ime: 'San Marino'},
+    {kod: 'mk', ime: 'Severna Makedonija', grad: 'Skoplje'},
+    {kod: 'sk', ime: 'Slovačka', grad: 'Bratislava'},
+    {kod: 'si', ime: 'Slovenija', grad: 'Ljubljana'},
+    {kod: 'rs', ime: 'Srbija', grad: 'Beograd'},
+    {kod: 'es', ime: 'Španija', grad: 'Madrid'},
+    {kod: 'ch', ime: 'Švajcarska', grad: 'Bern'},
+    {kod: 'se', ime: 'Švedska', grad: 'Stokholm'},
+    {kod: 'ua', ime: 'Ukrajina', grad: 'Kijev'},
+    {kod: 'va', ime: 'Vatikan'},
+    {kod: 'gb', ime: 'Velika Britanija', grad: 'London'}
+  ]},
+  {id: 'asia', ime: 'Azija', drzave: [
+    {kod: 'af', ime: 'Avganistan', grad: 'Kabul'},
+    {kod: 'az', ime: 'Azerbejdžan', grad: 'Baku'},
+    {kod: 'bh', ime: 'Bahrein', grad: 'Manama'},
+    {kod: 'bd', ime: 'Bangladeš', grad: 'Daka'},
+    {kod: 'bn', ime: 'Brunej', grad: 'Bandar Seri Begavan'},
+    {kod: 'bt', ime: 'Butan', grad: 'Timpu'},
+    {kod: 'ph', ime: 'Filipini', grad: 'Manila'},
+    {kod: 'ge', ime: 'Gruzija', grad: 'Tbilisi'},
+    {kod: 'in', ime: 'Indija', grad: 'Nju Delhi'},
+    {kod: 'id', ime: 'Indonezija', grad: 'Džakarta'},
+    {kod: 'iq', ime: 'Irak', grad: 'Bagdad'},
+    {kod: 'ir', ime: 'Iran', grad: 'Teheran'},
+    {kod: 'tl', ime: 'Istočni Timor', grad: 'Dili'},
+    {kod: 'il', ime: 'Izrael'},
+    {kod: 'jp', ime: 'Japan', grad: 'Tokio'},
+    {kod: 'ye', ime: 'Jemen', grad: 'Sana'},
+    {kod: 'am', ime: 'Jermenija', grad: 'Jerevan'},
+    {kod: 'jo', ime: 'Jordan', grad: 'Aman'},
+    {kod: 'kr', ime: 'Južna Koreja', grad: 'Seul'},
+    {kod: 'kh', ime: 'Kambodža', grad: 'Pnom Pen'},
+    {kod: 'qa', ime: 'Katar', grad: 'Doha'},
+    {kod: 'kz', ime: 'Kazahstan', grad: 'Astana'},
+    {kod: 'cn', ime: 'Kina', grad: 'Peking'},
+    {kod: 'kg', ime: 'Kirgistan', grad: 'Biškek'},
+    {kod: 'kw', ime: 'Kuvajt'},
+    {kod: 'la', ime: 'Laos', grad: 'Vijentan'},
+    {kod: 'lb', ime: 'Liban', grad: 'Bejrut'},
+    {kod: 'mv', ime: 'Maldivi', grad: 'Male'},
+    {kod: 'my', ime: 'Malezija', grad: 'Kuala Lumpur'},
+    {kod: 'mm', ime: 'Mjanmar', grad: 'Nejpjido'},
+    {kod: 'mn', ime: 'Mongolija', grad: 'Ulan Bator'},
+    {kod: 'np', ime: 'Nepal', grad: 'Katmandu'},
+    {kod: 'om', ime: 'Oman', grad: 'Muskat'},
+    {kod: 'pk', ime: 'Pakistan', grad: 'Islamabad'},
+    {kod: 'ps', ime: 'Palestina'},
+    {kod: 'sa', ime: 'Saudijska Arabija', grad: 'Rijad'},
+    {kod: 'kp', ime: 'Severna Koreja', grad: 'Pjongjang'},
+    {kod: 'sg', ime: 'Singapur'},
+    {kod: 'sy', ime: 'Sirija', grad: 'Damask'},
+    {kod: 'lk', ime: 'Šri Lanka', grad: 'Šri Džajavardenepura Kote'},
+    {kod: 'tj', ime: 'Tadžikistan', grad: 'Dušanbe'},
+    {kod: 'th', ime: 'Tajland', grad: 'Bangkok'},
+    {kod: 'tw', ime: 'Tajvan', grad: 'Tajpej'},
+    {kod: 'tm', ime: 'Turkmenistan', grad: 'Ašhabad'},
+    {kod: 'tr', ime: 'Turska', grad: 'Ankara'},
+    {kod: 'ae', ime: 'Ujedinjeni Arapski Emirati', grad: 'Abu Dabi'},
+    {kod: 'uz', ime: 'Uzbekistan', grad: 'Taškent'},
+    {kod: 'vn', ime: 'Vijetnam', grad: 'Hanoi'}
+  ]},
+  {id: 'africa', ime: 'Afrika', drzave: [
+    {kod: 'dz', ime: 'Alžir'},
+    {kod: 'ao', ime: 'Angola', grad: 'Luanda'},
+    {kod: 'bj', ime: 'Benin', grad: 'Porto-Novo'},
+    {kod: 'bw', ime: 'Bocvana', grad: 'Gaborne'},
+    {kod: 'bf', ime: 'Burkina Faso', grad: 'Vagadugu'},
+    {kod: 'bi', ime: 'Burundi', grad: 'Gitega'},
+    {kod: 'cf', ime: 'Centralnoafrička Republika', grad: 'Bangui'},
+    {kod: 'td', ime: 'Čad', grad: 'Ndžamena'},
+    {kod: 'cd', ime: 'Demokratska Republika Kongo', grad: 'Kinšasa'},
+    {kod: 'dj', ime: 'Džibuti'},
+    {kod: 'eg', ime: 'Egipat', grad: 'Kairo'},
+    {kod: 'gq', ime: 'Ekvatorijalna Gvineja', grad: 'Siudad de la Pas (do 2026. Malabo)'},
+    {kod: 'er', ime: 'Eritreja', grad: 'Asmara'},
+    {kod: 'sz', ime: 'Esvatini (Svazilend)', grad: 'Mbabane'},
+    {kod: 'et', ime: 'Etiopija', grad: 'Adis Abeba'},
+    {kod: 'ga', ime: 'Gabon', grad: 'Libreville'},
+    {kod: 'gm', ime: 'Gambija', grad: 'Bandžul'},
+    {kod: 'gh', ime: 'Gana', grad: 'Akra'},
+    {kod: 'gn', ime: 'Gvineja', grad: 'Konakri'},
+    {kod: 'gw', ime: 'Gvineja Bisau', grad: 'Bisau'},
+    {kod: 'ss', ime: 'Južni Sudan', grad: 'Džuba'},
+    {kod: 'za', ime: 'Južnoafrička Republika', grad: 'Pretorija, Kejptaun i Blumfontejn'},
+    {kod: 'cm', ime: 'Kamerun', grad: 'Jaunde'},
+    {kod: 'ke', ime: 'Kenija', grad: 'Najrobi'},
+    {kod: 'km', ime: 'Komorska Ostrva', grad: 'Moroni'},
+    {kod: 'ls', ime: 'Lesoto', grad: 'Maseru'},
+    {kod: 'lr', ime: 'Liberija', grad: 'Monrovija'},
+    {kod: 'ly', ime: 'Libija', grad: 'Tripoli'},
+    {kod: 'mg', ime: 'Madagaskar', grad: 'Antananarivo'},
+    {kod: 'mw', ime: 'Malavi', grad: 'Lilogve'},
+    {kod: 'ml', ime: 'Mali', grad: 'Bamako'},
+    {kod: 'ma', ime: 'Maroko', grad: 'Rabat'},
+    {kod: 'mu', ime: 'Mauricijus', grad: 'Port Luis'},
+    {kod: 'mr', ime: 'Mauritanija', grad: 'Nuakšot'},
+    {kod: 'mz', ime: 'Mozambik', grad: 'Maputo'},
+    {kod: 'na', ime: 'Namibija', grad: 'Vindhuk'},
+    {kod: 'ne', ime: 'Niger', grad: 'Nijamej'},
+    {kod: 'ng', ime: 'Nigerija', grad: 'Abudža'},
+    {kod: 'ci', ime: 'Obala Slonovače', grad: 'Jamusukro'},
+    {kod: 'cg', ime: 'Republika Kongo', grad: 'Brazavil'},
+    {kod: 'rw', ime: 'Ruanda', grad: 'Kigali'},
+    {kod: 'st', ime: 'Sao Tome i Principe', grad: 'Sao Tome'},
+    {kod: 'sc', ime: 'Sejšeli', grad: 'Viktorija'},
+    {kod: 'sn', ime: 'Senegal', grad: 'Dakar'},
+    {kod: 'sl', ime: 'Sijera Leone', grad: 'Fritaun'},
+    {kod: 'so', ime: 'Somalija', grad: 'Mogadiš'},
+    {kod: 'sd', ime: 'Sudan', grad: 'Kartum'},
+    {kod: 'tz', ime: 'Tanzanija', grad: 'Dodoma'},
+    {kod: 'tg', ime: 'Togo', grad: 'Lome'},
+    {kod: 'tn', ime: 'Tunis'},
+    {kod: 'ug', ime: 'Uganda', grad: 'Kampala'},
+    {kod: 'zm', ime: 'Zambija', grad: 'Lusaka'},
+    {kod: 'cv', ime: 'Zelenortska Ostrva', grad: 'Praja'},
+    {kod: 'zw', ime: 'Zimbabve', grad: 'Harare'}
+  ]},
+  {id: 'namerica', ime: 'Severna Amerika', drzave: [
+    {kod: 'ag', ime: 'Antigva i Barbuda', grad: 'Sent Džons'},
+    {kod: 'bs', ime: 'Bahami', grad: 'Nasau'},
+    {kod: 'bb', ime: 'Barbados', grad: 'Bridžtaun'},
+    {kod: 'bz', ime: 'Belize', grad: 'Belmopan'},
+    {kod: 'dm', ime: 'Dominika', grad: 'Rozo'},
+    {kod: 'do', ime: 'Dominikanska Republika', grad: 'Santo Domingo'},
+    {kod: 'sv', ime: 'El Salvador', grad: 'San Salvador'},
+    {kod: 'gd', ime: 'Grenada', grad: 'Sent Džordžs'},
+    {kod: 'gt', ime: 'Gvatemala', grad: 'Gvatemala Siti'},
+    {kod: 'ht', ime: 'Haiti', grad: 'Port-o-Prens'},
+    {kod: 'hn', ime: 'Honduras', grad: 'Tegusigalpa'},
+    {kod: 'jm', ime: 'Jamajka', grad: 'Kingston'},
+    {kod: 'ca', ime: 'Kanada', grad: 'Otava'},
+    {kod: 'cr', ime: 'Kostarika', grad: 'San Hose'},
+    {kod: 'cu', ime: 'Kuba', grad: 'Havana'},
+    {kod: 'mx', ime: 'Meksiko', grad: 'Meksiko Siti'},
+    {kod: 'ni', ime: 'Nikaragva', grad: 'Managva'},
+    {kod: 'pa', ime: 'Panama', grad: 'Panama Siti'},
+    {kod: 'us', ime: 'SAD', grad: 'Vašington D.C.'},
+    {kod: 'kn', ime: 'Sent Kits i Nevis', grad: 'Baseter'},
+    {kod: 'lc', ime: 'Sveta Lucija', grad: 'Kastris'},
+    {kod: 'vc', ime: 'Sveti Vinsent i Grenadini', grad: 'Kingstaun'},
+    {kod: 'tt', ime: 'Trinidad i Tobago', grad: 'Port of Spejn'}
+  ]},
+  {id: 'samerica', ime: 'Južna Amerika', drzave: [
+    {kod: 'ar', ime: 'Argentina', grad: 'Buenos Ajres'},
+    {kod: 'bo', ime: 'Bolivija', grad: 'Sukre'},
+    {kod: 'br', ime: 'Brazil', grad: 'Brazilija'},
+    {kod: 'cl', ime: 'Čile', grad: 'Santjago'},
+    {kod: 'ec', ime: 'Ekvador', grad: 'Kito'},
+    {kod: 'gy', ime: 'Gvajana', grad: 'Džordžtaun'},
+    {kod: 'co', ime: 'Kolumbija', grad: 'Bogota'},
+    {kod: 'py', ime: 'Paragvaj', grad: 'Asunsion'},
+    {kod: 'pe', ime: 'Peru', grad: 'Lima'},
+    {kod: 'sr', ime: 'Surinam', grad: 'Paramaribo'},
+    {kod: 'uy', ime: 'Urugvaj', grad: 'Montevideo'},
+    {kod: 've', ime: 'Venecuela', grad: 'Karakas'}
+  ]},
+  {id: 'oceania', ime: 'Okeanija', drzave: [
+    {kod: 'au', ime: 'Australija', grad: 'Kanbera'},
+    {kod: 'fj', ime: 'Fidži', grad: 'Suva'},
+    {kod: 'ki', ime: 'Kiribati', grad: 'Južna Tarava'},
+    {kod: 'mh', ime: 'Maršalska Ostrva', grad: 'Madžuro'},
+    {kod: 'fm', ime: 'Mikronezija', grad: 'Palikir'},
+    {kod: 'nr', ime: 'Nauru', grad: 'Jaren'},
+    {kod: 'nz', ime: 'Novi Zeland', grad: 'Velington'},
+    {kod: 'pw', ime: 'Palau', grad: 'Ngerulmud'},
+    {kod: 'pg', ime: 'Papua Nova Gvineja', grad: 'Port Morsbi'},
+    {kod: 'ws', ime: 'Samoa', grad: 'Apija'},
+    {kod: 'sb', ime: 'Solomonska Ostrva', grad: 'Honiara'},
+    {kod: 'to', ime: 'Tonga', grad: 'Nukualofa'},
+    {kod: 'tv', ime: 'Tuvalu', grad: 'Funafuti'},
+    {kod: 'vu', ime: 'Vanuatu', grad: 'Port Vila'}
+  ]}
+];
+
+var VRSTE = [
+  {id: 'drzava', ime: 'Države', upit: 'Pronađi na mapi'},
+  {id: 'zastava', ime: 'Zastave', upit: 'Čija je ovo zastava?'},
+  {id: 'grad', ime: 'Glavni gradovi', upit: 'Čiji je ovo glavni grad?'}
+];
+var U_KRUGU = 10;
+var NAJVECI_ZUM = 24;
+
+function el(id) { return document.getElementById(id); }
+var mapa = el('mapa'), tabla = el('tabla'), tacke = el('tacke'), poruka = el('poruka');
+
+// ─── ZNANJE ─────────────────────────────────────────────────────────────────
+// pq-mape: { vrsta: { kod: 1 pogođeno iz prve, 0 promašeno } }, uvek poslednji pokušaj
+var znanje = {};
+try { znanje = JSON.parse(localStorage.getItem('pq-mape')) || {}; } catch (e) {}
+function zapamti(kod, tacno) {
+  znanje[vrsta] = znanje[vrsta] || {};
+  znanje[vrsta][kod] = tacno ? 1 : 0;
+  try { localStorage.setItem('pq-mape', JSON.stringify(znanje)); } catch (e) {}
+}
+
+// ─── KRUG PITANJA ───────────────────────────────────────────────────────────
+var mesto = 'europe', vrsta = 'drzava';
+var krug = null;   // { pitanja, i, ishodi: [true/false], pokusaj, gotovo, pogresna }
+
+function izmesaj(a) {
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1)), t = a[i];
+    a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function sviZaIzbor() {
+  var sve = [];
+  KONTINENTI.forEach(function(k) {
+    if (mesto !== 'svet' && mesto !== k.id) return;
+    k.drzave.forEach(function(d) {
+      if (vrsta !== 'grad' || d.grad) sve.push({ kod: d.kod, ime: d.ime, grad: d.grad, mapa: k.id });
+    });
+  });
+  return sve;
+}
+// Do pola kruga su ranije promašene, zatim one koje još nisu pitane, pa ostale
+function izaberiPitanja() {
+  var z = znanje[vrsta] || {}, sve = izmesaj(sviZaIzbor());
+  var promasene = sve.filter(function(d) { return z[d.kod] === 0; });
+  var nove = sve.filter(function(d) { return !(d.kod in z); });
+  var znane = sve.filter(function(d) { return z[d.kod] === 1; });
+  var red = promasene.slice(0, U_KRUGU / 2).concat(nove, znane, promasene.slice(U_KRUGU / 2));
+  return izmesaj(red.slice(0, U_KRUGU));
+}
+function noviKrug(pitanja) {
+  krug = { pitanja: pitanja || izaberiPitanja(), i: 0, ishodi: [], pokusaj: 0, gotovo: false, pogresna: null };
+  pitaj();
+}
+function sada() { return krug.pitanja[krug.i]; }
+
+function pitaj() {
+  krug.pokusaj = 0;
+  krug.gotovo = false;
+  krug.pogresna = null;
+  oznaceno = {};
+  mapa.classList.add('pitanje');
+  nacrtajTablu();
+  prikaziMapu(sada().mapa, celaMapa);
+  var sledece = krug.pitanja[krug.i + 1];
+  if (sledece) ucitaj(sledece.mapa).catch(function() {});
+}
+
+function odgovori(kod) {
+  if (krug.gotovo) return;
+  if (kod === sada().kod) return zavrsi(krug.pokusaj === 0, true);
+  krug.pogresna = kod;
+  krug.pokusaj++;
+  oznaceno = {};
+  oznaceno[kod] = 'pogresna';
+  if (krug.pokusaj === 2) return zavrsi(false);
+  oboji();
+  nacrtajTablu();
+}
+function zavrsi(izPrve, pogodjeno) {
+  krug.gotovo = true;
+  krug.pogodjeno = !!pogodjeno;
+  krug.ishodi[krug.i] = izPrve;
+  zapamti(sada().kod, izPrve);
+  oznaceno[sada().kod] = 'tacna';
+  mapa.classList.remove('pitanje');
+  oboji();
+  pokazi(sada().kod);
+  nacrtajTablu();
+  tabla.querySelector('.glavno').focus({ preventScroll: true });
+}
+function dalje() {
+  if (krug.i + 1 < krug.pitanja.length) { krug.i++; pitaj(); }
+  else { krug.i = krug.pitanja.length; oznaceno = {}; oboji(); celaMapa(); nacrtajRezultat(); }
+}
+
+// ─── TABLA ──────────────────────────────────────────────────────────────────
+function slika(kod, klasa, opis) { return '<img' + (klasa ? ' class="' + klasa + '"' : '') + ' src="../../assets/img/zastave/' + kod + '.webp" alt="' + (opis || '') + '">'; }
+function imeDrzave(kod) {
+  for (var i = 0; i < KONTINENTI.length; i++) {
+    for (var j = 0; j < KONTINENTI[i].drzave.length; j++) if (KONTINENTI[i].drzave[j].kod === kod) return KONTINENTI[i].drzave[j].ime;
+  }
+}
+function imeKontinenta(id) { return id === 'svet' ? 'Ceo svet' : KONTINENTI.filter(function(k) { return k.id === id; })[0].ime; }
+
+function trake() {
+  return '<div class="trake" aria-hidden="true">' + krug.pitanja.map(function(p, i) {
+    var o = krug.ishodi[i];
+    return '<span class="' + (o === true ? 'da' : o === false ? 'ne' : i === krug.i ? 'sad' : '') + '"></span>';
+  }).join('') + '</div>';
+}
+
+function nacrtajTablu(napomena) {
+  var d = sada(), v = VRSTE.filter(function(x) { return x.id === vrsta; })[0];
+  var h = '<div class="brojac"><span>' + (krug.i + 1) + ' od ' + krug.pitanja.length + '</span><span>' + imeKontinenta(d.mapa) + '</span></div>' + trake();
+  if (krug.gotovo) {
+    var iz = krug.ishodi[krug.i];
+    h += '<div class="podatak">' + slika(d.kod) + '<div><strong>' + d.ime + '</strong>' + (d.grad || '') + '</div></div>' +
+      '<div class="odgovor"><strong>' + (iz ? 'Tačno!' : krug.pogodjeno ? 'Tačno, iz drugog pokušaja' : 'Tu je, na mapi') + '</strong>' +
+      (krug.pokusaj === 2 ? 'Dodirnuto: ' + imeDrzave(krug.pogresna) : '') + '</div>' +
+      '<div class="dugmad"><button type="button" class="glavno" data-radi="dalje">' + (krug.i + 1 < krug.pitanja.length ? 'Sledeća' : 'Rezultat') + '</button></div>';
+  } else {
+    var tekst = vrsta === 'grad' ? d.grad : d.ime;
+    h += '<div class="upit">' + v.upit + '</div>' +
+      (vrsta === 'zastava' ? slika(d.kod, 'trazi-zastava', 'Zastava koju treba prepoznati') : '<div class="trazi' + (tekst.length > 14 ? ' duze' : '') + '">' + tekst + '</div>') +
+      '<div class="odgovor">' + (napomena || (krug.pogresna ? '<strong>To je ' + imeDrzave(krug.pogresna) + '</strong>Probaj još jednom.' : '')) + '</div>' +
+      '<div class="dugmad"><button type="button" class="sporedno" data-radi="neznam">Ne znam</button></div>';
+  }
+  tabla.className = 'tabla igra';
+  tabla.innerHTML = h;
+}
+
+function nacrtajRezultat() {
+  var iz = krug.ishodi.filter(Boolean).length;
+  var lose = krug.pitanja.filter(function(p, i) { return !krug.ishodi[i]; });
+  var sve = sviZaIzbor(), z = znanje[vrsta] || {};
+  var zna = sve.filter(function(d) { return z[d.kod] === 1; }).length;
+  tabla.className = 'tabla';
+  tabla.innerHTML = '<div class="zbir">' + iz + '<span> od ' + krug.pitanja.length + '</span></div>' +
+    '<div class="odgovor"><strong>Pogođeno iz prve</strong>' + imeKontinenta(mesto) + ', ' + VRSTE.filter(function(x) { return x.id === vrsta; })[0].ime.toLowerCase() + ': do sada znaš ' + zna + ' od ' + sve.length + '.</div>' +
+    (lose.length ? '<div class="naslovce">Za ponavljanje</div><ul class="promaseni">' + lose.map(function(d) {
+      return '<li>' + slika(d.kod) + '<span>' + d.ime + (vrsta === 'grad' ? ', ' + d.grad : '') + '</span></li>';
+    }).join('') + '</ul>' : '') +
+    '<div class="dugmad"><button type="button" class="glavno" data-radi="novi">Novi krug</button>' +
+    (lose.length ? '<button type="button" class="sporedno" data-radi="ponovi">Ponovi promašene</button>' : '') + '</div>';
+  tabla.querySelector('.glavno').focus({ preventScroll: true });
+}
+
+tabla.addEventListener('click', function(e) {
+  var b = e.target.closest('[data-radi]');
+  if (!b) return;
+  if (b.dataset.radi === 'dalje') dalje();
+  if (b.dataset.radi === 'novi') noviKrug();
+  if (b.dataset.radi === 'ponovi') noviKrug(izmesaj(krug.pitanja.filter(function(p, i) { return !krug.ishodi[i]; })));
+  if (b.dataset.radi === 'neznam' && spremna()) zavrsi(false);
+});
+
+// ─── MAPA ───────────────────────────────────────────────────────────────────
+var ucitano = {}, naMapi = null, grupa = null;
+var okvir = [1000, 1000];
+var pogled = { k: 1, x: 0, y: 0 };
+var drzave = {};     // kod -> { kod, x, y, r, oblik, tacka }
+var oznaceno = {};   // kod -> 'pogresna' ili 'tacna'
+
+function spremna() { return grupa && naMapi === sada().mapa; }
+
+function ucitaj(id) {
+  if (!ucitano[id]) {
+    ucitano[id] = fetch('../../assets/img/mape/' + id + '.svg').then(function(r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.text();
+    });
+    ucitano[id].catch(function() { delete ucitano[id]; });
+  }
+  return ucitano[id];
+}
+
+function prikaziMapu(id, posle) {
+  if (naMapi === id && grupa) { oboji(); posle(); return; }
+  naMapi = id;
+  grupa = null;
+  drzave = {};
+  el('crtez').innerHTML = '';
+  tacke.innerHTML = '';
+  poruka.textContent = 'Učitavam mapu…';
+  poruka.hidden = false;
+  ucitaj(id).then(function(t) {
+    if (naMapi !== id) return;
+    postaviMapu(t, id);
+    poruka.hidden = true;
+    oboji();
+    posle();
+  }).catch(function() {
+    if (naMapi !== id) return;
+    naMapi = null;
+    poruka.textContent = 'Mapa nije učitana. Proveri internet vezu, pa ponovo izaberi kontinent.';
+  });
+}
+
+function postaviMapu(tekst, id) {
+  el('crtez').innerHTML = tekst;
+  var svg = el('crtez').querySelector('svg');
+  var vb = svg.getAttribute('viewBox').split(' ');
+  okvir = [+vb[2], +vb[3]];
+  svg.removeAttribute('viewBox');
+  svg.setAttribute('aria-hidden', 'true');
+  grupa = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  while (svg.firstChild) grupa.appendChild(svg.firstChild);
+  svg.appendChild(grupa);
+  KONTINENTI.filter(function(k) { return k.id === id; })[0].drzave.forEach(function(d) {
+    var p = grupa.querySelector('path[data-iso="' + d.kod + '"][data-x]');
+    if (!p) return;
+    p.classList.add('uigri');
+    var t = document.createElement('span');
+    tacke.appendChild(t);
+    drzave[d.kod] = { kod: d.kod, ime: d.ime, x: +p.dataset.x, y: +p.dataset.y, r: +p.dataset.r, povrsina: +p.dataset.a, oblik: p, tacka: t };
+  });
+}
+
+function razmera() { return Math.min(mapa.clientWidth / okvir[0], mapa.clientHeight / okvir[1]) * 0.94; }
+function celaMapa() { pogled = { k: 1, x: 0, y: 0 }; osvezi(); }
+
+function oboji() {
+  tacke.querySelectorAll('b').forEach(function(b) { b.remove(); });
+  Object.keys(drzave).forEach(function(kod) {
+    var d = drzave[kod], o = oznaceno[kod];
+    ['pogresna', 'tacna'].forEach(function(k) {
+      d.oblik.classList.toggle(k, o === k);
+      d.tacka.classList.toggle(k, o === k);
+    });
+    d.natpis = null;
+    if (o) {
+      d.natpis = document.createElement('b');
+      d.natpis.className = o;
+      d.natpis.textContent = d.ime;
+      tacke.appendChild(d.natpis);
+    }
+  });
+  osvezi();
+}
+
+var zakazano = false;
+function osvezi() {
+  if (zakazano) return;
+  zakazano = true;
+  requestAnimationFrame(function() { zakazano = false; nacrtaj(); });
+}
+function nacrtaj() {
+  if (!grupa) return;
+  pogled.k = Math.max(1, Math.min(NAJVECI_ZUM, pogled.k));
+  var s = razmera() * pogled.k;
+  [['x', mapa.clientWidth, okvir[0] * s], ['y', mapa.clientHeight, okvir[1] * s]].forEach(function(o) {
+    var osa = o[0], prozor = o[1], sadrzaj = o[2];
+    if (sadrzaj <= prozor) pogled[osa] = (prozor - sadrzaj) / 2;
+    else pogled[osa] = Math.min(60, Math.max(prozor - sadrzaj - 60, pogled[osa]));
+  });
+  grupa.setAttribute('transform', 'translate(' + pogled.x + ' ' + pogled.y + ') scale(' + s + ')');
+  mapa.classList.toggle('uvecana', pogled.k > 1.01);
+  el('plus').disabled = pogled.k >= NAJVECI_ZUM;
+  el('minus').disabled = pogled.k <= 1.01;
+  Object.keys(drzave).forEach(function(kod) {
+    var d = drzave[kod];
+    d.px = d.x * s + pogled.x;
+    d.py = d.y * s + pogled.y;
+    d.pr = d.r * s;                 // koliko je država velika na ekranu
+    d.imaTacku = d.pr < 3.5;        // premala da se vidi: stoji tačka
+    d.tacka.hidden = !d.imaTacku;
+    d.tacka.style.transform = 'translate(' + d.px + 'px,' + d.py + 'px)';
+    if (d.natpis) {
+      d.natpis.hidden = d.px < 0 || d.py < 0 || d.px > mapa.clientWidth || d.py > mapa.clientHeight;
+      var w = d.natpis.offsetWidth;
+      var x = Math.max(6, Math.min(mapa.clientWidth - w - 62, d.px - w / 2));
+      var y = d.py - 14 - Math.min(d.pr, 26) - 26;
+      d.natpis.style.transform = 'translate(' + x + 'px,' + Math.max(6, y) + 'px)';
+    }
+  });
+}
+
+// Posle odgovora: mala država se približi, velika ostaje na celoj mapi
+function pokazi(kod) {
+  var d = drzave[kod];
+  if (!d || d.povrsina > 60000) return celaMapa();
+  var b = d.oblik.getBBox();
+  var pola = Math.max(70, Math.min(500, Math.max(b.width, b.height)));
+  pogled.k = Math.max(1, Math.min(NAJVECI_ZUM, Math.min(mapa.clientWidth, mapa.clientHeight) / (2 * pola) / razmera()));
+  var s = razmera() * pogled.k;
+  pogled.x = mapa.clientWidth / 2 - d.x * s;
+  pogled.y = mapa.clientHeight / 2 - d.y * s;
+  osvezi();
+}
+
+// ─── DODIR ──────────────────────────────────────────────────────────────────
+function naTacki(x, y) {
+  var r = mapa.getBoundingClientRect();
+  var p = document.elementFromPoint(x + r.left, y + r.top);
+  return p && p.closest ? p.closest('#crtez path') : null;
+}
+// Prst je širok: ako pokriva više država od kojih je neka sitna, mapa se prvo uveća i dodir se ne računa
+function dodir(p, prst) {
+  if (!krug || !spremna() || krug.gotovo || krug.i >= krug.pitanja.length) return;
+  var ispod = naTacki(p.x, p.y);
+  var kod = ispod && drzave[ispod.dataset.iso] ? ispod.dataset.iso : null;
+  var blizu = Object.keys(drzave).map(function(k) { return drzave[k]; }).filter(function(d) {
+    d.dalj = Math.hypot(d.px - p.x, d.py - p.y);
+    return d.imaTacku && d.dalj <= (prst ? 20 : 9);
+  }).sort(function(a, b) { return a.dalj - b.dalj; });
+
+  if (prst && pogled.k < 5) {
+    var kandidati = {};
+    if (kod) kandidati[kod] = 1;
+    blizu.forEach(function(d) { kandidati[d.kod] = 1; });
+    for (var i = 0; i < 8; i++) {
+      var o = naTacki(p.x + 12 * Math.cos(i * Math.PI / 4), p.y + 12 * Math.sin(i * Math.PI / 4));
+      if (o && drzave[o.dataset.iso]) kandidati[o.dataset.iso] = 1;
+    }
+    var spisak = Object.keys(kandidati);
+    if (spisak.length > 1 && spisak.some(function(k) { return drzave[k].pr < 10; })) {
+      uvecajOko(p.x, p.y, 6 / pogled.k, true);
+      nacrtajTablu('<strong>Uvećano</strong>Dodirni još jednom.');
+      return;
+    }
+  }
+  if (blizu.length && (blizu[0].dalj <= (prst ? 12 : 7) || !kod)) return odgovori(blizu[0].kod);
+  if (kod) return odgovori(kod);
+  if (ispod) nacrtajTablu('Svetla područja nisu deo ove vežbe.');
+}
+
+function uvecajOko(px, py, faktor, usredi) {
+  var k = Math.max(1, Math.min(NAJVECI_ZUM, pogled.k * faktor)), f = k / pogled.k;
+  pogled.x = (usredi ? mapa.clientWidth / 2 : px) - (px - pogled.x) * f;
+  pogled.y = (usredi ? mapa.clientHeight / 2 : py) - (py - pogled.y) * f;
+  pogled.k = k;
+  osvezi();
+}
+
+var prsti = {}, pomereno = false, pocetak = null;
+function polozaj(e) {
+  var r = mapa.getBoundingClientRect();
+  return { x: e.clientX - r.left, y: e.clientY - r.top };
+}
+mapa.addEventListener('pointerdown', function(e) {
+  if (e.button > 0 || e.target.closest('.zum')) return;
+  if (!Object.keys(prsti).length) { pomereno = false; pocetak = polozaj(e); }
+  prsti[e.pointerId] = polozaj(e);
+});
+window.addEventListener('pointermove', function(e) {
+  var staro = prsti[e.pointerId];
+  if (!staro) return;
+  var novo = polozaj(e), id = Object.keys(prsti);
+  if (id.length === 2) {
+    var drugi = prsti[id[0] == e.pointerId ? id[1] : id[0]];
+    var pre = Math.hypot(staro.x - drugi.x, staro.y - drugi.y);
+    var posle = Math.hypot(novo.x - drugi.x, novo.y - drugi.y);
+    pomereno = true;
+    pogled.x += (novo.x - staro.x) / 2;
+    pogled.y += (novo.y - staro.y) / 2;
+    if (pre > 0) uvecajOko((novo.x + drugi.x) / 2, (novo.y + drugi.y) / 2, posle / pre);
+  } else {
+    if (!pomereno && Math.hypot(novo.x - pocetak.x, novo.y - pocetak.y) < 6) return;
+    pomereno = true;
+    mapa.classList.add('vuce');
+    pogled.x += novo.x - staro.x;
+    pogled.y += novo.y - staro.y;
+    osvezi();
+  }
+  prsti[e.pointerId] = novo;
+});
+function pusti(e) { delete prsti[e.pointerId]; if (!Object.keys(prsti).length) mapa.classList.remove('vuce'); }
+window.addEventListener('pointerup', pusti);
+window.addEventListener('pointercancel', pusti);
+mapa.addEventListener('click', function(e) {
+  if (e.target.closest('.zum')) return;
+  if (pomereno) { pomereno = false; return; }
+  dodir(polozaj(e), e.pointerType === 'touch' || (!e.pointerType && matchMedia('(pointer: coarse)').matches));
+});
+mapa.addEventListener('wheel', function(e) {
+  e.preventDefault();
+  var p = polozaj(e);
+  uvecajOko(p.x, p.y, Math.pow(1.0018, -e.deltaY * (e.deltaMode ? 30 : 1)));
+}, { passive: false });
+function dugmeZum(f) { return function() { uvecajOko(mapa.clientWidth / 2, mapa.clientHeight / 2, f); }; }
+el('plus').addEventListener('click', dugmeZum(1.8));
+el('minus').addEventListener('click', dugmeZum(1 / 1.8));
+window.addEventListener('resize', osvezi);
+
+// ─── IZBOR I POČETAK ────────────────────────────────────────────────────────
+// Adresa: #africa-zastava, #svet-grad...
+function dugmici(kutija, spisak, izaberi) {
+  spisak.forEach(function(s) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.dataset.id = s.id;
+    b.textContent = s.ime;
+    b.addEventListener('click', function() { izaberi(s.id); kreni(); });
+    el(kutija).appendChild(b);
+  });
+}
+dugmici('mestaDugmad', KONTINENTI.concat([{id: 'svet', ime: 'Ceo svet'}]), function(id) { mesto = id; });
+dugmici('vrsteDugmad', VRSTE, function(id) { vrsta = id; });
+
+function kreni() {
+  history.replaceState(null, '', '#' + mesto + '-' + vrsta);
+  [['mestaDugmad', mesto], ['vrsteDugmad', vrsta]].forEach(function(p) {
+    el(p[0]).querySelectorAll('button').forEach(function(b) {
+      var on = b.dataset.id === p[1];
+      b.setAttribute('aria-pressed', on);
+      if (on) b.scrollIntoView({ block: 'nearest', inline: 'center' });
+    });
+  });
+  noviKrug();
+}
+function izAdrese() {
+  var d = location.hash.slice(1).split('-');
+  if (d[0] === 'svet' || KONTINENTI.some(function(k) { return k.id === d[0]; })) mesto = d[0];
+  if (VRSTE.some(function(v) { return v.id === d[1]; })) vrsta = d[1];
+  kreni();
+}
+window.addEventListener('hashchange', izAdrese);
+izAdrese();
+</script>
+</body>
+</html>

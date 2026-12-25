@@ -1,5 +1,5 @@
 // Povećaj broj verzije kad dodaš novu stranicu na spisak ili promeniš ovaj fajl.
-var CACHE = 'pubquiz-v10';
+var CACHE = 'pubquiz-v12';
 var PRECACHE = [
   './',
   'manifest.json',
@@ -13,6 +13,7 @@ var PRECACHE = [
   'assets/img/crtezi/istorija.svg',
   'assets/img/crtezi/muzika.svg',
   'assets/img/crtezi/svastara2.svg',
+  'assets/img/crtezi/aktuelnosti.svg',
   'assets/img/crtezi/mix.svg',
   'assets/img/crtezi/greske.svg',
   'assets/font/libre-franklin-latin-ext.woff2',
@@ -21,6 +22,7 @@ var PRECACHE = [
   'film/oskarovci/index.html',
   'film/reditelji/index.html',
   'geografija/planineReke/index.html',
+  'geografija/slepeMape/index.html',
   'geografija/suncevSistem/index.html',
   'geografija/zastave/index.html',
   'index.html',
@@ -43,6 +45,8 @@ var PRECACHE = [
   'knjizevnost/srpskiPisci/index.html',
   'knjizevnost/stilskeFigure/index.html',
   'kviz/index.html',
+  'plan/index.html',
+  'assets/img/crtezi/plan.svg',
   'muzika/evrovizija/index.html',
   'muzika/kompozitori/index.html',
   'sport/domacini/index.html',
@@ -68,6 +72,11 @@ var PRECACHE = [
   'sport/zlatneekipe/index.html',
   'svastara1/elementi/index.html',
   'svastara1/zivotinje/index.html',
+  'svastara1/hrana/index.html',
+  'svastara1/mitologija/index.html',
+  'svastara1/brendovi/index.html',
+  'svastara1/rekordi/index.html',
+  'svastara1/jezici/index.html',
   'svastara2/bogovi/index.html',
   'svastara2/pronalasci/index.html',
   'assets/img/mape/europe.svg',
