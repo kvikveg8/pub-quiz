@@ -29,10 +29,11 @@ pub-quiz/
 ├── index.html                    # Home page — 8 rounds, all topic cards
 ├── manifest.json                 # PWA manifest
 ├── sw.js                         # Service worker (offline caching)
-├── icon.svg                      # App icon (gold/dark)
+├── icon.svg                      # App icon (white PQ on burgundy)
 ├── CLAUDE.md                     # This file
 │
 ├── assets/
+│   ├── font/                     # Libre Franklin, self-hosted (OFL)
 │   └── img/
 │       ├── icon-180/192/512.png  # PWA icons, rendered from icon.svg
 │       ├── mape/                 # Continent maps (SVG), loaded by geografija/zastave
@@ -101,46 +102,49 @@ pub-quiz/
 
 ## Design System
 
+Light gray page, white cards, **one accent colour (burgundy)**. No second accent, no rainbow categories, no emoji in titles, buttons or cards for topics. Exceptions: flags, chemical element groups, the dark sky in `suncevSistem`.
+
 ### CSS Custom Properties
 
-All pages use this palette. Always use variables, never hardcode hex:
+Always use variables, never hardcode hex:
 
 ```css
 :root {
-  --bg: #0e0a04;        /* very dark background */
-  --surface: #1c1408;   /* card surface */
-  --surface2: #261c0a;  /* slightly lighter surface */
-  --gold: #c9a227;      /* primary accent */
-  --gold2: #e8c84a;     /* bright gold / headings */
-  --gold-dim: #a58a3c;  /* muted gold */
-  --text: #f0e6d0;      /* main body text */
-  --muted: #b39b78;     /* secondary text */
-  --border: #2a1e08;    /* subtle border */
-  --border2: #3a2a0c;   /* stronger border */
+  --bg: #f1efef;          /* page */
+  --surface: #ffffff;     /* cards, buttons, inputs */
+  --surface2: #f7f5f5;
+  --surface3: #e9e5e6;    /* small tags */
+  --accent: #8a1f3d;      /* answers, links, active buttons */
+  --accent-dark: #6d1730; /* hover on accent */
+  --accent-tint: #f6e9ed; /* fun-fact box, highlighted row, hover */
+  --text: #221c1e;
+  --muted: #665a5e;       /* questions, helper text */
+  --border: #ddd7d9;
+  --border2: #c6bdc0;
+  --sirina: 860px;        /* content width of the page, aligns the header */
 }
 ```
 
-Each **era page** adds its own `--era-color` for accent theming:
-
-| Civilizacija | `--era-color` | Hex |
-|---|---|---|
-| Mesopotamija | tamno-žuta | `#c8a832` |
-| Stari Egipat | zlatno-oker | `#d4943a` |
-| Stara Grčka | plavo-siva | `#5a8ab8` |
-| Rimsko carstvo | tamno-crvena | `#c84040` |
-| Stara Kina | tamno-zelena | `#4ab860` |
-| Stara Indija | tamno-ljubičasta | `#b060c8` |
-| Paleolitik | zlatna | `#c9a227` |
-| Mezolitik | tirkizna | `#3ab8a0` |
-| Neolitik | zelena | `#4ab860` |
-| Bronzano doba | bronzana | `#c89040` |
-
 ### Typography
 
-- Font: `Georgia, 'Times New Roman', serif` — always serif
-- Headings: `color: var(--era-color)`, `font-weight: normal`, `letter-spacing: 3px`
-- Body: `color: var(--text)`
-- Helper: `color: var(--muted)`
+- Font: `'Libre Franklin', system-ui, sans-serif`, loaded with two `@font-face` rules (latin, latin-ext) from `assets/font/`. Never from Google Fonts.
+- Page `h1`: 42px (32px on phone), weight 800, tight letter-spacing.
+- The answer (name, title, winner, number) is always the biggest thing on a card: 22–28px, weight 800, `--accent`.
+- Sentence case. No uppercase, no wide letter-spacing, no italics.
+- Corners 6px. No shadows or gradients.
+
+### Page header (all pages except `index.html`)
+
+```html
+<nav class="topbar" aria-label="Navigacija">
+  <a href="../../index.html" class="header-back">&#8592; Pub Quiz</a>
+  <a href="../../index.html#sport">Sport</a>
+</nav>
+<header class="page-head">
+  <h1>Naslov</h1>
+  <p>Kratak opis</p>
+</header>
+```
 
 ---
 
@@ -153,11 +157,11 @@ The home page (`index.html`) uses **filter bars** to show/hide topic cards withi
 ```html
 <div class="sport-filter-bar" id="istorijaFilterBar">
   <button class="sf-btn active" data-sc="all">Sve</button>
-  <button class="sf-btn" data-sc="praistorija">🦕 Praistorija</button>
-  <button class="sf-btn" data-sc="starivek">🏺 Stari vek</button>
-  <button class="sf-btn" data-sc="srednjivek">⚔️ Srednji vek</button>
-  <button class="sf-btn" data-sc="novivek">🏭 Novi vek</button>
-  <button class="sf-btn" data-sc="savremeno">🌍 Savremeno</button>
+  <button class="sf-btn" data-sc="praistorija">Praistorija</button>
+  <button class="sf-btn" data-sc="starivek">Stari vek</button>
+  <button class="sf-btn" data-sc="srednjivek">Srednji vek</button>
+  <button class="sf-btn" data-sc="novivek">Novi vek</button>
+  <button class="sf-btn" data-sc="savremeno">Savremeno</button>
 </div>
 ```
 
@@ -222,7 +226,7 @@ Topic cards are real links. A topic that does not exist yet is a `<div class="to
 
 ## Stranice sa karticama
 
-`film/reditelji`, `film/citati`, `knjizevnost/srpskiPisci`, `muzika/kompozitori`, `svastara1/zivotinje`, `svastara2/pronalasci` i `svastara2/bogovi` imaju isti kod: `DATA` sa poljima `tag`, `title`, `sub`, `f` (filter), `info`, `desc`, `fact`, a prikaz je `<details>`. Nova stavka je samo nov objekat u `DATA`. U `film/citati` film sme da stoji samo u `info`, `desc` i `fact`, jer se oni vide tek kad se kartica otvori.
+`film/reditelji`, `film/citati`, `knjizevnost/srpskiPisci`, `muzika/kompozitori`, `svastara1/zivotinje`, `svastara2/pronalasci` i `svastara2/bogovi` imaju isti kod: `DATA` sa poljima `q` (pitanje), `tag`, `title` (odgovor), `sub`, `f` (filter), `info`, `desc`, `fact`, a prikaz je `<details>`. Nova stavka je samo nov objekat u `DATA`. Kartica izgleda kao pitanje i odgovor: `q` je sivo, `title` najveći, ispod je `sub`. Pitanje ne sme da sadrži odgovor i mora imati samo jedan tačan. U `film/citati` nema `q`, jer je naslov sam citat. U `film/citati` film sme da stoji samo u `info`, `desc` i `fact`, jer se oni vide tek kad se kartica otvori.
 
 U `muzika/evrovizija` posle svakog takmičenja dodati red u `POBEDNICI` i `NASI` i proveriti karticu Rekordi.
 
@@ -256,39 +260,7 @@ PWA manifest and icon also 3 levels up:
 
 ### Page Structure
 
-```html
-<header>
-  <a href="../../../index.html" class="header-back">← Pub Quiz</a>
-  <div class="header-title">
-    <h1>[ICON] NAZIV CIVILIZACIJE</h1>
-    <p>[PERIOD] • [TAGLINE]</p>
-  </div>
-  <div class="header-spacer"></div>
-</header>
-
-<!-- Optional intro paragraph (2-4 sentences, hook the reader) -->
-<div class="intro-wrap">
-  <p class="intro-text">...</p>
-</div>
-
-<!-- Optional map (always visible, above stats) -->
-<div class="map-wrap">
-  <div class="map-box">
-    <img src="../../../assets/img/[tema]/mapa.svg" alt="...">
-    <p class="map-caption">...</p>
-  </div>
-</div>
-
-<div class="stats-bar">
-  <div class="stats-count"><span id="eventCount">N</span> ključnih događaja</div>
-</div>
-
-<div class="main-wrap">
-  <div class="timeline" id="timeline"></div>
-</div>
-
-<footer>♦ Naziv ♦ Period ♦</footer>
-```
+Order: `topbar`, `page-head` (see Design System), `.intro-wrap` with 2–4 sentences, optional `.map-wrap`, `.stats-bar` with `#eventCount`, `.main-wrap` with `<div class="timeline" id="timeline">`, `footer`. Copy an existing page, e.g. `istorija/starivek/rim/index.html`.
 
 ### Event Data Structure
 
@@ -296,7 +268,8 @@ PWA manifest and icon also 3 levels up:
 var EVENTS = [
   {
     displayYear: '~3200 p.n.e.',   // approximate dates use ~
-    title: 'Naslov događaja',
+    q: 'Pitanje na koje je naslov odgovor?',
+    title: 'Naslov događaja',          // "Naslov — dodatak": dodatak ide u poseban, manji red
     img: '../../../assets/img/[tema]/slika.jpg',   // optional, local path
     imgCaption: 'Opis slike, izvor, muzej',          // optional
     desc: 'Narativni opis u 4-6 rečenica...',        // see Tone section
@@ -309,53 +282,7 @@ var EVENTS = [
 
 ### buildEvent & toggleEvent Functions
 
-These are identical across all era pages. Copy exactly:
-
-```js
-function buildEvent(e, uid) {
-  var thumbHtml = e.img
-    ? '<img src="' + e.img + '" alt="" class="event-thumb" loading="lazy" onerror="this.style.display=\'none\'">'
-    : '';
-  var imgHtml = e.img
-    ? '<img src="' + e.img + '" alt="' + e.title + '" class="event-img" loading="lazy" onerror="this.style.display=\'none\';var c=this.nextElementSibling;if(c)c.style.display=\'none\'">' +
-      '<p class="event-img-caption">' + (e.imgCaption || '') + '</p>'
-    : '';
-
-  return '<div class="event" id="' + uid + '" onclick="toggleEvent(\'' + uid + '\')">' +
-    '<div class="event-card">' +
-      '<div class="event-head">' +
-        (thumbHtml ? '<div class="event-thumb-wrap">' + thumbHtml + '</div>' : '') +
-        '<div class="event-date-col"><div class="event-date">' + e.displayYear + '</div></div>' +
-        '<div class="event-main"><div class="event-title">' + e.title + '</div></div>' +
-        '<div class="event-arrow">&#9658;</div>' +
-      '</div>' +
-      '<div class="event-body">' +
-        imgHtml +
-        '<div class="event-desc">' + e.desc + '</div>' +
-        '<div class="event-meta-grid">' +
-          (e.place   ? '<div class="event-meta-item"><div class="event-meta-label">Lokacija</div><div class="event-meta-val">' + e.place + '</div></div>' : '') +
-          (e.figures ? '<div class="event-meta-item"><div class="event-meta-label">Kultura / Ličnosti</div><div class="event-meta-val">' + e.figures + '</div></div>' : '') +
-        '</div>' +
-        (e.fact ? '<div class="event-fact">' + e.fact + '</div>' : '') +
-      '</div>' +
-    '</div>' +
-  '</div>';
-}
-
-function toggleEvent(uid) {
-  var el = document.getElementById(uid);
-  if (!el) return;
-  var isOpen = el.classList.contains('open');
-  document.querySelectorAll('.event.open').forEach(function(e) { e.classList.remove('open'); });
-  if (!isOpen) el.classList.add('open');
-}
-
-var tl = document.getElementById('timeline');
-var html = '';
-EVENTS.forEach(function(e, idx) { html += buildEvent(e, 'ev-' + idx); });
-tl.innerHTML = html;
-document.getElementById('eventCount').textContent = EVENTS.length;
-```
+Identical on era pages (small differences for `figures` and thumbnails). Copy them, together with the CSS under `.timeline`, from `istorija/starivek/rim/index.html`. A card shows the question (`q`), the answer (`title`) and the date.
 
 ---
 
@@ -458,7 +385,7 @@ Proveriti jednom godišnje: NBA, Liga šampiona, evropske lige, FIBA, Nobel, NIN
 - **No TypeScript**
 - **No separate CSS/JS files** (except `sw.js` and `nemanjici.js`)
 - **Always use CSS custom properties** from established palette
-- **Always use Georgia serif font**
+- **Always use the self-hosted Libre Franklin font**
 - **All text in Serbian** (Latin script, diacritics: š ć č ž đ)
 - **Never hotlink Wikimedia images** — download and host locally
 - **Back button always says "← Pub Quiz"**

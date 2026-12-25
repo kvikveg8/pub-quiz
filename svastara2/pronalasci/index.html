@@ -5,93 +5,132 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pronalasci — Pub Quiz</title>
 <link rel="manifest" href="../../manifest.json">
-<meta name="theme-color" content="#241508">
+<meta name="theme-color" content="#f1efef">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Pub Quiz">
 <link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
 :root {
-  --bg: #1a0f05;
-  --surface: #241508;
-  --surface2: #2e1c0a;
-  --surface3: #3a2410;
-  --gold: #c9a227;
-  --gold2: #e8c84a;
-  --gold-dim: #a58a3c;
-  --text: #f0e6d0;
-  --muted: #b39b78;
-  --border: #3a2a12;
-  --border2: #4a3518;
-  --era-color: #e58aa0;
+  --bg: #f1efef;
+  --surface: #ffffff;
+  --surface2: #f7f5f5;
+  --surface3: #e9e5e6;
+  --accent: #8a1f3d;
+  --accent-dark: #6d1730;
+  --accent-tint: #f6e9ed;
+  --text: #221c1e;
+  --muted: #665a5e;
+  --border: #ddd7d9;
+  --border2: #c6bdc0;
+  --hover: #f6e9ed;
+  --sirina: 860px;
 }
-body { background: var(--bg); color: var(--text); font-family: Georgia, 'Times New Roman', serif; min-height: 100vh; line-height: 1.5; }
+body { background: var(--bg); color: var(--text); font-family: 'Libre Franklin', system-ui, sans-serif; min-height: 100vh; line-height: 1.5; }
 button, input { font-family: inherit; }
-a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
-header {
-  background: var(--surface); border-bottom: 2px solid var(--border2);
-  padding: 14px 24px; display: flex; align-items: center; gap: 20px;
-  position: sticky; top: 0; z-index: 100;
-}
-.header-back { color: var(--gold2); text-decoration: none; font-size: 14px; padding: 8px 12px; border: 1px solid var(--border2); border-radius: 6px; white-space: nowrap; }
-.header-back:hover { background: var(--surface3); }
-.header-title { flex: 1; text-align: center; }
-.header-title h1 { font-size: 22px; line-height: 1.2; color: var(--gold2); font-weight: normal; letter-spacing: 1px; }
-.header-title p { font-size: 13px; color: var(--muted); margin-top: 2px; }
-.header-spacer { width: 100px; }
+
 .wrap { max-width: 860px; margin: 0 auto; padding: 24px 20px 60px; }
 .intro { font-size: 16px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; max-width: 65ch; }
 .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
 .search { flex: 1 1 220px; background: var(--surface); border: 1px solid var(--border2); border-radius: 6px; padding: 10px 14px; color: var(--text); font-size: 16px; }
 .search::placeholder { color: var(--muted); }
-.btn { background: none; border: 1px solid var(--border2); border-radius: 6px; color: var(--muted); padding: 9px 13px; font-size: 14px; cursor: pointer; }
-.btn:hover { color: var(--text); border-color: var(--era-color); }
-.btn.active { background: var(--era-color); border-color: var(--era-color); color: var(--bg); }
-.count { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+.btn { background: none; border: 1px solid var(--border2); border-radius: 6px; color: var(--muted); padding: 9px 13px; font-size: 15px; cursor: pointer; }
+.btn:hover { color: var(--text); border-color: var(--accent); }
+.btn.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.count { font-size: 15px; color: var(--muted); margin-bottom: 12px; }
 .empty { color: var(--muted); padding: 40px 0; text-align: center; }
-footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2); font-size: 13px; color: var(--muted); }
-footer a { color: var(--gold2); }
-.item { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; }
-.item[open] { border-color: var(--era-color); }
-.item summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 116px 1fr 18px; gap: 4px 16px; align-items: baseline; padding: 14px 16px; }
-.item summary::-webkit-details-marker { display: none; }
-.item summary::after { content: '\25B8'; color: var(--muted); grid-column: 3; grid-row: 1; transition: transform 0.15s; }
-.item[open] summary::after { transform: rotate(90deg); color: var(--era-color); }
-.item-tag { color: var(--era-color); font-size: 15px; }
-.item-title { font-size: 18px; line-height: 1.3; }
-.item-sub { grid-column: 2; font-size: 14px; color: var(--muted); }
-.item-body { padding: 0 16px 18px 148px; }
-.item-body p { font-size: 15px; line-height: 1.7; max-width: 65ch; }
-.item-info { color: var(--gold2); margin-bottom: 8px; }
-.item-fact { background: var(--surface2); border-radius: 6px; padding: 12px 14px; margin-top: 12px; }
+footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2); font-size: 15px; color: var(--muted); }
+footer a { color: var(--accent); }
+
 @media (max-width: 600px) {
-  .item summary { grid-template-columns: 1fr 18px; }
-  .item summary::after { grid-column: 2; }
-  .item-tag, .item-title, .item-sub { grid-column: 1; }
-  .item-body { padding: 0 16px 16px; }
-}
-@media (max-width: 600px) {
-  header { padding: 10px 14px; gap: 12px; }
-  .header-back { flex-shrink: 0; }
-  .header-title { text-align: left; min-width: 0; }
-  .header-title h1 { font-size: 18px; }
-  .header-spacer { display: none; }
+
   .wrap { padding: 18px 14px 48px; }
   .search { flex-basis: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ── ZAJEDNIČKO: zaglavlje, dugmad, fokus ── */
+body { line-height: 1.5; background: var(--bg); color: var(--text); }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.topbar, .page-head { padding-inline: max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.topbar { position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; min-height: 52px; background: var(--bg); border-bottom: 1px solid var(--border); }
+.topbar a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; }
+.topbar .header-back { color: var(--accent); font-weight: 600; }
+.topbar a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.page-head { padding-top: 20px; padding-bottom: 14px; }
+.page-head h1 { font-size: 42px; line-height: 1.08; font-weight: 800; letter-spacing: -1.4px; text-wrap: balance; }
+.page-head p { font-size: 17px; color: var(--muted); margin-top: 6px; }
+@media (max-width: 600px) { .page-head { padding-top: 14px; } .page-head h1 { font-size: 32px; letter-spacing: -1px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.item { background: var(--surface); border-radius: 6px; margin-bottom: 8px; }
+.item summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr 20px; gap: 0 16px; padding: 16px 20px 17px; }
+.item summary::-webkit-details-marker { display: none; }
+.item summary::after { content: ''; grid-column: 2; grid-row: 1 / span 4; align-self: center; width: 10px; height: 10px; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform 0.15s; }
+.item[open] summary::after { transform: rotate(225deg); }
+.item-q { grid-column: 1; color: var(--muted); font-size: 16px; font-weight: 500; }
+.item-title { grid-column: 1; color: var(--accent); font-size: 28px; line-height: 1.15; font-weight: 800; letter-spacing: -0.8px; margin-top: 3px; overflow-wrap: anywhere; }
+.item-sub { grid-column: 1; font-size: 18px; line-height: 1.35; font-weight: 700; margin-top: 4px; }
+.item-tag { grid-column: 1; color: var(--muted); font-size: 16px; }
+.item-body { padding: 0 20px 20px; }
+.item-body p { font-size: 17px; line-height: 1.6; max-width: 65ch; }
+.item-info { font-weight: 600; margin-bottom: 8px; }
+.item-fact { background: var(--accent-tint); border-radius: 6px; padding: 12px 16px; margin-top: 14px; }
+@media (max-width: 600px) { .item summary { padding: 14px 16px 15px; } .item-title { font-size: 25px; } .item-sub { font-size: 17px; } .item-body { padding: 0 16px 16px; } .item-body p { font-size: 16px; } }
+/* ── ZAJEDNIČKO: raspored, filteri, oznake ── */
+.wrap, .main, .main-wrap, .intro-wrap, .stats-bar { padding-inline: 20px !important; }
+.wrap, .main { padding-top: 14px !important; }
+.controls, .filters-wrap, .cat-tabs, .tabs, .tab-bar { background: none; border: 0; padding: 6px max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.wrap .controls { padding: 0; margin-bottom: 14px; }
+.intro, .intro-text { font-size: 17px; line-height: 1.6; color: var(--text); text-align: left; border: 0; padding: 0; max-width: 68ch; }
+.intro { margin-bottom: 18px; }
+.search-box, .search { min-height: 46px; padding: 0 14px; background: var(--surface); border: 1px solid var(--border2); border-radius: 6px; font-size: 16px; }
+.filter-btn, .fbtn, .filter button, .filters button { min-height: 42px; padding: 0 14px; background: var(--surface); border: 0; border-radius: 6px; color: var(--text); font-size: 16px; font-weight: 600; }
+.filter-btn:hover, .fbtn:hover { background: var(--accent-tint); }
+.filter-btn.active, .fbtn.active, .filter-btn[aria-pressed="true"] { background: var(--accent) !important; color: #fff !important; font-weight: 600; }
+.filter-label { font-size: 16px; }
+.results-count, .stats-count, .count { font-size: 16px; color: var(--muted); }
+th { color: var(--muted); }
+thead tr { background: none; border-bottom: 2px solid var(--text); }
+tr.highlight td, tr.nasi td { background: var(--accent-tint) !important; }
+footer { color: var(--muted) !important; }
+/* Podaci: ime i broj su najveći */
+.btn { min-height: 42px; padding: 0 14px; background: var(--surface); border: 0; color: var(--text); font-size: 16px; font-weight: 600; }
+.tab-nav { background: none; border-bottom: 1px solid var(--border2); padding: 0 max(4px, calc((100% - var(--sirina)) / 2 + 4px)); }
+.cat-tabs { border-bottom: 1px solid var(--border2); padding-block: 0; }
+.tab-btn, .cat-tab { font-size: 16px; font-weight: 600; }
+td { font-size: 16px; }
+td.winner, td.film-title, .td-winner, .td-champ, .td-country { font-size: 18px; font-weight: 700; }
+td.year, .td-season, .td-year, .td-score { font-size: 17px; font-weight: 800; }
+.td-gold, .td-silver, .td-bronze, .td-total { font-size: 18px; font-weight: 700; color: var(--text); }
+.td-total { color: var(--accent); }
+.nin-card, .m-card, .ath-card, .mob-card, .wc-card, .winner-card, .stat-card, .leg-card, .promena-card, .figure-card, .sport-card, .club-card, .record-card, .league-header, .city-card, .card { border-color: transparent !important; border-radius: 6px !important; }
+.m-card.highlight, .m-card.nasi, .mob-card.highlight, .mob-card.nasi, .winner-card.nasi-card, .nin-card.highlight, .ath-card.highlight { background: var(--accent-tint) !important; }
+.nin-card-winner, .m-winner, .m-champ, .m-name, .mob-winner, .ath-name { font-size: 22px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; color: var(--accent); }
+.nin-card-year, .m-season, .mob-year { font-size: 17px; font-weight: 700; color: var(--text); }
+.nin-card-roman { font-size: 18px; font-weight: 700; }
+.nin-card-meta, .m-runner, .m-mvp, .m-scorer, .m-fact, .mob-detail, .mob-fact, .card-fact, .card-athletes { font-size: 16px; }
+.m-score, .ath-sport { font-size: 18px; font-weight: 700; color: var(--text); }
+.ath-desc { font-size: 16px; }
+.wc-name { font-size: 17px; }
+.wc-count, .stat-card .stat-value { font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -1px; }
+.section-title { font-size: 22px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; color: var(--text); border: 0; }
+.note { font-size: 16px; border: 0; padding-inline: 0; }
+.cat-badge, .era-tag, .season-tag, .pos-tag, .tag-season, .status-tag, .promena-tag, .figure-tag, .tag, .region-tag { background: var(--surface3) !important; border: 0 !important; border-radius: 4px !important; color: var(--text) !important; font-weight: 500; }
+.year-badge { background: none; border: 0; padding: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.8px; color: var(--text); }
 </style>
 </head>
 <body>
 
-<header>
+<nav class="topbar" aria-label="Navigacija">
   <a href="../../index.html" class="header-back">&#8592; Pub Quiz</a>
-  <div class="header-title">
-    <h1>💡 PRONALASCI</h1>
-    <p>Ko je šta izmislio, i ko je bio blizu</p>
-  </div>
-  <div class="header-spacer"></div>
+  <a href="../../index.html#svastara2">Svaštara II</a>
+</nav>
+<header class="page-head">
+  <h1>Pronalasci</h1>
+  <p>Ko je šta izmislio, i ko je bio blizu</p>
 </header>
 
 <main class="wrap">
@@ -116,7 +155,7 @@ footer a { color: var(--gold2); }
 var DATA = [
   {
     tag: 'oko 1450.',
-    title: 'Štamparija',
+    q: 'Po čemu pamtimo Gutenberga?', title: 'Štamparija',
     sub: 'Johan Gutenberg, Nemačka',
     f: 'svakodnevica',
     desc: 'Pokretna slova su u Kini i Koreji postojala vekovima ranije. Gutenbergov uspeh je u celom sistemu: metalna slova koja se liju u kalupu, masno mastilo i presa po uzoru na onu za grožđe. Knjiga je odjednom prestala da košta kao kuća.',
@@ -124,7 +163,7 @@ var DATA = [
   },
   {
     tag: '1608.',
-    title: 'Teleskop',
+    q: 'Šta je Hans Lipershej hteo da patentira 1608?', title: 'Teleskop',
     sub: 'Hans Lipershej, Holandija',
     f: 'nauka',
     desc: 'Holandski majstor za naočare je tražio patent za cev koja približava daleke stvari, i odbijen je, jer su se javili i drugi. Galilej je čuo za spravu, napravio bolju i 1610. ugledao četiri Jupiterova meseca.',
@@ -132,7 +171,7 @@ var DATA = [
   },
   {
     tag: '1769.',
-    title: 'Bolja parna mašina',
+    q: 'Šta je Džejms Vat patentirao 1769?', title: 'Bolja parna mašina',
     sub: 'Džejms Vat, Škotska',
     f: 'saobracaj',
     info: 'Prvu upotrebljivu napravio je Tomas Njukomen 1712.',
@@ -141,7 +180,7 @@ var DATA = [
   },
   {
     tag: '1796.',
-    title: 'Vakcina',
+    q: 'Šta je Edvard Džener prvi put isprobao 1796?', title: 'Vakcina',
     sub: 'Edvard Džener, Engleska',
     f: 'medicina',
     info: 'Protiv velikih boginja',
@@ -150,7 +189,7 @@ var DATA = [
   },
   {
     tag: '1867.',
-    title: 'Dinamit',
+    q: 'Na čemu se obogatio Alfred Nobel?', title: 'Dinamit',
     sub: 'Alfred Nobel, Švedska',
     f: 'nauka',
     desc: 'Nitroglicerin je bio toliko nestabilan da je u eksploziji u porodičnoj fabrici poginuo Nobelov mlađi brat. Nobel je otkrio da se umiri kad ga upije porozna zemlja, i dobio štapin koji eksplodira samo kad treba.',
@@ -158,7 +197,7 @@ var DATA = [
   },
   {
     tag: '1876.',
-    title: 'Telefon',
+    q: 'Šta je Bel patentirao 1876?', title: 'Telefon',
     sub: 'Aleksander Grejam Bel, SAD',
     f: 'komunikacije',
     info: 'Osporavaju ga: Antonio Meuči i Elajša Grej',
@@ -167,7 +206,7 @@ var DATA = [
   },
   {
     tag: '1879.',
-    title: 'Električna sijalica',
+    q: 'Po čemu pamtimo Edisona i Svona?', title: 'Električna sijalica',
     sub: 'Tomas Edison, SAD, i Džozef Svon, Engleska',
     f: 'svakodnevica',
     desc: 'Pre Edisona je bilo više od dvadeset pokušaja. Svon je svoju sijalicu pokazao iste godine u Engleskoj. Edison je imao ono što drugi nisu: ceo sistem, od elektrane do prekidača. Na kraju su osnovali zajedničku firmu.',
@@ -175,7 +214,7 @@ var DATA = [
   },
   {
     tag: '1886.',
-    title: 'Automobil',
+    q: 'Šta je Karl Benc patentirao 1886?', title: 'Automobil',
     sub: 'Karl Benc, Nemačka',
     f: 'saobracaj',
     desc: 'Bencov patent iz 1886. za vozilo sa tri točka i benzinskim motorom obično se uzima kao rođendan automobila. Kupaca u početku nije bilo.',
@@ -183,7 +222,7 @@ var DATA = [
   },
   {
     tag: '1888.',
-    title: 'Motor na naizmeničnu struju',
+    q: 'Šta je Tesla patentirao 1888?', title: 'Motor na naizmeničnu struju',
     sub: 'Nikola Tesla, rođen u Smiljanu',
     f: 'nasi',
     info: 'Nezavisno od njega i Galileo Feraris, Italija',
@@ -192,7 +231,7 @@ var DATA = [
   },
   {
     tag: '1895.',
-    title: 'Bioskop',
+    q: 'Šta su braća Limijer prvi put naplatila 1895?', title: 'Bioskop',
     sub: 'Braća Limijer, Francuska',
     f: 'svakodnevica',
     info: 'Prva naplaćena projekcija: Pariz, 28. decembar 1895.',
@@ -201,7 +240,7 @@ var DATA = [
   },
   {
     tag: '1895.',
-    title: 'Rendgenski zraci',
+    q: 'Šta je otkriveno 1895. i nazvano X?', title: 'Rendgenski zraci',
     sub: 'Vilhelm Rendgen, Nemačka',
     f: 'medicina',
     desc: 'Rendgen je primetio da ekran u mračnoj sobi svetli iako je cev bila pokrivena. Nije znao šta je to, pa je zrake nazvao X. Među prvim snimcima je ruka njegove žene Berte, sa prstenom. Dobio je prvu Nobelovu nagradu za fiziku, 1901.',
@@ -209,7 +248,7 @@ var DATA = [
   },
   {
     tag: 'oko 1896.',
-    title: 'Radio',
+    q: 'Za šta je Markoni dobio Nobelovu nagradu?', title: 'Radio',
     sub: 'Guljelmo Markoni, Italija',
     f: 'komunikacije',
     info: 'Zaslužni i: Tesla, Lodž, Popov, Braun',
@@ -218,7 +257,7 @@ var DATA = [
   },
   {
     tag: '1899.',
-    title: 'Pupinovi kalemovi',
+    q: 'Šta je produžilo domet telefona i donelo Pupinu slavu?', title: 'Pupinovi kalemovi',
     sub: 'Mihajlo Pupin, rođen u Idvoru',
     f: 'nasi',
     desc: 'Telefonski signal je na dugim linijama slabio dok se ne izgubi. Pupin je izračunao da kalemovi, postavljeni na tačnom razmaku duž linije, to sprečavaju. Prethodno je Oliver Hevisajd postavio teoriju, a Pupin je napravio rešenje koje se isplati.',
@@ -226,7 +265,7 @@ var DATA = [
   },
   {
     tag: '1903.',
-    title: 'Avion',
+    q: 'Čime su braća Rajt poletela kod Kiti Hoka 1903?', title: 'Avion',
     sub: 'Braća Orvil i Vilbur Rajt, SAD',
     f: 'saobracaj',
     info: 'Kiti Hok, 17. decembar 1903.',
@@ -235,7 +274,7 @@ var DATA = [
   },
   {
     tag: '1906.',
-    title: 'Mehanička olovka i nalivpero',
+    q: 'Šta je izumeo Slavoljub Penkala?', title: 'Mehanička olovka i nalivpero',
     sub: 'Slavoljub Penkala, Zagreb',
     f: 'nasi',
     info: 'Rođen u današnjoj Slovačkoj, poreklom Poljak i Holanđanin',
@@ -244,7 +283,7 @@ var DATA = [
   },
   {
     tag: '1928.',
-    title: 'Penicilin',
+    q: 'Šta je Fleming otkrio zahvaljujući buđi?', title: 'Penicilin',
     sub: 'Aleksander Fleming, Škotska',
     f: 'medicina',
     info: 'Lek su od njega napravili Hauard Flori i Ernst Čejn',
@@ -253,7 +292,7 @@ var DATA = [
   },
   {
     tag: '1938.',
-    title: 'Hemijska olovka',
+    q: 'Šta je izumeo novinar Laslo Biro?', title: 'Hemijska olovka',
     sub: 'Laslo Biro, Mađarska',
     f: 'svakodnevica',
     desc: 'Biro je bio novinar i primetio je da se štamparska boja suši odmah, a mastilo iz pera ne. Gusto mastilo iz pera ne teče, pa je na vrh stavio kuglicu. Pred ratom je pobegao iz Mađarske i posao razvio u Argentini.',
@@ -261,7 +300,7 @@ var DATA = [
   },
   {
     tag: '1941.',
-    title: 'Čičak-traka',
+    q: 'Šta je nastalo posle šetnje sa psom punim čičaka?', title: 'Čičak-traka',
     sub: 'Žorž de Mestral, Švajcarska',
     f: 'svakodnevica',
     info: 'Patent odobren 1955.',
@@ -270,7 +309,7 @@ var DATA = [
   },
   {
     tag: '1945.',
-    title: 'Mikrotalasna rerna',
+    q: 'Koji kuhinjski uređaj je nastao iz rada na radarima?', title: 'Mikrotalasna rerna',
     sub: 'Persi Spenser, SAD',
     f: 'svakodnevica',
     desc: 'Spenser je radio na radarima u firmi Rejtion i shvatio da mikrotalasi greju hranu. Priča kaže da mu se u džepu istopila čokoladica, ali za to nema pouzdanog izvora.',
@@ -278,7 +317,7 @@ var DATA = [
   },
   {
     tag: '1947.',
-    title: 'Tranzistor',
+    q: 'Koji mali prekidač je zamenio elektronske cevi?', title: 'Tranzistor',
     sub: 'Bardin, Bratejn i Šokli, Belove laboratorije, SAD',
     f: 'nauka',
     desc: 'Mali prekidač bez pokretnih delova zamenio je velike vrele elektronske cevi. Bez njega nema računara, telefona ni interneta. Trojica su 1956. podelila Nobelovu nagradu.',
@@ -286,7 +325,7 @@ var DATA = [
   },
   {
     tag: '1989.',
-    title: 'Veb (World Wide Web)',
+    q: 'Šta je Tim Berners-Li predložio u CERN-u 1989?', title: 'Veb (World Wide Web)',
     sub: 'Tim Berners-Li, CERN, Švajcarska',
     f: 'komunikacije',
     desc: 'Naučnici u CERN-u su gubili dokumente jer je svako imao drugačiji računar. Berners-Li je u martu 1989. predložio mrežu stranica povezanih linkovima, a krajem 1990. je imao i prvi pregledač i server.',
@@ -294,7 +333,7 @@ var DATA = [
   },
   {
     tag: '1994.',
-    title: 'QR kod',
+    q: 'Šta je smišljeno da bi se pratili delovi za automobile?', title: 'QR kod',
     sub: 'Masahiro Hara, Japan',
     f: 'komunikacije',
     desc: 'Fabrika delova za Tojotu je imala previše bar-kodova po kutiji. Hara iz firme Denso Vejv je napravio kvadratni kod koji nosi mnogo više podataka i čita se iz svakog ugla.',
@@ -311,9 +350,9 @@ var filter = '';
 
 function buildItem(d) {
   return '<details class="item"><summary>' +
-    '<span class="item-tag">' + d.tag + '</span>' +
+    '<span class="item-q">' + d.q + '</span>' +
     '<span class="item-title">' + d.title + '</span>' +
-    '<span class="item-sub">' + d.sub + '</span></summary>' +
+    '<span class="item-sub">' + d.tag + ' ' + d.sub + '</span></summary>' +
     '<div class="item-body">' +
       (d.info ? '<p class="item-info">' + d.info + '</p>' : '') +
       '<p>' + d.desc + '</p>' +
@@ -324,7 +363,7 @@ function buildItem(d) {
 function render() {
   var q = bezKvacica(document.getElementById('search').value.trim());
   var found = DATA.filter(function(d) {
-    var text = bezKvacica([d.tag, d.title, d.sub, d.info || '', d.desc, d.fact || ''].join(' '));
+    var text = bezKvacica([d.q, d.tag, d.title, d.sub, d.info || '', d.desc, d.fact || ''].join(' '));
     return (!filter || d.f === filter) && text.indexOf(q) >= 0;
   });
   document.getElementById('count').textContent = 'Pronalazaka: ' + found.length;

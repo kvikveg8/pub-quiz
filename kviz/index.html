@@ -5,242 +5,150 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kviz — Pub Quiz</title>
 <link rel="manifest" href="../manifest.json">
-<meta name="theme-color" content="#241508">
+<meta name="theme-color" content="#f1efef">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Pub Quiz">
 <link rel="apple-touch-icon" href="../assets/img/icon-180.png">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../assets/font/libre-franklin-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../assets/font/libre-franklin-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
 :root {
-  --bg: #1a0f05;
-  --surface: #241508;
-  --surface2: #2e1c0a;
-  --gold: #c9a227;
-  --gold2: #e8c84a;
-  --gold-dim: #a58a3c;
-  --text: #f0e6d0;
-  --muted: #b39b78;
-  --border: #3a2a12;
-  --border2: #4a3518;
-  --correct: #1a3d28;
-  --correct-b: #3a9d5f;
-  --wrong: #3d1a1a;
-  --wrong-b: #9d3a3a;
-}
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: Georgia, 'Times New Roman', serif;
-  min-height: 100vh;
+  --bg: #f1efef;
+  --surface: #ffffff;
+  --surface2: #f7f5f5;
+  --surface3: #e9e5e6;
+  --accent: #8a1f3d;
+  --accent-dark: #6d1730;
+  --accent-tint: #f6e9ed;
+  --text: #221c1e;
+  --muted: #665a5e;
+  --border: #ddd7d9;
+  --border2: #c6bdc0;
+  --hover: #f6e9ed;
+  --sirina: 760px;
 }
 
-/* HEADER */
-.header {
-  display: flex;
-  align-items: center;
-  padding: 16px 24px;
-  border-bottom: 2px solid var(--border2);
-  background: var(--surface);
-  gap: 16px;
-}
-.header-back {
-  color: var(--muted);
-  text-decoration: none;
-  font-size: 14px;
-  padding: 8px 14px;
-  border: 1px solid var(--border2);
-  border-radius: 6px;
-  transition: all 0.2s;
-  white-space: nowrap;
-}
-.header-back:hover { color: var(--gold); border-color: var(--gold-dim); }
-.header-title h1 { font-size: 20px; color: var(--gold2); font-weight: normal; }
-
+/* ── ZAJEDNIČKO: zaglavlje, dugmad, fokus ── */
+body { line-height: 1.5; background: var(--bg); color: var(--text); }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.topbar, .page-head { padding-inline: max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.topbar { position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; min-height: 52px; background: var(--bg); border-bottom: 1px solid var(--border); }
+.topbar a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; }
+.topbar .header-back { color: var(--accent); font-weight: 600; }
+.topbar a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.page-head { padding-top: 20px; padding-bottom: 14px; }
+.page-head h1 { font-size: 42px; line-height: 1.08; font-weight: 800; letter-spacing: -1.4px; text-wrap: balance; }
+.page-head p { font-size: 17px; color: var(--muted); margin-top: 6px; }
+@media (max-width: 600px) { .page-head { padding-top: 14px; } .page-head h1 { font-size: 32px; letter-spacing: -1px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+body { font-family: 'Libre Franklin', system-ui, sans-serif; min-height: 100vh; }
+button { font-family: inherit; color: inherit; }
 /* SCREENS */
 .screen { display: none; }
 .screen.active { display: block; }
+.home-wrap, .quiz-wrap, .result-wrap { max-width: 760px; margin: 0 auto; padding: 24px 20px 60px; }
 
 /* ── IZBOR ───────────────────────────────────────────── */
-.home-wrap { max-width: 760px; margin: 0 auto; padding: 36px 20px 60px; }
-.home-wrap h2 { font-size: 32px; line-height: 1.2; font-weight: normal; }
-.home-wrap > p { color: var(--muted); font-size: 16px; margin: 6px 0 26px; }
-
-.cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 28px; }
-.cat-card {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  min-height: 72px;
-  background: var(--surface);
-  border: 1px solid var(--border2);
-  border-radius: 10px;
-  padding: 12px 16px;
-  color: var(--text);
-  font-family: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-.cat-card:hover { background: var(--surface2); }
-.cat-card.selected { border-color: var(--gold); background: var(--surface2); box-shadow: inset 0 0 0 1px var(--gold); }
-.cat-num { font-size: 34px; line-height: 1; min-width: 24px; text-align: center; color: var(--round); }
-.cat-name { display: block; font-size: 17px; line-height: 1.2; }
-.cat-best { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+.home-wrap h1 { font-size: 42px; line-height: 1.08; font-weight: 800; letter-spacing: -1.4px; }
+.home-wrap > p { color: var(--muted); font-size: 17px; margin: 6px 0 22px; }
+.cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 26px; }
+.cat-card { min-height: 62px; background: var(--surface); border: 0; border-radius: 6px; padding: 10px 16px; text-align: left; cursor: pointer; }
+.cat-card:hover { background: var(--accent-tint); }
+.cat-card.selected { background: var(--accent); color: #fff; }
+.cat-name { display: block; font-size: 20px; line-height: 1.2; font-weight: 700; letter-spacing: -0.3px; }
+.cat-best { display: block; font-size: 15px; color: var(--muted); margin-top: 2px; }
+.cat-card.selected .cat-best { color: #fff; }
 .cat-mix { grid-column: 1 / -1; }
-
-[data-round="film"]        { --round: #e07a5f; }
-[data-round="geografija"]  { --round: #5fb0c9; }
-[data-round="knjizevnost"] { --round: #d9b44a; }
-[data-round="svastara1"]   { --round: #c58ad6; }
-[data-round="sport"]       { --round: #6cc07f; }
-[data-round="istorija"]    { --round: #d99a55; }
-[data-round="muzika"]      { --round: #7fa6dc; }
-[data-round="svastara2"]   { --round: #e58aa0; }
-[data-round="mix"]         { --round: var(--gold2); }
-
-.section-label { font-size: 16px; color: var(--muted); }
-.num-row { display: flex; gap: 8px; align-items: center; margin-bottom: 24px; }
-.num-row .section-label { margin-right: auto; }
-.num-btn {
-  background: none;
-  border: 1px solid var(--border2);
-  border-radius: 8px;
-  min-width: 56px;
-  padding: 11px 0;
-  color: var(--muted);
-  font-size: 16px;
-  font-family: inherit;
-  cursor: pointer;
-}
-.num-btn:hover { color: var(--text); }
-.num-btn.selected { border-color: var(--gold); color: var(--gold2); background: var(--surface2); }
-
-.start-btn {
-  display: block;
-  width: 100%;
-  padding: 16px;
-  background: var(--gold);
-  color: var(--bg);
-  font-size: 18px;
-  font-family: inherit;
-  font-weight: bold;
-  border: none;
-  border-radius: 10px;
-  cursor: pointer;
-}
-.start-btn:hover { background: var(--gold2); }
+.num-row { display: flex; gap: 8px; align-items: center; margin-bottom: 20px; }
+.section-label { font-weight: 600; margin-right: auto; }
+.num-btn { background: var(--surface); border: 0; border-radius: 6px; min-width: 56px; min-height: 46px; font-size: 17px; font-weight: 700; cursor: pointer; }
+.num-btn:hover { background: var(--accent-tint); }
+.num-btn.selected { background: var(--accent); color: #fff; }
+.start-btn, .next-btn, .btn-primary { background: var(--accent); color: #fff; border: 0; border-radius: 6px; font-size: 18px; font-weight: 700; cursor: pointer; }
+.start-btn:hover, .next-btn:hover, .btn-primary:hover { background: var(--accent-dark); }
+.start-btn { display: block; width: 100%; min-height: 56px; }
 
 /* ── PITANJE ─────────────────────────────────────────── */
-.quiz-wrap { max-width: 760px; margin: 0 auto; padding: 24px 20px 60px; }
-.quiz-meta { display: flex; justify-content: space-between; font-size: 15px; color: var(--muted); margin-bottom: 10px; }
-.quiz-score-label { color: var(--gold2); }
-.progress-dots { display: flex; gap: 4px; margin-bottom: 30px; }
-.progress-dots span { flex: 1; height: 5px; border-radius: 3px; background: var(--border2); }
-.progress-dots .now { background: var(--gold2); }
-.progress-dots .ok { background: var(--correct-b); }
-.progress-dots .no { background: var(--wrong-b); }
-
-.question-box { display: grid; grid-template-columns: 1fr 76px; gap: 22px; align-items: start; min-height: 132px; margin-bottom: 20px; }
-.question-cat { font-size: 15px; color: var(--round); margin-bottom: 6px; }
-.question-text { font-size: 26px; line-height: 1.35; color: var(--text); text-wrap: pretty; }
-.question-text em { color: var(--gold2); font-style: normal; }
-.timer { position: relative; width: 76px; height: 76px; }
+.quiz-meta { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 10px; }
+.progress-dots { display: flex; gap: 4px; margin-bottom: 26px; }
+.progress-dots span { flex: 1; height: 6px; background: #d3cdce; }
+.progress-dots .now { background: var(--accent); }
+.progress-dots .ok { background: var(--text); }
+.progress-dots .no { background: #97898e; }
+.question-box { display: grid; grid-template-columns: 1fr 64px; gap: 20px; align-items: start; min-height: 150px; margin-bottom: 20px; }
+.question-cat { color: var(--accent); font-weight: 600; margin-bottom: 4px; }
+.question-text { font-size: 38px; line-height: 1.12; font-weight: 800; letter-spacing: -1.2px; text-wrap: pretty; }
+.question-text em { font-style: normal; color: var(--accent); }
+.timer { position: relative; width: 64px; height: 64px; }
 .timer svg { width: 100%; height: 100%; transform: rotate(-90deg); }
-.timer circle { fill: none; stroke-width: 5; stroke: var(--border2); }
-.timer .timer-ring { stroke: var(--gold); stroke-linecap: round; stroke-dasharray: 213.6; transition: stroke-dashoffset 1s linear; }
-.timer.low .timer-ring { stroke: #e06a50; }
-.timer-num { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 26px; font-variant-numeric: tabular-nums; }
-.timer.low .timer-num { color: #f08a70; }
-
-.options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.opt-btn {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  min-height: 64px;
-  background: var(--surface);
-  border: 1px solid var(--border2);
-  border-radius: 10px;
-  padding: 12px 16px;
-  color: var(--text);
-  font-size: 17px;
-  line-height: 1.3;
-  font-family: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-.opt-btn:hover:not(:disabled) { border-color: var(--gold); background: var(--surface2); }
+.timer circle { fill: none; stroke-width: 7; stroke: #d3cdce; }
+.timer .timer-ring { stroke: var(--text); stroke-dasharray: 213.6; transition: stroke-dashoffset 1s linear; }
+.timer.low .timer-ring { stroke: var(--accent); }
+.timer-num { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.timer.low .timer-num { color: var(--accent); }
+.options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.opt-btn { display: flex; align-items: center; gap: 12px; min-height: 66px; background: var(--surface); border: 0; border-radius: 6px; padding: 10px 18px; font-size: 19px; line-height: 1.25; font-weight: 600; text-align: left; cursor: pointer; }
+.opt-btn:hover:not(:disabled) { background: var(--accent-tint); }
 .opt-btn:disabled { cursor: default; color: var(--muted); }
-.opt-letter { font-size: 18px; color: var(--gold-dim); min-width: 16px; }
-.opt-btn.correct { background: var(--correct); border-color: var(--correct-b); color: #d5ffe6; }
-.opt-btn.wrong { background: var(--wrong); border-color: var(--wrong-b); color: #ffd5d5; }
-.opt-btn.correct .opt-letter, .opt-btn.wrong .opt-letter { color: inherit; }
-
-.quiz-after { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; margin-top: 18px; }
-.quiz-feedback { font-size: 17px; }
-.quiz-feedback.good { color: #8dffc2; }
-.quiz-feedback.bad { color: #ffb3a8; }
-.next-btn { visibility: hidden; background: var(--gold); color: var(--bg); border: none; border-radius: 8px; padding: 13px 26px; font: bold 16px Georgia, serif; cursor: pointer; }
+.opt-btn.correct { background: var(--accent); color: #fff; font-weight: 700; }
+.opt-btn.correct::after { content: '✓'; margin-left: auto; font-size: 22px; }
+.opt-btn.wrong { background: #d9d2d4; color: var(--text); text-decoration: line-through; }
+.quiz-after { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; margin-top: 20px; }
+.quiz-feedback { font-size: 17px; line-height: 1.35; }
+.quiz-feedback strong { display: block; font-size: 28px; line-height: 1.1; font-weight: 800; letter-spacing: -0.8px; }
+.next-btn { visibility: hidden; flex-shrink: 0; min-height: 56px; padding: 0 32px; }
 .next-btn.show { visibility: visible; }
 
 /* ── REZULTAT ────────────────────────────────────────── */
-.result-wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 60px; }
-.result-top { text-align: center; margin-bottom: 28px; }
-.result-score { font-size: 84px; line-height: 1; color: var(--gold2); }
-.result-score span { font-size: 36px; color: var(--muted); }
-.result-rating { font-size: 24px; margin-top: 10px; }
-.result-points { font-size: 16px; color: var(--muted); margin-top: 6px; }
-.result-actions { display: flex; gap: 10px; margin-bottom: 36px; }
-.btn-primary, .btn-secondary { flex: 1; padding: 14px 10px; border-radius: 8px; font-size: 16px; font-family: inherit; text-align: center; text-decoration: none; cursor: pointer; }
-.btn-primary { background: var(--gold); border: 1px solid var(--gold); color: var(--bg); font-weight: bold; }
-.btn-primary:hover { background: var(--gold2); }
-.btn-secondary { background: none; border: 1px solid var(--border2); color: var(--text); }
-.btn-secondary:hover { border-color: var(--gold); }
-.result-wrap h3 { font-size: 20px; font-weight: normal; margin-bottom: 6px; }
-.breakdown-item { display: grid; grid-template-columns: 26px 1fr auto; gap: 10px; padding: 14px 0; border-top: 1px solid var(--border2); font-size: 16px; line-height: 1.4; }
-.bd-mark-ok { color: #6fd89c; }
-.bd-mark-no { color: #f08a70; }
-.bd-q { color: var(--muted); font-size: 15px; }
-.bd-wrong-ans { color: #ffb3a8; text-decoration: line-through; }
-.bd-points { color: var(--muted); font-size: 15px; }
-
-a:focus-visible, button:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
+.result-score { font-size: 96px; line-height: 0.95; font-weight: 800; letter-spacing: -5px; color: var(--accent); }
+.result-score span { font-size: 44px; letter-spacing: -1px; color: var(--muted); }
+.result-rating { font-size: 28px; line-height: 1.15; font-weight: 800; letter-spacing: -0.8px; margin-top: 12px; }
+.result-points { font-size: 17px; color: var(--muted); margin: 6px 0 22px; }
+.result-actions { display: flex; gap: 8px; margin-bottom: 36px; }
+.btn-primary, .btn-secondary { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 12px; font-size: 17px; }
+.btn-secondary { background: var(--surface); border: 0; border-radius: 6px; color: var(--text); font-weight: 600; text-decoration: none; cursor: pointer; }
+.btn-secondary:hover { background: var(--accent-tint); }
+.result-wrap h3 { font-size: 24px; font-weight: 800; letter-spacing: -0.6px; margin-bottom: 8px; }
+.breakdown-item { display: grid; grid-template-columns: 24px 1fr auto; gap: 10px; padding: 13px 0; border-top: 1px solid var(--border2); line-height: 1.4; }
+.bd-mark-ok { color: var(--accent); font-weight: 800; }
+.bd-mark-no { color: var(--muted); font-weight: 800; }
+.bd-q { color: var(--muted); font-size: 16px; }
+.bd-a { font-size: 20px; line-height: 1.25; font-weight: 700; }
+.bd-wrong-ans { color: var(--muted); text-decoration: line-through; }
+.bd-points { font-weight: 700; }
 
 @media (max-width: 600px) {
-  .header { padding: 12px 16px; }
-  .home-wrap { padding: 24px 16px 100px; }
-  .home-wrap h2 { font-size: 27px; }
-  .cat-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
-  .cat-card { padding: 10px 12px; gap: 10px; min-height: 64px; }
-  .cat-num { font-size: 28px; min-width: 18px; }
-  .cat-name { font-size: 16px; }
+  .home-wrap, .quiz-wrap, .result-wrap { padding: 16px 20px 40px; }
+  .home-wrap { padding-bottom: 90px; }
+  .home-wrap h1 { font-size: 32px; letter-spacing: -1px; }
+  .cat-card { padding: 10px 14px; min-height: 58px; }
+  .cat-name { font-size: 18px; }
   .start-wrap { position: sticky; bottom: 12px; }
   .start-btn { box-shadow: 0 0 0 12px var(--bg); }
-  .quiz-wrap { padding: 16px 16px 40px; }
-  .progress-dots { margin-bottom: 22px; }
-  .question-box { grid-template-columns: 1fr 58px; gap: 14px; min-height: 150px; }
-  .question-text { font-size: 21px; }
-  .timer { width: 58px; height: 58px; }
-  .timer-num { font-size: 20px; }
-  .options-grid { grid-template-columns: 1fr; gap: 8px; }
-  .opt-btn { min-height: 56px; }
-  .result-wrap { padding: 28px 16px 48px; }
+  .progress-dots { margin-bottom: 20px; }
+  .question-box { grid-template-columns: 1fr 52px; gap: 12px; min-height: 168px; }
+  .question-text { font-size: 28px; letter-spacing: -0.8px; }
+  .timer { width: 52px; height: 52px; }
+  .timer-num { font-size: 19px; }
+  .options-grid { grid-template-columns: 1fr; }
+  .opt-btn { min-height: 60px; font-size: 18px; }
   .result-actions { flex-direction: column; }
+  .btn-primary, .btn-secondary { flex: none; }
 }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
 
-<div class="header">
+<nav class="topbar" aria-label="Navigacija">
   <a href="../index.html" class="header-back">&#8592; Pub Quiz</a>
-  <div class="header-title"><h1>Kviz</h1></div>
-</div>
+</nav>
 
 <!-- ── IZBOR ──────────────────────────────────────────── -->
 <main class="screen active" id="screen-home">
   <div class="home-wrap">
-    <h2>Izaberi rundu</h2>
+    <h1>Izaberi rundu</h1>
     <p>Imaš 20 sekundi po pitanju. Brži odgovor nosi više bodova.</p>
     <div class="cat-grid" id="catGrid"></div>
     <div class="num-row">
@@ -264,7 +172,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold2); outline
     <div class="question-box">
       <div>
         <div class="question-cat" id="qCat"></div>
-        <h2 class="question-text" id="qText" style="font-weight:normal"></h2>
+        <h2 class="question-text" id="qText"></h2>
       </div>
       <div class="timer" id="timer" role="timer">
         <svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="34"/><circle class="timer-ring" id="timerRing" cx="38" cy="38" r="34"/></svg>
@@ -567,15 +475,15 @@ var QB = {
 
 // ── STANJE ────────────────────────────────────────────
 var CATS = [
-  { id: 'film', num: '1', name: 'Film' },
-  { id: 'geografija', num: '2', name: 'Geografija' },
-  { id: 'knjizevnost', num: '3', name: 'Književnost' },
-  { id: 'svastara1', num: '4', name: 'Svaštara I' },
-  { id: 'sport', num: '5', name: 'Sport' },
-  { id: 'istorija', num: '6', name: 'Istorija' },
-  { id: 'muzika', num: '7', name: 'Muzika' },
-  { id: 'svastara2', num: '8', name: 'Svaštara II' },
-  { id: 'mix', num: '★', name: 'Sve runde pomešano' }
+  { id: 'film', name: 'Film' },
+  { id: 'geografija', name: 'Geografija' },
+  { id: 'knjizevnost', name: 'Književnost' },
+  { id: 'svastara1', name: 'Svaštara I' },
+  { id: 'sport', name: 'Sport' },
+  { id: 'istorija', name: 'Istorija' },
+  { id: 'muzika', name: 'Muzika' },
+  { id: 'svastara2', name: 'Svaštara II' },
+  { id: 'mix', name: 'Sve runde pomešano' }
 ];
 var TIME = 20;
 var RING = 213.6; // obim kruga u tajmeru
@@ -609,9 +517,8 @@ function renderHome() {
   el('catGrid').innerHTML = CATS.map(function(c) {
     var on = c.id === state.cat;
     return '<button class="cat-card' + (c.id === 'mix' ? ' cat-mix' : '') + (on ? ' selected' : '') + '" data-round="' + c.id + '" aria-pressed="' + on + '">' +
-      '<span class="cat-num" aria-hidden="true">' + c.num + '</span>' +
-      '<span><span class="cat-name">' + c.name + '</span>' +
-      (best[c.id] !== undefined ? '<span class="cat-best">Najbolje: ' + best[c.id] + '%</span>' : '') + '</span></button>';
+      '<span class="cat-name">' + c.name + '</span>' +
+      (best[c.id] !== undefined ? '<span class="cat-best">Najbolje: ' + best[c.id] + '%</span>' : '') + '</button>';
   }).join('');
 }
 el('catGrid').addEventListener('click', function(e) {
@@ -674,7 +581,6 @@ function renderQuestion() {
   el('qProgress').textContent = 'Pitanje ' + (state.current + 1) + ' od ' + state.questions.length;
   el('qScore').textContent = bodova(state.score);
   el('qCat').textContent = catOf(q._cat).name;
-  el('screen-quiz').dataset.round = q._cat;
   el('qText').innerHTML = q.q;
   el('quizFeedback').textContent = '';
   el('nextBtn').classList.remove('show');
@@ -689,11 +595,11 @@ function renderQuestion() {
 
   var grid = el('optionsGrid');
   grid.innerHTML = '';
-  shuffle([q.a].concat(q.w)).forEach(function(opt, i) {
+  shuffle([q.a].concat(q.w)).forEach(function(opt) {
     var btn = document.createElement('button');
     btn.className = 'opt-btn';
     btn.dataset.opt = opt;
-    btn.innerHTML = '<span class="opt-letter">' + 'ABCD'[i] + '</span><span>' + esc(opt) + '</span>';
+    btn.innerHTML = '<span>' + esc(opt) + '</span>';
     btn.addEventListener('click', function() { answer(opt); });
     grid.appendChild(btn);
   });
@@ -725,9 +631,9 @@ function answer(given) {
   });
 
   var fb = el('quizFeedback');
-  fb.className = 'quiz-feedback ' + (isCorrect ? 'good' : 'bad');
-  fb.textContent = isCorrect ? 'Tačno! +' + bodova(points)
-    : (given === null ? 'Vreme je isteklo. ' : 'Netačno. ') + 'Odgovor je: ' + q.a;
+  fb.innerHTML = isCorrect
+    ? '<strong>Tačno</strong>+' + bodova(points)
+    : '<strong>' + (given === null ? 'Vreme je isteklo' : 'Netačno') + '</strong>Odgovor je ' + esc(q.a);
   el('qScore').textContent = bodova(state.score);
   renderDots();
   el('nextBtn').textContent = state.current + 1 < state.questions.length ? 'Dalje' : 'Rezultat';
@@ -773,7 +679,7 @@ function showResults() {
   el('breakdown').innerHTML = state.answers.map(function(a) {
     return '<div class="breakdown-item">' +
       '<span class="' + (a.isCorrect ? 'bd-mark-ok' : 'bd-mark-no') + '">' + (a.isCorrect ? '✓' : '✗') + '</span>' +
-      '<div><div class="bd-q">' + a.q + '</div><div>' + esc(a.correct) + '</div>' +
+      '<div><div class="bd-q">' + a.q + '</div><div class="bd-a">' + esc(a.correct) + '</div>' +
       (a.isCorrect ? '' : '<div class="bd-wrong-ans">' + (a.given === null ? 'bez odgovora' : esc(a.given)) + '</div>') + '</div>' +
       '<span class="bd-points">' + (a.points ? '+' + a.points : '') + '</span></div>';
   }).join('');

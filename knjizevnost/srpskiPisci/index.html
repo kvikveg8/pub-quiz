@@ -5,93 +5,132 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Srpski pisci — Pub Quiz</title>
 <link rel="manifest" href="../../manifest.json">
-<meta name="theme-color" content="#241508">
+<meta name="theme-color" content="#f1efef">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Pub Quiz">
 <link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
 :root {
-  --bg: #1a0f05;
-  --surface: #241508;
-  --surface2: #2e1c0a;
-  --surface3: #3a2410;
-  --gold: #c9a227;
-  --gold2: #e8c84a;
-  --gold-dim: #a58a3c;
-  --text: #f0e6d0;
-  --muted: #b39b78;
-  --border: #3a2a12;
-  --border2: #4a3518;
-  --era-color: #d9b44a;
+  --bg: #f1efef;
+  --surface: #ffffff;
+  --surface2: #f7f5f5;
+  --surface3: #e9e5e6;
+  --accent: #8a1f3d;
+  --accent-dark: #6d1730;
+  --accent-tint: #f6e9ed;
+  --text: #221c1e;
+  --muted: #665a5e;
+  --border: #ddd7d9;
+  --border2: #c6bdc0;
+  --hover: #f6e9ed;
+  --sirina: 860px;
 }
-body { background: var(--bg); color: var(--text); font-family: Georgia, 'Times New Roman', serif; min-height: 100vh; line-height: 1.5; }
+body { background: var(--bg); color: var(--text); font-family: 'Libre Franklin', system-ui, sans-serif; min-height: 100vh; line-height: 1.5; }
 button, input { font-family: inherit; }
-a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
-header {
-  background: var(--surface); border-bottom: 2px solid var(--border2);
-  padding: 14px 24px; display: flex; align-items: center; gap: 20px;
-  position: sticky; top: 0; z-index: 100;
-}
-.header-back { color: var(--gold2); text-decoration: none; font-size: 14px; padding: 8px 12px; border: 1px solid var(--border2); border-radius: 6px; white-space: nowrap; }
-.header-back:hover { background: var(--surface3); }
-.header-title { flex: 1; text-align: center; }
-.header-title h1 { font-size: 22px; line-height: 1.2; color: var(--gold2); font-weight: normal; letter-spacing: 1px; }
-.header-title p { font-size: 13px; color: var(--muted); margin-top: 2px; }
-.header-spacer { width: 100px; }
+
 .wrap { max-width: 860px; margin: 0 auto; padding: 24px 20px 60px; }
 .intro { font-size: 16px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; max-width: 65ch; }
 .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
 .search { flex: 1 1 220px; background: var(--surface); border: 1px solid var(--border2); border-radius: 6px; padding: 10px 14px; color: var(--text); font-size: 16px; }
 .search::placeholder { color: var(--muted); }
-.btn { background: none; border: 1px solid var(--border2); border-radius: 6px; color: var(--muted); padding: 9px 13px; font-size: 14px; cursor: pointer; }
-.btn:hover { color: var(--text); border-color: var(--era-color); }
-.btn.active { background: var(--era-color); border-color: var(--era-color); color: var(--bg); }
-.count { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+.btn { background: none; border: 1px solid var(--border2); border-radius: 6px; color: var(--muted); padding: 9px 13px; font-size: 15px; cursor: pointer; }
+.btn:hover { color: var(--text); border-color: var(--accent); }
+.btn.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.count { font-size: 15px; color: var(--muted); margin-bottom: 12px; }
 .empty { color: var(--muted); padding: 40px 0; text-align: center; }
-footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2); font-size: 13px; color: var(--muted); }
-footer a { color: var(--gold2); }
-.item { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; }
-.item[open] { border-color: var(--era-color); }
-.item summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 116px 1fr 18px; gap: 4px 16px; align-items: baseline; padding: 14px 16px; }
-.item summary::-webkit-details-marker { display: none; }
-.item summary::after { content: '\25B8'; color: var(--muted); grid-column: 3; grid-row: 1; transition: transform 0.15s; }
-.item[open] summary::after { transform: rotate(90deg); color: var(--era-color); }
-.item-tag { color: var(--era-color); font-size: 15px; }
-.item-title { font-size: 18px; line-height: 1.3; }
-.item-sub { grid-column: 2; font-size: 14px; color: var(--muted); }
-.item-body { padding: 0 16px 18px 148px; }
-.item-body p { font-size: 15px; line-height: 1.7; max-width: 65ch; }
-.item-info { color: var(--gold2); margin-bottom: 8px; }
-.item-fact { background: var(--surface2); border-radius: 6px; padding: 12px 14px; margin-top: 12px; }
+footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2); font-size: 15px; color: var(--muted); }
+footer a { color: var(--accent); }
+
 @media (max-width: 600px) {
-  .item summary { grid-template-columns: 1fr 18px; }
-  .item summary::after { grid-column: 2; }
-  .item-tag, .item-title, .item-sub { grid-column: 1; }
-  .item-body { padding: 0 16px 16px; }
-}
-@media (max-width: 600px) {
-  header { padding: 10px 14px; gap: 12px; }
-  .header-back { flex-shrink: 0; }
-  .header-title { text-align: left; min-width: 0; }
-  .header-title h1 { font-size: 18px; }
-  .header-spacer { display: none; }
+
   .wrap { padding: 18px 14px 48px; }
   .search { flex-basis: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ── ZAJEDNIČKO: zaglavlje, dugmad, fokus ── */
+body { line-height: 1.5; background: var(--bg); color: var(--text); }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.topbar, .page-head { padding-inline: max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.topbar { position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; min-height: 52px; background: var(--bg); border-bottom: 1px solid var(--border); }
+.topbar a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; }
+.topbar .header-back { color: var(--accent); font-weight: 600; }
+.topbar a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.page-head { padding-top: 20px; padding-bottom: 14px; }
+.page-head h1 { font-size: 42px; line-height: 1.08; font-weight: 800; letter-spacing: -1.4px; text-wrap: balance; }
+.page-head p { font-size: 17px; color: var(--muted); margin-top: 6px; }
+@media (max-width: 600px) { .page-head { padding-top: 14px; } .page-head h1 { font-size: 32px; letter-spacing: -1px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.item { background: var(--surface); border-radius: 6px; margin-bottom: 8px; }
+.item summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr 20px; gap: 0 16px; padding: 16px 20px 17px; }
+.item summary::-webkit-details-marker { display: none; }
+.item summary::after { content: ''; grid-column: 2; grid-row: 1 / span 4; align-self: center; width: 10px; height: 10px; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform 0.15s; }
+.item[open] summary::after { transform: rotate(225deg); }
+.item-q { grid-column: 1; color: var(--muted); font-size: 16px; font-weight: 500; }
+.item-title { grid-column: 1; color: var(--accent); font-size: 28px; line-height: 1.15; font-weight: 800; letter-spacing: -0.8px; margin-top: 3px; overflow-wrap: anywhere; }
+.item-sub { grid-column: 1; font-size: 18px; line-height: 1.35; font-weight: 700; margin-top: 4px; }
+.item-tag { grid-column: 1; color: var(--muted); font-size: 16px; }
+.item-body { padding: 0 20px 20px; }
+.item-body p { font-size: 17px; line-height: 1.6; max-width: 65ch; }
+.item-info { font-weight: 600; margin-bottom: 8px; }
+.item-fact { background: var(--accent-tint); border-radius: 6px; padding: 12px 16px; margin-top: 14px; }
+@media (max-width: 600px) { .item summary { padding: 14px 16px 15px; } .item-title { font-size: 25px; } .item-sub { font-size: 17px; } .item-body { padding: 0 16px 16px; } .item-body p { font-size: 16px; } }
+/* ── ZAJEDNIČKO: raspored, filteri, oznake ── */
+.wrap, .main, .main-wrap, .intro-wrap, .stats-bar { padding-inline: 20px !important; }
+.wrap, .main { padding-top: 14px !important; }
+.controls, .filters-wrap, .cat-tabs, .tabs, .tab-bar { background: none; border: 0; padding: 6px max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.wrap .controls { padding: 0; margin-bottom: 14px; }
+.intro, .intro-text { font-size: 17px; line-height: 1.6; color: var(--text); text-align: left; border: 0; padding: 0; max-width: 68ch; }
+.intro { margin-bottom: 18px; }
+.search-box, .search { min-height: 46px; padding: 0 14px; background: var(--surface); border: 1px solid var(--border2); border-radius: 6px; font-size: 16px; }
+.filter-btn, .fbtn, .filter button, .filters button { min-height: 42px; padding: 0 14px; background: var(--surface); border: 0; border-radius: 6px; color: var(--text); font-size: 16px; font-weight: 600; }
+.filter-btn:hover, .fbtn:hover { background: var(--accent-tint); }
+.filter-btn.active, .fbtn.active, .filter-btn[aria-pressed="true"] { background: var(--accent) !important; color: #fff !important; font-weight: 600; }
+.filter-label { font-size: 16px; }
+.results-count, .stats-count, .count { font-size: 16px; color: var(--muted); }
+th { color: var(--muted); }
+thead tr { background: none; border-bottom: 2px solid var(--text); }
+tr.highlight td, tr.nasi td { background: var(--accent-tint) !important; }
+footer { color: var(--muted) !important; }
+/* Podaci: ime i broj su najveći */
+.btn { min-height: 42px; padding: 0 14px; background: var(--surface); border: 0; color: var(--text); font-size: 16px; font-weight: 600; }
+.tab-nav { background: none; border-bottom: 1px solid var(--border2); padding: 0 max(4px, calc((100% - var(--sirina)) / 2 + 4px)); }
+.cat-tabs { border-bottom: 1px solid var(--border2); padding-block: 0; }
+.tab-btn, .cat-tab { font-size: 16px; font-weight: 600; }
+td { font-size: 16px; }
+td.winner, td.film-title, .td-winner, .td-champ, .td-country { font-size: 18px; font-weight: 700; }
+td.year, .td-season, .td-year, .td-score { font-size: 17px; font-weight: 800; }
+.td-gold, .td-silver, .td-bronze, .td-total { font-size: 18px; font-weight: 700; color: var(--text); }
+.td-total { color: var(--accent); }
+.nin-card, .m-card, .ath-card, .mob-card, .wc-card, .winner-card, .stat-card, .leg-card, .promena-card, .figure-card, .sport-card, .club-card, .record-card, .league-header, .city-card, .card { border-color: transparent !important; border-radius: 6px !important; }
+.m-card.highlight, .m-card.nasi, .mob-card.highlight, .mob-card.nasi, .winner-card.nasi-card, .nin-card.highlight, .ath-card.highlight { background: var(--accent-tint) !important; }
+.nin-card-winner, .m-winner, .m-champ, .m-name, .mob-winner, .ath-name { font-size: 22px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; color: var(--accent); }
+.nin-card-year, .m-season, .mob-year { font-size: 17px; font-weight: 700; color: var(--text); }
+.nin-card-roman { font-size: 18px; font-weight: 700; }
+.nin-card-meta, .m-runner, .m-mvp, .m-scorer, .m-fact, .mob-detail, .mob-fact, .card-fact, .card-athletes { font-size: 16px; }
+.m-score, .ath-sport { font-size: 18px; font-weight: 700; color: var(--text); }
+.ath-desc { font-size: 16px; }
+.wc-name { font-size: 17px; }
+.wc-count, .stat-card .stat-value { font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -1px; }
+.section-title { font-size: 22px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; color: var(--text); border: 0; }
+.note { font-size: 16px; border: 0; padding-inline: 0; }
+.cat-badge, .era-tag, .season-tag, .pos-tag, .tag-season, .status-tag, .promena-tag, .figure-tag, .tag, .region-tag { background: var(--surface3) !important; border: 0 !important; border-radius: 4px !important; color: var(--text) !important; font-weight: 500; }
+.year-badge { background: none; border: 0; padding: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.8px; color: var(--text); }
 </style>
 </head>
 <body>
 
-<header>
+<nav class="topbar" aria-label="Navigacija">
   <a href="../../index.html" class="header-back">&#8592; Pub Quiz</a>
-  <div class="header-title">
-    <h1>🖋️ SRPSKI PISCI</h1>
-    <p>Od Dositeja do Kiša</p>
-  </div>
-  <div class="header-spacer"></div>
+  <a href="../../index.html#knjizevnost">Književnost</a>
+</nav>
+<header class="page-head">
+  <h1>Srpski pisci</h1>
+  <p>Od Dositeja do Kiša</p>
 </header>
 
 <main class="wrap">
@@ -114,7 +153,7 @@ footer a { color: var(--gold2); }
 var DATA = [
   {
     tag: '1739–1811',
-    title: 'Dositej Obradović',
+    q: 'Ko je napisao „Život i priključenija“?', title: 'Dositej Obradović',
     sub: 'Prosvetitelj koji je prešao Evropu',
     f: 'stari',
     info: 'Život i priključenija, Sovjeti zdravago razuma, Basne',
@@ -123,7 +162,7 @@ var DATA = [
   },
   {
     tag: '1787–1864',
-    title: 'Vuk Stefanović Karadžić',
+    q: 'Ko je uveo pravilo „Piši kao što govoriš“ i sastavio „Srpski rječnik“?', title: 'Vuk Stefanović Karadžić',
     sub: 'Azbuka, rečnik i narodne pesme',
     f: 'stari',
     info: 'Srpski rječnik, Srpske narodne pjesme, prevod Novog zavjeta',
@@ -132,7 +171,7 @@ var DATA = [
   },
   {
     tag: '1806–1856',
-    title: 'Jovan Sterija Popović',
+    q: 'Ko je napisao „Pokondirenu tikvu“ i „Rodoljupce“?', title: 'Jovan Sterija Popović',
     sub: 'Otac srpske komedije',
     f: 'stari',
     info: 'Laža i paralaža, Pokondirena tikva, Tvrdica (Kir Janja), Zla žena, Rodoljupci',
@@ -141,7 +180,7 @@ var DATA = [
   },
   {
     tag: '1813–1851',
-    title: 'Petar II Petrović Njegoš',
+    q: 'Ko je napisao „Gorski vijenac“?', title: 'Petar II Petrović Njegoš',
     sub: 'Vladika, vladar i pesnik',
     f: 'stari',
     info: 'Luča mikrokozma, Gorski vijenac, Lažni car Šćepan Mali',
@@ -150,7 +189,7 @@ var DATA = [
   },
   {
     tag: '1824–1853',
-    title: 'Branko Radičević',
+    q: 'Čija je pesma „Đački rastanak“?', title: 'Branko Radičević',
     sub: 'Mladost srpske poezije',
     f: 'stari',
     info: 'Pesme (1847), Đački rastanak, Kad mlidijah umreti',
@@ -159,7 +198,7 @@ var DATA = [
   },
   {
     tag: '1832–1878',
-    title: 'Đura Jakšić',
+    q: 'Koji pesnik i slikar je napisao „Na Liparu“?', title: 'Đura Jakšić',
     sub: 'Pesnik i slikar',
     f: 'realizam',
     info: 'Na Liparu, Otadžbina, Ponoć, Stanoje Glavaš',
@@ -168,7 +207,7 @@ var DATA = [
   },
   {
     tag: '1833–1904',
-    title: 'Jovan Jovanović Zmaj',
+    q: 'Koji pesnik je po struci bio lekar, a napisao je „Đuliće“?', title: 'Jovan Jovanović Zmaj',
     sub: 'Lekar koga zna svako dete',
     f: 'realizam',
     info: 'Đulići, Đulići uveoci, dečje pesme',
@@ -177,7 +216,7 @@ var DATA = [
   },
   {
     tag: '1851–1891',
-    title: 'Laza Lazarević',
+    q: 'Ko je napisao „Prvi put s ocem na jutrenje“?', title: 'Laza Lazarević',
     sub: 'Devet pripovedaka i velika slava',
     f: 'realizam',
     info: 'Prvi put s ocem na jutrenje, Na bunaru, Sve će to narod pozlatiti, Švabica',
@@ -186,7 +225,7 @@ var DATA = [
   },
   {
     tag: '1855–1906',
-    title: 'Stevan Sremac',
+    q: 'Ko je napisao „Pop Ćiru i pop Spiru“ i „Zonu Zamfirovu“?', title: 'Stevan Sremac',
     sub: 'Humor iz Niša i Vojvodine',
     f: 'realizam',
     info: 'Pop Ćira i pop Spira, Ivkova slava, Zona Zamfirova',
@@ -195,7 +234,7 @@ var DATA = [
   },
   {
     tag: '1873–1908',
-    title: 'Radoje Domanović',
+    q: 'Ko je napisao satire „Danga“, „Vođa“ i „Stradija“?', title: 'Radoje Domanović',
     sub: 'Satira koja ne stari',
     f: 'realizam',
     info: 'Danga, Vođa, Stradija, Kraljević Marko po drugi put među Srbima',
@@ -204,7 +243,7 @@ var DATA = [
   },
   {
     tag: '1864–1938',
-    title: 'Branislav Nušić',
+    q: 'Ko je napisao „Gospođu ministarku“ i „Sumnjivo lice“?', title: 'Branislav Nušić',
     sub: 'Komedije koje se i danas igraju',
     f: 'realizam',
     info: 'Sumnjivo lice, Gospođa ministarka, Narodni poslanik, Ožalošćena porodica, Pokojnik, Autobiografija',
@@ -213,7 +252,7 @@ var DATA = [
   },
   {
     tag: '1876–1927',
-    title: 'Borisav Bora Stanković',
+    q: 'Ko je napisao „Koštanu“ i „Nečistu krv“?', title: 'Borisav Bora Stanković',
     sub: 'Vranje, čežnja i prošla vremena',
     f: 'moderna',
     info: 'Koštana, Nečista krv, U noći, Stari dani',
@@ -222,7 +261,7 @@ var DATA = [
   },
   {
     tag: '1871–1943',
-    title: 'Jovan Dučić',
+    q: 'Koji pesnik i diplomata je napisao „Blago cara Radovana“?', title: 'Jovan Dučić',
     sub: 'Pesnik u diplomatskom odelu',
     f: 'moderna',
     info: 'Pesme sunca, Blago cara Radovana, Gradovi i himere',
@@ -231,7 +270,7 @@ var DATA = [
   },
   {
     tag: '1880–1917',
-    title: 'Vladislav Petković Dis',
+    q: 'Ko je napisao pesmu „Možda spava“?', title: 'Vladislav Petković Dis',
     sub: 'Pesnik sna',
     f: 'moderna',
     info: 'Možda spava, Utopljene duše, Mi čekamo cara',
@@ -240,7 +279,7 @@ var DATA = [
   },
   {
     tag: '1877–1958',
-    title: 'Isidora Sekulić',
+    q: 'Ko je napisao „Pisma iz Norveške“ i „Kroniku palanačkog groblja“?', title: 'Isidora Sekulić',
     sub: 'Prva žena u Akademiji',
     f: 'moderna',
     info: 'Saputnici, Pisma iz Norveške, Kronika palanačkog groblja',
@@ -249,7 +288,7 @@ var DATA = [
   },
   {
     tag: '1892–1975',
-    title: 'Ivo Andrić',
+    q: 'Ko je napisao „Na Drini ćupriju“ i dobio Nobelovu nagradu?', title: 'Ivo Andrić',
     sub: 'Nobelova nagrada 1961.',
     f: 'moderna',
     info: 'Na Drini ćuprija, Travnička hronika, Prokleta avlija, Gospođica, Znakovi pored puta',
@@ -258,7 +297,7 @@ var DATA = [
   },
   {
     tag: '1893–1977',
-    title: 'Miloš Crnjanski',
+    q: 'Ko je napisao „Seobe“ i „Lament nad Beogradom“?', title: 'Miloš Crnjanski',
     sub: 'Seobe i izgnanstvo',
     f: 'moderna',
     info: 'Lirika Itake, Dnevnik o Čarnojeviću, Seobe, Roman o Londonu, Lament nad Beogradom',
@@ -267,7 +306,7 @@ var DATA = [
   },
   {
     tag: '1898–1993',
-    title: 'Desanka Maksimović',
+    q: 'Ko je napisao „Krvavu bajku“ i „Strepnju“?', title: 'Desanka Maksimović',
     sub: 'Pesnikinja koju znaju tri generacije',
     f: 'posleratni',
     info: 'Krvava bajka, Tražim pomilovanje, Strepnja, Pokošena livada',
@@ -276,7 +315,7 @@ var DATA = [
   },
   {
     tag: '1910–1982',
-    title: 'Meša Selimović',
+    q: 'Ko je napisao „Derviš i smrt“ i „Tvrđavu“?', title: 'Meša Selimović',
     sub: 'Jedna sumnja i dva velika romana',
     f: 'posleratni',
     info: 'Derviš i smrt, Tvrđava',
@@ -285,7 +324,7 @@ var DATA = [
   },
   {
     tag: '1915–1984',
-    title: 'Branko Ćopić',
+    q: 'Ko je napisao „Ježevu kućicu“ i „Orlovi rano lete“?', title: 'Branko Ćopić',
     sub: 'Ježurka, Nikoletina i seta',
     f: 'posleratni',
     info: 'Ježeva kućica, Orlovi rano lete, Magareće godine, Bašta sljezove boje, Nikoletina Bursać',
@@ -294,7 +333,7 @@ var DATA = [
   },
   {
     tag: '1922–1991',
-    title: 'Vasko Popa',
+    q: 'Ko je napisao zbirke „Kora“ i „Nepočin-polje“?', title: 'Vasko Popa',
     sub: 'Male reči, veliki svet',
     f: 'posleratni',
     info: 'Kora, Nepočin-polje, Sporedno nebo, Uspravna zemlja',
@@ -303,7 +342,7 @@ var DATA = [
   },
   {
     tag: '1929–2009',
-    title: 'Milorad Pavić',
+    q: 'Ko je napisao „Hazarski rečnik“?', title: 'Milorad Pavić',
     sub: 'Roman koji se čita kako hoćete',
     f: 'posleratni',
     info: 'Hazarski rečnik, Predeo slikan čajem, Unutrašnja strana vetra',
@@ -312,7 +351,7 @@ var DATA = [
   },
   {
     tag: '1930–1992',
-    title: 'Borislav Pekić',
+    q: 'Ko je napisao „Zlatno runo“ i „Besnilo“?', title: 'Borislav Pekić',
     sub: 'Istorija sa ironijom',
     f: 'posleratni',
     info: 'Vreme čuda, Hodočašće Arsenija Njegovana, Zlatno runo, Besnilo, Atlantida, 1999',
@@ -321,7 +360,7 @@ var DATA = [
   },
   {
     tag: '1934–1961',
-    title: 'Branko Miljković',
+    q: 'Koji pesnik iz Niša je napisao „Uzalud je budim“?', title: 'Branko Miljković',
     sub: 'Princ poezije',
     f: 'posleratni',
     info: 'Uzalud je budim, Vatra i ništa, Poreklo nade',
@@ -330,7 +369,7 @@ var DATA = [
   },
   {
     tag: '1935–1989',
-    title: 'Danilo Kiš',
+    q: 'Ko je napisao „Grobnicu za Borisa Davidoviča“ i „Peščanik“?', title: 'Danilo Kiš',
     sub: 'Pisac koji je pamtio nestale',
     f: 'posleratni',
     info: 'Bašta, pepeo, Rani jadi, Peščanik, Grobnica za Borisa Davidoviča, Enciklopedija mrtvih',
@@ -348,9 +387,9 @@ var filter = '';
 
 function buildItem(d) {
   return '<details class="item"><summary>' +
-    '<span class="item-tag">' + d.tag + '</span>' +
+    '<span class="item-q">' + d.q + '</span>' +
     '<span class="item-title">' + d.title + '</span>' +
-    '<span class="item-sub">' + d.sub + '</span></summary>' +
+    '<span class="item-sub">' + d.sub + '</span><span class="item-tag">' + (d.tag.length === 4 ? 'r. ' + d.tag + '.' : d.tag) + '</span></summary>' +
     '<div class="item-body">' +
       (d.info ? '<p class="item-info">' + d.info + '</p>' : '') +
       '<p>' + d.desc + '</p>' +
@@ -361,7 +400,7 @@ function buildItem(d) {
 function render() {
   var q = bezKvacica(document.getElementById('search').value.trim());
   var found = DATA.filter(function(d) {
-    var text = bezKvacica([d.tag, d.title, d.sub, d.info || '', d.desc, d.fact || ''].join(' '));
+    var text = bezKvacica([d.q, d.tag, d.title, d.sub, d.info || '', d.desc, d.fact || ''].join(' '));
     return (!filter || d.f === filter) && text.indexOf(q) >= 0;
   });
   document.getElementById('count').textContent = 'Pisaca: ' + found.length;

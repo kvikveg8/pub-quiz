@@ -5,156 +5,141 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Stara Grčka — Stari vek — Pub Quiz</title>
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#241508">
+<meta name="theme-color" content="#f1efef">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Pub Quiz">
 <link rel="apple-touch-icon" href="../../../assets/img/icon-180.png">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../../assets/font/libre-franklin-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../../assets/font/libre-franklin-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
 :root {
-  --bg: #04080e;
-  --surface: #08101c;
-  --surface2: #0c1828;
-  --surface3: #102030;
-  --gold: #c9a227;
-  --gold2: #e8c84a;
-  --gold-dim: #7d9dbd;
-  --text: #e0ecf8;
-  --muted: #8aa8c6;
-  --border: #101828;
-  --border2: #182438;
-  --era-color: #5a8ab8;
+  --bg: #f1efef;
+  --surface: #ffffff;
+  --surface2: #f7f5f5;
+  --surface3: #e9e5e6;
+  --accent: #8a1f3d;
+  --accent-dark: #6d1730;
+  --accent-tint: #f6e9ed;
+  --text: #221c1e;
+  --muted: #665a5e;
+  --border: #ddd7d9;
+  --border2: #c6bdc0;
+  --hover: #f6e9ed;
+  --sirina: 860px;
 }
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Libre Franklin', system-ui, sans-serif;
   min-height: 100vh;
-  background-image:
-    radial-gradient(ellipse at 20% 0%, rgba(30,60,120,0.12) 0%, transparent 60%),
-    radial-gradient(ellipse at 80% 100%, rgba(20,50,100,0.15) 0%, transparent 60%);
 }
-header {
-  background: var(--surface);
-  border-bottom: 2px solid var(--border2);
-  padding: 14px 24px;
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-.header-back {
-  color: var(--gold-dim);
-  text-decoration: none;
-  font-size: 13px;
-  padding: 6px 12px;
-  border: 1px solid var(--border2);
-  border-radius: 6px;
-  transition: all 0.2s;
-  white-space: nowrap;
-}
-.header-back:hover { color: var(--era-color); border-color: var(--gold-dim); }
-.header-title { flex: 1; text-align: center; }
-.header-title h1 { font-size: 20px; color: var(--gold2); font-weight: normal; letter-spacing: 3px; }
-.header-title p { font-size: 12px; color: var(--muted); letter-spacing: 2px; margin-top: 2px; }
-.header-spacer { width: 80px; }
+
 .intro-wrap { max-width: 860px; margin: 0 auto; padding: 28px 20px 0; }
 .intro-text {
-  font-size: 15px; color: var(--muted); line-height: 1.75;
-  font-style: italic; border-left: 3px solid var(--era-color);
+  font-size: 16px; color: var(--muted); line-height: 1.75; border-left: 3px solid var(--accent);
   padding-left: 16px; margin-bottom: 6px;
 }
 .stats-bar { max-width: 860px; margin: 0 auto; padding: 14px 20px 0; }
-.stats-count { font-size: 12px; color: var(--muted); letter-spacing: 1px; }
-.stats-count span { color: var(--era-color); }
+.stats-count { font-size: 14px; color: var(--muted); }
+.stats-count span { color: var(--accent); }
 .main-wrap { max-width: 860px; margin: 0 auto; padding: 16px 20px 60px; }
-.timeline { position: relative; padding-left: 28px; margin-top: 16px; }
-.timeline::before {
-  content: ''; position: absolute; left: 7px; top: 0; bottom: 0;
-  width: 2px; background: var(--border2);
-}
-.event { position: relative; margin-bottom: 12px; cursor: pointer; }
-.event::before {
-  content: ''; position: absolute; left: -24px; top: 18px;
-  width: 12px; height: 12px; border-radius: 50%;
-  border: 2px solid var(--era-color); background: var(--bg);
-  transition: all 0.2s; z-index: 1;
-}
-.event.open::before { background: var(--era-color); transform: scale(1.3); }
-.event-card {
-  background: var(--surface); border: 1px solid var(--border2);
-  border-left: 3px solid var(--era-color); border-radius: 8px;
-  overflow: hidden; transition: box-shadow 0.2s;
-}
-.event:hover .event-card, .event.open .event-card { box-shadow: 0 4px 20px rgba(0,0,0,0.5); }
-.event-head { padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
-.event-thumb-wrap {
-  flex-shrink: 0; width: 64px; height: 52px;
-  border-radius: 5px; overflow: hidden; border: 1px solid var(--border2);
-}
-.event-thumb { width: 100%; height: 100%; object-fit: cover; display: block; }
-.event-date-col { flex-shrink: 0; }
-.event-date { font-size: 12px; color: var(--gold-dim); white-space: nowrap; min-width: 90px; font-style: italic; line-height: 1.4; }
-.event-main { flex: 1; }
-.event-title { font-size: 15px; color: var(--text); line-height: 1.35; }
-.event-arrow { color: var(--muted); font-size: 13px; padding-top: 2px; transition: transform 0.2s, color 0.2s; flex-shrink: 0; }
-.event.open .event-arrow { transform: rotate(90deg); color: var(--era-color); }
-.event-body { display: none; padding: 0 16px 16px; border-top: 1px solid var(--border); }
-.event.open .event-body { display: block; }
-.event-img { width: 100%; max-height: 220px; object-fit: cover; border-radius: 6px; margin-top: 14px; margin-bottom: 12px; opacity: 0.88; }
-.event-img-caption { font-size: 12px; color: var(--gold-dim); text-align: center; margin-top: -8px; margin-bottom: 12px; font-style: italic; }
-.event-desc { font-size: 13.5px; color: var(--muted); line-height: 1.75; margin-top: 12px; margin-bottom: 12px; }
-.event-meta-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin-bottom: 10px; }
-.event-meta-item { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; }
-.event-meta-label { font-size: 12px; color: var(--gold-dim); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; }
-.event-meta-val { font-size: 12px; color: var(--text); line-height: 1.5; }
-.event-fact {
-  margin-top: 4px; padding: 10px 14px;
-  background: rgba(90,138,184,0.07); border: 1px solid rgba(90,138,184,0.2);
-  border-radius: 6px; font-size: 14px; color: var(--text);
-  font-style: italic; line-height: 1.6;
-}
-.event-fact::before { content: '\2605\00A0\00A0'; color: var(--era-color); }
+
 .map-wrap { max-width: 860px; margin: 20px auto 0; padding: 0 20px; }
 .map-box { border: 1px solid var(--border2); border-radius: 10px; overflow: hidden; background: var(--surface); }
 .map-box img { width: 100%; max-height: 340px; object-fit: cover; object-position: center; display: block; }
-.map-caption { padding: 8px 14px; font-size: 12px; color: var(--gold-dim); font-style: italic; text-align: center; border-top: 1px solid var(--border); }
-footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2); font-size: 12px; color: var(--gold-dim); letter-spacing: 2px; }
-@media (max-width: 600px) {
-  .header-title h1 { font-size: 15px; letter-spacing: 1px; }
-  .header-spacer { width: 50px; }
-  .event-date { min-width: 80px; font-size: 12px; }
-  .event-title { font-size: 14px; }
-  .event-meta-grid { grid-template-columns: 1fr; }
-  .event-img { max-height: 160px; }
-}
+.map-caption { padding: 8px 14px; font-size: 14px; color: var(--muted); text-align: center; border-top: 1px solid var(--border); }
+footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2); font-size: 14px; color: var(--muted); }
 
-/* ── ZAJEDNIČKO: zaglavlje na telefonu, fokus ── */
-a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
-.header-title h1 { font-weight: normal; letter-spacing: 1px; }
-@media (max-width: 600px) {
-  header { padding: 10px 14px; gap: 12px; }
-  header .header-back { flex-shrink: 0; font-size: 14px; padding: 9px 12px; }
-  header .header-title { text-align: left; min-width: 0; }
-  header .header-title h1 { font-size: 18px; line-height: 1.2; }
-  header .header-title p { font-size: 13px; line-height: 1.3; letter-spacing: 0; text-transform: none; }
-  header .header-spacer, header .header-title ~ span { display: none; }
-}
+/* ── ZAJEDNIČKO: zaglavlje, dugmad, fokus ── */
+body { line-height: 1.5; background: var(--bg); color: var(--text); }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.topbar, .page-head { padding-inline: max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.topbar { position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; min-height: 52px; background: var(--bg); border-bottom: 1px solid var(--border); }
+.topbar a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; }
+.topbar .header-back { color: var(--accent); font-weight: 600; }
+.topbar a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.page-head { padding-top: 20px; padding-bottom: 14px; }
+.page-head h1 { font-size: 42px; line-height: 1.08; font-weight: 800; letter-spacing: -1.4px; text-wrap: balance; }
+.page-head p { font-size: 17px; color: var(--muted); margin-top: 6px; }
+@media (max-width: 600px) { .page-head { padding-top: 14px; } .page-head h1 { font-size: 32px; letter-spacing: -1px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.timeline { margin-top: 12px; }
+.event { margin-bottom: 8px; cursor: pointer; }
+.event-card { background: var(--surface); border-radius: 6px; overflow: hidden; }
+.event-head { padding: 16px 20px 17px; display: flex; align-items: center; gap: 18px; }
+.event-thumb-wrap { flex-shrink: 0; width: 104px; height: 92px; border-radius: 6px; overflow: hidden; order: 2; }
+.event-thumb { width: 100%; height: 100%; object-fit: cover; display: block; }
+.event-main { flex: 1; min-width: 0; }
+.event-q { color: var(--muted); font-size: 16px; font-weight: 500; }
+.event-title { color: var(--accent); font-size: 26px; line-height: 1.15; font-weight: 800; letter-spacing: -0.7px; margin-top: 3px; }
+.event-title span { display: block; font-size: 18px; line-height: 1.35; letter-spacing: 0; font-weight: 600; color: var(--text); margin-top: 4px; }
+.event-date { font-size: 17px; font-weight: 700; margin-top: 4px; }
+.event-arrow { order: 3; flex-shrink: 0; width: 10px; height: 10px; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform 0.15s; }
+.event.open .event-arrow { transform: rotate(225deg); }
+.event-body { display: none; padding: 0 20px 20px; }
+.event.open .event-body { display: block; }
+.event-img { width: 100%; max-height: 380px; object-fit: cover; object-position: center 25%; border-radius: 6px; display: block; }
+.event-img-caption { font-size: 14px; color: var(--muted); margin: 6px 0 14px; }
+.event-desc { font-size: 17px; line-height: 1.6; max-width: 68ch; margin-bottom: 16px; }
+.event-meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px 24px; margin-bottom: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+.event-meta-label { font-size: 14px; color: var(--muted); }
+.event-meta-val { font-size: 16px; font-weight: 600; line-height: 1.4; }
+.event-fact, .event-significance { background: var(--accent-tint); border-radius: 6px; padding: 12px 16px; font-size: 17px; line-height: 1.55; max-width: 72ch; }
+@media (max-width: 600px) { .event-head { padding: 14px 16px 15px; gap: 12px; } .event-title { font-size: 22px; } .event-title span { font-size: 16px; } .event-thumb-wrap { width: 72px; height: 72px; } .event-body { padding: 0 16px 16px; } .event-desc, .event-fact, .event-significance { font-size: 16px; } .event-meta-grid { grid-template-columns: 1fr; } }
+/* ── ZAJEDNIČKO: raspored, filteri, oznake ── */
+.wrap, .main, .main-wrap, .intro-wrap, .stats-bar { padding-inline: 20px !important; }
+.wrap, .main { padding-top: 14px !important; }
+.controls, .filters-wrap, .cat-tabs, .tabs, .tab-bar { background: none; border: 0; padding: 6px max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.wrap .controls { padding: 0; margin-bottom: 14px; }
+.intro, .intro-text { font-size: 17px; line-height: 1.6; color: var(--text); text-align: left; border: 0; padding: 0; max-width: 68ch; }
+.intro { margin-bottom: 18px; }
+.search-box, .search { min-height: 46px; padding: 0 14px; background: var(--surface); border: 1px solid var(--border2); border-radius: 6px; font-size: 16px; }
+.filter-btn, .fbtn, .filter button, .filters button { min-height: 42px; padding: 0 14px; background: var(--surface); border: 0; border-radius: 6px; color: var(--text); font-size: 16px; font-weight: 600; }
+.filter-btn:hover, .fbtn:hover { background: var(--accent-tint); }
+.filter-btn.active, .fbtn.active, .filter-btn[aria-pressed="true"] { background: var(--accent) !important; color: #fff !important; font-weight: 600; }
+.filter-label { font-size: 16px; }
+.results-count, .stats-count, .count { font-size: 16px; color: var(--muted); }
+th { color: var(--muted); }
+thead tr { background: none; border-bottom: 2px solid var(--text); }
+tr.highlight td, tr.nasi td { background: var(--accent-tint) !important; }
+footer { color: var(--muted) !important; }
+/* Podaci: ime i broj su najveći */
+.btn { min-height: 42px; padding: 0 14px; background: var(--surface); border: 0; color: var(--text); font-size: 16px; font-weight: 600; }
+.tab-nav { background: none; border-bottom: 1px solid var(--border2); padding: 0 max(4px, calc((100% - var(--sirina)) / 2 + 4px)); }
+.cat-tabs { border-bottom: 1px solid var(--border2); padding-block: 0; }
+.tab-btn, .cat-tab { font-size: 16px; font-weight: 600; }
+td { font-size: 16px; }
+td.winner, td.film-title, .td-winner, .td-champ, .td-country { font-size: 18px; font-weight: 700; }
+td.year, .td-season, .td-year, .td-score { font-size: 17px; font-weight: 800; }
+.td-gold, .td-silver, .td-bronze, .td-total { font-size: 18px; font-weight: 700; color: var(--text); }
+.td-total { color: var(--accent); }
+.nin-card, .m-card, .ath-card, .mob-card, .wc-card, .winner-card, .stat-card, .leg-card, .promena-card, .figure-card, .sport-card, .club-card, .record-card, .league-header, .city-card, .card { border-color: transparent !important; border-radius: 6px !important; }
+.m-card.highlight, .m-card.nasi, .mob-card.highlight, .mob-card.nasi, .winner-card.nasi-card, .nin-card.highlight, .ath-card.highlight { background: var(--accent-tint) !important; }
+.nin-card-winner, .m-winner, .m-champ, .m-name, .mob-winner, .ath-name { font-size: 22px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; color: var(--accent); }
+.nin-card-year, .m-season, .mob-year { font-size: 17px; font-weight: 700; color: var(--text); }
+.nin-card-roman { font-size: 18px; font-weight: 700; }
+.nin-card-meta, .m-runner, .m-mvp, .m-scorer, .m-fact, .mob-detail, .mob-fact, .card-fact, .card-athletes { font-size: 16px; }
+.m-score, .ath-sport { font-size: 18px; font-weight: 700; color: var(--text); }
+.ath-desc { font-size: 16px; }
+.wc-name { font-size: 17px; }
+.wc-count, .stat-card .stat-value { font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -1px; }
+.section-title { font-size: 22px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; color: var(--text); border: 0; }
+.note { font-size: 16px; border: 0; padding-inline: 0; }
+.cat-badge, .era-tag, .season-tag, .pos-tag, .tag-season, .status-tag, .promena-tag, .figure-tag, .tag, .region-tag { background: var(--surface3) !important; border: 0 !important; border-radius: 4px !important; color: var(--text) !important; font-weight: 500; }
+.year-badge { background: none; border: 0; padding: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.8px; color: var(--text); }
 </style>
 </head>
 <body>
 
-<header>
+<nav class="topbar" aria-label="Navigacija">
   <a href="../../../index.html" class="header-back">&#8592; Pub Quiz</a>
-  <div class="header-title">
-    <h1>&#127963;&#65039; STARA GR&#268;KA</h1>
-    <p>~800 &#8211; 146 P.N.E. &nbsp;&#8226;&nbsp; KOLEVKA DEMOKRATIJE</p>
-  </div>
-  <div class="header-spacer"></div>
+  <a href="../../../index.html#istorija">Istorija</a>
+</nav>
+<header class="page-head">
+  <h1>Stara Grčka</h1>
+  <p>Oko 800–146. p.n.e. Kolevka demokratije.</p>
 </header>
 
 <div class="intro-wrap">
@@ -182,7 +167,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 var EVENTS = [
   {
     displayYear: '776 p.n.e.',
-    title: 'Prve Olimpijske igre',
+    q: 'Šta se po tradiciji prvi put održalo 776. p.n.e?', title: 'Prve Olimpijske igre',
     img: '../../../assets/img/grcka/diskobacac.jpg',
     imgCaption: 'Diskobacač — rimska kopija grčkog originala Mirona (~450 p.n.e.), Nacionalni muzej, Rim',
     desc: 'U Olimpiji su se svake četiri godine održavale igre u čast Zevsa. Ratovi zbog toga nisu prestajali, ali je sveto primirje štitilo sportiste i gledaoce na putu. Na prvim igrama, po tradiciji 776. p.n.e, bila je samo jedna disciplina, trka na oko 192 metra. Kasnije su dodati rvanje, petoboj, trke kola i pankration, mešavina boksa i rvanja u kojoj je bilo zabranjeno skoro samo ujedanje i kopanje očiju. Pobednik je dobijao venac od maslinovih grančica, a kod kuće slavu, ode, pa često i besplatnu hranu do kraja života.',
@@ -192,7 +177,7 @@ var EVENTS = [
   },
   {
     displayYear: '508 p.n.e.',
-    title: 'Klisten uvodi demokratiju u Atini',
+    q: 'Ko je dao vlast građanima Atine?', title: 'Klisten uvodi demokratiju u Atini',
     desc: 'Klisten verovatno nije uveo demokratiju iz čiste dobrote. Gubio je borbu sa drugim aristokratama, pa se obratio narodu i ponudio mu deo vlasti. Građane je razvrstao u nove, izmešane grupe, da stare porodice izgube uticaj, i napravio savet od 500 ljudi iz svih krajeva Atike. Najvažnije odluke donosila je skupština, u kojoj je svaki građanin mogao da digne ruku. Pripisuje mu se i ostrakizam: Atinjani su jednom godišnje mogli da izglasaju da nekog moćnika pošalju u desetogodišnje izgnanstvo, bez suđenja i bez obrazloženja.',
     place: 'Atina, Atika, Grčka',
     figures: 'Klisten',
@@ -200,7 +185,7 @@ var EVENTS = [
   },
   {
     displayYear: '490 p.n.e.',
-    title: 'Bitka na Maratonu — 10.000 protiv imperije',
+    q: 'U kojoj bici su Atinjani 490. p.n.e. pobedili Persijance?', title: 'Bitka na Maratonu — 10.000 protiv imperije',
     desc: 'Persijsko carstvo se prostiralo od Egipta do granica Indije. Na Maraton je iskrcalo možda oko 25.000 vojnika, da kazni Atinu. Atinjana je bilo oko 9.000, i pomoglo im je još 1.000 ljudi iz malog grada Plateje. Trkač je otišao u Spartu po pomoć, ali Spartanci su čekali kraj verskog praznika. Miltijad je onda ojačao krila, oslabio sredinu i poslao vojsku u juriš. Krila su se zatvorila oko Persijanaca i oni su pobegli na brodove. Spartanci su stigli kad je sve bilo gotovo.',
     place: 'Maraton, Atika, Grčka',
     figures: 'Miltijad, Kalimah, persijski zapovednici Datis i Artafern',
@@ -208,7 +193,7 @@ var EVENTS = [
   },
   {
     displayYear: '480 p.n.e.',
-    title: 'Termopile — 300 Spartanaca i mit koji traje 2500 godina',
+    q: 'Gde je Leonida dočekao Kserksa?', title: 'Termopile — 300 Spartanaca i mit koji traje 2500 godina',
     img: '../../../assets/img/grcka/termopile.jpg',
     imgCaption: 'Termopile danas. U antici je more dopiralo otprilike do današnjeg puta • Wikimedia Commons',
     desc: 'Persijski car Kserks je krenuo na Grčku sa ogromnom vojskom, po današnjim procenama od 100.000 do 300.000 ljudi. Kod Termopila je prolaz između planine i mora bio toliko uzak da brojnost nije vredela mnogo. Spartanski kralj Leonida ga je branio sa 300 Spartanaca i još oko 7.000 Grka, koje priča obično zaboravi. Trećeg dana je Efijalt, Grk iz tog kraja, pokazao Persijancima stazu preko planine. Leonida je većinu vojske poslao kući, a ostao sa Spartancima, 700 ljudi iz Tespije i Tebancima. Skoro svi su izginuli. Persijanci su prošli i spalili Atinu, ali su iste godine izgubili pomorsku bitku kod Salamine.',
@@ -218,7 +203,7 @@ var EVENTS = [
   },
   {
     displayYear: '447 p.n.e.',
-    title: 'Izgradnja Partenona — zlatno doba Atine',
+    q: 'Koji hram je Perikle podigao na Akropolju?', title: 'Izgradnja Partenona — zlatno doba Atine',
     img: '../../../assets/img/grcka/partenon.jpg',
     imgCaption: 'Partenon na Akropolju, Atina — hram boginje Atene (447–432 p.n.e.)',
     desc: 'Kada je opasnost od Persije prošla, Atina je imala mornaricu, saveznike i njihovu blagajnu. Perikle je deo tog novca potrošio na Akropolj, što saveznike nije oduševilo. Partenon je podignut za samo 15 godina, a u njemu je stajala Fidijina Atena od zlata i slonovače, visoka oko 12 metara. U istom gradu su tih decenija živeli Sokrat, Sofokle, Euripid, Aristofan i Tukidid. Teško je naći još jedno mesto te veličine sa toliko poznatih komšija.',
@@ -228,7 +213,7 @@ var EVENTS = [
   },
   {
     displayYear: '399 p.n.e.',
-    title: 'Suđenje i smrt Sokrata',
+    q: 'Koji filozof je osuđen na smrt, a ništa nije zapisao?', title: 'Suđenje i smrt Sokrata',
     img: '../../../assets/img/grcka/sokrat.jpg',
     imgCaption: 'Bista Sokrata — rimska kopija grčkog originala, Luvr, Pariz',
     desc: 'Sokrat nije ostavio nijedan zapis. Sve što znamo o njemu potiče od drugih, pre svega od učenika Platona i Ksenofonta. Hodao je bos po Atini i postavljao pitanja dok sagovornik ne shvati da ne zna ono što je mislio da zna. Optužen je da kvari omladinu i ne poštuje bogove grada. Verovatno je smetalo i to što su mu neki učenici bili među tiranima koji su kratko pre toga srušili demokratiju. Imao je 70 godina. Prijatelji su mu nudili bekstvo, ali je odbio, jer nije hteo da krši zakone po kojima je živeo. Popio je kukutu.',
@@ -238,7 +223,7 @@ var EVENTS = [
   },
   {
     displayYear: '334 p.n.e.',
-    title: 'Aleksandar Makedonski osvaja svet',
+    q: 'Ko je krenuo na Persiju sa 22 godine i nije izgubio bitku?', title: 'Aleksandar Makedonski osvaja svet',
     img: '../../../assets/img/grcka/aleksandar.jpg',
     imgCaption: 'Aleksandar u bici kod Isa — mozaik iz Pompeje, Arheološki muzej u Napulju',
     desc: 'Aleksandar je imao 22 godine kada je krenuo na Persijsko carstvo, a 32 kada je umro kao gospodar prostora od Grčke do reke Ind. Nijednu veliku bitku nije izgubio. Učitelj mu je bio Aristotel, a Ilijadu je, kažu, držao pod jastukom, pored bodeža. Usput je osnivao gradove i mnogima davao svoje ime. Najuspešniji je Aleksandrija u Egiptu, koja je uskoro postala centar nauke. Grčki jezik je posle njega vekovima bio ono što je danas engleski.',
@@ -248,7 +233,7 @@ var EVENTS = [
   },
   {
     displayYear: '323 p.n.e.',
-    title: 'Smrt Aleksandra u Vavilonu',
+    q: 'Šta se dogodilo u Vavilonu u junu 323. p.n.e?', title: 'Smrt Aleksandra u Vavilonu',
     desc: 'Aleksandar je umro u Vavilonu u junu 323. p.n.e, mesec dana pre 33. rođendana. Posle gozbe je dobio groznicu i za desetak dana bio mrtav. Uzrok ne znamo: pominju se trbušni tifus, malarija, posledice pića, pa i otrov. Naslednika nije bilo, jer mu je sin rođen tek posle njegove smrti. Kad su ga pitali kome ostavlja carstvo, navodno je rekao „najjačem“. Generali su to shvatili ozbiljno i ratovali oko nasledstva četrdeset godina. Ostale su nove države, među njima Ptolemejev Egipat i Seleukova Azija.',
     place: 'Vavilon (danas Irak)',
     figures: 'Aleksandar Veliki, Ptolemej, Seleuk, Antipater',
@@ -256,7 +241,7 @@ var EVENTS = [
   },
   {
     displayYear: '146 p.n.e.',
-    title: 'Rim osvaja Grčku — ali Grčka osvaja Rim',
+    q: 'Šta se dogodilo kad je Lucije Mumije razorio Korint?', title: 'Rim osvaja Grčku — ali Grčka osvaja Rim',
     desc: 'Rimski vojskovođa Lucije Mumije je 146. p.n.e. razorio Korint, pobio muškarce, žene i decu prodao u roblje, a umetnine poslao u Rim. Grčka je izgubila samostalnost, a kasnije postala provincija Ahaja. A onda se desilo nešto neobično: pobednik je počeo da imitira pobeđenog. Rimljani su svoje bogove izjednačili sa grčkim, kopirali grčke kipove i učili grčki kao što mi učimo engleski. Pesnik Horacije je to sažeo u jednu rečenicu: „Pokorena Grčka pokorila je divljeg pobednika.“',
     place: 'Korint i cela Grčka',
     figures: 'Lucije Mumije, Polibije, Horacije',
@@ -276,9 +261,9 @@ function buildEvent(e, uid) {
     '<div class="event-card">' +
       '<div class="event-head">' +
         (thumbHtml ? '<div class="event-thumb-wrap">' + thumbHtml + '</div>' : '') +
-        '<div class="event-date-col"><div class="event-date">' + e.displayYear + '</div></div>' +
-        '<div class="event-main"><div class="event-title">' + e.title + '</div></div>' +
-        '<div class="event-arrow">&#9658;</div>' +
+        
+        '<div class="event-main"><div class="event-q">' + e.q + '</div><div class="event-title">' + e.title.replace(/ — (.*)/, '<span>$1</span>') + '</div><div class="event-date">' + e.displayYear + '</div></div>' +
+        '<div class="event-arrow" aria-hidden="true"></div>' +
       '</div>' +
       '<div class="event-body">' +
         imgHtml +

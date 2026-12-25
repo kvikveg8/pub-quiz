@@ -5,73 +5,48 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>II Svetski rat — Pub Quiz</title>
 <link rel="manifest" href="../../manifest.json">
-<meta name="theme-color" content="#241508">
+<meta name="theme-color" content="#f1efef">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Pub Quiz">
 <link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
 :root {
-  --bg: #100a04;
-  --surface: #1c1008;
-  --surface2: #261508;
-  --surface3: #301a0a;
-  --gold: #c9a227;
-  --gold2: #e8c84a;
-  --gold-dim: #a58a3c;
-  --text: #f0e6d0;
-  --muted: #b39b78;
-  --border: #3a2a12;
-  --border2: #4a3518;
-  --c-vojna: #8b2020;
-  --c-vojna-b: #c04040;
-  --c-politicki: #1e4a7a;
-  --c-politicki-b: #4a88c0;
-  --c-prekretnica: #7a5c10;
-  --c-prekretnica-b: #c9a227;
-  --c-holokaust: #3a1a3a;
-  --c-holokaust-b: #8a5a8a;
-  --c-pacifik: #145a40;
-  --c-pacifik-b: #3a9a70;
+  --bg: #f1efef;
+  --surface: #ffffff;
+  --surface2: #f7f5f5;
+  --surface3: #e9e5e6;
+  --accent: #8a1f3d;
+  --accent-dark: #6d1730;
+  --accent-tint: #f6e9ed;
+  --text: #221c1e;
+  --muted: #665a5e;
+  --border: #ddd7d9;
+  --border2: #c6bdc0;
+  --hover: #f6e9ed;
+  --c-vojna: #55494d;
+  --c-vojna-b: #55494d;
+  --c-politicki: #ddd7d9;
+  --c-politicki-b: #55494d;
+  --c-prekretnica: #ddd7d9;
+  --c-prekretnica-b: #55494d;
+  --c-holokaust: #ddd7d9;
+  --c-holokaust-b: #55494d;
+  --c-pacifik: #ddd7d9;
+  --c-pacifik-b: #55494d;
+  --sirina: 900px;
 }
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Libre Franklin', system-ui, sans-serif;
   min-height: 100vh;
-  background-image:
-    radial-gradient(ellipse at 20% 0%, rgba(139,32,32,0.08) 0%, transparent 60%),
-    radial-gradient(ellipse at 80% 100%, rgba(92,61,30,0.2) 0%, transparent 60%);
 }
 
 /* HEADER */
-header {
-  background: var(--surface);
-  border-bottom: 2px solid var(--border2);
-  padding: 14px 24px;
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-.header-back {
-  color: var(--gold-dim);
-  text-decoration: none;
-  font-size: 13px;
-  padding: 6px 12px;
-  border: 1px solid var(--border2);
-  border-radius: 6px;
-  transition: all 0.2s;
-  white-space: nowrap;
-}
-.header-back:hover { color: var(--gold); border-color: var(--gold-dim); }
-.header-title { flex: 1; text-align: center; }
-.header-title h1 { font-size: 20px; color: var(--gold2); font-weight: normal; letter-spacing: 3px; }
-.header-title p { font-size: 12px; color: var(--muted); letter-spacing: 2px; margin-top: 2px; }
-.header-spacer { width: 80px; }
 
 /* FILTERS */
 .filters-wrap {
@@ -90,10 +65,8 @@ header {
 }
 .filter-row::-webkit-scrollbar { display: none; }
 .filter-label {
-  font-size: 12px;
-  color: var(--gold-dim);
-  letter-spacing: 2px;
-  text-transform: uppercase;
+  font-size: 14px;
+  color: var(--muted);
   white-space: nowrap;
   align-self: center;
   min-width: fit-content;
@@ -105,19 +78,19 @@ header {
   border-radius: 6px;
   padding: 5px 12px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 14px;
   font-family: inherit;
   cursor: pointer;
   white-space: nowrap;
   transition: all 0.15s;
 }
-.fbtn:hover { border-color: var(--gold-dim); color: var(--gold); }
-.fbtn.active { color: var(--gold2); border-color: var(--gold); background: var(--surface3); }
-.fbtn.f-vojna.active { border-color: var(--c-vojna-b); color: #f09090; background: #1f0808; }
-.fbtn.f-politicki.active { border-color: var(--c-politicki-b); color: #90b8e0; background: #080c18; }
-.fbtn.f-prekretnica.active { border-color: var(--c-prekretnica-b); color: var(--gold2); background: #1a1200; }
-.fbtn.f-holokaust.active { border-color: var(--c-holokaust-b); color: #c090c0; background: #100810; }
-.fbtn.f-pacifik.active { border-color: var(--c-pacifik-b); color: #80d0a8; background: #041410; }
+.fbtn:hover { border-color: var(--muted); color: var(--accent); }
+.fbtn.active { color: var(--accent); border-color: var(--accent); background: var(--surface3); }
+.fbtn.f-vojna.active { border-color: var(--c-vojna-b); color: #55494d; background: #efebec; }
+.fbtn.f-politicki.active { border-color: var(--c-politicki-b); color: #55494d; background: #efebec; }
+.fbtn.f-prekretnica.active { border-color: var(--c-prekretnica-b); color: var(--accent); background: #efebec; }
+.fbtn.f-holokaust.active { border-color: var(--c-holokaust-b); color: #55494d; background: #efebec; }
+.fbtn.f-pacifik.active { border-color: var(--c-pacifik-b); color: #55494d; background: #efebec; }
 
 /* STATS BAR */
 .stats-bar {
@@ -129,11 +102,10 @@ header {
   align-items: center;
 }
 .stats-count {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
-  letter-spacing: 1px;
 }
-.stats-count span { color: var(--gold); }
+.stats-count span { color: var(--accent); }
 
 /* MAIN */
 .main-wrap {
@@ -153,186 +125,44 @@ header {
 }
 .year-badge {
   background: var(--surface2);
-  border: 1px solid var(--gold-dim);
+  border: 1px solid var(--muted);
   border-radius: 6px;
   padding: 6px 18px;
   font-size: 20px;
-  color: var(--gold2);
-  letter-spacing: 3px;
-  font-weight: normal;
+  color: var(--accent);
+  font-weight: 700;
   white-space: nowrap;
 }
 .year-line {
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, var(--gold-dim), transparent);
+  background: linear-gradient(90deg, var(--muted), transparent);
 }
 
 /* TIMELINE */
-.timeline {
-  position: relative;
-  padding-left: 28px;
-}
-.timeline::before {
-  content: '';
-  position: absolute;
-  left: 7px;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: linear-gradient(180deg, var(--border2), var(--border2));
-}
 
 /* EVENT */
-.event {
-  position: relative;
-  margin-bottom: 12px;
-  cursor: pointer;
-}
-.event::before {
-  content: '';
-  position: absolute;
-  left: -24px;
-  top: 18px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  border: 2px solid var(--border2);
-  background: var(--bg);
-  transition: all 0.2s;
-  z-index: 1;
-}
-.event.cat-vojna::before       { border-color: var(--c-vojna-b); }
-.event.cat-politicki::before   { border-color: var(--c-politicki-b); }
-.event.cat-prekretnica::before { border-color: var(--c-prekretnica-b); background: var(--c-prekretnica-b); }
-.event.cat-holokaust::before   { border-color: var(--c-holokaust-b); }
-.event.cat-pacifik::before     { border-color: var(--c-pacifik-b); }
-.event.open::before { transform: scale(1.4); }
 
-.event-card {
-  background: var(--surface);
-  border: 1px solid var(--border2);
-  border-left: 3px solid var(--border2);
-  border-radius: 8px;
-  overflow: hidden;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-.event.cat-vojna .event-card       { border-left-color: var(--c-vojna-b); }
-.event.cat-politicki .event-card   { border-left-color: var(--c-politicki-b); }
-.event.cat-prekretnica .event-card { border-left-color: var(--c-prekretnica-b); }
-.event.cat-holokaust .event-card   { border-left-color: var(--c-holokaust-b); }
-.event.cat-pacifik .event-card     { border-left-color: var(--c-pacifik-b); }
-
-.event:hover .event-card,
-.event.open .event-card {
-  border-color: var(--border2);
-  box-shadow: 0 4px 16px rgba(0,0,0,0.5);
-}
-
-.event-head {
-  padding: 12px 16px;
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-}
-.event-date {
-  font-size: 12px;
-  color: var(--muted);
-  white-space: nowrap;
-  min-width: 80px;
-  padding-top: 2px;
-  letter-spacing: 0.5px;
-}
-.event-main { flex: 1; }
-.event-title {
-  font-size: 15px;
-  color: var(--text);
-  line-height: 1.35;
-  margin-bottom: 4px;
-}
-.event.cat-prekretnica .event-title { color: var(--gold2); }
-
-.event-badges { display: flex; gap: 6px; flex-wrap: wrap; }
 .cat-badge {
-  font-size: 12px;
+  font-size: 14px;
   padding: 2px 8px;
   border-radius: 4px;
-  letter-spacing: 1px;
   border: 1px solid;
 }
-.cat-badge.vojna       { background: #1f0808; color: #f09090; border-color: var(--c-vojna-b); }
-.cat-badge.politicki   { background: #080c18; color: #90b8e0; border-color: var(--c-politicki-b); }
-.cat-badge.prekretnica { background: #1a1200; color: var(--gold2); border-color: var(--c-prekretnica-b); }
-.cat-badge.holokaust   { background: #100810; color: #c090c0; border-color: var(--c-holokaust-b); }
-.cat-badge.pacifik     { background: #041410; color: #80d0a8; border-color: var(--c-pacifik-b); }
-
-.event-arrow {
-  color: var(--muted);
-  font-size: 13px;
-  padding-top: 2px;
-  transition: transform 0.2s, color 0.2s;
-  flex-shrink: 0;
-}
-.event.open .event-arrow { transform: rotate(90deg); color: var(--gold); }
+.cat-badge.vojna       { background: #efebec; color: #55494d; border-color: var(--c-vojna-b); }
+.cat-badge.politicki   { background: #efebec; color: #55494d; border-color: var(--c-politicki-b); }
+.cat-badge.prekretnica { background: #efebec; color: var(--accent); border-color: var(--c-prekretnica-b); }
+.cat-badge.holokaust   { background: #efebec; color: #55494d; border-color: var(--c-holokaust-b); }
+.cat-badge.pacifik     { background: #efebec; color: #55494d; border-color: var(--c-pacifik-b); }
 
 /* EXPANDED */
-.event-body {
-  display: none;
-  padding: 0 16px 16px;
-  border-top: 1px solid var(--border);
-  margin-top: 0;
-}
-.event.open .event-body { display: block; }
-.event-desc {
-  font-size: 13px;
-  color: var(--muted);
-  line-height: 1.65;
-  margin-top: 12px;
-  margin-bottom: 12px;
-}
-.event-meta-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 10px;
-}
-.event-meta-item {
-  background: var(--surface2);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 8px 12px;
-}
-.event-meta-label {
-  font-size: 12px;
-  color: var(--gold-dim);
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 4px;
-}
-.event-meta-val {
-  font-size: 12px;
-  color: var(--text);
-  line-height: 1.5;
-}
-.event-significance {
-  margin-top: 10px;
-  padding: 10px 14px;
-  background: rgba(201,162,39,0.06);
-  border: 1px solid rgba(201,162,39,0.15);
-  border-radius: 6px;
-  font-size: 12px;
-  color: var(--gold-dim);
-  font-style: italic;
-  line-height: 1.5;
-}
-.event-significance::before { content: '★  '; color: var(--gold); }
 
 /* EMPTY */
 .no-results {
   text-align: center;
   padding: 60px 20px;
   color: var(--muted);
-  font-style: italic;
-  font-size: 14px;
+  font-size: 15px;
 }
 .no-results span { display: block; font-size: 32px; margin-bottom: 12px; }
 
@@ -341,50 +171,109 @@ footer {
   text-align: center;
   padding: 24px;
   border-top: 1px solid var(--border2);
-  font-size: 12px;
-  color: var(--gold-dim);
-  letter-spacing: 2px;
+  font-size: 14px;
+  color: var(--muted);
 }
 
 /* RESPONSIVE */
 @media (max-width: 600px) {
-  .header-title h1 { font-size: 15px; letter-spacing: 1px; }
-  .header-spacer { width: 50px; }
-  .event-head { gap: 8px; }
-  .event-date { min-width: 64px; font-size: 12px; }
-  .event-title { font-size: 14px; }
-  .event-meta-grid { grid-template-columns: 1fr; }
+
   .year-badge { font-size: 16px; padding: 5px 12px; }
 }
 
-/* ── ZAJEDNIČKO: zaglavlje na telefonu, fokus ── */
-a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
-.header-title h1 { font-weight: normal; letter-spacing: 1px; }
-@media (max-width: 600px) {
-  header { padding: 10px 14px; gap: 12px; }
-  header .header-back { flex-shrink: 0; font-size: 14px; padding: 9px 12px; }
-  header .header-title { text-align: left; min-width: 0; }
-  header .header-title h1 { font-size: 18px; line-height: 1.2; }
-  header .header-title p { font-size: 13px; line-height: 1.3; letter-spacing: 0; text-transform: none; }
-  header .header-spacer, header .header-title ~ span { display: none; }
-}
+/* ── ZAJEDNIČKO: zaglavlje, dugmad, fokus ── */
+body { line-height: 1.5; background: var(--bg); color: var(--text); }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.topbar, .page-head { padding-inline: max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.topbar { position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; min-height: 52px; background: var(--bg); border-bottom: 1px solid var(--border); }
+.topbar a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; }
+.topbar .header-back { color: var(--accent); font-weight: 600; }
+.topbar a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.page-head { padding-top: 20px; padding-bottom: 14px; }
+.page-head h1 { font-size: 42px; line-height: 1.08; font-weight: 800; letter-spacing: -1.4px; text-wrap: balance; }
+.page-head p { font-size: 17px; color: var(--muted); margin-top: 6px; }
+@media (max-width: 600px) { .page-head { padding-top: 14px; } .page-head h1 { font-size: 32px; letter-spacing: -1px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.timeline { margin-top: 12px; }
+.event { margin-bottom: 8px; cursor: pointer; }
+.event-card { background: var(--surface); border-radius: 6px; overflow: hidden; }
+.event-head { padding: 16px 20px 17px; display: flex; align-items: center; gap: 18px; }
+.event-thumb-wrap { flex-shrink: 0; width: 104px; height: 92px; border-radius: 6px; overflow: hidden; order: 2; }
+.event-thumb { width: 100%; height: 100%; object-fit: cover; display: block; }
+.event-main { flex: 1; min-width: 0; }
+.event-q { color: var(--muted); font-size: 16px; font-weight: 500; }
+.event-title { color: var(--accent); font-size: 26px; line-height: 1.15; font-weight: 800; letter-spacing: -0.7px; margin-top: 3px; }
+.event-title span { display: block; font-size: 18px; line-height: 1.35; letter-spacing: 0; font-weight: 600; color: var(--text); margin-top: 4px; }
+.event-date { font-size: 17px; font-weight: 700; margin-top: 4px; }
+.event-arrow { order: 3; flex-shrink: 0; width: 10px; height: 10px; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform 0.15s; }
+.event.open .event-arrow { transform: rotate(225deg); }
+.event-body { display: none; padding: 0 20px 20px; }
+.event.open .event-body { display: block; }
+.event-img { width: 100%; max-height: 380px; object-fit: cover; object-position: center 25%; border-radius: 6px; display: block; }
+.event-img-caption { font-size: 14px; color: var(--muted); margin: 6px 0 14px; }
+.event-desc { font-size: 17px; line-height: 1.6; max-width: 68ch; margin-bottom: 16px; }
+.event-meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px 24px; margin-bottom: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+.event-meta-label { font-size: 14px; color: var(--muted); }
+.event-meta-val { font-size: 16px; font-weight: 600; line-height: 1.4; }
+.event-fact, .event-significance { background: var(--accent-tint); border-radius: 6px; padding: 12px 16px; font-size: 17px; line-height: 1.55; max-width: 72ch; }
+@media (max-width: 600px) { .event-head { padding: 14px 16px 15px; gap: 12px; } .event-title { font-size: 22px; } .event-title span { font-size: 16px; } .event-thumb-wrap { width: 72px; height: 72px; } .event-body { padding: 0 16px 16px; } .event-desc, .event-fact, .event-significance { font-size: 16px; } .event-meta-grid { grid-template-columns: 1fr; } }
+/* ── ZAJEDNIČKO: raspored, filteri, oznake ── */
+.wrap, .main, .main-wrap, .intro-wrap, .stats-bar { padding-inline: 20px !important; }
+.wrap, .main { padding-top: 14px !important; }
+.controls, .filters-wrap, .cat-tabs, .tabs, .tab-bar { background: none; border: 0; padding: 6px max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.wrap .controls { padding: 0; margin-bottom: 14px; }
+.intro, .intro-text { font-size: 17px; line-height: 1.6; color: var(--text); text-align: left; border: 0; padding: 0; max-width: 68ch; }
+.intro { margin-bottom: 18px; }
+.search-box, .search { min-height: 46px; padding: 0 14px; background: var(--surface); border: 1px solid var(--border2); border-radius: 6px; font-size: 16px; }
+.filter-btn, .fbtn, .filter button, .filters button { min-height: 42px; padding: 0 14px; background: var(--surface); border: 0; border-radius: 6px; color: var(--text); font-size: 16px; font-weight: 600; }
+.filter-btn:hover, .fbtn:hover { background: var(--accent-tint); }
+.filter-btn.active, .fbtn.active, .filter-btn[aria-pressed="true"] { background: var(--accent) !important; color: #fff !important; font-weight: 600; }
+.filter-label { font-size: 16px; }
+.results-count, .stats-count, .count { font-size: 16px; color: var(--muted); }
+th { color: var(--muted); }
+thead tr { background: none; border-bottom: 2px solid var(--text); }
+tr.highlight td, tr.nasi td { background: var(--accent-tint) !important; }
+footer { color: var(--muted) !important; }
+/* Podaci: ime i broj su najveći */
+.btn { min-height: 42px; padding: 0 14px; background: var(--surface); border: 0; color: var(--text); font-size: 16px; font-weight: 600; }
+.tab-nav { background: none; border-bottom: 1px solid var(--border2); padding: 0 max(4px, calc((100% - var(--sirina)) / 2 + 4px)); }
+.cat-tabs { border-bottom: 1px solid var(--border2); padding-block: 0; }
+.tab-btn, .cat-tab { font-size: 16px; font-weight: 600; }
+td { font-size: 16px; }
+td.winner, td.film-title, .td-winner, .td-champ, .td-country { font-size: 18px; font-weight: 700; }
+td.year, .td-season, .td-year, .td-score { font-size: 17px; font-weight: 800; }
+.td-gold, .td-silver, .td-bronze, .td-total { font-size: 18px; font-weight: 700; color: var(--text); }
+.td-total { color: var(--accent); }
+.nin-card, .m-card, .ath-card, .mob-card, .wc-card, .winner-card, .stat-card, .leg-card, .promena-card, .figure-card, .sport-card, .club-card, .record-card, .league-header, .city-card, .card { border-color: transparent !important; border-radius: 6px !important; }
+.m-card.highlight, .m-card.nasi, .mob-card.highlight, .mob-card.nasi, .winner-card.nasi-card, .nin-card.highlight, .ath-card.highlight { background: var(--accent-tint) !important; }
+.nin-card-winner, .m-winner, .m-champ, .m-name, .mob-winner, .ath-name { font-size: 22px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; color: var(--accent); }
+.nin-card-year, .m-season, .mob-year { font-size: 17px; font-weight: 700; color: var(--text); }
+.nin-card-roman { font-size: 18px; font-weight: 700; }
+.nin-card-meta, .m-runner, .m-mvp, .m-scorer, .m-fact, .mob-detail, .mob-fact, .card-fact, .card-athletes { font-size: 16px; }
+.m-score, .ath-sport { font-size: 18px; font-weight: 700; color: var(--text); }
+.ath-desc { font-size: 16px; }
+.wc-name { font-size: 17px; }
+.wc-count, .stat-card .stat-value { font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -1px; }
+.section-title { font-size: 22px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; color: var(--text); border: 0; }
+.note { font-size: 16px; border: 0; padding-inline: 0; }
+.cat-badge, .era-tag, .season-tag, .pos-tag, .tag-season, .status-tag, .promena-tag, .figure-tag, .tag, .region-tag { background: var(--surface3) !important; border: 0 !important; border-radius: 4px !important; color: var(--text) !important; font-weight: 500; }
+.year-badge { background: none; border: 0; padding: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.8px; color: var(--text); }
 </style>
 </head>
 <body>
 
-<header>
+<nav class="topbar" aria-label="Navigacija">
   <a href="../../index.html" class="header-back">&#8592; Pub Quiz</a>
-  <div class="header-title">
-    <h1>&#9876; II SVETSKI RAT</h1>
-    <p>1939 &#8212; 1945</p>
-  </div>
-  <div class="header-spacer"></div>
+  <a href="../../index.html#istorija">Istorija</a>
+</nav>
+<header class="page-head">
+  <h1>II svetski rat</h1>
+  <p>1939–1945</p>
 </header>
 
 <div class="filters-wrap">
   <div class="filter-row">
-    <span class="filter-label">GODINA:</span>
+    <span class="filter-label">Godina</span>
     <button class="fbtn active" data-year="sve" onclick="setFilter('year','sve',this)">Sve</button>
     <button class="fbtn" data-year="1939" onclick="setFilter('year','1939',this)">1939</button>
     <button class="fbtn" data-year="1940" onclick="setFilter('year','1940',this)">1940</button>
@@ -395,13 +284,13 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
     <button class="fbtn" data-year="1945" onclick="setFilter('year','1945',this)">1945</button>
   </div>
   <div class="filter-row">
-    <span class="filter-label">VRSTA:</span>
+    <span class="filter-label">Vrsta</span>
     <button class="fbtn active" data-cat="sve" onclick="setFilter('cat','sve',this)">Sve</button>
-    <button class="fbtn f-vojna" data-cat="vojna" onclick="setFilter('cat','vojna',this)">&#9876; Vojna operacija</button>
-    <button class="fbtn f-politicki" data-cat="politicki" onclick="setFilter('cat','politicki',this)">&#9670; Politi&#269;ki</button>
-    <button class="fbtn f-prekretnica" data-cat="prekretnica" onclick="setFilter('cat','prekretnica',this)">&#9733; Prekretnica</button>
-    <button class="fbtn f-holokaust" data-cat="holokaust" onclick="setFilter('cat','holokaust',this)">&#9632; Holokaust</button>
-    <button class="fbtn f-pacifik" data-cat="pacifik" onclick="setFilter('cat','pacifik',this)">&#9654; Pacifik</button>
+    <button class="fbtn f-vojna" data-cat="vojna" onclick="setFilter('cat','vojna',this)">Vojna operacija</button>
+    <button class="fbtn f-politicki" data-cat="politicki" onclick="setFilter('cat','politicki',this)">Politi&#269;ki</button>
+    <button class="fbtn f-prekretnica" data-cat="prekretnica" onclick="setFilter('cat','prekretnica',this)">Prekretnica</button>
+    <button class="fbtn f-holokaust" data-cat="holokaust" onclick="setFilter('cat','holokaust',this)">Holokaust</button>
+    <button class="fbtn f-pacifik" data-cat="pacifik" onclick="setFilter('cat','pacifik',this)">Pacifik</button>
   </div>
 </div>
 
@@ -418,7 +307,7 @@ var EVENTS = [
   // ── 1939 ──────────────────────────────────────────
   {
     year: 1939, date: '1. septembar',
-    title: 'Nemačka napada Poljsku', cat: 'vojna',
+    q: 'Čime je počeo Drugi svetski rat?', title: 'Nemačka napada Poljsku', cat: 'vojna',
     desc: 'U zoru 1. septembra 1939. nemačka vojska je bez objave rata prešla poljsku granicu. Noć ranije SS je inscenirao „poljski napad“ na radio-stanicu u Glajvicu, da bi rat imao izgovor. Tenkovi, avijacija i motorizovana pešadija udarali su zajedno i brzo, a novine su za to ubrzo našle ime: blickrig, munjeviti rat.',
     place: 'Poljska',
     figures: 'Adolf Hitler, general Fedor fon Bok, general Gerd fon Rundštet',
@@ -427,7 +316,7 @@ var EVENTS = [
   },
   {
     year: 1939, date: '3. septembar',
-    title: 'Britanija i Francuska objavljuju rat', cat: 'politicki',
+    q: 'Šta se dogodilo 3. septembra 1939?', title: 'Britanija i Francuska objavljuju rat', cat: 'politicki',
     desc: 'Hitler je računao da će London i Pariz opet popustiti, kao za Čehoslovačku godinu dana ranije. Ovog puta nisu. Kad je istekao ultimatum da se nemačka vojska povuče iz Poljske, obe zemlje su objavile rat. Poljacima to nije mnogo pomoglo, jer na zapadu mesecima nije bilo većih borbi.',
     place: 'London, Pariz',
     figures: 'Nevil Čemberlen, Eduar Daladje',
@@ -436,7 +325,7 @@ var EVENTS = [
   },
   {
     year: 1939, date: '17. septembar',
-    title: 'SSSR napada Poljsku sa istoka', cat: 'vojna',
+    q: 'Ko je u Poljsku ušao sa druge strane?', title: 'SSSR napada Poljsku sa istoka', cat: 'vojna',
     desc: 'U avgustu 1939. Nemačka i SSSR potpisali su pakt o nenapadanju. Imao je i tajni protokol, u kojem su podelili istočnu Evropu. Kad je Poljska već gubila rat na zapadu, Crvena armija je ušla sa istoka i uzela svoj deo.',
     place: 'Istočna Poljska',
     figures: 'Josif Staljin, Semjon Timošenko, Mihail Kovaljov',
@@ -445,7 +334,7 @@ var EVENTS = [
   },
   {
     year: 1939, date: '30. novembar',
-    title: 'SSSR napada Finsku: Zimski rat', cat: 'vojna',
+    q: 'Koji rat je Finska vodila krajem 1939?', title: 'SSSR napada Finsku: Zimski rat', cat: 'vojna',
     desc: 'Staljin je od Finske tražio teritoriju blizu Lenjingrada i u zamenu nudio drugu. Finci su odbili, pa je napao. Mala vojska na skijama, u belim ogrtačima, držala se nešto više od tri meseca protiv višestruko jačeg protivnika.',
     place: 'Finska',
     figures: 'Josif Staljin, maršal Karl Gustav Manerhajm',
@@ -455,7 +344,7 @@ var EVENTS = [
   // ── 1940 ──────────────────────────────────────────
   {
     year: 1940, date: '9. april',
-    title: 'Nemačka napada Dansku i Norvešku', cat: 'vojna',
+    q: 'Šta je Hitler napao u aprilu 1940?', title: 'Nemačka napada Dansku i Norvešku', cat: 'vojna',
     desc: 'Danska je prestala da se bori posle nekoliko sati. Norveška se uz britansku i francusku pomoć držala dva meseca, a kralj Hakon VII odbio je da imenuje vladu po nemačkoj volji i otišao u London. Nemačka je pobedila, ali je njena mornarica pretrpela gubitke koje više nije nadoknadila.',
     place: 'Danska, Norveška',
     figures: 'General Nikolaus fon Falkenhorst, kralj Hakon VII, Vidkun Kvisling',
@@ -464,7 +353,7 @@ var EVENTS = [
   },
   {
     year: 1940, date: '10. maj',
-    title: 'Napad na zapad i pad Francuske', cat: 'prekretnica',
+    q: 'Šta je usledilo posle prodora kroz Ardene?', title: 'Napad na zapad i pad Francuske', cat: 'prekretnica',
     desc: 'Francuzi su čekali iza Mažino linije i u Belgiji, a glavni nemački udar došao je kroz šumovite Ardene, za koje se smatralo da su preteške za tenkove. Za desetak dana nemački tenkovi izbili su na Lamanš i odsekli najbolje savezničke jedinice. Pariz je pao 14. juna, bez borbe.',
     place: 'Francuska, Belgija, Holandija, Luksemburg',
     figures: 'Erih fon Manštajn, Hajnc Guderijan, Moris Gamlen, Maksim Vegan',
@@ -473,7 +362,7 @@ var EVENTS = [
   },
   {
     year: 1940, date: '26. maj – 4. jun',
-    title: 'Evakuacija iz Denkerka', cat: 'prekretnica',
+    q: 'Kako je spasena britanska vojska u Francuskoj?', title: 'Evakuacija iz Denkerka', cat: 'prekretnica',
     desc: 'Stotine hiljada britanskih, francuskih i belgijskih vojnika bile su pritisnute uz more. Britanci su se nadali da će spasti oko 45.000 ljudi, a izvukli su preko 338.000. Većinu su prevezli ratni i veći brodovi, a stotine malih civilnih brodica pomagale su da se vojnici prebace sa plaža.',
     place: 'Denkerk, Francuska',
     figures: 'Admiral Bertram Remzi, Vinston Čerčil',
@@ -482,7 +371,7 @@ var EVENTS = [
   },
   {
     year: 1940, date: '22. jun',
-    title: 'Francuska potpisuje primirje', cat: 'politicki',
+    q: 'Šta je potpisano u vagonu u šumi Kompjenj?', title: 'Francuska potpisuje primirje', cat: 'politicki',
     desc: 'Hitler je tražio da se primirje potpiše u šumi Kompjenj, u istom železničkom vagonu u kojem je Nemačka potpisala primirje 1918. Vagon je za tu priliku izvučen iz muzeja. Nemačka je okupirala sever i atlantsku obalu, a na jugu je ostala vlada maršala Petena sa sedištem u Višiju.',
     place: 'Šuma Kompjenj, Francuska',
     figures: 'Adolf Hitler, Vilhelm Kajtel, Šarl Ansiže, Filip Peten',
@@ -491,7 +380,7 @@ var EVENTS = [
   },
   {
     year: 1940, date: 'jul – oktobar',
-    title: 'Bitka za Britaniju', cat: 'prekretnica',
+    q: 'Koju bitku je Hitler izgubio u vazduhu?', title: 'Bitka za Britaniju', cat: 'prekretnica',
     desc: 'Da bi se iskrcao u Engleskoj, Hitler je prvo morao da uništi britansku avijaciju. Britanci su imali radare i dobro uvežban sistem javljanja, pa su lovce slali tačno tamo gde treba. U septembru je Luftvafe sa aerodroma prešla na bombardovanje Londona, i to je lovačkoj avijaciji dalo vremena da predahne.',
     place: 'Južna Engleska i Lamanš',
     figures: 'Hju Dauding, Kit Park, Herman Gering, Vinston Čerčil',
@@ -501,7 +390,7 @@ var EVENTS = [
   // ── 1941 ──────────────────────────────────────────
   {
     year: 1941, date: '6. april',
-    title: 'Nemačka napada Jugoslaviju i Grčku', cat: 'vojna',
+    q: 'Šta je usledilo posle puča od 27. marta 1941?', title: 'Nemačka napada Jugoslaviju i Grčku', cat: 'vojna',
     desc: 'Vlada kneza Pavla potpisala je 25. marta pristupanje Trojnom paktu. Dva dana kasnije oficiri su izveli puč, a ulice Beograda bile su pune demonstranata. Hitler je istog dana naredio da se Jugoslavija uništi kao država. Napad je počeo u nedelju 6. aprila bombardovanjem Beograda, bez objave rata.',
     place: 'Balkansko poluostrvo',
     figures: 'Knez Pavle, general Dušan Simović, Vilhelm List, Maksimilijan fon Vajks',
@@ -510,7 +399,7 @@ var EVENTS = [
   },
   {
     year: 1941, date: '22. jun',
-    title: 'Operacija Barbarosa: napad na SSSR', cat: 'prekretnica',
+    q: 'Kako se zvao napad na SSSR?', title: 'Operacija Barbarosa: napad na SSSR', cat: 'prekretnica',
     desc: 'Preko tri miliona vojnika Nemačke i njenih saveznika prešlo je sovjetsku granicu, na frontu od Baltika do Crnog mora. Bila je to najveća invazija u istoriji. Staljin je dobijao upozorenja sa svih strana i nije im verovao. Do decembra su Nemci stigli nadomak Moskve, a onda ih je zaustavila i odbacila sovjetska protivofanziva.',
     place: 'Zapadni delovi SSSR-a',
     figures: 'Adolf Hitler, Josif Staljin, Georgij Žukov, Fedor fon Bok',
@@ -519,7 +408,7 @@ var EVENTS = [
   },
   {
     year: 1941, date: '7. decembar',
-    title: 'Japanski napad na Perl Harbor', cat: 'pacifik',
+    q: 'Šta se dogodilo 7. decembra 1941?', title: 'Japanski napad na Perl Harbor', cat: 'pacifik',
     desc: 'U nedelju ujutru, bez objave rata, avioni sa šest japanskih nosača napali su glavnu bazu američke Pacifičke flote. Poginula su 2.403 Amerikanca. Potopljena su četiri bojna broda, a uništeno je 188 aviona. Gotovo istovremeno Japan je krenuo na Malaju, Filipine i Hongkong.',
     place: 'Perl Harbor, Havaji, SAD',
     figures: 'Admiral Isoroku Jamamoto, admiral Čuiči Nagumo',
@@ -528,7 +417,7 @@ var EVENTS = [
   },
   {
     year: 1941, date: '8. decembar',
-    title: 'SAD ulaze u rat', cat: 'politicki',
+    q: 'Šta se dogodilo dan posle napada na američku flotu?', title: 'SAD ulaze u rat', cat: 'politicki',
     desc: 'Dan posle napada Kongres je objavio rat Japanu. Protiv je glasala samo jedna osoba, Džanet Rankin, koja je glasala i protiv ulaska u Prvi svetski rat. Nemačka i Italija su 11. decembra same objavile rat Americi, iako ih pakt sa Japanom na to nije obavezivao.',
     place: 'Vašington, SAD',
     figures: 'Frenklin D. Ruzvelt, Džanet Rankin',
@@ -538,7 +427,7 @@ var EVENTS = [
   // ── 1942 ──────────────────────────────────────────
   {
     year: 1942, date: '20. januar',
-    title: 'Konferencija u Vanzeu', cat: 'holokaust',
+    q: 'Gde je dogovarano sprovođenje Holokausta?', title: 'Konferencija u Vanzeu', cat: 'holokaust',
     desc: 'Petnaest visokih činovnika nacističke države sastalo se u vili na jezeru kraj Berlina. Nisu odlučivali da li će Jevreji biti ubijani, jer su masovna ubistva već trajala: stotine hiljada ljudi bile su streljane od leta 1941. Rajnhard Hajdrih je okupio ministarstva da se dogovore ko šta radi. Sastanak je trajao oko sat i po.',
     place: 'Vanze, Berlin, Nemačka',
     figures: 'Rajnhard Hajdrih, Adolf Ajhman',
@@ -547,7 +436,7 @@ var EVENTS = [
   },
   {
     year: 1942, date: '4–7. jun',
-    title: 'Bitka kod Midveja', cat: 'pacifik',
+    q: 'Koja bitka je preokrenula rat na Pacifiku?', title: 'Bitka kod Midveja', cat: 'pacifik',
     desc: 'Japan je hteo da namami američke nosače u zamku kod malog atola. Nije znao da Amerikanci čitaju deo njegovih šifrovanih poruka i da ga čekaju. Američki torpedni avioni su gotovo svi oboreni, a onda su obrušavajući bombarderi za nekoliko minuta pogodili tri nosača. Četvrti je potopljen istog dana.',
     place: 'Atol Midvej, Pacifik',
     figures: 'Admiral Čester Nimic, admiral Isoroku Jamamoto, admiral Čuiči Nagumo',
@@ -556,7 +445,7 @@ var EVENTS = [
   },
   {
     year: 1942, date: '23. avgust',
-    title: 'Bitka za Staljingrad: napad na grad', cat: 'prekretnica',
+    q: 'Koja bitka je počela na Volgi u leto 1942?', title: 'Bitka za Staljingrad: napad na grad', cat: 'prekretnica',
     desc: 'Bitka na prilazima trajala je već od jula, a 23. avgusta su Nemci izbili na Volgu i avijacijom razorili grad. Potom se mesecima borilo za svaku ulicu, sprat i fabričku halu. U novembru je Crvena armija udarila po slabijim krilima, koja su držali Rumuni, i zatvorila obruč oko nemačke 6. armije.',
     place: 'Staljingrad (danas Volgograd), SSSR',
     figures: 'Fridrih Paulus, Vasilij Čujkov, Georgij Žukov',
@@ -565,7 +454,7 @@ var EVENTS = [
   },
   {
     year: 1942, date: '23. oktobar – novembar',
-    title: 'Druga bitka kod El Alamejna', cat: 'prekretnica',
+    q: 'Gde je Montgomeri potukao Romela?', title: 'Druga bitka kod El Alamejna', cat: 'prekretnica',
     desc: 'Romel je u julu zaustavljen kod El Alamejna, stotinak kilometara od Aleksandrije. U oktobru je britanska 8. armija pod Montgomerijem, sa mnogo više tenkova i goriva, krenula u napad. Posle dvanaestak dana borbe Romel se povukao na zapad.',
     place: 'El Alamejn, Egipat',
     figures: 'Bernard Montgomeri, Ervin Romel („Pustinjska lisica“)',
@@ -575,7 +464,7 @@ var EVENTS = [
   // ── 1943 ──────────────────────────────────────────
   {
     year: 1943, date: '2. februar',
-    title: 'Nemačka predaja kod Staljingrada', cat: 'prekretnica',
+    q: 'Šta se dogodilo početkom februara 1943?', title: 'Nemačka predaja kod Staljingrada', cat: 'prekretnica',
     desc: 'Hitler je zabranio proboj i 30. januara unapredio Paulusa u feldmaršala, znajući da se nijedan nemački feldmaršal dotad nije živ predao. Paulus se predao sutradan. Poslednje jedinice položile su oružje 2. februara.',
     place: 'Staljingrad, SSSR',
     figures: 'Feldmaršal Fridrih Paulus, Konstantin Rokosovski',
@@ -584,7 +473,7 @@ var EVENTS = [
   },
   {
     year: 1943, date: '5. jul',
-    title: 'Bitka kod Kurska', cat: 'vojna',
+    q: 'Koja je najčuvenija tenkovska bitka?', title: 'Bitka kod Kurska', cat: 'vojna',
     desc: 'Nemci su hteli da odseku veliku izbočinu na frontu. Sovjeti su za plan znali mesecima unapred i iskopali više pojaseva odbrane sa minskim poljima. Nemački napad je zapeo za manje od dve nedelje, a onda je krenula sovjetska protivofanziva. Kad se saberu obe strane, učestvovale su hiljade tenkova.',
     place: 'Kursk, SSSR',
     figures: 'Erih fon Manštajn, Valter Model, Konstantin Rokosovski, Nikolaj Vatutin',
@@ -593,7 +482,7 @@ var EVENTS = [
   },
   {
     year: 1943, date: '10. jul',
-    title: 'Saveznici se iskrcavaju na Siciliji', cat: 'vojna',
+    q: 'Gde su se Saveznici iskrcali u julu 1943?', title: 'Saveznici se iskrcavaju na Siciliji', cat: 'vojna',
     desc: 'Pre iskrcavanja Britanci su podmetnuli leš u uniformi sa lažnim planovima, da bi Nemci pomislili da se ide na Grčku i Sardiniju. Zatim se oko 160.000 vojnika iskrcalo na Siciliju. Ostrvo je osvojeno za 38 dana, ali se većina nemačkih jedinica izvukla na kopno.',
     place: 'Sicilija, Italija',
     figures: 'Dvajt Ajzenhauer, Bernard Montgomeri, Džordž Paton',
@@ -602,7 +491,7 @@ var EVENTS = [
   },
   {
     year: 1943, date: '8. septembar',
-    title: 'Objavljena kapitulacija Italije', cat: 'politicki',
+    q: 'Koja sila Osovine je prva odustala?', title: 'Objavljena kapitulacija Italije', cat: 'politicki',
     desc: 'Primirje je tajno potpisano 3. septembra na Siciliji, a objavljeno pet dana kasnije. Italijanska vojska nije dobila jasna naređenja, pa su je Nemci razoružali za nekoliko dana i zauzeli veći deo zemlje. Kralj i vlada pobegli su iz Rima na jug.',
     place: 'Kasibile na Siciliji, Rim',
     figures: 'Maršal Pjetro Badoljo, Đuzepe Kastelano, Volter Bedel Smit, Albert Keselring',
@@ -611,7 +500,7 @@ var EVENTS = [
   },
   {
     year: 1943, date: '28. novembar – 1. decembar',
-    title: 'Konferencija u Teheranu', cat: 'politicki',
+    q: 'Gde su se prvi put sastala trojica velikih?', title: 'Konferencija u Teheranu', cat: 'politicki',
     desc: 'Ruzvelt, Čerčil i Staljin su se prvi put sastali sva trojica. Staljin je dve godine tražio da se otvori drugi front i u Teheranu je dobio obećanje: iskrcavanje u Francuskoj u maju 1944. On je zauzvrat obećao da će posle poraza Nemačke ući u rat protiv Japana.',
     place: 'Teheran, Iran',
     figures: 'Frenklin D. Ruzvelt, Vinston Čerčil, Josif Staljin',
@@ -621,7 +510,7 @@ var EVENTS = [
   // ── 1944 ──────────────────────────────────────────
   {
     year: 1944, date: '6. jun',
-    title: 'Dan D: iskrcavanje u Normandiji', cat: 'prekretnica',
+    q: 'Šta se dogodilo 6. juna 1944?', title: 'Dan D: iskrcavanje u Normandiji', cat: 'prekretnica',
     desc: 'Oko 156.000 vojnika prešlo je Lamanš i iskrcalo se na pet plaža ili skočilo padobranima u zaleđe. Najgore je bilo na plaži Omaha. Nemci su bili uvereni da će glavni udar doći kod Kalea, jer su im saveznici podmetnuli čitavu lažnu armiju, sa tenkovima na naduvavanje.',
     place: 'Normandija, Francuska',
     figures: 'Dvajt Ajzenhauer, Bernard Montgomeri, Omar Bredli, Ervin Romel',
@@ -630,7 +519,7 @@ var EVENTS = [
   },
   {
     year: 1944, date: '20. jul',
-    title: 'Atentat na Hitlera', cat: 'politicki',
+    q: 'Šta je pukovnik Štaufenberg pokušao 20. jula 1944?', title: 'Atentat na Hitlera', cat: 'politicki',
     desc: 'Pukovnik Klaus fon Štaufenberg uneo je bombu u tašni na sastanak u Hitlerovom štabu. Neko je tašnu pomerio iza masivne noge stola i to je Hitleru verovatno spaslo život. Zaverenici su u Berlinu pokušali da preuzmu vlast planom „Valkira“, ali se puč raspao iste večeri.',
     place: 'Vučja jazbina, Istočna Prusija (danas Poljska)',
     figures: 'Klaus fon Štaufenberg, Fridrih Olbriht, Ludvig Bek',
@@ -639,7 +528,7 @@ var EVENTS = [
   },
   {
     year: 1944, date: '25. avgust',
-    title: 'Oslobođenje Pariza', cat: 'vojna',
+    q: 'Šta se dogodilo 25. avgusta 1944?', title: 'Oslobođenje Pariza', cat: 'vojna',
     desc: 'Parižani su digli ustanak pre nego što su saveznici stigli. Prva je u grad ušla francuska oklopna divizija generala Leklera, a među prvim vozilima bila su i ona sa španskim republikancima. Komandant grada fon Holtic predao se i nije izvršio Hitlerovo naređenje da se Pariz razori. Koliko je tu bilo savesti, a koliko nemoći, i dalje je sporno.',
     place: 'Pariz, Francuska',
     figures: 'Šarl de Gol, Filip Lekler, Ditrih fon Holtic',
@@ -648,7 +537,7 @@ var EVENTS = [
   },
   {
     year: 1944, date: '16. decembar',
-    title: 'Ofanziva u Ardenima', cat: 'vojna',
+    q: 'Koja je bila poslednja velika nemačka ofanziva na zapadu?', title: 'Ofanziva u Ardenima', cat: 'vojna',
     desc: 'Hitler je sakupio poslednje rezerve i udario na istom mestu kao 1940, kroz Ardene. Hteo je da stigne do Antverpena i razdvoji saveznike. Magla je prizemljila savezničku avijaciju i proboj je u početku uspevao. Čim se vreme razvedrilo, a gorivo nestalo, napad je stao.',
     place: 'Ardeni, Belgija i Luksemburg',
     figures: 'Gerd fon Rundštet, Valter Model, Omar Bredli, Entoni Makolif',
@@ -658,7 +547,7 @@ var EVENTS = [
   // ── 1945 ──────────────────────────────────────────
   {
     year: 1945, date: '27. januar',
-    title: 'Oslobođenje Aušvica', cat: 'holokaust',
+    q: 'Koji logor je Crvena armija oslobodila 27. januara 1945?', title: 'Oslobođenje Aušvica', cat: 'holokaust',
     desc: 'Kad je Crvena armija ušla u logor, zatekla je oko 7.000 teško bolesnih ljudi. Skoro 60.000 zatvorenika SS je nekoliko dana ranije poterao na zapad, u marševe smrti. Većina gasnih komora i krematorijuma bila je srušena, ali su magacini ostali: 370.000 muških odela, 837.000 komada ženske odeće i sedam tona ljudske kose.',
     place: 'Aušvic-Birkenau, Poljska',
     figures: 'Vojnici sovjetske 60. armije',
@@ -667,7 +556,7 @@ var EVENTS = [
   },
   {
     year: 1945, date: '4–11. februar',
-    title: 'Konferencija na Jalti', cat: 'politicki',
+    q: 'Gde su se Čerčil, Ruzvelt i Staljin sastali u februaru 1945?', title: 'Konferencija na Jalti', cat: 'politicki',
     desc: 'Ruzvelt, Čerčil i Staljin su se sastali poslednji put. Potvrdili su podelu Nemačke na okupacione zone, dogovorili se o glasanju u Ujedinjenim nacijama i o ulasku SSSR-a u rat protiv Japana. Staljin je potpisao da će u oslobođenim zemljama biti slobodnih izbora. U Poljskoj ih nije bilo.',
     place: 'Jalta, Krim',
     figures: 'Frenklin D. Ruzvelt, Vinston Čerčil, Josif Staljin',
@@ -676,7 +565,7 @@ var EVENTS = [
   },
   {
     year: 1945, date: '30. april',
-    title: 'Hitlerova smrt', cat: 'politicki',
+    q: 'Šta se dogodilo u berlinskom bunkeru 30. aprila 1945?', title: 'Hitlerova smrt', cat: 'politicki',
     desc: 'Dok su se Sovjeti borili na nekoliko stotina metara od njegovog bunkera, Hitler se ubio. Sa njim se ubila Eva Braun, kojom se oženio dan ranije. Tela su polivena benzinom i spaljena u dvorištu Kancelarije.',
     place: 'Bunker ispod Kancelarije Rajha, Berlin',
     figures: 'Adolf Hitler, Eva Braun, Karl Denic',
@@ -685,7 +574,7 @@ var EVENTS = [
   },
   {
     year: 1945, date: '8. maj',
-    title: 'Dan pobede u Evropi', cat: 'prekretnica',
+    q: 'Šta se slavi 8, odnosno 9. maja?', title: 'Dan pobede u Evropi', cat: 'prekretnica',
     desc: 'Nemačka je bezuslovnu predaju potpisala dvaput. Prvi put 7. maja u Remsu, kod Ajzenhauera, a onda, na sovjetski zahtev, kasno uveče 8. maja u Berlinu. U Moskvi je tada već bio 9. maj, i zato se na istoku slavi dan kasnije.',
     place: 'Rems, Francuska; Berlin, Nemačka',
     figures: 'Alfred Jodl, Vilhelm Kajtel, Georgij Žukov, Dvajt Ajzenhauer',
@@ -694,7 +583,7 @@ var EVENTS = [
   },
   {
     year: 1945, date: '6. avgust',
-    title: 'Atomska bomba na Hirošimu', cat: 'pacifik',
+    q: 'Šta se dogodilo 6. avgusta 1945?', title: 'Atomska bomba na Hirošimu', cat: 'pacifik',
     desc: 'Bombarder „Enola Gej“, nazvan po pilotovoj majci, bacio je prvu atomsku bombu upotrebljenu u ratu. Desetine hiljada ljudi poginule su istog dana. Ostali su nedeljama umirali od opekotina i zračenja, bolesti koju lekari tada nisu poznavali.',
     place: 'Hirošima, Japan',
     figures: 'Hari Truman, pukovnik Pol Tibets',
@@ -703,7 +592,7 @@ var EVENTS = [
   },
   {
     year: 1945, date: '9. avgust',
-    title: 'Atomska bomba na Nagasaki', cat: 'pacifik',
+    q: 'Šta se dogodilo 9. avgusta 1945?', title: 'Atomska bomba na Nagasaki', cat: 'pacifik',
     desc: 'Prvobitni cilj bio je grad Kokura, ali su ga zaklanjali oblaci i dim, pa je avion skrenuo ka Nagasakiju. Istog dana SSSR je, po dogovoru sa saveznicima, napao japansku vojsku u Mandžuriji. Šta je Japan jače pogodilo, bombe ili sovjetski napad, istoričari se još spore.',
     place: 'Nagasaki, Japan',
     figures: 'Hari Truman, major Čarls Svini, car Hirohito',
@@ -712,7 +601,7 @@ var EVENTS = [
   },
   {
     year: 1945, date: '2. septembar',
-    title: 'Japan potpisuje predaju', cat: 'pacifik',
+    q: 'Šta se dogodilo na brodu „Misuri“?', title: 'Japan potpisuje predaju', cat: 'pacifik',
     desc: 'Na palubi bojnog broda „Mizuri“ u Tokijskom zalivu predaju su potpisali ministar Mamoru Šigemicu i general Jošidžiro Umezu. Cara nije bilo. Ceremonija koju je vodio general Daglas Makartur trajala je dvadesetak minuta, a time je završen rat dug šest godina i jedan dan.',
     place: 'Tokijski zaliv, Japan',
     figures: 'Daglas Makartur, Mamoru Šigemicu, Jošidžiro Umezu',
@@ -789,12 +678,12 @@ function buildEvent(e, uid) {
   return '<div class="event cat-' + e.cat + '" id="' + uid + '" onclick="toggleEvent(\'' + uid + '\')">' +
     '<div class="event-card">' +
       '<div class="event-head">' +
-        '<div class="event-date">' + e.date + '</div>' +
+        
         '<div class="event-main">' +
-          '<div class="event-title">' + e.title + '</div>' +
+          '<div class="event-q">' + e.q + '</div><div class="event-title">' + e.title.replace(/ — (.*)/, '<span>$1</span>') + '</div><div class="event-date">' + e.date + ' ' + e.year + '.' + '</div>' +
           '<div class="event-badges"><span class="cat-badge ' + e.cat + '">' + (catLabels[e.cat]||e.cat) + '</span></div>' +
         '</div>' +
-        '<div class="event-arrow">&#9658;</div>' +
+        '<div class="event-arrow" aria-hidden="true"></div>' +
       '</div>' +
       '<div class="event-body">' +
         '<div class="event-desc">' + e.desc + '</div>' +

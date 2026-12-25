@@ -5,64 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Paleolitik — Praistorija — Pub Quiz</title>
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#241508">
+<meta name="theme-color" content="#f1efef">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Pub Quiz">
 <link rel="apple-touch-icon" href="../../../assets/img/icon-180.png">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../../assets/font/libre-franklin-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../../assets/font/libre-franklin-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
 :root {
-  --bg: #100a04;
-  --surface: #1c1008;
-  --surface2: #261508;
-  --surface3: #301a0a;
-  --gold: #c9a227;
-  --gold2: #e8c84a;
-  --gold-dim: #a58a3c;
-  --text: #f0e6d0;
-  --muted: #b39b78;
-  --border: #3a2a12;
-  --border2: #4a3518;
-  --era-color: #c9a227;
+  --bg: #f1efef;
+  --surface: #ffffff;
+  --surface2: #f7f5f5;
+  --surface3: #e9e5e6;
+  --accent: #8a1f3d;
+  --accent-dark: #6d1730;
+  --accent-tint: #f6e9ed;
+  --text: #221c1e;
+  --muted: #665a5e;
+  --border: #ddd7d9;
+  --border2: #c6bdc0;
+  --hover: #f6e9ed;
+  --sirina: 860px;
 }
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Libre Franklin', system-ui, sans-serif;
   min-height: 100vh;
-  background-image:
-    radial-gradient(ellipse at 20% 0%, rgba(139,80,20,0.1) 0%, transparent 60%),
-    radial-gradient(ellipse at 80% 100%, rgba(92,61,30,0.2) 0%, transparent 60%);
 }
 
 /* HEADER */
-header {
-  background: var(--surface);
-  border-bottom: 2px solid var(--border2);
-  padding: 14px 24px;
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-.header-back {
-  color: var(--gold-dim);
-  text-decoration: none;
-  font-size: 13px;
-  padding: 6px 12px;
-  border: 1px solid var(--border2);
-  border-radius: 6px;
-  transition: all 0.2s;
-  white-space: nowrap;
-}
-.header-back:hover { color: var(--gold); border-color: var(--gold-dim); }
-.header-title { flex: 1; text-align: center; }
-.header-title h1 { font-size: 20px; color: var(--gold2); font-weight: normal; letter-spacing: 3px; }
-.header-title p { font-size: 12px; color: var(--muted); letter-spacing: 2px; margin-top: 2px; }
-.header-spacer { width: 80px; }
 
 /* STATS */
 .stats-bar {
@@ -71,11 +45,10 @@ header {
   padding: 14px 20px 0;
 }
 .stats-count {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
-  letter-spacing: 1px;
 }
-.stats-count span { color: var(--gold); }
+.stats-count span { color: var(--accent); }
 
 /* MAIN */
 .main-wrap {
@@ -85,183 +58,110 @@ header {
 }
 
 /* TIMELINE */
-.timeline {
-  position: relative;
-  padding-left: 28px;
-  margin-top: 16px;
-}
-.timeline::before {
-  content: '';
-  position: absolute;
-  left: 7px;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: var(--border2);
-}
 
 /* EVENT */
-.event {
-  position: relative;
-  margin-bottom: 12px;
-  cursor: pointer;
-}
-.event::before {
-  content: '';
-  position: absolute;
-  left: -24px;
-  top: 18px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  border: 2px solid var(--era-color);
-  background: var(--bg);
-  transition: all 0.2s;
-  z-index: 1;
-}
-.event.open::before {
-  background: var(--era-color);
-  transform: scale(1.3);
-}
-
-.event-card {
-  background: var(--surface);
-  border: 1px solid var(--border2);
-  border-left: 3px solid var(--era-color);
-  border-radius: 8px;
-  overflow: hidden;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-.event:hover .event-card,
-.event.open .event-card {
-  box-shadow: 0 4px 16px rgba(0,0,0,0.5);
-}
-
-.event-head {
-  padding: 12px 16px;
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-}
-.event-date {
-  font-size: 12px;
-  color: var(--gold-dim);
-  white-space: nowrap;
-  min-width: 100px;
-  padding-top: 3px;
-  letter-spacing: 0.3px;
-  font-style: italic;
-  line-height: 1.4;
-}
-.event-main { flex: 1; }
-.event-title {
-  font-size: 15px;
-  color: var(--text);
-  line-height: 1.35;
-}
-.event-arrow {
-  color: var(--muted);
-  font-size: 13px;
-  padding-top: 2px;
-  transition: transform 0.2s, color 0.2s;
-  flex-shrink: 0;
-}
-.event.open .event-arrow { transform: rotate(90deg); color: var(--gold); }
 
 /* EXPANDED */
-.event-body {
-  display: none;
-  padding: 0 16px 16px;
-  border-top: 1px solid var(--border);
-}
-.event.open .event-body { display: block; }
-.event-desc {
-  font-size: 13px;
-  color: var(--muted);
-  line-height: 1.7;
-  margin-top: 12px;
-  margin-bottom: 12px;
-}
-.event-meta-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-  gap: 8px;
-  margin-bottom: 10px;
-}
-.event-meta-item {
-  background: var(--surface2);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 8px 12px;
-}
-.event-meta-label {
-  font-size: 12px;
-  color: var(--gold-dim);
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 4px;
-}
-.event-meta-val {
-  font-size: 12px;
-  color: var(--text);
-  line-height: 1.5;
-}
-.event-fact {
-  margin-top: 4px;
-  padding: 10px 14px;
-  background: rgba(201,162,39,0.06);
-  border: 1px solid rgba(201,162,39,0.15);
-  border-radius: 6px;
-  font-size: 14px;
-  color: var(--text);
-  font-style: italic;
-  line-height: 1.55;
-}
-.event-fact::before { content: '\2605\00A0\00A0'; color: var(--gold); }
 
 /* FOOTER */
 footer {
   text-align: center;
   padding: 24px;
   border-top: 1px solid var(--border2);
-  font-size: 12px;
-  color: var(--gold-dim);
-  letter-spacing: 2px;
+  font-size: 14px;
+  color: var(--muted);
 }
 
 /* RESPONSIVE */
-@media (max-width: 600px) {
-  .header-title h1 { font-size: 15px; letter-spacing: 1px; }
-  .header-spacer { width: 50px; }
-  .event-head { gap: 8px; }
-  .event-date { min-width: 76px; font-size: 12px; }
-  .event-title { font-size: 14px; }
-  .event-meta-grid { grid-template-columns: 1fr; }
-}
 
-/* ── ZAJEDNIČKO: zaglavlje na telefonu, fokus ── */
-a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
-.header-title h1 { font-weight: normal; letter-spacing: 1px; }
-@media (max-width: 600px) {
-  header { padding: 10px 14px; gap: 12px; }
-  header .header-back { flex-shrink: 0; font-size: 14px; padding: 9px 12px; }
-  header .header-title { text-align: left; min-width: 0; }
-  header .header-title h1 { font-size: 18px; line-height: 1.2; }
-  header .header-title p { font-size: 13px; line-height: 1.3; letter-spacing: 0; text-transform: none; }
-  header .header-spacer, header .header-title ~ span { display: none; }
-}
+/* ── ZAJEDNIČKO: zaglavlje, dugmad, fokus ── */
+body { line-height: 1.5; background: var(--bg); color: var(--text); }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.topbar, .page-head { padding-inline: max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.topbar { position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; min-height: 52px; background: var(--bg); border-bottom: 1px solid var(--border); }
+.topbar a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; }
+.topbar .header-back { color: var(--accent); font-weight: 600; }
+.topbar a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.page-head { padding-top: 20px; padding-bottom: 14px; }
+.page-head h1 { font-size: 42px; line-height: 1.08; font-weight: 800; letter-spacing: -1.4px; text-wrap: balance; }
+.page-head p { font-size: 17px; color: var(--muted); margin-top: 6px; }
+@media (max-width: 600px) { .page-head { padding-top: 14px; } .page-head h1 { font-size: 32px; letter-spacing: -1px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.timeline { margin-top: 12px; }
+.event { margin-bottom: 8px; cursor: pointer; }
+.event-card { background: var(--surface); border-radius: 6px; overflow: hidden; }
+.event-head { padding: 16px 20px 17px; display: flex; align-items: center; gap: 18px; }
+.event-thumb-wrap { flex-shrink: 0; width: 104px; height: 92px; border-radius: 6px; overflow: hidden; order: 2; }
+.event-thumb { width: 100%; height: 100%; object-fit: cover; display: block; }
+.event-main { flex: 1; min-width: 0; }
+.event-q { color: var(--muted); font-size: 16px; font-weight: 500; }
+.event-title { color: var(--accent); font-size: 26px; line-height: 1.15; font-weight: 800; letter-spacing: -0.7px; margin-top: 3px; }
+.event-title span { display: block; font-size: 18px; line-height: 1.35; letter-spacing: 0; font-weight: 600; color: var(--text); margin-top: 4px; }
+.event-date { font-size: 17px; font-weight: 700; margin-top: 4px; }
+.event-arrow { order: 3; flex-shrink: 0; width: 10px; height: 10px; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform 0.15s; }
+.event.open .event-arrow { transform: rotate(225deg); }
+.event-body { display: none; padding: 0 20px 20px; }
+.event.open .event-body { display: block; }
+.event-img { width: 100%; max-height: 380px; object-fit: cover; object-position: center 25%; border-radius: 6px; display: block; }
+.event-img-caption { font-size: 14px; color: var(--muted); margin: 6px 0 14px; }
+.event-desc { font-size: 17px; line-height: 1.6; max-width: 68ch; margin-bottom: 16px; }
+.event-meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px 24px; margin-bottom: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+.event-meta-label { font-size: 14px; color: var(--muted); }
+.event-meta-val { font-size: 16px; font-weight: 600; line-height: 1.4; }
+.event-fact, .event-significance { background: var(--accent-tint); border-radius: 6px; padding: 12px 16px; font-size: 17px; line-height: 1.55; max-width: 72ch; }
+@media (max-width: 600px) { .event-head { padding: 14px 16px 15px; gap: 12px; } .event-title { font-size: 22px; } .event-title span { font-size: 16px; } .event-thumb-wrap { width: 72px; height: 72px; } .event-body { padding: 0 16px 16px; } .event-desc, .event-fact, .event-significance { font-size: 16px; } .event-meta-grid { grid-template-columns: 1fr; } }
+/* ── ZAJEDNIČKO: raspored, filteri, oznake ── */
+.wrap, .main, .main-wrap, .intro-wrap, .stats-bar { padding-inline: 20px !important; }
+.wrap, .main { padding-top: 14px !important; }
+.controls, .filters-wrap, .cat-tabs, .tabs, .tab-bar { background: none; border: 0; padding: 6px max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.wrap .controls { padding: 0; margin-bottom: 14px; }
+.intro, .intro-text { font-size: 17px; line-height: 1.6; color: var(--text); text-align: left; border: 0; padding: 0; max-width: 68ch; }
+.intro { margin-bottom: 18px; }
+.search-box, .search { min-height: 46px; padding: 0 14px; background: var(--surface); border: 1px solid var(--border2); border-radius: 6px; font-size: 16px; }
+.filter-btn, .fbtn, .filter button, .filters button { min-height: 42px; padding: 0 14px; background: var(--surface); border: 0; border-radius: 6px; color: var(--text); font-size: 16px; font-weight: 600; }
+.filter-btn:hover, .fbtn:hover { background: var(--accent-tint); }
+.filter-btn.active, .fbtn.active, .filter-btn[aria-pressed="true"] { background: var(--accent) !important; color: #fff !important; font-weight: 600; }
+.filter-label { font-size: 16px; }
+.results-count, .stats-count, .count { font-size: 16px; color: var(--muted); }
+th { color: var(--muted); }
+thead tr { background: none; border-bottom: 2px solid var(--text); }
+tr.highlight td, tr.nasi td { background: var(--accent-tint) !important; }
+footer { color: var(--muted) !important; }
+/* Podaci: ime i broj su najveći */
+.btn { min-height: 42px; padding: 0 14px; background: var(--surface); border: 0; color: var(--text); font-size: 16px; font-weight: 600; }
+.tab-nav { background: none; border-bottom: 1px solid var(--border2); padding: 0 max(4px, calc((100% - var(--sirina)) / 2 + 4px)); }
+.cat-tabs { border-bottom: 1px solid var(--border2); padding-block: 0; }
+.tab-btn, .cat-tab { font-size: 16px; font-weight: 600; }
+td { font-size: 16px; }
+td.winner, td.film-title, .td-winner, .td-champ, .td-country { font-size: 18px; font-weight: 700; }
+td.year, .td-season, .td-year, .td-score { font-size: 17px; font-weight: 800; }
+.td-gold, .td-silver, .td-bronze, .td-total { font-size: 18px; font-weight: 700; color: var(--text); }
+.td-total { color: var(--accent); }
+.nin-card, .m-card, .ath-card, .mob-card, .wc-card, .winner-card, .stat-card, .leg-card, .promena-card, .figure-card, .sport-card, .club-card, .record-card, .league-header, .city-card, .card { border-color: transparent !important; border-radius: 6px !important; }
+.m-card.highlight, .m-card.nasi, .mob-card.highlight, .mob-card.nasi, .winner-card.nasi-card, .nin-card.highlight, .ath-card.highlight { background: var(--accent-tint) !important; }
+.nin-card-winner, .m-winner, .m-champ, .m-name, .mob-winner, .ath-name { font-size: 22px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; color: var(--accent); }
+.nin-card-year, .m-season, .mob-year { font-size: 17px; font-weight: 700; color: var(--text); }
+.nin-card-roman { font-size: 18px; font-weight: 700; }
+.nin-card-meta, .m-runner, .m-mvp, .m-scorer, .m-fact, .mob-detail, .mob-fact, .card-fact, .card-athletes { font-size: 16px; }
+.m-score, .ath-sport { font-size: 18px; font-weight: 700; color: var(--text); }
+.ath-desc { font-size: 16px; }
+.wc-name { font-size: 17px; }
+.wc-count, .stat-card .stat-value { font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -1px; }
+.section-title { font-size: 22px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; color: var(--text); border: 0; }
+.note { font-size: 16px; border: 0; padding-inline: 0; }
+.cat-badge, .era-tag, .season-tag, .pos-tag, .tag-season, .status-tag, .promena-tag, .figure-tag, .tag, .region-tag { background: var(--surface3) !important; border: 0 !important; border-radius: 4px !important; color: var(--text) !important; font-weight: 500; }
+.year-badge { background: none; border: 0; padding: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.8px; color: var(--text); }
 </style>
 </head>
 <body>
 
-<header>
+<nav class="topbar" aria-label="Navigacija">
   <a href="../../../index.html" class="header-back">&#8592; Pub Quiz</a>
-  <div class="header-title">
-    <h1>&#129460; PALEOLITIK</h1>
-    <p>DO ~10.000 P.N.E. &nbsp;&#8226;&nbsp; STARIJE KAMENO DOBA</p>
-  </div>
-  <div class="header-spacer"></div>
+  <a href="../../../index.html#istorija">Istorija</a>
+</nav>
+<header class="page-head">
+  <h1>Paleolitik</h1>
+  <p>Do oko 10.000. p.n.e. Starije kameno doba.</p>
 </header>
 
 <div class="stats-bar">
@@ -278,7 +178,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 var EVENTS = [
   {
     displayYear: 'pre ~3,3 mil. god.',
-    title: 'Prve kamene alatke',
+    q: 'Šta je nađeno na lokalitetu Lomekvi 3 u Keniji?', title: 'Prve kamene alatke',
     desc: 'Najstarije poznate kamene alatke nađene su na lokalitetu Lomekvi 3 u Keniji. Neko je tu udarao kamen o kamen i odvajao oštre komade, i to pre 3,3 miliona godina. Mnogo poznatije su nešto mlađe alatke iz Olduvajske klisure u Tanzaniji, koje se vezuju za vrstu Homo habilis, „spretnog čoveka“. Oštra ivica je značila da može da se seče meso i razbije kost, dakle da ima više hrane.',
     place: 'Olduvajska klisura (Tanzanija) i Lomekvi (Kenija)',
     figures: 'Nepoznati hominin (Lomekvi), Homo habilis (Olduvaj)',
@@ -286,7 +186,7 @@ var EVENTS = [
   },
   {
     displayYear: 'pre ~1,8 mil. god.',
-    title: 'Homo erectus napušta Afriku',
+    q: 'Koji hominin se prvi raširio daleko van Afrike?', title: 'Homo erectus napušta Afriku',
     desc: 'Homo erectus, „uspravni čovek“, prvi je hominin za koga pouzdano znamo da se raširio daleko van Afrike. Fosili iz Dmanisija u Gruziji stari su oko 1,8 miliona godina, a kasnije ga nalazimo i u Kini i na Javi. Imao je telo nalik našem, dug korak i kamene sekire sa dve oštrice. Da li je govorio, ne znamo.',
     place: 'Afrika, Azija, Kavkaz, Indonezija',
     figures: 'Homo erectus (Pekinški čovek, Javanski čovek)',
@@ -294,7 +194,7 @@ var EVENTS = [
   },
   {
     displayYear: 'pre ~400.000 god.',
-    title: 'Kontrola vatre',
+    q: 'Šta je čoveku dalo toplotu, svetlo i kuvanu hranu?', title: 'Kontrola vatre',
     desc: 'Tragovi korišćenja vatre stariji su i od milion godina, ali veliko je pitanje kada su ljudi naučili da je sami zapale, umesto da čuvaju žar posle udara groma. Najstariji dokaz paljenja vatre za sada je iz Barnama u Engleskoj, star oko 400.000 godina: ognjište i komadići pirita, minerala koji baca varnice. Otprilike iz istog doba su i ognjišta iz pećine Kesem u Izraelu. Vatra je donela toplotu, zaštitu od zveri, lakše varljivu hranu i razlog da se uveče sedi zajedno.',
     place: 'Barnam (Engleska), pećina Kesem (Izrael)',
     figures: 'Verovatno rani neandertalci i srodne grupe',
@@ -302,7 +202,7 @@ var EVENTS = [
   },
   {
     displayYear: 'pre ~300.000 god.',
-    title: 'Pojava Homo sapiensa',
+    q: 'Šta pokazuju fosili iz Džebel Irhuda u Maroku?', title: 'Pojava Homo sapiensa',
     desc: 'Najstariji fosili koji se pripisuju našoj vrsti nađeni su u Džebel Irhudu u Maroku. Lice im je bilo nalik našem, ali je lobanja bila izduženija. Mozak je bio velik kao naš, samo drugačijeg oblika. U isto vreme su Evropom hodali neandertalci, a Azijom Homo erectus: ljudi su tada bili množina.',
     place: 'Džebel Irhud, Maroko',
     figures: 'Homo sapiens (rani)',
@@ -310,7 +210,7 @@ var EVENTS = [
   },
   {
     displayYear: 'pre ~75.000 god.',
-    title: 'Neandertalci sahranjuju mrtve',
+    q: 'Po čemu je važna pećina Šanidar u Iraku?', title: 'Neandertalci sahranjuju mrtve',
     desc: 'U pećini Šanidar u Iraku nađeni su ostaci najmanje deset neandertalaca, a neki su, čini se, namerno položeni u udubljenja, na istom mestu, više puta. Polen oko jednog skeleta pokrenuo je šezdesetih i sedamdesetih čuvenu priču o „sahrani sa cvećem“. Ta priča je danas ozbiljno uzdrmana, ali većina istraživača i dalje misli da su neandertalci bar ponekad sahranjivali mrtve. To znači da su o smrti nešto i mislili.',
     place: 'Pećina Šanidar, Irak',
     figures: 'Homo neanderthalensis',
@@ -318,7 +218,7 @@ var EVENTS = [
   },
   {
     displayYear: 'pre ~75.000 god.',
-    title: 'Nakit i šare iz pećine Blombos',
+    q: 'Šta su ljudi nosili i crtali u Južnoj Africi pre 75.000 godina?', title: 'Nakit i šare iz pećine Blombos',
     desc: 'U pećini Blombos u Južnoj Africi nađene su perle od probušenih morskih puževa i komadi okera sa urezanim ukrštenim linijama. Perle su izlizane od konca, dakle neko ih je stvarno nosio. Nakit ne greje i ne hrani, on samo nešto poručuje drugima. Zato su ovakvi nalazi važni: pokazuju ljude koji misle u simbolima.',
     place: 'Pećina Blombos, Južna Afrika',
     figures: 'Homo sapiens',
@@ -326,7 +226,7 @@ var EVENTS = [
   },
   {
     displayYear: 'pre ~70.000–50.000 god.',
-    title: 'Velika migracija van Afrike',
+    q: 'Kako su ljudi stigli čak do Australije?', title: 'Velika migracija van Afrike',
     desc: 'Homo sapiens je i ranije izlazio iz Afrike, ali tek je ovaj talas ostavio potomke širom sveta. Ljudi su stigli do Bliskog istoka, pa duž Azije sve do Australije. Nivo mora je bio znatno niži, pa se mnogo toga moglo preći peške. Do Australije ipak nije: poslednji deo puta morao je preko otvorenog mora, dakle nekim plovilom.',
     place: 'Afrika → Arabijsko poluostrvo → Azija',
     figures: 'Homo sapiens',
@@ -334,7 +234,7 @@ var EVENTS = [
   },
   {
     displayYear: 'pre ~64.000 god.',
-    title: 'Luk i strela',
+    q: 'Koje oružje je možda korišćeno u pećini Sibudu?', title: 'Luk i strela',
     desc: 'U pećini Sibudu u Južnoj Africi nađeni su sitni kameni i koštani vrhovi za koje se misli da su bili vrhovi strela. To su među najstarijim tragovima luka i strele na svetu. Još stariji, oko 80.000 godina, možda su sićušni vrhovi iz Uzbekistana, ali se o njima još raspravlja. Sam luk je od drveta i ne preživi toliko dugo. Računica je jasna: plen pogodiš izdaleka, a rogovi ostanu daleko od tebe.',
     place: 'Pećina Sibudu, Južna Afrika',
     figures: 'Homo sapiens',
@@ -342,7 +242,7 @@ var EVENTS = [
   },
   {
     displayYear: 'pre ~45.000 god.',
-    title: 'Homo sapiens dolazi u Evropu',
+    q: 'O čemu svedoči pećina Bačo Kiro u Bugarskoj?', title: 'Homo sapiens dolazi u Evropu',
     desc: 'Naša vrsta se širi Evropom, a među najstarijim tragovima su nalazi iz pećine Bačo Kiro u Bugarskoj, praktično iz komšiluka. Sa njima stižu nove alatke, nakit i nešto kasnije velika umetnost. Neandertalci su još bili tu. Dve vrste ljudi su hiljadama godina delile kontinent, a ponekad i više od toga.',
     place: 'Evropa (Bugarska, Nemačka, Francuska...)',
     figures: 'Homo sapiens',
@@ -350,7 +250,7 @@ var EVENTS = [
   },
   {
     displayYear: 'pre ~40.000 god.',
-    title: 'Nestanak neandertalaca',
+    q: 'Koja ljudska vrsta nestaje pre oko 40.000 godina?', title: 'Nestanak neandertalaca',
     desc: 'Posle više od 300.000 godina života u Evropi i zapadnoj Aziji, neandertalci nestaju u roku od nekoliko hiljada godina od dolaska naše vrste. Jedan krivac nije nađen. Najverovatnije se skupilo više stvari: nagle promene klime, borba za isti plen i, pre svega, to što ih je oduvek bilo malo. Mala grupa ne preživi ni nekoliko loših godina zaredom.',
     place: 'Evropa i Bliski istok',
     figures: 'Homo neanderthalensis',
@@ -358,7 +258,7 @@ var EVENTS = [
   },
   {
     displayYear: 'pre ~36.000 god.',
-    title: 'Pećina Šove — majstori ledenog doba',
+    q: 'U kojoj francuskoj pećini su naslikani lavovi i nosorozi?', title: 'Pećina Šove — majstori ledenog doba',
     desc: 'U pećini Šove u Francuskoj su lavovi, nosorozi, mamuti, medvedi i konji naslikani sa senkama i osećajem za pokret. Slike su stare oko 36.000 godina i među najstarijima su u Evropi. Nisu najstarije na svetu: u Indoneziji, na ostrvima oko Sulavesija, ima pećinskih crteža starih preko 50.000 godina i otiska šake starog bar 67.800. Umetnost, dakle, nije izmišljena u Francuskoj, samo je tamo dugo jedino tražena.',
     place: 'Pećina Šove, Francuska',
     figures: 'Homo sapiens',
@@ -366,7 +266,7 @@ var EVENTS = [
   },
   {
     displayYear: 'pre ~30.000 god.',
-    title: 'Venera iz Vilendorfa',
+    q: 'Kako se zove figurica od 11 cm nađena u Austriji 1908?', title: 'Venera iz Vilendorfa',
     desc: 'Figurica žene od krečnjaka, visoka 11 centimetara, nađena je 1908. u Austriji. Ima naglašene grudi i stomak i pažljivo izrezbarenu kosu ili kapu. Često se kaže da je simbol plodnosti, ali istina je da ne znamo čemu je služila. Sličnih figurica ima od Francuske do Sibira, pa je očigledno mnogo ljudi delilo istu ideju.',
     place: 'Vilendorf, Austrija',
     figures: 'Homo sapiens',
@@ -374,7 +274,7 @@ var EVENTS = [
   },
   {
     displayYear: 'pre ~20.000–15.000 god.',
-    title: 'Lasko i Altamira — vrhunac pećinske umetnosti',
+    q: 'Koje dve pećine su najčuvenije po slikama bikova i bizona?', title: 'Lasko i Altamira — vrhunac pećinske umetnosti',
     desc: 'U pećini Lasko u Francuskoj ima oko 600 slika i mnogo više ureza: konji, jeleni i bikovi, od kojih najveći ima više od pet metara. Altamira u Španiji je čuvena po bizonima na tavanici, naslikanim preko ispupčenja u steni, tako da izgledaju kao reljef. Boje su od okera, mangana i uglja. Sve je rađeno pod treperavim svetlom lampica na životinjsku mast.',
     place: 'Lasko (Dordonja, Francuska), Altamira (Španija)',
     figures: 'Homo sapiens',
@@ -386,11 +286,10 @@ function buildEvent(e, uid) {
   return '<div class="event" id="' + uid + '" onclick="toggleEvent(\'' + uid + '\')">' +
     '<div class="event-card">' +
       '<div class="event-head">' +
-        '<div class="event-date">' + e.displayYear + '</div>' +
         '<div class="event-main">' +
-          '<div class="event-title">' + e.title + '</div>' +
+          '<div class="event-q">' + e.q + '</div><div class="event-title">' + e.title.replace(/ — (.*)/, '<span>$1</span>') + '</div><div class="event-date">' + e.displayYear + '</div>' +
         '</div>' +
-        '<div class="event-arrow">&#9658;</div>' +
+        '<div class="event-arrow" aria-hidden="true"></div>' +
       '</div>' +
       '<div class="event-body">' +
         '<div class="event-desc">' + e.desc + '</div>' +

@@ -5,156 +5,141 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Stara Kina — Stari vek — Pub Quiz</title>
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#241508">
+<meta name="theme-color" content="#f1efef">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Pub Quiz">
 <link rel="apple-touch-icon" href="../../../assets/img/icon-180.png">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../../assets/font/libre-franklin-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../../assets/font/libre-franklin-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
 :root {
-  --bg: #0e0404;
-  --surface: #1c0c08;
-  --surface2: #261408;
-  --surface3: #301c0c;
-  --gold: #c9a227;
-  --gold2: #e8c84a;
-  --gold-dim: #b8786a;
-  --text: #f0e4d8;
-  --muted: #bf9080;
-  --border: #2e1808;
-  --border2: #3e2010;
-  --era-color: #c83232;
+  --bg: #f1efef;
+  --surface: #ffffff;
+  --surface2: #f7f5f5;
+  --surface3: #e9e5e6;
+  --accent: #8a1f3d;
+  --accent-dark: #6d1730;
+  --accent-tint: #f6e9ed;
+  --text: #221c1e;
+  --muted: #665a5e;
+  --border: #ddd7d9;
+  --border2: #c6bdc0;
+  --hover: #f6e9ed;
+  --sirina: 860px;
 }
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Libre Franklin', system-ui, sans-serif;
   min-height: 100vh;
-  background-image:
-    radial-gradient(ellipse at 20% 0%, rgba(140,10,10,0.10) 0%, transparent 60%),
-    radial-gradient(ellipse at 80% 100%, rgba(100,10,10,0.12) 0%, transparent 60%);
 }
-header {
-  background: var(--surface);
-  border-bottom: 2px solid var(--border2);
-  padding: 14px 24px;
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-.header-back {
-  color: var(--gold-dim);
-  text-decoration: none;
-  font-size: 13px;
-  padding: 6px 12px;
-  border: 1px solid var(--border2);
-  border-radius: 6px;
-  transition: all 0.2s;
-  white-space: nowrap;
-}
-.header-back:hover { color: var(--era-color); border-color: var(--gold-dim); }
-.header-title { flex: 1; text-align: center; }
-.header-title h1 { font-size: 20px; color: var(--gold2); font-weight: normal; letter-spacing: 3px; }
-.header-title p { font-size: 12px; color: var(--muted); letter-spacing: 2px; margin-top: 2px; }
-.header-spacer { width: 80px; }
+
 .intro-wrap { max-width: 860px; margin: 0 auto; padding: 28px 20px 0; }
 .intro-text {
-  font-size: 15px; color: var(--muted); line-height: 1.75;
-  font-style: italic; border-left: 3px solid var(--era-color);
+  font-size: 16px; color: var(--muted); line-height: 1.75; border-left: 3px solid var(--accent);
   padding-left: 16px; margin-bottom: 6px;
 }
 .stats-bar { max-width: 860px; margin: 0 auto; padding: 14px 20px 0; }
-.stats-count { font-size: 12px; color: var(--muted); letter-spacing: 1px; }
-.stats-count span { color: var(--era-color); }
+.stats-count { font-size: 14px; color: var(--muted); }
+.stats-count span { color: var(--accent); }
 .main-wrap { max-width: 860px; margin: 0 auto; padding: 16px 20px 60px; }
-.timeline { position: relative; padding-left: 28px; margin-top: 16px; }
-.timeline::before {
-  content: ''; position: absolute; left: 7px; top: 0; bottom: 0;
-  width: 2px; background: var(--border2);
-}
-.event { position: relative; margin-bottom: 12px; cursor: pointer; }
-.event::before {
-  content: ''; position: absolute; left: -24px; top: 18px;
-  width: 12px; height: 12px; border-radius: 50%;
-  border: 2px solid var(--era-color); background: var(--bg);
-  transition: all 0.2s; z-index: 1;
-}
-.event.open::before { background: var(--era-color); transform: scale(1.3); }
-.event-card {
-  background: var(--surface); border: 1px solid var(--border2);
-  border-left: 3px solid var(--era-color); border-radius: 8px;
-  overflow: hidden; transition: box-shadow 0.2s;
-}
-.event:hover .event-card, .event.open .event-card { box-shadow: 0 4px 20px rgba(0,0,0,0.5); }
-.event-head { padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
-.event-thumb-wrap {
-  flex-shrink: 0; width: 64px; height: 52px;
-  border-radius: 5px; overflow: hidden; border: 1px solid var(--border2);
-}
-.event-thumb { width: 100%; height: 100%; object-fit: cover; display: block; }
-.event-date-col { flex-shrink: 0; }
-.event-date { font-size: 12px; color: var(--gold-dim); white-space: nowrap; min-width: 90px; font-style: italic; line-height: 1.4; }
-.event-main { flex: 1; }
-.event-title { font-size: 15px; color: var(--text); line-height: 1.35; }
-.event-arrow { color: var(--muted); font-size: 13px; padding-top: 2px; transition: transform 0.2s, color 0.2s; flex-shrink: 0; }
-.event.open .event-arrow { transform: rotate(90deg); color: var(--era-color); }
-.event-body { display: none; padding: 0 16px 16px; border-top: 1px solid var(--border); }
-.event.open .event-body { display: block; }
-.event-img { width: 100%; max-height: 220px; object-fit: cover; border-radius: 6px; margin-top: 14px; margin-bottom: 12px; opacity: 0.88; }
-.event-img-caption { font-size: 12px; color: var(--gold-dim); text-align: center; margin-top: -8px; margin-bottom: 12px; font-style: italic; }
-.event-desc { font-size: 13.5px; color: var(--muted); line-height: 1.75; margin-top: 12px; margin-bottom: 12px; }
-.event-meta-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin-bottom: 10px; }
-.event-meta-item { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; }
-.event-meta-label { font-size: 12px; color: var(--gold-dim); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; }
-.event-meta-val { font-size: 12px; color: var(--text); line-height: 1.5; }
-.event-fact {
-  margin-top: 4px; padding: 10px 14px;
-  background: rgba(200,50,50,0.07); border: 1px solid rgba(200,50,50,0.2);
-  border-radius: 6px; font-size: 14px; color: var(--text);
-  font-style: italic; line-height: 1.6;
-}
-.event-fact::before { content: '\2605\00A0\00A0'; color: var(--era-color); }
+
 .map-wrap { max-width: 860px; margin: 20px auto 0; padding: 0 20px; }
 .map-box { border: 1px solid var(--border2); border-radius: 10px; overflow: hidden; background: var(--surface); }
 .map-box img { width: 100%; max-height: 340px; object-fit: cover; object-position: center; display: block; }
-.map-caption { padding: 8px 14px; font-size: 12px; color: var(--gold-dim); font-style: italic; text-align: center; border-top: 1px solid var(--border); }
-footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2); font-size: 12px; color: var(--gold-dim); letter-spacing: 2px; }
-@media (max-width: 600px) {
-  .header-title h1 { font-size: 15px; letter-spacing: 1px; }
-  .header-spacer { width: 50px; }
-  .event-date { min-width: 80px; font-size: 12px; }
-  .event-title { font-size: 14px; }
-  .event-meta-grid { grid-template-columns: 1fr; }
-  .event-img { max-height: 160px; }
-}
+.map-caption { padding: 8px 14px; font-size: 14px; color: var(--muted); text-align: center; border-top: 1px solid var(--border); }
+footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2); font-size: 14px; color: var(--muted); }
 
-/* ── ZAJEDNIČKO: zaglavlje na telefonu, fokus ── */
-a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
-.header-title h1 { font-weight: normal; letter-spacing: 1px; }
-@media (max-width: 600px) {
-  header { padding: 10px 14px; gap: 12px; }
-  header .header-back { flex-shrink: 0; font-size: 14px; padding: 9px 12px; }
-  header .header-title { text-align: left; min-width: 0; }
-  header .header-title h1 { font-size: 18px; line-height: 1.2; }
-  header .header-title p { font-size: 13px; line-height: 1.3; letter-spacing: 0; text-transform: none; }
-  header .header-spacer, header .header-title ~ span { display: none; }
-}
+/* ── ZAJEDNIČKO: zaglavlje, dugmad, fokus ── */
+body { line-height: 1.5; background: var(--bg); color: var(--text); }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.topbar, .page-head { padding-inline: max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.topbar { position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; min-height: 52px; background: var(--bg); border-bottom: 1px solid var(--border); }
+.topbar a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; }
+.topbar .header-back { color: var(--accent); font-weight: 600; }
+.topbar a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.page-head { padding-top: 20px; padding-bottom: 14px; }
+.page-head h1 { font-size: 42px; line-height: 1.08; font-weight: 800; letter-spacing: -1.4px; text-wrap: balance; }
+.page-head p { font-size: 17px; color: var(--muted); margin-top: 6px; }
+@media (max-width: 600px) { .page-head { padding-top: 14px; } .page-head h1 { font-size: 32px; letter-spacing: -1px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.timeline { margin-top: 12px; }
+.event { margin-bottom: 8px; cursor: pointer; }
+.event-card { background: var(--surface); border-radius: 6px; overflow: hidden; }
+.event-head { padding: 16px 20px 17px; display: flex; align-items: center; gap: 18px; }
+.event-thumb-wrap { flex-shrink: 0; width: 104px; height: 92px; border-radius: 6px; overflow: hidden; order: 2; }
+.event-thumb { width: 100%; height: 100%; object-fit: cover; display: block; }
+.event-main { flex: 1; min-width: 0; }
+.event-q { color: var(--muted); font-size: 16px; font-weight: 500; }
+.event-title { color: var(--accent); font-size: 26px; line-height: 1.15; font-weight: 800; letter-spacing: -0.7px; margin-top: 3px; }
+.event-title span { display: block; font-size: 18px; line-height: 1.35; letter-spacing: 0; font-weight: 600; color: var(--text); margin-top: 4px; }
+.event-date { font-size: 17px; font-weight: 700; margin-top: 4px; }
+.event-arrow { order: 3; flex-shrink: 0; width: 10px; height: 10px; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform 0.15s; }
+.event.open .event-arrow { transform: rotate(225deg); }
+.event-body { display: none; padding: 0 20px 20px; }
+.event.open .event-body { display: block; }
+.event-img { width: 100%; max-height: 380px; object-fit: cover; object-position: center 25%; border-radius: 6px; display: block; }
+.event-img-caption { font-size: 14px; color: var(--muted); margin: 6px 0 14px; }
+.event-desc { font-size: 17px; line-height: 1.6; max-width: 68ch; margin-bottom: 16px; }
+.event-meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px 24px; margin-bottom: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+.event-meta-label { font-size: 14px; color: var(--muted); }
+.event-meta-val { font-size: 16px; font-weight: 600; line-height: 1.4; }
+.event-fact, .event-significance { background: var(--accent-tint); border-radius: 6px; padding: 12px 16px; font-size: 17px; line-height: 1.55; max-width: 72ch; }
+@media (max-width: 600px) { .event-head { padding: 14px 16px 15px; gap: 12px; } .event-title { font-size: 22px; } .event-title span { font-size: 16px; } .event-thumb-wrap { width: 72px; height: 72px; } .event-body { padding: 0 16px 16px; } .event-desc, .event-fact, .event-significance { font-size: 16px; } .event-meta-grid { grid-template-columns: 1fr; } }
+/* ── ZAJEDNIČKO: raspored, filteri, oznake ── */
+.wrap, .main, .main-wrap, .intro-wrap, .stats-bar { padding-inline: 20px !important; }
+.wrap, .main { padding-top: 14px !important; }
+.controls, .filters-wrap, .cat-tabs, .tabs, .tab-bar { background: none; border: 0; padding: 6px max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.wrap .controls { padding: 0; margin-bottom: 14px; }
+.intro, .intro-text { font-size: 17px; line-height: 1.6; color: var(--text); text-align: left; border: 0; padding: 0; max-width: 68ch; }
+.intro { margin-bottom: 18px; }
+.search-box, .search { min-height: 46px; padding: 0 14px; background: var(--surface); border: 1px solid var(--border2); border-radius: 6px; font-size: 16px; }
+.filter-btn, .fbtn, .filter button, .filters button { min-height: 42px; padding: 0 14px; background: var(--surface); border: 0; border-radius: 6px; color: var(--text); font-size: 16px; font-weight: 600; }
+.filter-btn:hover, .fbtn:hover { background: var(--accent-tint); }
+.filter-btn.active, .fbtn.active, .filter-btn[aria-pressed="true"] { background: var(--accent) !important; color: #fff !important; font-weight: 600; }
+.filter-label { font-size: 16px; }
+.results-count, .stats-count, .count { font-size: 16px; color: var(--muted); }
+th { color: var(--muted); }
+thead tr { background: none; border-bottom: 2px solid var(--text); }
+tr.highlight td, tr.nasi td { background: var(--accent-tint) !important; }
+footer { color: var(--muted) !important; }
+/* Podaci: ime i broj su najveći */
+.btn { min-height: 42px; padding: 0 14px; background: var(--surface); border: 0; color: var(--text); font-size: 16px; font-weight: 600; }
+.tab-nav { background: none; border-bottom: 1px solid var(--border2); padding: 0 max(4px, calc((100% - var(--sirina)) / 2 + 4px)); }
+.cat-tabs { border-bottom: 1px solid var(--border2); padding-block: 0; }
+.tab-btn, .cat-tab { font-size: 16px; font-weight: 600; }
+td { font-size: 16px; }
+td.winner, td.film-title, .td-winner, .td-champ, .td-country { font-size: 18px; font-weight: 700; }
+td.year, .td-season, .td-year, .td-score { font-size: 17px; font-weight: 800; }
+.td-gold, .td-silver, .td-bronze, .td-total { font-size: 18px; font-weight: 700; color: var(--text); }
+.td-total { color: var(--accent); }
+.nin-card, .m-card, .ath-card, .mob-card, .wc-card, .winner-card, .stat-card, .leg-card, .promena-card, .figure-card, .sport-card, .club-card, .record-card, .league-header, .city-card, .card { border-color: transparent !important; border-radius: 6px !important; }
+.m-card.highlight, .m-card.nasi, .mob-card.highlight, .mob-card.nasi, .winner-card.nasi-card, .nin-card.highlight, .ath-card.highlight { background: var(--accent-tint) !important; }
+.nin-card-winner, .m-winner, .m-champ, .m-name, .mob-winner, .ath-name { font-size: 22px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; color: var(--accent); }
+.nin-card-year, .m-season, .mob-year { font-size: 17px; font-weight: 700; color: var(--text); }
+.nin-card-roman { font-size: 18px; font-weight: 700; }
+.nin-card-meta, .m-runner, .m-mvp, .m-scorer, .m-fact, .mob-detail, .mob-fact, .card-fact, .card-athletes { font-size: 16px; }
+.m-score, .ath-sport { font-size: 18px; font-weight: 700; color: var(--text); }
+.ath-desc { font-size: 16px; }
+.wc-name { font-size: 17px; }
+.wc-count, .stat-card .stat-value { font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -1px; }
+.section-title { font-size: 22px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; color: var(--text); border: 0; }
+.note { font-size: 16px; border: 0; padding-inline: 0; }
+.cat-badge, .era-tag, .season-tag, .pos-tag, .tag-season, .status-tag, .promena-tag, .figure-tag, .tag, .region-tag { background: var(--surface3) !important; border: 0 !important; border-radius: 4px !important; color: var(--text) !important; font-weight: 500; }
+.year-badge { background: none; border: 0; padding: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.8px; color: var(--text); }
 </style>
 </head>
 <body>
 
-<header>
+<nav class="topbar" aria-label="Navigacija">
   <a href="../../../index.html" class="header-back">&#8592; Pub Quiz</a>
-  <div class="header-title">
-    <h1>&#128009; STARA KINA</h1>
-    <p>~1600 P.N.E. &#8211; 220 N.E. &nbsp;&#8226;&nbsp; CARSTVO U SRCU AZIJE</p>
-  </div>
-  <div class="header-spacer"></div>
+  <a href="../../../index.html#istorija">Istorija</a>
+</nav>
+<header class="page-head">
+  <h1>Stara Kina</h1>
+  <p>Od oko 1600. p.n.e. do 220. n.e. Carstvo u srcu Azije.</p>
 </header>
 
 <div class="intro-wrap">
@@ -182,7 +167,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 var EVENTS = [
   {
     displayYear: '~1600 p.n.e.',
-    title: 'Dinastija Šang — prva potvrđena kineska dinastija',
+    q: 'Koju dinastiju su potvrdile kosti sa urezanim znacima?', title: 'Dinastija Šang — prva potvrđena kineska dinastija',
     desc: 'Dugo se sumnjalo da su najstarije kineske dinastije samo legende. Onda su kod Anjanga iskopani ostaci prestonice Šang i desetine hiljada kostiju i oklopa kornjača sa urezanim znacima. Kost bi se zagrejala dok ne napukne, a iz pukotina se čitao odgovor predaka: hoće li biti kiše, kakva će biti žetva, da li boli kraljev zub zbog nekog uvređenog duha. Iz tih znakova razvilo se pismo kojim danas piše više od milijardu ljudi. Za još stariju dinastiju Sja takav dokaz još nemamo.',
     place: 'Anjang, severna Kina',
     figures: 'Kraljevi dinastije Šang, kralj Vu Ding',
@@ -190,7 +175,7 @@ var EVENTS = [
   },
   {
     displayYear: '551–479 p.n.e.',
-    title: 'Konfučije — učitelj koji je oblikovao pola sveta',
+    q: 'Koji mislilac je učio da društvo drži primer, a ne kazna?', title: 'Konfučije — učitelj koji je oblikovao pola sveta',
     img: '../../../assets/img/kina/konfucije.jpg',
     imgCaption: 'Portret Konfučija — tradicionalna kineska ilustracija iz 18. veka',
     desc: 'Kong Ću, kod nas Konfučije, nije bio pustinjak sa planine. Išao je od dvora do dvora i nudio vladarima savete kako da vladaju pravedno, a oni su ga uglavnom ljubazno ispraćali. Učio je da društvo ne drže zakoni i kazne, nego primer: ako je vladar pošten, biće i narod. Važno mu je bilo da svako ispuni svoju ulogu, kao dete, roditelj, prijatelj ili vladar. Za života nije uspeo, a nekoliko vekova posle smrti njegova misao je postala državno učenje.',
@@ -200,7 +185,7 @@ var EVENTS = [
   },
   {
     displayYear: '~6.–4. vek p.n.e.',
-    title: 'Lao Ce i Tao Te Đing — knjiga od 5.000 znakova',
+    q: 'Ko je po legendi napisao knjigu o putu, pa otišao na zapad?', title: 'Lao Ce i Tao Te Đing — knjiga od 5.000 znakova',
     desc: 'Po legendi, Lao Ce je bio čuvar arhive na dvoru Džou i umorio se od sveta. Kad je krenuo na zapad, stražar na prolazu ga je zamolio da pre odlaska zapiše šta zna. Tako je nastao Tao Te Đing, oko 5.000 znakova o putu, o tome da voda pobeđuje kamen i da se nekad najviše postigne kad se ne gura. „Ko zna, ne govori. Ko govori, ne zna.“ Taoizam je u kineskoj kulturi postao protivteža konfučijanskom redu i dužnosti.',
     place: 'Država Džou, Kina',
     figures: 'Lao Ce',
@@ -208,7 +193,7 @@ var EVENTS = [
   },
   {
     displayYear: '221 p.n.e.',
-    title: 'Ćin Ši Huang — prvi car ujedinjene Kine',
+    q: 'Ko je ujedinio Kinu 221. p.n.e?', title: 'Ćin Ši Huang — prvi car ujedinjene Kine',
     desc: 'Pre njega je Kina bila skup država koje su ratovale vekovima, pa se to doba tako i zove: Zaraćene države. Vladar države Ćin pokorio ih je sve za deset godina i smislio sebi novu titulu, „prvi car“. Onda je uveo ono što danas zovemo standardima: jedno pismo, jedan novac, iste mere i isti razmak točkova na kolima, da svi idu istim kolotrazima. Gradio je puteve i zidove, a vladao je surovo. Po predanju je spaljivao knjige koje mu nisu odgovarale. Dinastija koja je trebalo da traje deset hiljada pokolenja pala je četiri godine posle njegove smrti.',
     place: 'Sjenjang, kod današnjeg Sijana, Kina',
     figures: 'Ćin Ši Huang, ministar Li Si',
@@ -216,7 +201,7 @@ var EVENTS = [
   },
   {
     displayYear: '214 p.n.e.',
-    title: 'Kineski zid — ne jedan, nego mnogo njih',
+    q: 'Koju odbranu su dinastije gradile dve hiljade godina?', title: 'Kineski zid — ne jedan, nego mnogo njih',
     img: '../../../assets/img/kina/zid.jpg',
     imgCaption: 'Kineski zid kod Đinšanlinga, uglavnom iz doba dinastije Ming',
     desc: 'Kineski zid nije jedna građevina, nego mnogo zidova koje su razne dinastije podizale tokom dve hiljade godina. Prvi car je naredio da se stariji severni zidovi spoje, i na tome su radili vojnici, osuđenici i seljaci, a mnogi su umrli. Zidovi su tada bili uglavnom od nabijene zemlje. Ono što turisti danas slikaju mahom je kamen i cigla dinastije Ming, od 14. do 17. veka. Zid je usporavao pljačkaše i služio za signale i kontrolu trgovine, ali velike osvajače nije zaustavio: Džingis-kan je prošao, a Mandžurcima je general otvorio kapiju.',
@@ -226,7 +211,7 @@ var EVENTS = [
   },
   {
     displayYear: '210 p.n.e.',
-    title: 'Vojska od terakote — vojnici za zagrobni život',
+    q: 'Ko čuva grobnicu prvog kineskog cara?', title: 'Vojska od terakote — vojnici za zagrobni život',
     img: '../../../assets/img/kina/terakota.jpg',
     imgCaption: 'Vojska od terakote, jama br. 1 — muzej kod Sijana, Kina',
     desc: 'Gradnja grobnice počela je čim je budući car sa 13 godina došao na presto. U jamama pored nje stoji vojska od pečene gline: procenjuje se oko 8.000 vojnika u prirodnoj veličini, a većina još nije iskopana. Tela su pravljena iz delova, kao na traci, ali su lica, frizure i brade dorađivani ručno, pa skoro da nema dva ista. Bronzano oružje im je bilo pravo. Sama grobnica cara nije otvorena. Stari istoričar piše da su u njoj reke od žive, a merenja tla zaista pokazuju neobično mnogo žive.',
@@ -236,7 +221,7 @@ var EVENTS = [
   },
   {
     displayYear: '~130 p.n.e.',
-    title: 'Put svile — mreža koja je spojila svet',
+    q: 'Koji put se otvorio posle putovanja Džang Ćijena?', title: 'Put svile — mreža koja je spojila svet',
     img: '../../../assets/img/kina/put_svile.jpg',
     imgCaption: 'Mapa Puta svile — kopnene i pomorske trgovačke rute između Kine i Mediterana',
     desc: 'Car Han Vudi je 138. p.n.e. poslao Džang Ćijena na zapad da traži saveznike protiv nomadskih Sjungnua. Vratio se posle 13 godina, od kojih je deset proveo zarobljen, bez saveza, ali sa pričama o bogatim zemljama i odličnim konjima. Posle toga se trgovina razmahala. Na zapad je išla svila, na istok konji, staklo, grožđe i nove ideje, među njima i budizam. Nije to bio jedan put, nego mreža, i retko ko je prešao celu: roba je išla od posrednika do posrednika. Naziv „Put svile“ smislili su tek nemački geografi u 19. veku.',
@@ -246,7 +231,7 @@ var EVENTS = [
   },
   {
     displayYear: '105 n.e.',
-    title: 'Papir — Caj Lun menja svet',
+    q: 'Šta je Caj Lun predstavio caru 105. godine?', title: 'Papir — Caj Lun menja svet',
     desc: 'Pre papira Kinezi su pisali na bambusovim letvicama, koje su bile teške, i na svili, koja je bila skupa. Dvorski činovnik Caj Lun je 105. godine caru predstavio bolji postupak: kora drveta, konoplja, stare krpe i ribarske mreže iskuvaju se, istucaju u kašu i osuše u tankom sloju. Papira je bilo i ranije, najstariji komadi su dva-tri veka stariji, ali je tek ovaj bio dobar i jeftin za pisanje. Zapadu je trebalo vremena: u Samarkand je stigao u 8. veku, u Španiju u 11. ili 12, a u Italiju u 13. veku. Bez njega Gutenberg ne bi imao na čemu da štampa.',
     place: 'Luojang, Kina',
     figures: 'Caj Lun',
@@ -254,7 +239,7 @@ var EVENTS = [
   },
   {
     displayYear: '220 n.e.',
-    title: 'Pad dinastije Han',
+    q: 'Šta se dogodilo 220. godine, posle četiri veka jedne dinastije?', title: 'Pad dinastije Han',
     desc: 'Dinastija Han je vladala oko četiri veka, sa jednim prekidom, i toliko obeležila zemlju da se većina Kineza i danas zove narodom Han. Na vrhuncu je imala oko 60 miliona ljudi, otprilike koliko i Rimsko carstvo u isto vreme. Raspadala se polako: borbe na dvoru, veliki ustanak Žutih turbana 184. godine i vojskovođe koje više nikog nisu slušale. Poslednji car je 220. predao presto. Kina se podelila na tri države, i to doba ratova i lukavstva postalo je omiljena tema kineskih priča.',
     place: 'Luojang, Kina',
     figures: 'Car Sjan, Cao Cao, Liu Bej, Sun Ćuen',
@@ -274,9 +259,9 @@ function buildEvent(e, uid) {
     '<div class="event-card">' +
       '<div class="event-head">' +
         (thumbHtml ? '<div class="event-thumb-wrap">' + thumbHtml + '</div>' : '') +
-        '<div class="event-date-col"><div class="event-date">' + e.displayYear + '</div></div>' +
-        '<div class="event-main"><div class="event-title">' + e.title + '</div></div>' +
-        '<div class="event-arrow">&#9658;</div>' +
+        
+        '<div class="event-main"><div class="event-q">' + e.q + '</div><div class="event-title">' + e.title.replace(/ — (.*)/, '<span>$1</span>') + '</div><div class="event-date">' + e.displayYear + '</div></div>' +
+        '<div class="event-arrow" aria-hidden="true"></div>' +
       '</div>' +
       '<div class="event-body">' +
         imgHtml +

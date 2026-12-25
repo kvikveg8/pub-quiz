@@ -4,119 +4,175 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="../../manifest.json">
-<meta name="theme-color" content="#241508">
+<meta name="theme-color" content="#f1efef">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Pub Quiz">
 <link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
 <title>Košarkaške legende — Pub Quiz</title>
 <style>
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
 :root {
-  --bg: #1a0f05; --surface: #241508; --surface2: #2e1c0a; --surface3: #3a2410;
-  --gold: #c9a227; --gold2: #e8c84a;
-  --text: #f0e6d0; --text2: #b89a70;
-  --border: #3a2a12; --hover: #3a2010;
+  --bg: #f1efef;
+  --surface: #ffffff;
+  --surface2: #f7f5f5;
+  --surface3: #e9e5e6;
+  --accent: #8a1f3d;
+  --accent-dark: #6d1730;
+  --accent-tint: #f6e9ed;
+  --text: #221c1e;
+  --muted: #665a5e;
+  --border: #ddd7d9;
+  --border2: #c6bdc0;
+  --hover: #f6e9ed;
+  --sirina: 1100px;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { background: var(--bg); color: var(--text); font-family: Georgia, 'Times New Roman', serif; min-height: 100vh; }
-header { background: var(--surface); border-bottom: 2px solid var(--gold); padding: 16px 24px; display: flex; align-items: center; gap: 20px; position: sticky; top: 0; z-index: 100; }
-.header-back { color: var(--gold); text-decoration: none; font-size: 14px; padding: 6px 12px; border: 1px solid var(--border); border-radius: 4px; transition: background 0.2s; }
-.header-back:hover { background: var(--hover); }
-.header-title { flex: 1; text-align: center; }
-.header-title h1 { font-size: 24px; color: var(--gold2); letter-spacing: 2px; }
-.header-title p { font-size: 12px; color: var(--text2); margin-top: 2px; }
+body { background: var(--bg); color: var(--text); font-family: 'Libre Franklin', system-ui, sans-serif; min-height: 100vh; }
+
 .controls { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-.search-box { flex: 1; min-width: 180px; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 8px 14px; color: var(--text); font-family: Georgia, serif; font-size: 14px; outline: none; }
-.search-box:focus { border-color: var(--gold); }
-.search-box::placeholder { color: var(--text2); }
+.search-box { flex: 1; min-width: 180px; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 8px 14px; color: var(--text); font-family: 'Libre Franklin', system-ui, sans-serif; font-size: 15px; outline: none; }
+.search-box:focus { border-color: var(--accent); }
+.search-box::placeholder { color: var(--muted); }
 .filter-group { display: flex; gap: 6px; flex-wrap: wrap; }
-.filter-label { color: var(--text2); font-size: 12px; align-self: center; text-transform: uppercase; letter-spacing: 1px; }
-.filter-btn { background: var(--bg); border: 1px solid var(--border); border-radius: 4px; color: var(--text2); padding: 6px 12px; font-family: Georgia, serif; font-size: 13px; cursor: pointer; transition: all 0.2s; }
-.filter-btn:hover { border-color: var(--gold); color: var(--gold); }
-.filter-btn.active { background: var(--gold); color: var(--bg); border-color: var(--gold); font-weight: bold; }
+.filter-label { color: var(--muted); font-size: 14px; align-self: center; }
+.filter-btn { background: var(--bg); border: 1px solid var(--border); border-radius: 4px; color: var(--muted); padding: 6px 12px; font-family: 'Libre Franklin', system-ui, sans-serif; font-size: 15px; cursor: pointer; transition: all 0.2s; }
+.filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+.filter-btn.active { background: var(--accent); color: var(--bg); border-color: var(--accent); font-weight: bold; }
 .main { padding: 24px; max-width: 1100px; margin: 0 auto; }
-.results-count { color: var(--text2); font-size: 13px; margin-bottom: 16px; }
+.results-count { color: var(--muted); font-size: 15px; margin-bottom: 16px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
 .leg-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; cursor: pointer; transition: border-color 0.2s, box-shadow 0.2s; }
-.leg-card:hover { border-color: var(--gold); box-shadow: 0 2px 12px rgba(201,162,39,0.15); }
-.leg-card.open { border-color: var(--gold); }
-.leg-card.nasi { background: #1a0e04; border-color: #4a2a08; }
-.leg-card.nasi:hover { border-color: var(--gold); }
+.leg-card:hover { border-color: var(--accent); box-shadow: 0 2px 12px rgba(138,31,61,0.18); }
+.leg-card.open { border-color: var(--accent); }
+.leg-card.nasi { background: #efebec; border-color: #ddd7d9; }
+.leg-card.nasi:hover { border-color: var(--accent); }
 .card-head { padding: 14px 16px; display: flex; align-items: center; gap: 12px; }
 .card-flag { font-size: 32px; width: 48px; text-align: center; flex-shrink: 0; }
 .card-info { flex: 1; }
-.card-name { font-size: 17px; color: var(--gold2); font-weight: bold; }
-.card-sub { font-size: 12px; color: var(--text2); margin-top: 3px; }
+.card-name { font-size: 17px; color: var(--accent); font-weight: bold; }
+.card-sub { font-size: 14px; color: var(--muted); margin-top: 3px; }
 .card-tags { display: flex; gap: 6px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
-.pos-tag { font-size: 12px; padding: 3px 8px; border-radius: 3px; text-transform: uppercase; }
-.pos-bek    { background: #08121e; color: #70a0e0; border: 1px solid #103050; }
-.pos-krilo  { background: #081808; color: #70c080; border: 1px solid #103010; }
-.pos-centar { background: #1e0808; color: #e07070; border: 1px solid #401010; }
-.era-tag { font-size: 12px; padding: 3px 8px; border-radius: 3px; }
-.era-klasicna { background: #1a1008; color: #c09050; border: 1px solid #3a2010; }
-.era-moderna  { background: #080e20; color: #6080c0; border: 1px solid #102040; }
-.nasi-badge { font-size: 12px; padding: 2px 7px; border-radius: 3px; background: #2a1a00; color: var(--gold2); border: 1px solid var(--gold); }
-.goat-badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 3px; background: linear-gradient(135deg, #2a1a00, #3a2a00); color: var(--gold2); border: 1px solid var(--gold); margin-left: 8px; vertical-align: middle; }
-.arrow-toggle { color: var(--text2); font-size: 14px; transition: transform 0.3s; margin-left: 6px; }
+.pos-tag { font-size: 14px; padding: 3px 8px; border-radius: 3px; }
+.pos-bek    { background: #efebec; color: #55494d; border: 1px solid #ddd7d9; }
+.pos-krilo  { background: #efebec; color: #55494d; border: 1px solid #efebec; }
+.pos-centar { background: #efebec; color: #55494d; border: 1px solid #ddd7d9; }
+.era-tag { font-size: 14px; padding: 3px 8px; border-radius: 3px; }
+.era-klasicna { background: #efebec; color: #55494d; border: 1px solid #ddd7d9; }
+.era-moderna  { background: #efebec; color: #55494d; border: 1px solid #ddd7d9; }
+.nasi-badge { font-size: 14px; padding: 2px 7px; border-radius: 3px; background: #efebec; color: var(--accent); border: 1px solid var(--accent); }
+.goat-badge { display: inline-block; font-size: 14px; padding: 2px 8px; border-radius: 3px; background: linear-gradient(135deg, #efebec, #efebec); color: var(--accent); border: 1px solid var(--accent); margin-left: 8px; vertical-align: middle; }
+.arrow-toggle { color: var(--muted); font-size: 15px; transition: transform 0.3s; margin-left: 6px; }
 .leg-card.open .arrow-toggle { transform: rotate(180deg); }
 .card-expand { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
 .leg-card.open .card-expand { max-height: 600px; }
 .card-body { border-top: 1px solid var(--border); padding: 14px 16px; }
-.card-desc { font-size: 13px; color: var(--text); line-height: 1.6; margin-bottom: 12px; }
+.card-desc { font-size: 15px; color: var(--text); line-height: 1.6; margin-bottom: 12px; }
 .card-facts { display: flex; flex-direction: column; gap: 6px; }
-.fact-row { display: flex; gap: 8px; font-size: 13px; }
-.fact-label { color: var(--text2); min-width: 120px; flex-shrink: 0; }
+.fact-row { display: flex; gap: 8px; font-size: 15px; }
+.fact-label { color: var(--muted); min-width: 120px; flex-shrink: 0; }
 .fact-val { color: var(--text); }
-.no-results { text-align: center; color: var(--text2); padding: 60px 20px; font-size: 16px; }
+.no-results { text-align: center; color: var(--muted); padding: 60px 20px; font-size: 16px; }
 @media (max-width: 600px) {
   .main { padding: 14px; }
   .controls { padding: 10px 14px; }
-  .header-title h1 { font-size: 18px; }
+
   .grid { grid-template-columns: 1fr; }
 }
 
-/* ── ZAJEDNIČKO: zaglavlje na telefonu, fokus ── */
-a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
-.header-title h1 { font-weight: normal; letter-spacing: 1px; }
-@media (max-width: 600px) {
-  header { padding: 10px 14px; gap: 12px; }
-  header .header-back { flex-shrink: 0; font-size: 14px; padding: 9px 12px; }
-  header .header-title { text-align: left; min-width: 0; }
-  header .header-title h1 { font-size: 18px; line-height: 1.2; }
-  header .header-title p { font-size: 13px; line-height: 1.3; letter-spacing: 0; text-transform: none; }
-  header .header-spacer, header .header-title ~ span { display: none; }
-}
+/* ── ZAJEDNIČKO: zaglavlje, dugmad, fokus ── */
+body { line-height: 1.5; background: var(--bg); color: var(--text); }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.topbar, .page-head { padding-inline: max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.topbar { position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; min-height: 52px; background: var(--bg); border-bottom: 1px solid var(--border); }
+.topbar a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; }
+.topbar .header-back { color: var(--accent); font-weight: 600; }
+.topbar a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.page-head { padding-top: 20px; padding-bottom: 14px; }
+.page-head h1 { font-size: 42px; line-height: 1.08; font-weight: 800; letter-spacing: -1.4px; text-wrap: balance; }
+.page-head p { font-size: 17px; color: var(--muted); margin-top: 6px; }
+@media (max-width: 600px) { .page-head { padding-top: 14px; } .page-head h1 { font-size: 32px; letter-spacing: -1px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+/* ── ZAJEDNIČKO: raspored, filteri, oznake ── */
+.wrap, .main, .main-wrap, .intro-wrap, .stats-bar { padding-inline: 20px !important; }
+.wrap, .main { padding-top: 14px !important; }
+.controls, .filters-wrap, .cat-tabs, .tabs, .tab-bar { background: none; border: 0; padding: 6px max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.wrap .controls { padding: 0; margin-bottom: 14px; }
+.intro, .intro-text { font-size: 17px; line-height: 1.6; color: var(--text); text-align: left; border: 0; padding: 0; max-width: 68ch; }
+.intro { margin-bottom: 18px; }
+.search-box, .search { min-height: 46px; padding: 0 14px; background: var(--surface); border: 1px solid var(--border2); border-radius: 6px; font-size: 16px; }
+.filter-btn, .fbtn, .filter button, .filters button { min-height: 42px; padding: 0 14px; background: var(--surface); border: 0; border-radius: 6px; color: var(--text); font-size: 16px; font-weight: 600; }
+.filter-btn:hover, .fbtn:hover { background: var(--accent-tint); }
+.filter-btn.active, .fbtn.active, .filter-btn[aria-pressed="true"] { background: var(--accent) !important; color: #fff !important; font-weight: 600; }
+.filter-label { font-size: 16px; }
+.results-count, .stats-count, .count { font-size: 16px; color: var(--muted); }
+th { color: var(--muted); }
+thead tr { background: none; border-bottom: 2px solid var(--text); }
+tr.highlight td, tr.nasi td { background: var(--accent-tint) !important; }
+footer { color: var(--muted) !important; }
+
+/* Kartica: ime preko cele širine, oznake ispod njega */
+.card-head, .promena-head, .figure-head { flex-wrap: wrap; }
+.card-info, .promena-info, .figure-info { flex: 1 1 0; min-width: 0; }
+.card-tags, .card-tags-row { order: 5; flex-basis: 100%; justify-content: flex-start; }
+.card-name, .promena-name, .figure-name { font-size: 22px; line-height: 1.15; font-weight: 800; letter-spacing: -0.5px; }
+.card-sub, .promena-subtitle, .figure-latin { font-size: 16px; line-height: 1.4; }
+/* Podaci: ime i broj su najveći */
+.btn { min-height: 42px; padding: 0 14px; background: var(--surface); border: 0; color: var(--text); font-size: 16px; font-weight: 600; }
+.tab-nav { background: none; border-bottom: 1px solid var(--border2); padding: 0 max(4px, calc((100% - var(--sirina)) / 2 + 4px)); }
+.cat-tabs { border-bottom: 1px solid var(--border2); padding-block: 0; }
+.tab-btn, .cat-tab { font-size: 16px; font-weight: 600; }
+td { font-size: 16px; }
+td.winner, td.film-title, .td-winner, .td-champ, .td-country { font-size: 18px; font-weight: 700; }
+td.year, .td-season, .td-year, .td-score { font-size: 17px; font-weight: 800; }
+.td-gold, .td-silver, .td-bronze, .td-total { font-size: 18px; font-weight: 700; color: var(--text); }
+.td-total { color: var(--accent); }
+.nin-card, .m-card, .ath-card, .mob-card, .wc-card, .winner-card, .stat-card, .leg-card, .promena-card, .figure-card, .sport-card, .club-card, .record-card, .league-header, .city-card, .card { border-color: transparent !important; border-radius: 6px !important; }
+.m-card.highlight, .m-card.nasi, .mob-card.highlight, .mob-card.nasi, .winner-card.nasi-card, .nin-card.highlight, .ath-card.highlight { background: var(--accent-tint) !important; }
+.nin-card-winner, .m-winner, .m-champ, .m-name, .mob-winner, .ath-name { font-size: 22px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; color: var(--accent); }
+.nin-card-year, .m-season, .mob-year { font-size: 17px; font-weight: 700; color: var(--text); }
+.nin-card-roman { font-size: 18px; font-weight: 700; }
+.nin-card-meta, .m-runner, .m-mvp, .m-scorer, .m-fact, .mob-detail, .mob-fact, .card-fact, .card-athletes { font-size: 16px; }
+.m-score, .ath-sport { font-size: 18px; font-weight: 700; color: var(--text); }
+.ath-desc { font-size: 16px; }
+.wc-name { font-size: 17px; }
+.wc-count, .stat-card .stat-value { font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -1px; }
+.section-title { font-size: 22px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; color: var(--text); border: 0; }
+.note { font-size: 16px; border: 0; padding-inline: 0; }
+.cat-badge, .era-tag, .season-tag, .pos-tag, .tag-season, .status-tag, .promena-tag, .figure-tag, .tag, .region-tag { background: var(--surface3) !important; border: 0 !important; border-radius: 4px !important; color: var(--text) !important; font-weight: 500; }
+.year-badge { background: none; border: 0; padding: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.8px; color: var(--text); }
+.grid, .figure-list, .figures-grid { align-items: start; }
 </style>
 </head>
 <body>
-<header>
-  <a href="../../index.html" class="header-back">&larr; Pub Quiz</a>
-  <div class="header-title">
-    <h1>&#127936; KO&#352;ARKA&#352;KE LEGENDE</h1>
-    <p>NBA i svetske legende — statistike, prstenovi, rekodi</p>
-  </div>
-  <span style="font-size:28px">&#127942;</span>
+<nav class="topbar" aria-label="Navigacija">
+  <a href="../../index.html" class="header-back">&#8592; Pub Quiz</a>
+  <a href="../../index.html#sport">Sport</a>
+</nav>
+<header class="page-head">
+  <h1>Košarkaške legende</h1>
+  <p>NBA i svetske legende — statistike, prstenovi, rekodi</p>
 </header>
 <div class="controls">
   <input type="text" class="search-box" id="searchBox" placeholder="Pretraži ime, tim, zemlja...">
   <div class="filter-group">
-    <span class="filter-label">Pozicija:</span>
+    <span class="filter-label">Pozicija</span>
     <button class="filter-btn active" data-pos="all">Sve</button>
     <button class="filter-btn" data-pos="bek">Bekovi</button>
     <button class="filter-btn" data-pos="krilo">Krila</button>
     <button class="filter-btn" data-pos="centar">Centri</button>
   </div>
   <div class="filter-group">
-    <span class="filter-label">Era:</span>
+    <span class="filter-label">Era</span>
     <button class="filter-btn active" data-era="all">Sve</button>
     <button class="filter-btn" data-era="klasicna">Klasična</button>
     <button class="filter-btn" data-era="moderna">Moderna</button>
   </div>
   <div class="filter-group">
-    <span class="filter-label">Poreklo:</span>
+    <span class="filter-label">Poreklo</span>
     <button class="filter-btn active" data-reg="all">Sve</button>
-    <button class="filter-btn" data-reg="nasi">&#127479;&#127480; Naši</button>
+    <button class="filter-btn" data-reg="nasi">Naši</button>
   </div>
 </div>
 <div class="main">

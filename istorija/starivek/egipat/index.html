@@ -5,156 +5,141 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Stari Egipat — Stari vek — Pub Quiz</title>
 <link rel="manifest" href="../../../manifest.json">
-<meta name="theme-color" content="#241508">
+<meta name="theme-color" content="#f1efef">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Pub Quiz">
 <link rel="apple-touch-icon" href="../../../assets/img/icon-180.png">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../../assets/font/libre-franklin-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../../assets/font/libre-franklin-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
 :root {
-  --bg: #0e0904;
-  --surface: #1c1408;
-  --surface2: #261c0a;
-  --surface3: #302410;
-  --gold: #c9a227;
-  --gold2: #e8c84a;
-  --gold-dim: #a58a3c;
-  --text: #f0e6d0;
-  --muted: #b39b78;
-  --border: #2e2008;
-  --border2: #3e300c;
-  --era-color: #d4943a;
+  --bg: #f1efef;
+  --surface: #ffffff;
+  --surface2: #f7f5f5;
+  --surface3: #e9e5e6;
+  --accent: #8a1f3d;
+  --accent-dark: #6d1730;
+  --accent-tint: #f6e9ed;
+  --text: #221c1e;
+  --muted: #665a5e;
+  --border: #ddd7d9;
+  --border2: #c6bdc0;
+  --hover: #f6e9ed;
+  --sirina: 860px;
 }
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Libre Franklin', system-ui, sans-serif;
   min-height: 100vh;
-  background-image:
-    radial-gradient(ellipse at 20% 0%, rgba(140,80,10,0.12) 0%, transparent 60%),
-    radial-gradient(ellipse at 80% 100%, rgba(100,60,10,0.15) 0%, transparent 60%);
 }
-header {
-  background: var(--surface);
-  border-bottom: 2px solid var(--border2);
-  padding: 14px 24px;
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-.header-back {
-  color: var(--gold-dim);
-  text-decoration: none;
-  font-size: 13px;
-  padding: 6px 12px;
-  border: 1px solid var(--border2);
-  border-radius: 6px;
-  transition: all 0.2s;
-  white-space: nowrap;
-}
-.header-back:hover { color: var(--gold); border-color: var(--gold-dim); }
-.header-title { flex: 1; text-align: center; }
-.header-title h1 { font-size: 20px; color: var(--gold2); font-weight: normal; letter-spacing: 3px; }
-.header-title p { font-size: 12px; color: var(--muted); letter-spacing: 2px; margin-top: 2px; }
-.header-spacer { width: 80px; }
+
 .intro-wrap { max-width: 860px; margin: 0 auto; padding: 28px 20px 0; }
 .intro-text {
-  font-size: 15px; color: var(--muted); line-height: 1.75;
-  font-style: italic; border-left: 3px solid var(--era-color);
+  font-size: 16px; color: var(--muted); line-height: 1.75; border-left: 3px solid var(--accent);
   padding-left: 16px; margin-bottom: 6px;
 }
 .stats-bar { max-width: 860px; margin: 0 auto; padding: 14px 20px 0; }
-.stats-count { font-size: 12px; color: var(--muted); letter-spacing: 1px; }
-.stats-count span { color: var(--era-color); }
+.stats-count { font-size: 14px; color: var(--muted); }
+.stats-count span { color: var(--accent); }
 .main-wrap { max-width: 860px; margin: 0 auto; padding: 16px 20px 60px; }
-.timeline { position: relative; padding-left: 28px; margin-top: 16px; }
-.timeline::before {
-  content: ''; position: absolute; left: 7px; top: 0; bottom: 0;
-  width: 2px; background: var(--border2);
-}
-.event { position: relative; margin-bottom: 12px; cursor: pointer; }
-.event::before {
-  content: ''; position: absolute; left: -24px; top: 18px;
-  width: 12px; height: 12px; border-radius: 50%;
-  border: 2px solid var(--era-color); background: var(--bg);
-  transition: all 0.2s; z-index: 1;
-}
-.event.open::before { background: var(--era-color); transform: scale(1.3); }
-.event-card {
-  background: var(--surface); border: 1px solid var(--border2);
-  border-left: 3px solid var(--era-color); border-radius: 8px;
-  overflow: hidden; transition: box-shadow 0.2s;
-}
-.event:hover .event-card, .event.open .event-card { box-shadow: 0 4px 20px rgba(0,0,0,0.5); }
-.event-head { padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
-.event-thumb-wrap {
-  flex-shrink: 0; width: 64px; height: 52px;
-  border-radius: 5px; overflow: hidden; border: 1px solid var(--border2);
-}
-.event-thumb { width: 100%; height: 100%; object-fit: cover; display: block; }
-.event-date-col { flex-shrink: 0; }
-.event-date { font-size: 12px; color: var(--gold-dim); white-space: nowrap; min-width: 90px; font-style: italic; line-height: 1.4; }
-.event-main { flex: 1; }
-.event-title { font-size: 15px; color: var(--text); line-height: 1.35; }
-.event-arrow { color: var(--muted); font-size: 13px; padding-top: 2px; transition: transform 0.2s, color 0.2s; flex-shrink: 0; }
-.event.open .event-arrow { transform: rotate(90deg); color: var(--era-color); }
-.event-body { display: none; padding: 0 16px 16px; border-top: 1px solid var(--border); }
-.event.open .event-body { display: block; }
-.event-img { width: 100%; max-height: 220px; object-fit: cover; border-radius: 6px; margin-top: 14px; margin-bottom: 12px; opacity: 0.88; object-position: center 25%; }
-.event-img-caption { font-size: 12px; color: var(--gold-dim); text-align: center; margin-top: -8px; margin-bottom: 12px; font-style: italic; }
-.event-desc { font-size: 13.5px; color: var(--muted); line-height: 1.75; margin-top: 12px; margin-bottom: 12px; }
-.event-meta-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin-bottom: 10px; }
-.event-meta-item { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; }
-.event-meta-label { font-size: 12px; color: var(--gold-dim); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; }
-.event-meta-val { font-size: 12px; color: var(--text); line-height: 1.5; }
-.event-fact {
-  margin-top: 4px; padding: 10px 14px;
-  background: rgba(212,148,58,0.07); border: 1px solid rgba(212,148,58,0.2);
-  border-radius: 6px; font-size: 14px; color: var(--text);
-  font-style: italic; line-height: 1.6;
-}
-.event-fact::before { content: '\2605\00A0\00A0'; color: var(--era-color); }
+
 .map-wrap { max-width: 860px; margin: 20px auto 0; padding: 0 20px; }
 .map-box { border: 1px solid var(--border2); border-radius: 10px; overflow: hidden; background: var(--surface); }
 .map-box img { width: 100%; max-height: 340px; object-fit: cover; object-position: center; display: block; }
-.map-caption { padding: 8px 14px; font-size: 12px; color: var(--gold-dim); font-style: italic; text-align: center; border-top: 1px solid var(--border); }
-footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2); font-size: 12px; color: var(--gold-dim); letter-spacing: 2px; }
-@media (max-width: 600px) {
-  .header-title h1 { font-size: 15px; letter-spacing: 1px; }
-  .header-spacer { width: 50px; }
-  .event-date { min-width: 80px; font-size: 12px; }
-  .event-title { font-size: 14px; }
-  .event-meta-grid { grid-template-columns: 1fr; }
-  .event-img { max-height: 160px; }
-}
+.map-caption { padding: 8px 14px; font-size: 14px; color: var(--muted); text-align: center; border-top: 1px solid var(--border); }
+footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2); font-size: 14px; color: var(--muted); }
 
-/* ── ZAJEDNIČKO: zaglavlje na telefonu, fokus ── */
-a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
-.header-title h1 { font-weight: normal; letter-spacing: 1px; }
-@media (max-width: 600px) {
-  header { padding: 10px 14px; gap: 12px; }
-  header .header-back { flex-shrink: 0; font-size: 14px; padding: 9px 12px; }
-  header .header-title { text-align: left; min-width: 0; }
-  header .header-title h1 { font-size: 18px; line-height: 1.2; }
-  header .header-title p { font-size: 13px; line-height: 1.3; letter-spacing: 0; text-transform: none; }
-  header .header-spacer, header .header-title ~ span { display: none; }
-}
+/* ── ZAJEDNIČKO: zaglavlje, dugmad, fokus ── */
+body { line-height: 1.5; background: var(--bg); color: var(--text); }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.topbar, .page-head { padding-inline: max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.topbar { position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; min-height: 52px; background: var(--bg); border-bottom: 1px solid var(--border); }
+.topbar a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; }
+.topbar .header-back { color: var(--accent); font-weight: 600; }
+.topbar a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.page-head { padding-top: 20px; padding-bottom: 14px; }
+.page-head h1 { font-size: 42px; line-height: 1.08; font-weight: 800; letter-spacing: -1.4px; text-wrap: balance; }
+.page-head p { font-size: 17px; color: var(--muted); margin-top: 6px; }
+@media (max-width: 600px) { .page-head { padding-top: 14px; } .page-head h1 { font-size: 32px; letter-spacing: -1px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.timeline { margin-top: 12px; }
+.event { margin-bottom: 8px; cursor: pointer; }
+.event-card { background: var(--surface); border-radius: 6px; overflow: hidden; }
+.event-head { padding: 16px 20px 17px; display: flex; align-items: center; gap: 18px; }
+.event-thumb-wrap { flex-shrink: 0; width: 104px; height: 92px; border-radius: 6px; overflow: hidden; order: 2; }
+.event-thumb { width: 100%; height: 100%; object-fit: cover; display: block; }
+.event-main { flex: 1; min-width: 0; }
+.event-q { color: var(--muted); font-size: 16px; font-weight: 500; }
+.event-title { color: var(--accent); font-size: 26px; line-height: 1.15; font-weight: 800; letter-spacing: -0.7px; margin-top: 3px; }
+.event-title span { display: block; font-size: 18px; line-height: 1.35; letter-spacing: 0; font-weight: 600; color: var(--text); margin-top: 4px; }
+.event-date { font-size: 17px; font-weight: 700; margin-top: 4px; }
+.event-arrow { order: 3; flex-shrink: 0; width: 10px; height: 10px; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform 0.15s; }
+.event.open .event-arrow { transform: rotate(225deg); }
+.event-body { display: none; padding: 0 20px 20px; }
+.event.open .event-body { display: block; }
+.event-img { width: 100%; max-height: 380px; object-fit: cover; object-position: center 25%; border-radius: 6px; display: block; }
+.event-img-caption { font-size: 14px; color: var(--muted); margin: 6px 0 14px; }
+.event-desc { font-size: 17px; line-height: 1.6; max-width: 68ch; margin-bottom: 16px; }
+.event-meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px 24px; margin-bottom: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+.event-meta-label { font-size: 14px; color: var(--muted); }
+.event-meta-val { font-size: 16px; font-weight: 600; line-height: 1.4; }
+.event-fact, .event-significance { background: var(--accent-tint); border-radius: 6px; padding: 12px 16px; font-size: 17px; line-height: 1.55; max-width: 72ch; }
+@media (max-width: 600px) { .event-head { padding: 14px 16px 15px; gap: 12px; } .event-title { font-size: 22px; } .event-title span { font-size: 16px; } .event-thumb-wrap { width: 72px; height: 72px; } .event-body { padding: 0 16px 16px; } .event-desc, .event-fact, .event-significance { font-size: 16px; } .event-meta-grid { grid-template-columns: 1fr; } }
+/* ── ZAJEDNIČKO: raspored, filteri, oznake ── */
+.wrap, .main, .main-wrap, .intro-wrap, .stats-bar { padding-inline: 20px !important; }
+.wrap, .main { padding-top: 14px !important; }
+.controls, .filters-wrap, .cat-tabs, .tabs, .tab-bar { background: none; border: 0; padding: 6px max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.wrap .controls { padding: 0; margin-bottom: 14px; }
+.intro, .intro-text { font-size: 17px; line-height: 1.6; color: var(--text); text-align: left; border: 0; padding: 0; max-width: 68ch; }
+.intro { margin-bottom: 18px; }
+.search-box, .search { min-height: 46px; padding: 0 14px; background: var(--surface); border: 1px solid var(--border2); border-radius: 6px; font-size: 16px; }
+.filter-btn, .fbtn, .filter button, .filters button { min-height: 42px; padding: 0 14px; background: var(--surface); border: 0; border-radius: 6px; color: var(--text); font-size: 16px; font-weight: 600; }
+.filter-btn:hover, .fbtn:hover { background: var(--accent-tint); }
+.filter-btn.active, .fbtn.active, .filter-btn[aria-pressed="true"] { background: var(--accent) !important; color: #fff !important; font-weight: 600; }
+.filter-label { font-size: 16px; }
+.results-count, .stats-count, .count { font-size: 16px; color: var(--muted); }
+th { color: var(--muted); }
+thead tr { background: none; border-bottom: 2px solid var(--text); }
+tr.highlight td, tr.nasi td { background: var(--accent-tint) !important; }
+footer { color: var(--muted) !important; }
+/* Podaci: ime i broj su najveći */
+.btn { min-height: 42px; padding: 0 14px; background: var(--surface); border: 0; color: var(--text); font-size: 16px; font-weight: 600; }
+.tab-nav { background: none; border-bottom: 1px solid var(--border2); padding: 0 max(4px, calc((100% - var(--sirina)) / 2 + 4px)); }
+.cat-tabs { border-bottom: 1px solid var(--border2); padding-block: 0; }
+.tab-btn, .cat-tab { font-size: 16px; font-weight: 600; }
+td { font-size: 16px; }
+td.winner, td.film-title, .td-winner, .td-champ, .td-country { font-size: 18px; font-weight: 700; }
+td.year, .td-season, .td-year, .td-score { font-size: 17px; font-weight: 800; }
+.td-gold, .td-silver, .td-bronze, .td-total { font-size: 18px; font-weight: 700; color: var(--text); }
+.td-total { color: var(--accent); }
+.nin-card, .m-card, .ath-card, .mob-card, .wc-card, .winner-card, .stat-card, .leg-card, .promena-card, .figure-card, .sport-card, .club-card, .record-card, .league-header, .city-card, .card { border-color: transparent !important; border-radius: 6px !important; }
+.m-card.highlight, .m-card.nasi, .mob-card.highlight, .mob-card.nasi, .winner-card.nasi-card, .nin-card.highlight, .ath-card.highlight { background: var(--accent-tint) !important; }
+.nin-card-winner, .m-winner, .m-champ, .m-name, .mob-winner, .ath-name { font-size: 22px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; color: var(--accent); }
+.nin-card-year, .m-season, .mob-year { font-size: 17px; font-weight: 700; color: var(--text); }
+.nin-card-roman { font-size: 18px; font-weight: 700; }
+.nin-card-meta, .m-runner, .m-mvp, .m-scorer, .m-fact, .mob-detail, .mob-fact, .card-fact, .card-athletes { font-size: 16px; }
+.m-score, .ath-sport { font-size: 18px; font-weight: 700; color: var(--text); }
+.ath-desc { font-size: 16px; }
+.wc-name { font-size: 17px; }
+.wc-count, .stat-card .stat-value { font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -1px; }
+.section-title { font-size: 22px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; color: var(--text); border: 0; }
+.note { font-size: 16px; border: 0; padding-inline: 0; }
+.cat-badge, .era-tag, .season-tag, .pos-tag, .tag-season, .status-tag, .promena-tag, .figure-tag, .tag, .region-tag { background: var(--surface3) !important; border: 0 !important; border-radius: 4px !important; color: var(--text) !important; font-weight: 500; }
+.year-badge { background: none; border: 0; padding: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.8px; color: var(--text); }
 </style>
 </head>
 <body>
 
-<header>
+<nav class="topbar" aria-label="Navigacija">
   <a href="../../../index.html" class="header-back">&#8592; Pub Quiz</a>
-  <div class="header-title">
-    <h1>&#128043; STARI EGIPAT</h1>
-    <p>~3100 &#8211; 30 P.N.E. &nbsp;&#8226;&nbsp; ZEMLJA FARAONA</p>
-  </div>
-  <div class="header-spacer"></div>
+  <a href="../../../index.html#istorija">Istorija</a>
+</nav>
+<header class="page-head">
+  <h1>Stari Egipat</h1>
+  <p>Oko 3100–30. p.n.e. Zemlja faraona.</p>
 </header>
 
 <div class="intro-wrap">
@@ -182,7 +167,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 var EVENTS = [
   {
     displayYear: '~3100 p.n.e.',
-    title: 'Narmer ujedinjuje Egipat',
+    q: 'Ko je spojio Gornji i Donji Egipat?', title: 'Narmer ujedinjuje Egipat',
     img: '../../../assets/img/egipat/mapa.svg',
     imgCaption: 'Mapa starog Egipta — Gornji Egipat je na jugu, Donji na severu, u delti',
     desc: 'Pre ujedinjenja Egipat su bile dve zemlje: Gornji Egipat na jugu, uz reku, i Donji Egipat na severu, u delti. Oko 3100. p.n.e. spojio ih je vladar koga zovemo Narmer. Kasniji spiskovi kao prvog kralja navode Menesa, i verovatno je to isti čovek, ali sigurni nismo. Nastala je jedna od prvih velikih država u istoriji, sa jednim kraljem, činovnicima, porezima i pismom. Faraoni su dvostruku krunu, belu i crvenu, nosili naredne tri hiljade godina, kao podsetnik na taj trenutak.',
@@ -192,7 +177,7 @@ var EVENTS = [
   },
   {
     displayYear: '~2560 p.n.e.',
-    title: 'Keopsova piramida — jedino sačuvano čudo starog sveta',
+    q: 'Koje od sedam svetskih čuda i danas stoji?', title: 'Keopsova piramida — jedino sačuvano čudo starog sveta',
     img: '../../../assets/img/egipat/piramide.jpg',
     imgCaption: 'Keopsova piramida u Gizi — jedino od sedam svetskih čuda koje još stoji',
     desc: 'Od sedam svetskih čuda Keopsova piramida je bila najstarija, i jedina je preživela. Građena je dvadesetak godina, od oko 2,3 miliona blokova, prosečno teških dve i po tone. Nisu je gradili robovi iz filmova: pored piramida je nađeno naselje radnika sa pekarama i pivarama, a mrtvi su sahranjeni sa počastima, nadomak kraljeve grobnice. Imamo čak i dnevnik jednog predradnika, Merera, koji je brodom dovozio krečnjak sa druge obale Nila. Najviša građevina na svetu bila je oko 3.800 godina, do katedrale u Linkolnu 1311.',
@@ -202,7 +187,7 @@ var EVENTS = [
   },
   {
     displayYear: '~1479 p.n.e.',
-    title: 'Hatšepsut — žena na prestolu faraona',
+    q: 'Koja žena je vladala kao faraon i prikazivana sa bradom?', title: 'Hatšepsut — žena na prestolu faraona',
     img: '../../../assets/img/egipat/hatsepsut.jpg',
     imgCaption: 'Hram kraljice Hatšepsut u Deir el-Bahariju, kod Luksora',
     desc: 'Hatšepsut je vladala u ime malog pastorka Tutmozisa III, a posle nekoliko godina i sebe proglasila faraonom. Na početku su je prikazivali kao ženu, a kasnije sve češće kao muškarca, sa kraljevskom bradom, jer je tako izgledala slika faraona. Vladala je oko dvadeset godina, uglavnom mirnih i bogatih. Poslala je čuvenu ekspediciju u zemlju Punt, odakle su doneli tamjan i živa stabla smirne, i podigla jedan od najlepših hramova u Egiptu. Tutmozis je sačekao svoj red i postao veliki osvajač.',
@@ -212,7 +197,7 @@ var EVENTS = [
   },
   {
     displayYear: '~1353 p.n.e.',
-    title: 'Ehnaton — faraon jednog boga',
+    q: 'Koji faraon je stavio boga Atona iznad svih?', title: 'Ehnaton — faraon jednog boga',
     desc: 'Amenhotep IV je uradio nešto što nijedan faraon pre njega nije: stavio je jednog boga iznad svih ostalih, pa ostale odbacio. Bio je to Aton, sunčev disk. Faraon je promenio ime u Ehnaton, zatvorio hramove boga Amona i u pustinji podigao novu prestonicu, Ahetaton, današnju Amarnu. Uz njega je bila kraljica Nefertiti. Posle njegove smrti stari bogovi su se brzo vratili, grad je napušten, a ime „jeretika“ brisano sa spomenika. Da li je to bio prvi monoteizam, istoričari se i danas spore.',
     place: 'Ahetaton (Amarna), Egipat',
     figures: 'Ehnaton, Nefertiti',
@@ -220,7 +205,7 @@ var EVENTS = [
   },
   {
     displayYear: '~1274 p.n.e.',
-    title: 'Bitka kod Kadeša — i mir koji je iz nje nastao',
+    q: 'Posle koje bitke su Egipat i Hetiti sklopili mir?', title: 'Bitka kod Kadeša — i mir koji je iz nje nastao',
     desc: 'Ramzes II je bio majstor propagande. Kod Kadeša u Siriji upao je u hetitsku zasedu i jedva izvukao živu glavu, a onda dao da se na hramovima širom Egipta ukleše kako je pobedio skoro sam. U stvarnosti je bilo nerešeno, a Kadeš je ostao Hetitima. Zanimljivije je ono što je došlo posle: oko 1259. p.n.e. Ramzes i hetitski kralj Hatušili III sklopili su mir. Obećali su da se neće napadati i da će jedan drugom pomoći ako ih napadne neko treći. Sačuvane su obe verzije tog ugovora, egipatska i hetitska, a kopija visi u zgradi UN u Njujorku.',
     place: 'Kadeš, danas Sirija',
     figures: 'Ramzes II, Hatušili III',
@@ -228,7 +213,7 @@ var EVENTS = [
   },
   {
     displayYear: '~1323 p.n.e.',
-    title: 'Tutankamon — zaboravljeni dečak faraon',
+    q: 'Čiju grobnicu je Hauard Karter našao 1922?', title: 'Tutankamon — zaboravljeni dečak faraon',
     img: '../../../assets/img/egipat/tutankamon-maska.jpg',
     imgCaption: 'Zlatna posmrtna maska Tutankamona. Foto: Roland Unger, CC BY-SA 3.0, Wikimedia Commons',
     desc: 'Tutankamon je na presto došao kao dete, a umro sa oko 19 godina. U njegovo ime su vraćeni stari bogovi koje je Ehnaton ukinuo, ali je kasnije izbačen sa spiskova vladara i zaboravljen. Onda je 1922. Hauard Karter u Dolini kraljeva našao njegovu grobnicu, skoro netaknutu, iako su pljačkaši u nju ulazili još u starom veku. Unutra je bilo više od 5.000 predmeta: zlatna maska teška oko 10 kilograma, kovčeg od čistog zlata, kola, nakit, pa čak i hrana. Mali kralj je postao najpoznatiji baš zato što su mu grob zaboravili.',
@@ -238,7 +223,7 @@ var EVENTS = [
   },
   {
     displayYear: '196 p.n.e.',
-    title: 'Kamen iz Rozete — ključ za hijeroglife',
+    q: 'Uz pomoć čega su pročitani hijeroglifi?', title: 'Kamen iz Rozete — ključ za hijeroglife',
     img: '../../../assets/img/egipat/rozeta.jpg',
     imgCaption: 'Kamen iz Rozete — Britanski muzej, London',
     desc: 'Na kamenu je dekret sveštenika u čast Ptolemeja V, ispisan na dva jezika i tri pisma: hijeroglifima, demotskim pismom i grčkim. U svoje vreme ništa posebno, obično saopštenje. Ali kada su ga Napoleonovi vojnici našli 1799. i shvatili da je triput isti tekst, dobili su rečnik za pismo koje niko nije čitao oko 1.400 godina. Englez Tomas Jang je napravio prve korake, a Francuz Žan-Fransoa Šampolion 1822. objavio rešenje. Odjednom je tri hiljade godina egipatske istorije progovorilo.',
@@ -248,7 +233,7 @@ var EVENTS = [
   },
   {
     displayYear: '51–30 p.n.e.',
-    title: 'Kleopatra — poslednja vladarka faraonskog Egipta',
+    q: 'Ko je poslednja vladala Egiptom pre Rimljana?', title: 'Kleopatra — poslednja vladarka faraonskog Egipta',
     img: '../../../assets/img/egipat/kleopatra.jpg',
     imgCaption: 'Bista za koju se smatra da prikazuje Kleopatru VII — Altes muzej, Berlin',
     desc: 'Kleopatra VII je, prema Plutarhu, bila prva iz svoje dinastije koja je naučila egipatski, iako su Ptolemeji zemljom vladali skoro tri veka. Egipat je tada bio bogat, ali mnogo slabiji od Rima, pa je opstanak tražila u savezima: prvo sa Julijem Cezarom, zatim sa Markom Antonijem. Sa obojicom je imala decu. Oktavijan je savez sa Antonijem iskoristio kao povod za rat i 31. p.n.e. ih porazio kod Akcijuma. Sledeće godine oboje su se ubili, a Egipat je postao rimska provincija. Tako se završilo tri hiljade godina faraona.',
@@ -270,9 +255,9 @@ function buildEvent(e, uid) {
     '<div class="event-card">' +
       '<div class="event-head">' +
         (thumbHtml ? '<div class="event-thumb-wrap">' + thumbHtml + '</div>' : '') +
-        '<div class="event-date-col"><div class="event-date">' + e.displayYear + '</div></div>' +
-        '<div class="event-main"><div class="event-title">' + e.title + '</div></div>' +
-        '<div class="event-arrow">&#9658;</div>' +
+        
+        '<div class="event-main"><div class="event-q">' + e.q + '</div><div class="event-title">' + e.title.replace(/ — (.*)/, '<span>$1</span>') + '</div><div class="event-date">' + e.displayYear + '</div></div>' +
+        '<div class="event-arrow" aria-hidden="true"></div>' +
       '</div>' +
       '<div class="event-body">' +
         imgHtml +
