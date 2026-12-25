@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formula 1 — Pub Quiz</title>
+<link rel="manifest" href="../../manifest.json">
+<meta name="theme-color" content="#b8e6c1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pub Quiz">
+<link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+:root {
+  --bg: #b8e6c1;
+  --tint: #eaf7ed;
+  --tamnija: #8fcf9d;
+  --surface: #ffffff;
+  --surface2: #eaf7ed;
+  --surface3: #eaf7ed;
+  --accent: #2b2340;
+  --accent-dark: #15102a;
+  --accent-tint: #eaf7ed;
+  --text: #1f1830;
+  --muted: #564e66;
+  --border: rgba(43, 35, 64, 0.14);
+  --border2: rgba(43, 35, 64, 0.26);
+  --hover: #eaf7ed;
+  --sirina: 1180px;
+}
+body { background: var(--bg); color: var(--text); font-family: 'Libre Franklin', system-ui, sans-serif; min-height: 100vh; line-height: 1.5; }
+button, input { font-family: inherit; }
+
+.wrap { max-width: var(--sirina); margin: 0 auto; padding: 24px 20px 60px; }
+.intro { font-size: 16px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; max-width: 65ch; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+.search { flex: 1 1 220px; background: var(--surface); border: 1px solid var(--border2); border-radius: 6px; padding: 10px 14px; color: var(--text); font-size: 16px; }
+.search::placeholder { color: var(--muted); }
+.btn { background: none; border: 1px solid var(--border2); border-radius: 6px; color: var(--muted); padding: 9px 13px; font-size: 15px; cursor: pointer; }
+.btn:hover { color: var(--text); border-color: var(--accent); }
+.btn.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.count { font-size: 15px; color: var(--muted); margin-bottom: 12px; }
+.empty { color: var(--muted); padding: 40px 0; text-align: center; }
+footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2); font-size: 15px; color: var(--muted); }
+footer a { color: var(--accent); }
+
+@media (max-width: 600px) {
+
+  .wrap { padding: 18px 14px 48px; }
+  .search { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ── ZAJEDNIČKO: zaglavlje, dugmad, fokus ── */
+body { line-height: 1.5; background: var(--bg); color: var(--text); }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.topbar, .page-head { padding-inline: max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.topbar { position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; min-height: 54px; background: var(--bg); }
+.topbar a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; font-weight: 600; }
+.topbar a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 6px; padding-bottom: 20px; }
+.page-head h1 { font-size: 60px; line-height: 1.02; font-weight: 800; letter-spacing: -2.4px; text-wrap: balance; }
+.page-head p { font-size: 20px; line-height: 1.35; margin-top: 8px; }
+.page-head img { width: 124px; height: 124px; flex-shrink: 0; }
+@media (max-width: 600px) { .page-head { gap: 14px; padding-bottom: 14px; } .page-head h1 { font-size: 36px; letter-spacing: -1.4px; } .page-head p { font-size: 17px; } .page-head img { width: 88px; height: 88px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.karte { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; gap: 14px; align-items: start; }
+.item { background: var(--surface); border-radius: 28px; }
+.item[open] { grid-column: 1 / -1; }
+.item summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) 14px; gap: 0 14px; padding: 22px 24px 24px; border-radius: 28px; }
+.item summary::-webkit-details-marker { display: none; }
+.item summary::after { content: ''; grid-column: 2; grid-row: 1 / span 4; align-self: center; width: 10px; height: 10px; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform 0.15s; }
+.item[open] summary::after { transform: rotate(225deg); }
+.item-q { grid-column: 1; color: var(--muted); font-size: 16px; line-height: 1.35; font-weight: 500; }
+.item-title { grid-column: 1; font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -1.8px; margin: 6px 0 5px; overflow-wrap: break-word; }
+.item-title.duze { font-size: 32px; line-height: 1.05; letter-spacing: -1.1px; }
+.item-sub { grid-column: 1; font-size: 19px; line-height: 1.3; font-weight: 700; }
+.item-tag { grid-column: 1; color: var(--muted); font-size: 16px; margin-top: 2px; }
+.item-body { padding: 0 24px 26px; }
+.item-body p { font-size: 18px; line-height: 1.6; max-width: 68ch; }
+.item-info { font-weight: 600; margin-bottom: 8px; }
+.item-fact { background: var(--tint); border-radius: 20px; padding: 16px 20px; margin-top: 16px; }
+@media (max-width: 1000px) { .karte { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .karte { grid-template-columns: minmax(0, 1fr); gap: 10px; } .item-title.duze { font-size: 34px; } .item-body p { font-size: 17px; } }
+/* ── ZAJEDNIČKO: raspored, filteri, oznake ── */
+.wrap, .main, .main-wrap, .intro-wrap, .stats-bar { padding-inline: 20px !important; }
+.wrap, .main { padding-top: 14px !important; }
+.controls, .filters-wrap, .cat-tabs, .tabs, .tab-bar { background: none; border: 0; padding: 4px max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.wrap .controls { padding: 0; margin-bottom: 14px; }
+.intro, .intro-text { font-size: 18px; line-height: 1.6; color: var(--text); text-align: left; border: 0; padding: 0; max-width: 68ch; }
+.intro { margin-bottom: 18px; }
+.search-box, .search { min-height: 50px; padding: 0 20px; background: var(--surface); border: 1px solid transparent; border-radius: 24px; font-size: 17px; }
+.filter-btn, .fbtn, .filter button, .filters button { min-height: 44px; padding: 0 16px; background: var(--surface); border: 0; border-radius: 22px; color: var(--text); font-size: 16px; font-weight: 600; }
+.filter-btn:hover, .fbtn:hover { background: var(--accent-tint); }
+.filter-btn.active, .fbtn.active, .filter-btn[aria-pressed="true"] { background: var(--accent) !important; color: #fff !important; font-weight: 600; }
+.filter-label { font-size: 16px; }
+.results-count, .stats-count, .count { font-size: 16px; color: var(--text); }
+th { color: var(--text); }
+thead tr { background: none; border-bottom: 2px solid var(--text); }
+tr.highlight td, tr.nasi td { background: var(--accent-tint) !important; }
+.filter-label, .results-count, .count { color: var(--text); }
+footer { color: var(--text) !important; border: 0 !important; background: none !important; }
+footer a { color: inherit; font-weight: 600; }
+/* Tabele su na beloj ploči */
+table { background: var(--surface); border-collapse: separate !important; border-spacing: 0; border-radius: 28px; overflow: hidden; }
+th { padding-block: 16px !important; }
+thead tr { border: 0; }
+td { border-bottom: 1px solid var(--border); }
+tbody tr { border: 0 !important; }
+tbody tr:last-child td { border-bottom: 0; }
+th:first-child, td:first-child { padding-left: 24px !important; }
+/* Podaci: ime i broj su najveći */
+.btn { min-height: 44px; border-radius: 22px !important; padding: 0 16px; background: var(--surface); border: 0; color: var(--text); font-size: 16px; font-weight: 600; }
+.tab-nav { background: none; border-bottom: 2px solid var(--border); padding: 0 max(4px, calc((100% - var(--sirina)) / 2 + 4px)); }
+.cat-tabs { border-bottom: 2px solid var(--border); padding-block: 0; }
+.tab-btn, .cat-tab { font-size: 16px; font-weight: 600; }
+td { font-size: 16px; }
+td.winner, td.film-title, .td-winner, .td-champ, .td-country { font-size: 21px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; }
+td.year, .td-season, .td-year, .td-score { font-size: 17px; font-weight: 800; }
+.td-gold, .td-silver, .td-bronze, .td-total { font-size: 18px; font-weight: 700; color: var(--text); }
+.td-total { color: var(--accent); }
+.nin-card, .m-card, .ath-card, .mob-card, .wc-card, .winner-card, .stat-card, .leg-card, .promena-card, .figure-card, .sport-card, .club-card, .record-card, .league-header, .city-card, .card { border-color: transparent !important; border-radius: 28px !important; }
+.m-card.highlight, .m-card.nasi, .mob-card.highlight, .mob-card.nasi, .winner-card.nasi-card, .nin-card.highlight, .ath-card.highlight { background: var(--accent-tint) !important; }
+.nin-card-winner, .m-winner, .m-champ, .m-name, .mob-winner, .ath-name { font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -1.1px; color: var(--accent); }
+.nin-card-year, .m-season, .mob-year { font-size: 17px; font-weight: 700; color: var(--text); }
+.nin-card-roman { font-size: 18px; font-weight: 700; }
+.nin-card-meta, .m-runner, .m-mvp, .m-scorer, .m-fact, .mob-detail, .mob-fact, .card-fact, .card-athletes { font-size: 16px; }
+.m-score, .ath-sport { font-size: 18px; font-weight: 700; color: var(--text); }
+.ath-desc { font-size: 16px; }
+.wc-name { font-size: 17px; }
+.wc-count, .stat-card .stat-value { font-size: 48px; line-height: 1; font-weight: 800; letter-spacing: -1px; }
+.section-title { font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -1.1px; color: var(--text); border: 0; }
+.note { font-size: 16px; border: 0; padding-inline: 0; }
+.cat-badge, .era-tag, .season-tag, .pos-tag, .tag-season, .status-tag, .promena-tag, .figure-tag, .tag, .region-tag { background: var(--tint) !important; border: 0 !important; border-radius: 14px !important; padding: 3px 10px !important; color: var(--text) !important; font-weight: 500; }
+.year-badge { background: none; border: 0; padding: 0; font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -1.6px; color: var(--text); }
+.card-list { gap: 10px !important; }
+.tab-btn, .cat-tab { color: var(--text); }
+.no-results, .empty { color: var(--text); }
+.wrap h2, .main h2 { font-size: 32px; line-height: 1.1; font-weight: 800; letter-spacing: -1.1px; color: var(--text); }
+.empty { grid-column: 1 / -1; }
+.btn[aria-pressed="true"], .btn.active, .btn.on { background: var(--accent); color: #fff; }
+.spisak-naslov { margin: 36px 0 14px; }
+.spisak { list-style: none; columns: 3; column-gap: 36px; background: var(--surface); border-radius: 28px; padding: 22px 26px; }
+.spisak li { break-inside: avoid; padding: 8px 0; border-bottom: 1px solid var(--border); color: var(--muted); font-size: 16px; }
+.spisak b { color: var(--text); display: inline-block; min-width: 92px; }
+.spisak span { display: block; color: var(--text); font-size: 21px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; }
+@media (max-width: 1000px) { .spisak { columns: 2; } }
+@media (max-width: 600px) { .spisak { columns: 1; } }
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Navigacija">
+  <a href="../../index.html" class="header-back">&#8592; Pub Quiz</a>
+  <a href="../../index.html#sport">Sport</a>
+</nav>
+<header class="page-head">
+  <div>
+    <h1>Formula 1</h1>
+    <p>Šampioni, timovi, staze i zastave</p>
+  </div>
+  <img src="../../assets/img/crtezi/sport.svg" alt="" width="124" height="124">
+</header>
+
+<main class="wrap">
+  <p class="intro">Vozači i rekordi koji se stalno pitaju, a na dnu je spisak svih šampiona od 1950. Podaci su zaključno sa sezonom 2026.</p>
+  <div class="controls" id="controls">
+    <input type="search" class="search" id="search" placeholder="Pretraži vozača, tim ili stazu" aria-label="Pretraži vozača, tim ili stazu">
+    <button class="btn active" data-f="">Sve</button>
+    <button class="btn" data-f="vozaci">Vozači</button>
+    <button class="btn" data-f="timovi">Timovi</button>
+    <button class="btn" data-f="staze">Staze</button>
+    <button class="btn" data-f="pravila">Pravila</button>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="karte" id="list"></div>
+
+  <h2 class="spisak-naslov">Svi šampioni</h2>
+  <ol class="spisak">
+    <li><b>1950</b><span>Đuzepe Farina</span>Alfa Romeo</li>
+    <li><b>1951</b><span>Huan Manuel Fanđo</span>Alfa Romeo</li>
+    <li><b>1952, 1953</b><span>Alberto Askari</span>Ferari</li>
+    <li><b>1954</b><span>Huan Manuel Fanđo</span>Mazerati i Mersedes</li>
+    <li><b>1955</b><span>Huan Manuel Fanđo</span>Mersedes</li>
+    <li><b>1956</b><span>Huan Manuel Fanđo</span>Ferari</li>
+    <li><b>1957</b><span>Huan Manuel Fanđo</span>Mazerati</li>
+    <li><b>1958</b><span>Majk Hotorn</span>Ferari</li>
+    <li><b>1959, 1960</b><span>Džek Brabam</span>Kuper</li>
+    <li><b>1961</b><span>Fil Hil</span>Ferari</li>
+    <li><b>1962</b><span>Grejem Hil</span>BRM</li>
+    <li><b>1963</b><span>Džim Klark</span>Lotus</li>
+    <li><b>1964</b><span>Džon Sertiz</span>Ferari</li>
+    <li><b>1965</b><span>Džim Klark</span>Lotus</li>
+    <li><b>1966</b><span>Džek Brabam</span>Brabam</li>
+    <li><b>1967</b><span>Deni Hjum</span>Brabam</li>
+    <li><b>1968</b><span>Grejem Hil</span>Lotus</li>
+    <li><b>1969</b><span>Džeki Stjuart</span>Matra</li>
+    <li><b>1970</b><span>Johen Rint</span>Lotus</li>
+    <li><b>1971</b><span>Džeki Stjuart</span>Tirel</li>
+    <li><b>1972</b><span>Emerson Fitipaldi</span>Lotus</li>
+    <li><b>1973</b><span>Džeki Stjuart</span>Tirel</li>
+    <li><b>1974</b><span>Emerson Fitipaldi</span>Meklaren</li>
+    <li><b>1975</b><span>Niki Lauda</span>Ferari</li>
+    <li><b>1976</b><span>Džejms Hant</span>Meklaren</li>
+    <li><b>1977</b><span>Niki Lauda</span>Ferari</li>
+    <li><b>1978</b><span>Mario Andreti</span>Lotus</li>
+    <li><b>1979</b><span>Džodi Šekter</span>Ferari</li>
+    <li><b>1980</b><span>Alan Džouns</span>Vilijams</li>
+    <li><b>1981</b><span>Nelson Pike</span>Brabam</li>
+    <li><b>1982</b><span>Keke Rozberg</span>Vilijams</li>
+    <li><b>1983</b><span>Nelson Pike</span>Brabam</li>
+    <li><b>1984</b><span>Niki Lauda</span>Meklaren</li>
+    <li><b>1985, 1986</b><span>Alen Prost</span>Meklaren</li>
+    <li><b>1987</b><span>Nelson Pike</span>Vilijams</li>
+    <li><b>1988</b><span>Ajrton Sena</span>Meklaren</li>
+    <li><b>1989</b><span>Alen Prost</span>Meklaren</li>
+    <li><b>1990, 1991</b><span>Ajrton Sena</span>Meklaren</li>
+    <li><b>1992</b><span>Najdžel Mensel</span>Vilijams</li>
+    <li><b>1993</b><span>Alen Prost</span>Vilijams</li>
+    <li><b>1994, 1995</b><span>Mihael Šumaher</span>Beneton</li>
+    <li><b>1996</b><span>Dejmon Hil</span>Vilijams</li>
+    <li><b>1997</b><span>Žak Vilnev</span>Vilijams</li>
+    <li><b>1998, 1999</b><span>Mika Hakinen</span>Meklaren</li>
+    <li><b>2000–2004</b><span>Mihael Šumaher</span>Ferari</li>
+    <li><b>2005, 2006</b><span>Fernando Alonso</span>Reno</li>
+    <li><b>2007</b><span>Kimi Raikonen</span>Ferari</li>
+    <li><b>2008</b><span>Luis Hamilton</span>Meklaren</li>
+    <li><b>2009</b><span>Dženson Baton</span>Braun</li>
+    <li><b>2010–2013</b><span>Sebastijan Fetel</span>Red Bul</li>
+    <li><b>2014, 2015</b><span>Luis Hamilton</span>Mersedes</li>
+    <li><b>2016</b><span>Niko Rozberg</span>Mersedes</li>
+    <li><b>2017–2020</b><span>Luis Hamilton</span>Mersedes</li>
+    <li><b>2021–2024</b><span>Maks Ferstapen</span>Red Bul</li>
+    <li><b>2025</b><span>Lando Noris</span>Meklaren</li>
+    <li><b>2026</b><span>Kimi Antoneli</span>Mersedes</li>
+  </ol>
+</main>
+
+<footer><a href="../../kviz/index.html?k=sport">Kviz iz ove runde</a></footer>
+
+<script>
+var DATA = [
+  {
+    tag: 'Italija',
+    q: 'Ko je najmlađi šampion u istoriji Formule 1?', title: 'Kimi Antoneli',
+    sub: 'Šampion 2026, sa 20 godina',
+    f: 'vozaci',
+    info: 'Mersedes, 10 pobeda u sezoni',
+    desc: 'Titulu je obezbedio u Meksiku, četiri trke pre kraja. Rekord je do tada držao Sebastijan Fetel, šampion sa 23 godine. Prvi je Italijan sa titulom posle Alberta Askarija 1953.',
+    fact: 'Puno ime mu je Andrea Kimi. Kaže da nije nazvan po Raikonenu: otac je samo tražio strano ime koje ide uz Andrea.'
+  },
+  {
+    tag: 'Velika Britanija',
+    q: 'Koji vozač ima najviše pobeda u Formuli 1?', title: 'Luis Hamilton',
+    sub: '106 pobeda, 7 titula',
+    f: 'vozaci',
+    info: 'Meklaren, Mersedes, od 2025. Ferari',
+    desc: 'Drži i rekord po broju pol pozicija i podijuma. Prvu titulu je uzeo 2008, u poslednjoj krivini poslednje trke. Prvu pobedu za Ferari upisao je u Barseloni 2026.',
+    fact: 'Titulu 2021. je izgubio u poslednjem krugu sezone, u Abu Dabiju, posle sporne odluke o sejfti karu.'
+  },
+  {
+    tag: 'Nemačka',
+    q: 'Ko je pet puta zaredom bio šampion Formule 1?', title: 'Mihael Šumaher',
+    sub: '7 titula, pet sa Ferarijem',
+    f: 'vozaci',
+    info: 'Beneton 1994. i 1995, Ferari 2000–2004.',
+    desc: 'Broj titula deli sa Hamiltonom, ali pet zaredom nema niko drugi. Pobedio je u 91 trci. Teško je povređen na skijanju u decembru 2013. i od tada živi van javnosti.',
+    fact: 'Debitovao je 1991. u Spa, kao zamena za vozača koji je bio u zatvoru zbog sukoba sa taksistom.'
+  },
+  {
+    tag: 'Holandija',
+    q: 'Ko je osvojio četiri titule zaredom, od 2021. do 2024?', title: 'Maks Ferstapen',
+    sub: 'Red Bul',
+    f: 'vozaci',
+    info: 'Najmlađi pobednik trke: 18 godina',
+    desc: 'U sezoni 2023. je dobio 19 od 22 trke, od toga deset zaredom. Oba su rekordi. Prvu trku je dobio 2016. u Španiji, na debiju za Red Bul.',
+    fact: 'U Formuli 1 je počeo sa 17 godina, pre nego što je dobio vozačku dozvolu za put. Posle toga je uvedena granica od 18 godina.'
+  },
+  {
+    tag: 'Argentina',
+    q: 'Ko je pedesetih osvojio pet titula, i to sa četiri različita tima?', title: 'Huan Manuel Fanđo',
+    sub: 'Šampion 1951. i 1954–1957.',
+    f: 'vozaci',
+    info: 'Alfa Romeo, Mazerati, Mersedes, Ferari',
+    desc: 'Titulu 1957. je osvojio sa 46 godina i to je i danas najstariji šampion. Dobio je skoro svaku drugu trku u kojoj je startovao.',
+    fact: 'Uoči trke u Havani 1958. oteli su ga Kastrovi pobunjenici, da skrenu pažnju sveta. Pustili su ga nepovređenog.'
+  },
+  {
+    tag: 'Brazil',
+    q: 'Koji trostruki šampion je poginuo u Imoli 1994?', title: 'Ajrton Sena',
+    sub: 'Šampion 1988, 1990. i 1991.',
+    f: 'vozaci',
+    info: 'Sve tri titule sa Meklarenom',
+    desc: 'Poginuo je 1. maja 1994. u krivini Tamburelo. Dan ranije, na kvalifikacijama, poginuo je Austrijanac Roland Racenberger. Posle tog vikenda bezbednost u Formuli 1 iz temelja je promenjena.',
+    fact: 'U njegovom bolidu je nađena austrijska zastava. Hteo je da je podigne u čast Racenbergera.'
+  },
+  {
+    tag: 'Francuska',
+    q: 'Koji četvorostruki šampion je nosio nadimak Profesor?', title: 'Alen Prost',
+    sub: 'Šampion 1985, 1986, 1989. i 1993.',
+    f: 'vozaci',
+    info: 'Meklaren i Vilijams',
+    desc: 'Vozio je računajući, bez suvišnog rizika. Suparništvo sa Senom je najčuvenije u sportu: u Suzuki su se sudarili i 1989. i 1990, i oba puta je time rešena titula.',
+    fact: 'Titulu 1984. je izgubio od Laude za pola poena, što je najmanja razlika ikad.'
+  },
+  {
+    tag: 'Austrija',
+    q: 'Ko se 1976. vratio na stazu šest nedelja posle teških opekotina?', title: 'Niki Lauda',
+    sub: 'Šampion 1975, 1977. i 1984.',
+    f: 'vozaci',
+    info: 'Ferari i Meklaren',
+    desc: 'Skoro je izgoreo na Nirburgringu, a vratio se već u Monci. Titulu te godine je za bod izgubio od Džejmsa Hanta. O tome je film „Trka života“ iz 2013.',
+    fact: 'Posle staze je osnovao više avio-kompanija, a i sam je bio pilot.'
+  },
+  {
+    tag: 'Austrija',
+    q: 'Ko je jedini posmrtno postao šampion Formule 1?', title: 'Johen Rint',
+    sub: 'Šampion 1970, Lotus',
+    f: 'vozaci',
+    info: 'Poginuo na treningu u Monci',
+    desc: 'Imao je toliko bodova da ga do kraja sezone niko nije stigao. Titulu je preuzela njegova udovica Nina.',
+    fact: 'Rođen je u Nemačkoj, a vozio je za Austriju, gde je odrastao kod babe i dede.'
+  },
+  {
+    tag: 'Velika Britanija',
+    q: 'Ko je jedini osvojio trostruku krunu: Monako, Indijanapolis i Le Man?', title: 'Grejem Hil',
+    sub: 'Šampion 1962. i 1968.',
+    f: 'vozaci',
+    info: 'Monako je dobio pet puta',
+    desc: 'Trostruka kruna nije zvanična nagrada, ali je na kvizovima omiljena. Hil je Indijanapolis dobio 1966, a Le Man 1972.',
+    fact: 'Sin Dejmon je bio šampion 1996. Bili su prvi otac i sin sa titulom, a drugi su Keke i Niko Rozberg.'
+  },
+  {
+    tag: 'Velika Britanija',
+    q: 'Ko je bio šampion 2025. i prekinuo Ferstapenov niz?', title: 'Lando Noris',
+    sub: 'Šampion 2025, Meklaren',
+    f: 'vozaci',
+    info: 'Rešeno na poslednjoj trci u Abu Dabiju',
+    desc: 'Bio je to prvi vozački naslov za Meklaren posle Hamiltona 2008. Meklaren je te godine uzeo i titulu konstruktora.',
+    fact: 'Ferstapen je na kraju zaostao samo dva boda.'
+  },
+  {
+    tag: 'Italija',
+    q: 'Ko je jedina žena koja je osvojila bodove u Formuli 1?', title: 'Lela Lombardi',
+    sub: 'Španija 1975, šesto mesto',
+    f: 'vozaci',
+    info: 'Pola boda',
+    desc: 'Trka u Barseloni je prekinuta posle teške nesreće, pa su deljeni polovični bodovi. Zato u statistici stoji 0,5.',
+    fact: 'Na nekoj trci svetskog šampionata startovale su samo dve žene. Prva je bila Marija Tereza de Filipis, 1958.'
+  },
+  {
+    tag: 'Maranelo, Italija',
+    q: 'Koji tim jedini vozi u svakoj sezoni od 1950?', title: 'Ferari',
+    sub: '16 titula konstruktora, rekord',
+    f: 'timovi',
+    info: 'Osnivač: Enco Ferari',
+    desc: 'Poslednju titulu konstruktora ima iz 2008, a vozačku iz 2007, sa Kimijem Raikonenom. Navijači se zovu tifozi.',
+    fact: 'Propeti konj na grbu je bio znak italijanskog pilota Franćeska Barake iz Prvog svetskog rata. Po Encovoj priči, Barakini roditelji su mu ga ponudili za sreću.'
+  },
+  {
+    tag: 'Velika Britanija',
+    q: 'Koji tim je osnovao Novozelanđanin koji je poginuo na testiranju 1970?', title: 'Meklaren',
+    sub: '10 titula konstruktora',
+    f: 'timovi',
+    info: 'Osnivač: Brus Meklaren',
+    desc: 'Za njega su titule osvajali Fitipaldi, Hant, Lauda, Prost, Sena, Hakinen, Hamilton i Noris. Boja mu je narandžasta, kao u osnivačevo vreme.',
+    fact: 'U sezoni 1988. dobio je 15 od 16 trka. Jedinu je uzeo Ferari, u Monci, mesec dana posle smrti Enca Ferarija.'
+  },
+  {
+    tag: 'Nemačka',
+    q: 'Koji tim je osvojio osam titula konstruktora zaredom, 2014–2021?', title: 'Mersedes',
+    sub: 'Devet titula, poslednja 2026.',
+    f: 'timovi',
+    info: 'Šef tima: Toto Volf',
+    desc: 'Vozačke titule u tom nizu imaju Hamilton, šest, i Niko Rozberg, jednu. Bolide od milja zovu Srebrne strele.',
+    fact: 'Priča kaže da su tridesetih skinuli belu farbu da smanje težinu, pa je ostao goli aluminijum. Istoričari u nju sumnjaju.'
+  },
+  {
+    tag: 'SAD',
+    q: 'Koji američki tim je ušao u Formulu 1 2026. kao jedanaesti?', title: 'Kadilak',
+    sub: 'Prvi nov tim posle Hasa 2016.',
+    f: 'timovi',
+    info: 'Iste godine je Audi preuzeo Zauber',
+    desc: 'Prvu sezonu je završio bez boda. Sa njim na startu stoje 22 bolida.',
+    fact: 'Od 2026. važe i nova pravila: motori imaju mnogo veći udeo struje, a krila se u vožnji sama otvaraju i zatvaraju.'
+  },
+  {
+    tag: 'Monte Karlo',
+    q: 'Koja trka se vozi po ulicama kneževine i najsporija je u kalendaru?', title: 'Monako',
+    sub: 'Najviše pobeda: Ajrton Sena, 6',
+    f: 'staze',
+    info: 'Prvi put 1929.',
+    desc: 'Preticanje je skoro nemoguće, pa kvalifikacije vrede kao trka. Staza prolazi kroz tunel i pored luke.',
+    fact: 'Duga je oko 3,3 kilometra i najkraća je u kalendaru. Dva puta je neko sa staze završio u moru: Askari 1955. i Hokins 1965.'
+  },
+  {
+    tag: 'Italija',
+    q: 'Koja staza se zove Hram brzine?', title: 'Monca',
+    sub: 'Velika nagrada Italije',
+    f: 'staze',
+    info: 'Otvorena 1922.',
+    desc: 'Najbrža staza u kalendaru, u parku kod Milana. U svetskom šampionatu je od prve sezone, a samo 1980. trka je vožena u Imoli.',
+    fact: 'Stare nagnute krivine i danas stoje u šumi pored staze.'
+  },
+  {
+    tag: 'Velika Britanija',
+    q: 'Na kojoj stazi je 13. maja 1950. vožena prva trka svetskog šampionata?', title: 'Silverston',
+    sub: 'Velika nagrada Britanije',
+    f: 'staze',
+    info: 'Pobednik: Đuzepe Farina, Alfa Romeo',
+    desc: 'Staza je napravljena na vojnom aerodromu iz Drugog svetskog rata. Farina je te godine postao i prvi šampion.',
+    fact: 'Trku je gledao kralj Džordž Šesti.'
+  },
+  {
+    tag: 'Belgija',
+    q: 'Na kojoj stazi je krivina O Ruž?', title: 'Spa-Frankoršan',
+    sub: 'Najduža staza, oko 7 km',
+    f: 'staze',
+    info: 'Velika nagrada Belgije',
+    desc: 'Staza u Ardenima, među šumama. Toliko je duga da na jednom kraju pada kiša, a na drugom je suvo.',
+    fact: 'Trka 2021. trajala je svega nekoliko krugova iza sejfti kara, zbog kiše, i deljeni su polovični bodovi.'
+  },
+  {
+    tag: 'Beograd',
+    q: 'Ko je pobedio na trci oko Kalemegdana 3. septembra 1939?', title: 'Tacio Nuvolari',
+    sub: 'Auto Union, 50 krugova',
+    f: 'staze',
+    info: 'Drugi: Manfred fon Brauhič, Mersedes',
+    desc: 'Beograd je imao pravu veliku nagradu, na stazi dugoj oko 2,8 km oko tvrđave. Gledalo ju je oko 100.000 ljudi. Startovalo je samo pet vozača.',
+    fact: 'Tog dana su Britanija i Francuska objavile rat Nemačkoj. Bila je to poslednja velika trka pred rat.'
+  },
+  {
+    tag: 'Bodovi',
+    q: 'Koliko bodova nosi pobeda u trci?', title: '25 bodova',
+    sub: 'Zatim 18, 15, 12, 10, 8, 6, 4, 2, 1',
+    f: 'pravila',
+    info: 'Boduje se prvih deset',
+    desc: 'Ovako je od 2010. U sprint trkama boduje se prvih osam, a pobeda nosi 8 bodova.',
+    fact: 'Od 2019. do 2024. postojao je i bod za najbrži krug. Od 2025. ga više nema.'
+  },
+  {
+    tag: 'Zastave',
+    q: 'Koja zastava označava kraj trke?', title: 'Karirana',
+    sub: 'Crno-bela',
+    f: 'pravila',
+    info: 'Žuta: opasnost. Crvena: prekid.',
+    desc: 'Plava znači da te stiže brži vozač i da ga pustiš. Crna sa brojem znači diskvalifikaciju. Zelena znači da je staza opet slobodna.',
+    fact: 'U Kanadi 2018. manekenka Vini Harlou je mahnula krug ranije, jer joj je tako rečeno, pa je zvanični poredak uzet iz ranijeg kruga.'
+  }
+];
+
+// "Šopen" i "sopen" treba da nađu isto
+function bezKvacica(s) {
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'dj');
+}
+
+var filter = '';
+
+function buildItem(d) {
+  return '<details class="item"><summary>' +
+    '<span class="item-q">' + d.q + '</span>' +
+    '<span class="item-title' + (d.title.length > 12 ? ' duze' : '') + '">' + d.title + '</span>' +
+    '<span class="item-sub">' + d.sub + '</span><span class="item-tag">' + d.tag + '</span></summary>' +
+    '<div class="item-body">' +
+      (d.info ? '<p class="item-info">' + d.info + '</p>' : '') +
+      '<p>' + d.desc + '</p>' +
+      (d.fact ? '<p class="item-fact">' + d.fact + '</p>' : '') +
+    '</div></details>';
+}
+
+function render() {
+  var q = bezKvacica(document.getElementById('search').value.trim());
+  var found = DATA.filter(function(d) {
+    var text = bezKvacica([d.q, d.tag, d.title, d.sub, d.info || '', d.desc, d.fact || ''].join(' '));
+    return (!filter || d.f === filter) && text.indexOf(q) >= 0;
+  });
+  document.getElementById('count').textContent = 'Pitanja: ' + found.length;
+  document.getElementById('list').innerHTML = found.map(buildItem).join('') || '<p class="empty">Nema rezultata. Probaj kraću reč.</p>';
+}
+
+document.getElementById('search').addEventListener('input', render);
+document.getElementById('controls').addEventListener('click', function(e) {
+  var btn = e.target.closest('.btn');
+  if (!btn) return;
+  this.querySelectorAll('.btn').forEach(function(b) { b.classList.toggle('active', b === btn); });
+  filter = btn.dataset.f;
+  render();
+});
+render();
+</script>
+</body>
+</html>

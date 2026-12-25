@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naše zlatne ekipe — Pub Quiz</title>
+<link rel="manifest" href="../../manifest.json">
+<meta name="theme-color" content="#b8e6c1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pub Quiz">
+<link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+:root {
+  --bg: #b8e6c1;
+  --tint: #eaf7ed;
+  --tamnija: #8fcf9d;
+  --surface: #ffffff;
+  --surface2: #eaf7ed;
+  --surface3: #eaf7ed;
+  --accent: #2b2340;
+  --accent-dark: #15102a;
+  --accent-tint: #eaf7ed;
+  --text: #1f1830;
+  --muted: #564e66;
+  --border: rgba(43, 35, 64, 0.14);
+  --border2: rgba(43, 35, 64, 0.26);
+  --hover: #eaf7ed;
+  --sirina: 1180px;
+}
+body { background: var(--bg); color: var(--text); font-family: 'Libre Franklin', system-ui, sans-serif; min-height: 100vh; line-height: 1.5; }
+button, input { font-family: inherit; }
+
+.wrap { max-width: var(--sirina); margin: 0 auto; padding: 24px 20px 60px; }
+.intro { font-size: 16px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; max-width: 65ch; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+.search { flex: 1 1 220px; background: var(--surface); border: 1px solid var(--border2); border-radius: 6px; padding: 10px 14px; color: var(--text); font-size: 16px; }
+.search::placeholder { color: var(--muted); }
+.btn { background: none; border: 1px solid var(--border2); border-radius: 6px; color: var(--muted); padding: 9px 13px; font-size: 15px; cursor: pointer; }
+.btn:hover { color: var(--text); border-color: var(--accent); }
+.btn.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.count { font-size: 15px; color: var(--muted); margin-bottom: 12px; }
+.empty { color: var(--muted); padding: 40px 0; text-align: center; }
+footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2); font-size: 15px; color: var(--muted); }
+footer a { color: var(--accent); }
+
+@media (max-width: 600px) {
+
+  .wrap { padding: 18px 14px 48px; }
+  .search { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ── ZAJEDNIČKO: zaglavlje, dugmad, fokus ── */
+body { line-height: 1.5; background: var(--bg); color: var(--text); }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.topbar, .page-head { padding-inline: max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.topbar { position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; min-height: 54px; background: var(--bg); }
+.topbar a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; font-weight: 600; }
+.topbar a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 6px; padding-bottom: 20px; }
+.page-head h1 { font-size: 60px; line-height: 1.02; font-weight: 800; letter-spacing: -2.4px; text-wrap: balance; }
+.page-head p { font-size: 20px; line-height: 1.35; margin-top: 8px; }
+.page-head img { width: 124px; height: 124px; flex-shrink: 0; }
+@media (max-width: 600px) { .page-head { gap: 14px; padding-bottom: 14px; } .page-head h1 { font-size: 36px; letter-spacing: -1.4px; } .page-head p { font-size: 17px; } .page-head img { width: 88px; height: 88px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.karte { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; gap: 14px; align-items: start; }
+.item { background: var(--surface); border-radius: 28px; }
+.item[open] { grid-column: 1 / -1; }
+.item summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) 14px; gap: 0 14px; padding: 22px 24px 24px; border-radius: 28px; }
+.item summary::-webkit-details-marker { display: none; }
+.item summary::after { content: ''; grid-column: 2; grid-row: 1 / span 4; align-self: center; width: 10px; height: 10px; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform 0.15s; }
+.item[open] summary::after { transform: rotate(225deg); }
+.item-q { grid-column: 1; color: var(--muted); font-size: 16px; line-height: 1.35; font-weight: 500; }
+.item-title { grid-column: 1; font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -1.8px; margin: 6px 0 5px; overflow-wrap: break-word; }
+.item-title.duze { font-size: 32px; line-height: 1.05; letter-spacing: -1.1px; }
+.item-sub { grid-column: 1; font-size: 19px; line-height: 1.3; font-weight: 700; }
+.item-tag { grid-column: 1; color: var(--muted); font-size: 16px; margin-top: 2px; }
+.item-body { padding: 0 24px 26px; }
+.item-body p { font-size: 18px; line-height: 1.6; max-width: 68ch; }
+.item-info { font-weight: 600; margin-bottom: 8px; }
+.item-fact { background: var(--tint); border-radius: 20px; padding: 16px 20px; margin-top: 16px; }
+@media (max-width: 1000px) { .karte { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .karte { grid-template-columns: minmax(0, 1fr); gap: 10px; } .item-title.duze { font-size: 34px; } .item-body p { font-size: 17px; } }
+/* ── ZAJEDNIČKO: raspored, filteri, oznake ── */
+.wrap, .main, .main-wrap, .intro-wrap, .stats-bar { padding-inline: 20px !important; }
+.wrap, .main { padding-top: 14px !important; }
+.controls, .filters-wrap, .cat-tabs, .tabs, .tab-bar { background: none; border: 0; padding: 4px max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.wrap .controls { padding: 0; margin-bottom: 14px; }
+.intro, .intro-text { font-size: 18px; line-height: 1.6; color: var(--text); text-align: left; border: 0; padding: 0; max-width: 68ch; }
+.intro { margin-bottom: 18px; }
+.search-box, .search { min-height: 50px; padding: 0 20px; background: var(--surface); border: 1px solid transparent; border-radius: 24px; font-size: 17px; }
+.filter-btn, .fbtn, .filter button, .filters button { min-height: 44px; padding: 0 16px; background: var(--surface); border: 0; border-radius: 22px; color: var(--text); font-size: 16px; font-weight: 600; }
+.filter-btn:hover, .fbtn:hover { background: var(--accent-tint); }
+.filter-btn.active, .fbtn.active, .filter-btn[aria-pressed="true"] { background: var(--accent) !important; color: #fff !important; font-weight: 600; }
+.filter-label { font-size: 16px; }
+.results-count, .stats-count, .count { font-size: 16px; color: var(--text); }
+th { color: var(--text); }
+thead tr { background: none; border-bottom: 2px solid var(--text); }
+tr.highlight td, tr.nasi td { background: var(--accent-tint) !important; }
+.filter-label, .results-count, .count { color: var(--text); }
+footer { color: var(--text) !important; border: 0 !important; background: none !important; }
+footer a { color: inherit; font-weight: 600; }
+/* Tabele su na beloj ploči */
+table { background: var(--surface); border-collapse: separate !important; border-spacing: 0; border-radius: 28px; overflow: hidden; }
+th { padding-block: 16px !important; }
+thead tr { border: 0; }
+td { border-bottom: 1px solid var(--border); }
+tbody tr { border: 0 !important; }
+tbody tr:last-child td { border-bottom: 0; }
+th:first-child, td:first-child { padding-left: 24px !important; }
+/* Podaci: ime i broj su najveći */
+.btn { min-height: 44px; border-radius: 22px !important; padding: 0 16px; background: var(--surface); border: 0; color: var(--text); font-size: 16px; font-weight: 600; }
+.tab-nav { background: none; border-bottom: 2px solid var(--border); padding: 0 max(4px, calc((100% - var(--sirina)) / 2 + 4px)); }
+.cat-tabs { border-bottom: 2px solid var(--border); padding-block: 0; }
+.tab-btn, .cat-tab { font-size: 16px; font-weight: 600; }
+td { font-size: 16px; }
+td.winner, td.film-title, .td-winner, .td-champ, .td-country { font-size: 21px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; }
+td.year, .td-season, .td-year, .td-score { font-size: 17px; font-weight: 800; }
+.td-gold, .td-silver, .td-bronze, .td-total { font-size: 18px; font-weight: 700; color: var(--text); }
+.td-total { color: var(--accent); }
+.nin-card, .m-card, .ath-card, .mob-card, .wc-card, .winner-card, .stat-card, .leg-card, .promena-card, .figure-card, .sport-card, .club-card, .record-card, .league-header, .city-card, .card { border-color: transparent !important; border-radius: 28px !important; }
+.m-card.highlight, .m-card.nasi, .mob-card.highlight, .mob-card.nasi, .winner-card.nasi-card, .nin-card.highlight, .ath-card.highlight { background: var(--accent-tint) !important; }
+.nin-card-winner, .m-winner, .m-champ, .m-name, .mob-winner, .ath-name { font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -1.1px; color: var(--accent); }
+.nin-card-year, .m-season, .mob-year { font-size: 17px; font-weight: 700; color: var(--text); }
+.nin-card-roman { font-size: 18px; font-weight: 700; }
+.nin-card-meta, .m-runner, .m-mvp, .m-scorer, .m-fact, .mob-detail, .mob-fact, .card-fact, .card-athletes { font-size: 16px; }
+.m-score, .ath-sport { font-size: 18px; font-weight: 700; color: var(--text); }
+.ath-desc { font-size: 16px; }
+.wc-name { font-size: 17px; }
+.wc-count, .stat-card .stat-value { font-size: 48px; line-height: 1; font-weight: 800; letter-spacing: -1px; }
+.section-title { font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -1.1px; color: var(--text); border: 0; }
+.note { font-size: 16px; border: 0; padding-inline: 0; }
+.cat-badge, .era-tag, .season-tag, .pos-tag, .tag-season, .status-tag, .promena-tag, .figure-tag, .tag, .region-tag { background: var(--tint) !important; border: 0 !important; border-radius: 14px !important; padding: 3px 10px !important; color: var(--text) !important; font-weight: 500; }
+.year-badge { background: none; border: 0; padding: 0; font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -1.6px; color: var(--text); }
+.card-list { gap: 10px !important; }
+.tab-btn, .cat-tab { color: var(--text); }
+.no-results, .empty { color: var(--text); }
+.wrap h2, .main h2 { font-size: 32px; line-height: 1.1; font-weight: 800; letter-spacing: -1.1px; color: var(--text); }
+.empty { grid-column: 1 / -1; }
+.btn[aria-pressed="true"], .btn.active, .btn.on { background: var(--accent); color: #fff; }
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Navigacija">
+  <a href="../../index.html" class="header-back">&#8592; Pub Quiz</a>
+  <a href="../../index.html#sport">Sport</a>
+</nav>
+<header class="page-head">
+  <div>
+    <h1>Naše zlatne ekipe</h1>
+    <p>Odbojka, vaterpolo, rukomet i ostalo</p>
+  </div>
+  <img src="../../assets/img/crtezi/sport.svg" alt="" width="124" height="124">
+</header>
+
+<main class="wrap">
+  <p class="intro">Kvizovi u Srbiji vole pitanja o našim reprezentacijama: koje godine, u kom gradu i protiv koga. Ovde su najveće medalje van fudbala i muške košarke, koje imaju svoje stranice.</p>
+  <div class="controls" id="controls">
+    <input type="search" class="search" id="search" placeholder="Pretraži sport, godinu ili protivnika" aria-label="Pretraži sport, godinu ili protivnika">
+    <button class="btn active" data-f="">Sve</button>
+    <button class="btn" data-f="odbojka">Odbojka</button>
+    <button class="btn" data-f="vaterpolo">Vaterpolo</button>
+    <button class="btn" data-f="rukomet">Rukomet</button>
+    <button class="btn" data-f="ostalo">Ostalo</button>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="karte" id="list"></div>
+</main>
+
+<footer><a href="../../kviz/index.html?k=sport">Kviz iz ove runde</a></footer>
+
+<script>
+var DATA = [
+  {
+    tag: 'Odbojka, muškarci',
+    q: 'Koga smo pobedili u finalu Olimpijskih igara 2000. u odbojci?', title: 'Rusiju',
+    sub: 'Sidnej 2000, finale 3:0',
+    f: 'odbojka',
+    info: 'Selektor: Zoran Gajić',
+    desc: 'Jugoslavija je u grupi bila tek treća, pa u finalu dobila Ruse bez izgubljenog seta. U ekipi su bili braća Vladimir i Nikola Grbić, Ivan Miljković, Andrija Gerić, Goran Vujević i ostali.',
+    fact: 'I otac braće Grbić, Miloš, igrao je za reprezentaciju Jugoslavije.'
+  },
+  {
+    tag: 'Odbojka, muškarci',
+    q: 'Koje godine su odbojkaši prvi put postali prvaci Evrope?', title: '2001.',
+    sub: 'Jugoslavija – Italija 3:0',
+    f: 'odbojka',
+    info: 'Još dve titule: 2011. i 2019.',
+    desc: 'Godinu dana posle olimpijskog zlata stiglo je i evropsko, u Češkoj. Titula 2011. je takođe osvojena protiv Italije, 3:1, a 2019. u Parizu protiv Slovenije, 3:1.',
+    fact: 'Nikola Grbić je zlato 2001. osvojio kao igrač, a 2019. kao selektor.'
+  },
+  {
+    tag: 'Odbojka, muškarci',
+    q: 'Koje godine je Srbija jedini put osvojila Svetsku ligu u odbojci?', title: '2016.',
+    sub: 'Krakov, finale protiv Brazila 3:0',
+    f: 'odbojka',
+    info: 'Selektor: Nikola Grbić',
+    desc: 'Pre toga su odbojkaši izgubili pet finala tog takmičenja, dva od njih u Beogradu.',
+    fact: 'Uspeli su tek kad je bilo kasno za Olimpijadu: u Rio te godine se nisu plasirali.'
+  },
+  {
+    tag: 'Odbojka, žene',
+    q: 'Protiv koga su odbojkašice 2018. osvojile prvu titulu prvaka sveta?', title: 'Italije',
+    sub: 'Jokohama, finale 3:2',
+    f: 'odbojka',
+    info: 'Selektor: Zoran Terzić',
+    desc: 'Bila je to prva titula prvaka sveta u ženskoj odbojci za nas. Najbolja igračica turnira bila je Tijana Bošković.',
+    fact: 'Terzić je reprezentaciju vodio dvadeset godina, od 2002. do 2022.'
+  },
+  {
+    tag: 'Odbojka, žene',
+    q: 'Koga su odbojkašice pobedile u finalu Svetskog prvenstva 2022?', title: 'Brazil',
+    sub: 'Apeldorn, finale 3:0',
+    f: 'odbojka',
+    info: 'Selektor: Danijele Santareli',
+    desc: 'Odbranile su titulu i pritom dobile svih dvanaest utakmica. Novi selektor, Italijan Santareli, preuzeo ih je te iste godine.',
+    fact: 'Santarelijeva supruga Monika de Đenaro bila je libero Italije, koju su Srpkinje pobedile u finalu 2018.'
+  },
+  {
+    tag: 'Odbojka, žene',
+    q: 'Ko je bila najbolja igračica Svetskog prvenstva i 2018. i 2022?', title: 'Tijana Bošković',
+    sub: 'Korektor, levoruka',
+    f: 'odbojka',
+    info: 'Rođena u Trebinju 1997, odrasla u Bileći',
+    desc: 'Sa reprezentacijom ima i olimpijsko srebro iz Rija 2016. i bronzu iz Tokija, kao i evropske titule 2017. i 2019.',
+    fact: 'Klupsku karijeru je gradila u Turskoj, gde je sa Ekzadžibašijem bila i klupski prvak sveta.'
+  },
+  {
+    tag: 'Odbojka, žene',
+    q: 'Koliko puta su odbojkašice bile prvakinje Evrope?', title: 'Tri puta',
+    sub: '2011, 2017. i 2019.',
+    f: 'odbojka',
+    info: 'Srebro 2007, 2021. i 2023, bronza 2015. i 2026.',
+    desc: 'Prva titula je osvojena u Beogradu 2011, u finalu protiv Nemačke 3:2.',
+    fact: 'Te 2011. su i muškarci bili prvaci Evrope, pa je Srbija imala obe titule odjednom.'
+  },
+  {
+    tag: 'Vaterpolo',
+    q: 'Koliko olimpijskih zlata zaredom imaju vaterpolisti Srbije?', title: 'Tri',
+    sub: 'Rio 2016, Tokio 2020, Pariz 2024',
+    f: 'vaterpolo',
+    info: 'Finala: Hrvatska 11:7, Grčka 13:10, Hrvatska 13:11',
+    desc: 'Prve dve titule su osvojene sa Dejanom Savićem na klupi, treća sa Urošem Stevanovićem. Tri zlata zaredom pre njih su imale samo Britanija i Mađarska.',
+    fact: 'Pre toga je ista reprezentacija na četiri Olimpijade zaredom uzimala medalju, ali nikad zlato: 2000, 2004, 2008. i 2012.'
+  },
+  {
+    tag: 'Vaterpolo',
+    q: 'Koga su vaterpolisti pobedili u finalu Evropskog prvenstva 2026?', title: 'Mađarsku',
+    sub: 'Beograd, 25. januar 2026, 10:7',
+    f: 'vaterpolo',
+    info: 'Najbolji u finalu: Dušan Mandić',
+    desc: 'Finale je igrano u Beogradskoj areni. Srbija je Mađare u finalu Evrope dobila i 2006, takođe u Beogradu, i 2014. u Budimpešti.',
+    fact: 'Bilo je to prvo Evropsko prvenstvo na bazenu od 25 metara. Do tada su muškarci igrali na 30.'
+  },
+  {
+    tag: 'Vaterpolo',
+    q: 'Koliko puta je vaterpolo reprezentacija Jugoslavije bila olimpijski prvak?', title: 'Tri puta',
+    sub: '1968, 1984. i 1988.',
+    f: 'vaterpolo',
+    info: 'Finale 1968: SSSR 13:11, finale 1988: SAD 9:7',
+    desc: 'U Los Anđelesu 1984. nije bilo finala, nego se igralo po ligaškom sistemu. Amerikanci su imali isti učinak, a mi bolju gol-razliku.',
+    fact: 'Kad se saberu Jugoslavija i Srbija, to je šest olimpijskih zlata. Više ima samo Mađarska, devet.'
+  },
+  {
+    tag: 'Vaterpolo',
+    q: 'Koji naš vaterpolista ima dva olimpijska zlata i nosio je zastavu u Tokiju?', title: 'Filip Filipović',
+    sub: 'Levoruk, olimpijski prvak 2016. i 2020.',
+    f: 'vaterpolo',
+    info: 'Rođen u Beogradu 1987.',
+    desc: 'Osvojio je sve što se u vaterpolu može osvojiti, i to po više puta. Više puta je biran za najboljeg igrača sveta.',
+    fact: 'Zastavu na otvaranju u Tokiju nosio je zajedno sa Sonjom Vasić.'
+  },
+  {
+    tag: 'Rukomet, muškarci',
+    q: 'Koga je Jugoslavija pobedila u finalu prvog modernog olimpijskog turnira u rukometu, 1972?', title: 'Čehoslovačku',
+    sub: 'Minhen, 21:16',
+    f: 'rukomet',
+    info: 'Selektor: Vlado Štencl',
+    desc: 'Rukomet je 1936. igran napolju, sa po 11 igrača, a u dvorani tek od Minhena. Jugoslavija je dobila svih šest utakmica.',
+    fact: 'Štencl je posle preuzeo Zapadnu Nemačku i 1978. sa njom postao prvak sveta.'
+  },
+  {
+    tag: 'Rukomet, muškarci',
+    q: 'Koga su rukometaši pobedili u finalu Olimpijade 1984?', title: 'Zapadnu Nemačku',
+    sub: 'Los Anđeles, 18:17',
+    f: 'rukomet',
+    info: 'Dve godine kasnije i titula prvaka sveta',
+    desc: 'Svetsko prvenstvo 1986. u Švajcarskoj dobili su protiv Mađarske, 24:22. To je i danas jedina svetska titula Jugoslavije u muškom rukometu.',
+    fact: 'Veselin Vujović, zvezda te ekipe, bio je 1988. prvi rukometaš proglašen za najboljeg na svetu.'
+  },
+  {
+    tag: 'Rukomet, žene',
+    q: 'U kom sportu su i muškarci i žene Jugoslavije osvojili zlato na Olimpijadi 1984?', title: 'Rukomet',
+    sub: 'Los Anđeles 1984',
+    f: 'rukomet',
+    info: 'Žene: srebro 1980, zlato 1984.',
+    desc: 'Rukometašice su dobile sve utakmice. Najbolje su bile Svetlana Kitić i Jasna Kolar-Merdan. Prvakinje sveta su bile još 1973, u Beogradu, protiv Rumunije 16:11.',
+    fact: 'Svetlana Kitić je kasnije izabrana za najbolju rukometašicu svih vremena.'
+  },
+  {
+    tag: 'Rukomet, muškarci',
+    q: 'Koju medalju je Srbija osvojila kao domaćin Evropskog prvenstva u rukometu 2012?', title: 'Srebro',
+    sub: 'Finale: Danska – Srbija 21:19',
+    f: 'rukomet',
+    info: 'Polufinale: Hrvatska 26:22',
+    desc: 'U Beogradskoj areni je u polufinalu pala Hrvatska. Najbolji igrač turnira bio je Momir Ilić.',
+    fact: 'Godinu dana kasnije u istoj dvorani i rukometašice su uzele srebro na Svetskom prvenstvu, posle 20:22 protiv Brazila pred 19.467 ljudi.'
+  },
+  {
+    tag: 'Košarka, žene',
+    q: 'Koga su košarkašice pobedile u finalu Evrope i 2015. i 2021?', title: 'Francusku',
+    sub: '76:68 i 63:54',
+    f: 'ostalo',
+    info: 'Selektorka: Marina Maljković',
+    desc: 'Najbolje igračice tih prvenstava bile su Ana Dabović i Sonja Vasić. Između ta dva zlata stigla je i olimpijska bronza u Riju 2016.',
+    fact: 'Titula 2015. donela je prvi plasman naših košarkašica na Olimpijadu još od Jugoslavije.'
+  },
+  {
+    tag: 'Basket 3x3',
+    q: 'U kom sportu Srbija ima rekordnih šest titula prvaka sveta?', title: 'Basket 3x3',
+    sub: '2012, 2016, 2017, 2018, 2022. i 2023.',
+    f: 'ostalo',
+    info: 'Najpoznatiji: Dušan Domović Bulut',
+    desc: 'Igra se na jedan koš, deset minuta ili do 21 poena. Na Olimpijadi je od Tokija, gde je Srbija uzela bronzu.',
+    fact: 'Niko drugi u muškoj konkurenciji nema više od jedne titule.'
+  },
+  {
+    tag: 'Fudbal do 20 godina',
+    q: 'Koga su Orlići pobedili u finalu Svetskog prvenstva 2015?', title: 'Brazil',
+    sub: 'Novi Zeland, 2:1 posle produžetaka',
+    f: 'ostalo',
+    info: 'Selektor: Veljko Paunović',
+    desc: 'Gol za titulu dao je Nemanja Maksimović u 118. minutu, a prvi Staniša Mandić. U ekipi su bili Sergej Milinković-Savić, Andrija Živković i kapiten Predrag Rajković, najbolji golman turnira.',
+    fact: 'Četiri utakmice zaredom su igrali produžetke, celu završnicu.'
+  },
+  {
+    tag: 'Fudbal do 20 godina',
+    q: 'U kojoj zemlji je omladinska reprezentacija Jugoslavije 1987. postala prvak sveta?', title: 'Čile',
+    sub: 'Finale: Zapadna Nemačka, na penale',
+    f: 'ostalo',
+    info: 'Selektor: Mirko Jozić',
+    desc: 'U toj ekipi su bili Prosinečki, Boban, Šuker, Mijatović, Štimac i Jarni. Prosinečki je bio najbolji igrač turnira.',
+    fact: 'Nekoliko njih je 1998. sa Hrvatskom bilo treće na svetu, a Mijatović je iste godine golom doneo Realu Ligu šampiona.'
+  }
+];
+
+// "Šopen" i "sopen" treba da nađu isto
+function bezKvacica(s) {
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'dj');
+}
+
+var filter = '';
+
+function buildItem(d) {
+  return '<details class="item"><summary>' +
+    '<span class="item-q">' + d.q + '</span>' +
+    '<span class="item-title' + (d.title.length > 12 ? ' duze' : '') + '">' + d.title + '</span>' +
+    '<span class="item-sub">' + d.sub + '</span><span class="item-tag">' + d.tag + '</span></summary>' +
+    '<div class="item-body">' +
+      (d.info ? '<p class="item-info">' + d.info + '</p>' : '') +
+      '<p>' + d.desc + '</p>' +
+      (d.fact ? '<p class="item-fact">' + d.fact + '</p>' : '') +
+    '</div></details>';
+}
+
+function render() {
+  var q = bezKvacica(document.getElementById('search').value.trim());
+  var found = DATA.filter(function(d) {
+    var text = bezKvacica([d.q, d.tag, d.title, d.sub, d.info || '', d.desc, d.fact || ''].join(' '));
+    return (!filter || d.f === filter) && text.indexOf(q) >= 0;
+  });
+  document.getElementById('count').textContent = 'Pitanja: ' + found.length;
+  document.getElementById('list').innerHTML = found.map(buildItem).join('') || '<p class="empty">Nema rezultata. Probaj kraću reč.</p>';
+}
+
+document.getElementById('search').addEventListener('input', render);
+document.getElementById('controls').addEventListener('click', function(e) {
+  var btn = e.target.closest('.btn');
+  if (!btn) return;
+  this.querySelectorAll('.btn').forEach(function(b) { b.classList.toggle('active', b === btn); });
+  filter = btn.dataset.f;
+  render();
+});
+render();
+</script>
+</body>
+</html>

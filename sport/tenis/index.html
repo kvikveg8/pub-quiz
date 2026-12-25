@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tenis — Pub Quiz</title>
+<link rel="manifest" href="../../manifest.json">
+<meta name="theme-color" content="#b8e6c1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pub Quiz">
+<link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+:root {
+  --bg: #b8e6c1;
+  --tint: #eaf7ed;
+  --tamnija: #8fcf9d;
+  --surface: #ffffff;
+  --surface2: #eaf7ed;
+  --surface3: #eaf7ed;
+  --accent: #2b2340;
+  --accent-dark: #15102a;
+  --accent-tint: #eaf7ed;
+  --text: #1f1830;
+  --muted: #564e66;
+  --border: rgba(43, 35, 64, 0.14);
+  --border2: rgba(43, 35, 64, 0.26);
+  --hover: #eaf7ed;
+  --sirina: 1180px;
+}
+body { background: var(--bg); color: var(--text); font-family: 'Libre Franklin', system-ui, sans-serif; min-height: 100vh; line-height: 1.5; }
+button, input { font-family: inherit; }
+
+.wrap { max-width: var(--sirina); margin: 0 auto; padding: 24px 20px 60px; }
+.intro { font-size: 16px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; max-width: 65ch; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+.search { flex: 1 1 220px; background: var(--surface); border: 1px solid var(--border2); border-radius: 6px; padding: 10px 14px; color: var(--text); font-size: 16px; }
+.search::placeholder { color: var(--muted); }
+.btn { background: none; border: 1px solid var(--border2); border-radius: 6px; color: var(--muted); padding: 9px 13px; font-size: 15px; cursor: pointer; }
+.btn:hover { color: var(--text); border-color: var(--accent); }
+.btn.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.count { font-size: 15px; color: var(--muted); margin-bottom: 12px; }
+.empty { color: var(--muted); padding: 40px 0; text-align: center; }
+footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2); font-size: 15px; color: var(--muted); }
+footer a { color: var(--accent); }
+
+@media (max-width: 600px) {
+
+  .wrap { padding: 18px 14px 48px; }
+  .search { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ── ZAJEDNIČKO: zaglavlje, dugmad, fokus ── */
+body { line-height: 1.5; background: var(--bg); color: var(--text); }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.topbar, .page-head { padding-inline: max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.topbar { position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; min-height: 54px; background: var(--bg); }
+.topbar a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; font-weight: 600; }
+.topbar a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 6px; padding-bottom: 20px; }
+.page-head h1 { font-size: 60px; line-height: 1.02; font-weight: 800; letter-spacing: -2.4px; text-wrap: balance; }
+.page-head p { font-size: 20px; line-height: 1.35; margin-top: 8px; }
+.page-head img { width: 124px; height: 124px; flex-shrink: 0; }
+@media (max-width: 600px) { .page-head { gap: 14px; padding-bottom: 14px; } .page-head h1 { font-size: 36px; letter-spacing: -1.4px; } .page-head p { font-size: 17px; } .page-head img { width: 88px; height: 88px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.karte { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; gap: 14px; align-items: start; }
+.item { background: var(--surface); border-radius: 28px; }
+.item[open] { grid-column: 1 / -1; }
+.item summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) 14px; gap: 0 14px; padding: 22px 24px 24px; border-radius: 28px; }
+.item summary::-webkit-details-marker { display: none; }
+.item summary::after { content: ''; grid-column: 2; grid-row: 1 / span 4; align-self: center; width: 10px; height: 10px; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform 0.15s; }
+.item[open] summary::after { transform: rotate(225deg); }
+.item-q { grid-column: 1; color: var(--muted); font-size: 16px; line-height: 1.35; font-weight: 500; }
+.item-title { grid-column: 1; font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -1.8px; margin: 6px 0 5px; overflow-wrap: break-word; }
+.item-title.duze { font-size: 32px; line-height: 1.05; letter-spacing: -1.1px; }
+.item-sub { grid-column: 1; font-size: 19px; line-height: 1.3; font-weight: 700; }
+.item-tag { grid-column: 1; color: var(--muted); font-size: 16px; margin-top: 2px; }
+.item-body { padding: 0 24px 26px; }
+.item-body p { font-size: 18px; line-height: 1.6; max-width: 68ch; }
+.item-info { font-weight: 600; margin-bottom: 8px; }
+.item-fact { background: var(--tint); border-radius: 20px; padding: 16px 20px; margin-top: 16px; }
+@media (max-width: 1000px) { .karte { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .karte { grid-template-columns: minmax(0, 1fr); gap: 10px; } .item-title.duze { font-size: 34px; } .item-body p { font-size: 17px; } }
+/* ── ZAJEDNIČKO: raspored, filteri, oznake ── */
+.wrap, .main, .main-wrap, .intro-wrap, .stats-bar { padding-inline: 20px !important; }
+.wrap, .main { padding-top: 14px !important; }
+.controls, .filters-wrap, .cat-tabs, .tabs, .tab-bar { background: none; border: 0; padding: 4px max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.wrap .controls { padding: 0; margin-bottom: 14px; }
+.intro, .intro-text { font-size: 18px; line-height: 1.6; color: var(--text); text-align: left; border: 0; padding: 0; max-width: 68ch; }
+.intro { margin-bottom: 18px; }
+.search-box, .search { min-height: 50px; padding: 0 20px; background: var(--surface); border: 1px solid transparent; border-radius: 24px; font-size: 17px; }
+.filter-btn, .fbtn, .filter button, .filters button { min-height: 44px; padding: 0 16px; background: var(--surface); border: 0; border-radius: 22px; color: var(--text); font-size: 16px; font-weight: 600; }
+.filter-btn:hover, .fbtn:hover { background: var(--accent-tint); }
+.filter-btn.active, .fbtn.active, .filter-btn[aria-pressed="true"] { background: var(--accent) !important; color: #fff !important; font-weight: 600; }
+.filter-label { font-size: 16px; }
+.results-count, .stats-count, .count { font-size: 16px; color: var(--text); }
+th { color: var(--text); }
+thead tr { background: none; border-bottom: 2px solid var(--text); }
+tr.highlight td, tr.nasi td { background: var(--accent-tint) !important; }
+.filter-label, .results-count, .count { color: var(--text); }
+footer { color: var(--text) !important; border: 0 !important; background: none !important; }
+footer a { color: inherit; font-weight: 600; }
+/* Tabele su na beloj ploči */
+table { background: var(--surface); border-collapse: separate !important; border-spacing: 0; border-radius: 28px; overflow: hidden; }
+th { padding-block: 16px !important; }
+thead tr { border: 0; }
+td { border-bottom: 1px solid var(--border); }
+tbody tr { border: 0 !important; }
+tbody tr:last-child td { border-bottom: 0; }
+th:first-child, td:first-child { padding-left: 24px !important; }
+/* Podaci: ime i broj su najveći */
+.btn { min-height: 44px; border-radius: 22px !important; padding: 0 16px; background: var(--surface); border: 0; color: var(--text); font-size: 16px; font-weight: 600; }
+.tab-nav { background: none; border-bottom: 2px solid var(--border); padding: 0 max(4px, calc((100% - var(--sirina)) / 2 + 4px)); }
+.cat-tabs { border-bottom: 2px solid var(--border); padding-block: 0; }
+.tab-btn, .cat-tab { font-size: 16px; font-weight: 600; }
+td { font-size: 16px; }
+td.winner, td.film-title, .td-winner, .td-champ, .td-country { font-size: 21px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; }
+td.year, .td-season, .td-year, .td-score { font-size: 17px; font-weight: 800; }
+.td-gold, .td-silver, .td-bronze, .td-total { font-size: 18px; font-weight: 700; color: var(--text); }
+.td-total { color: var(--accent); }
+.nin-card, .m-card, .ath-card, .mob-card, .wc-card, .winner-card, .stat-card, .leg-card, .promena-card, .figure-card, .sport-card, .club-card, .record-card, .league-header, .city-card, .card { border-color: transparent !important; border-radius: 28px !important; }
+.m-card.highlight, .m-card.nasi, .mob-card.highlight, .mob-card.nasi, .winner-card.nasi-card, .nin-card.highlight, .ath-card.highlight { background: var(--accent-tint) !important; }
+.nin-card-winner, .m-winner, .m-champ, .m-name, .mob-winner, .ath-name { font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -1.1px; color: var(--accent); }
+.nin-card-year, .m-season, .mob-year { font-size: 17px; font-weight: 700; color: var(--text); }
+.nin-card-roman { font-size: 18px; font-weight: 700; }
+.nin-card-meta, .m-runner, .m-mvp, .m-scorer, .m-fact, .mob-detail, .mob-fact, .card-fact, .card-athletes { font-size: 16px; }
+.m-score, .ath-sport { font-size: 18px; font-weight: 700; color: var(--text); }
+.ath-desc { font-size: 16px; }
+.wc-name { font-size: 17px; }
+.wc-count, .stat-card .stat-value { font-size: 48px; line-height: 1; font-weight: 800; letter-spacing: -1px; }
+.section-title { font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -1.1px; color: var(--text); border: 0; }
+.note { font-size: 16px; border: 0; padding-inline: 0; }
+.cat-badge, .era-tag, .season-tag, .pos-tag, .tag-season, .status-tag, .promena-tag, .figure-tag, .tag, .region-tag { background: var(--tint) !important; border: 0 !important; border-radius: 14px !important; padding: 3px 10px !important; color: var(--text) !important; font-weight: 500; }
+.year-badge { background: none; border: 0; padding: 0; font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -1.6px; color: var(--text); }
+.card-list { gap: 10px !important; }
+.tab-btn, .cat-tab { color: var(--text); }
+.no-results, .empty { color: var(--text); }
+.wrap h2, .main h2 { font-size: 32px; line-height: 1.1; font-weight: 800; letter-spacing: -1.1px; color: var(--text); }
+.empty { grid-column: 1 / -1; }
+.btn[aria-pressed="true"], .btn.active, .btn.on { background: var(--accent); color: #fff; }
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Navigacija">
+  <a href="../../index.html" class="header-back">&#8592; Pub Quiz</a>
+  <a href="../../index.html#sport">Sport</a>
+</nav>
+<header class="page-head">
+  <div>
+    <h1>Tenis</h1>
+    <p>Grend slemovi, legende i naši</p>
+  </div>
+  <img src="../../assets/img/crtezi/sport.svg" alt="" width="124" height="124">
+</header>
+
+<main class="wrap">
+  <p class="intro">Sve što se o tenisu najčešće pita: ko drži koji rekord, koji turnir se igra na kojoj podlozi i šta su osvojili naši. Podaci su zaključno sa sezonom 2026.</p>
+  <div class="controls" id="controls">
+    <input type="search" class="search" id="search" placeholder="Pretraži igrača ili turnir" aria-label="Pretraži igrača ili turnir">
+    <button class="btn active" data-f="">Sve</button>
+    <button class="btn" data-f="nasi">Naši</button>
+    <button class="btn" data-f="legende">Legende</button>
+    <button class="btn" data-f="turniri">Turniri</button>
+    <button class="btn" data-f="rekordi">Rekordi i pravila</button>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="karte" id="list"></div>
+</main>
+
+<footer><a href="../../kviz/index.html?k=sport">Kviz iz ove runde</a></footer>
+
+<script>
+var DATA = [
+  {
+    tag: 'Srbija',
+    q: 'Ko je osvojio najviše grend slem titula u muškom tenisu?', title: 'Novak Đoković',
+    sub: '24 grend slem titule',
+    f: 'nasi',
+    info: 'Australija 10, Vimbldon 7, SAD 4, Pariz 3',
+    desc: 'Prvi grend slem je uzeo u Melburnu 2008, protiv Conge, a dvadeset četvrti u Njujorku 2023. Na prvom mestu ATP liste proveo je 428 nedelja, više nego iko, i osam puta je godinu završio kao prvi. Ima i 40 titula iz serije Masters, 7 sa završnog turnira i 102 titule ukupno.',
+    fact: 'Olimpijsko zlato je čekao do pete Olimpijade. U Parizu 2024. je u finalu pobedio Alkaraza 7:6, 7:6, sa 37 godina.'
+  },
+  {
+    tag: 'Srbija',
+    q: 'Koja naša teniserka je osvojila Rolan Garos 2008?', title: 'Ana Ivanović',
+    sub: 'Rolan Garos 2008',
+    f: 'nasi',
+    info: 'Finale: Dinara Safina 6:4, 6:3',
+    desc: 'Titula u Parizu ju je dovela na prvo mesto WTA liste, na kom je provela 12 nedelja. Pre toga je izgubila dva grend slem finala: u Parizu 2007. od Žistin Enen i u Melburnu 2008. od Marije Šarapove.',
+    fact: 'Kao dete je u Beogradu tokom bombardovanja 1999. trenirala rano ujutru, a zimi u napuštenom bazenu preuređenom u teniski teren.'
+  },
+  {
+    tag: 'Srbija',
+    q: 'Koja naša teniserka je 2008. godinu završila kao prva na svetu, bez grend slem titule u singlu?', title: 'Jelena Janković',
+    sub: 'Prva na svetu 2008',
+    f: 'nasi',
+    info: 'Finale US Opena 2008, poraz od Serene Vilijams',
+    desc: 'Na vrhu WTA liste bila je ukupno 18 nedelja. U singlu je stigla do jednog grend slem finala, a titulu ima u mešovitom dublu: Vimbldon 2007.',
+    fact: 'Partner u toj pobedi na Vimbldonu bio joj je Džejmi Mari, stariji brat Endija Marija.'
+  },
+  {
+    tag: 'Srbija',
+    q: 'Koji naš teniser je bio prvi na svetu u dublu?', title: 'Nenad Zimonjić',
+    sub: 'Osam grend slem titula u dublu i miksu',
+    f: 'nasi',
+    info: 'Tri u muškom dublu, pet u mešovitom',
+    desc: 'Najuspešniji je bio sa Kanađaninom Danijelom Nestorom, sa kojim je osvojio Vimbldon 2008. i 2009. i Rolan Garos 2010.',
+    fact: 'Bio je i član ekipe koja je 2010. osvojila Dejvis kup.'
+  },
+  {
+    tag: 'Jugoslavija',
+    q: 'Kog našeg tenisera su zbog servisa zvali Bum-Bum?', title: 'Slobodan Živojinović',
+    sub: 'Boba, polufinalista Vimbldona 1986',
+    f: 'nasi',
+    info: 'Polufinale Australije 1985. i Vimbldona 1986.',
+    desc: 'Pre Đokovića je bio naš najpoznatiji teniser. Na Vimbldonu 1986. je izgubio od Ivana Lendla tek u pet setova. U dublu je bio prvi na svetu i osvojio US Open 1986. sa Andresom Gomezom.',
+    fact: 'Širu publiku je dobio i brakom sa Lepom Brenom.'
+  },
+  {
+    tag: 'Jugoslavija',
+    q: 'Ko je pobedio u singlu na Rolan Garosu 1977. pod zastavom Jugoslavije?', title: 'Mima Jaušovec',
+    sub: 'Rolan Garos 1977',
+    f: 'nasi',
+    info: 'Rođena u Mariboru',
+    desc: 'Slovenka iz Maribora prva je teniserka koja je pod zastavom SFRJ osvojila grend slem u singlu. U Parizu je igrala još dva finala, 1978. i 1983.',
+    fact: 'Titulu je uzela sa 20 godina. Sledeću za našu tenisku istoriju u Parizu osvojila je Monika Seleš, trinaest godina kasnije.'
+  },
+  {
+    tag: 'Novi Sad',
+    q: 'Koja teniserka rođena u Novom Sadu je 1993. ubodena nožem na terenu?', title: 'Monika Seleš',
+    sub: '9 grend slem titula',
+    f: 'nasi',
+    info: 'Osam za Jugoslaviju, jedna za SAD',
+    desc: 'Bila je prva na svetu i osvojila je osam grend slemova pre dvadesetog rođendana. U Hamburgu ju je 30. aprila 1993. nožem ubo navijač Štefi Graf. Vratila se posle više od dve godine i 1996. osvojila još jednu Australiju.',
+    fact: 'Napadač Ginter Parhe je dobio samo uslovnu kaznu. Seleš zato više nikad nije igrala u Nemačkoj.'
+  },
+  {
+    tag: 'Beograd',
+    q: 'Koje ekipno takmičenje je Srbija osvojila 2010. u Beogradu?', title: 'Dejvis kup',
+    sub: 'Finale: Srbija – Francuska 3:2',
+    f: 'nasi',
+    info: 'Odlučujući meč: Viktor Troicki – Mikael Ljodra',
+    desc: 'Posle dubla je bilo 2:1 za Francuze. Đoković je izjednačio pobedom nad Monfisom, a Troicki je dobio odlučujući meč u punoj Areni.',
+    fact: 'Cela ekipa je posle pobede ošišana do glave, kako su se i dogovorili.'
+  },
+  {
+    tag: 'Španija',
+    q: 'Ko je 14 puta osvojio Rolan Garos?', title: 'Rafael Nadal',
+    sub: '22 grend slem titule',
+    f: 'legende',
+    info: 'Oprostio se u novembru 2024, na Dejvis kupu u Malagi',
+    desc: 'Na pariskoj šljaci je izgubio samo četiri meča u karijeri, a dobio 112. Dva puta ga je tamo pobedio Đoković, a po jednom Soderling i Zverev.',
+    fact: 'Teniski je levak, a sve ostalo, pa i pisanje, radi desnom rukom.'
+  },
+  {
+    tag: 'Švajcarska',
+    q: 'Ko je najviše puta osvojio Vimbldon u muškom singlu?', title: 'Rodžer Federer',
+    sub: '8 Vimbldona, 20 grend slemova',
+    f: 'legende',
+    info: '103 ATP titule',
+    desc: 'Na prvom mestu je proveo 237 nedelja u komadu, i taj rekord i dalje stoji. Oprostio se 2022. na Lejver kupu u Londonu, u dublu sa Nadalom.',
+    fact: 'Kao dečak je u Bazelu skupljao loptice na turniru koji je kasnije osvojio deset puta.'
+  },
+  {
+    tag: 'Australija',
+    q: 'Koja teniserka ima 24 grend slem titule u singlu, najviše među ženama?', title: 'Margaret Kort',
+    sub: '24 titule, 11 u Australiji',
+    f: 'legende',
+    info: 'Osvojila sva četiri turnira 1970.',
+    desc: 'Igrala je šezdesetih i sedamdesetih. Deo titula je iz vremena pre 1968, kad profesionalci nisu smeli da igraju na grend slemovima. Isti broj titula u singlu ima samo Đoković.',
+    fact: 'Posle karijere je postala pentekostalna pastorka u Pertu.'
+  },
+  {
+    tag: 'SAD',
+    q: 'Koja teniserka ima 23 grend slem titule, najviše od 1968?', title: 'Serena Vilijams',
+    sub: '23 titule u singlu',
+    f: 'legende',
+    info: 'Sa sestrom Venus još 14 u dublu',
+    desc: 'Prvi grend slem je osvojila sa 17 godina, na US Openu 1999, a poslednji u Australiji 2017. Sa Venus nikad nije izgubila grend slem finale u dublu.',
+    fact: 'Australiju 2017. je osvojila dok je bila trudna, oko dva meseca.'
+  },
+  {
+    tag: 'Nemačka',
+    q: 'Ko je jedini u singlu iste godine osvojio sva četiri grend slema i olimpijsko zlato?', title: 'Štefi Graf',
+    sub: 'Zlatni slem 1988',
+    f: 'legende',
+    info: '22 grend slem titule, 377 nedelja na prvom mestu',
+    desc: 'To se zove zlatni slem. U tenisu u kolicima to su uspeli još Dide de Hrot i Dilan Alkot. Olimpijsko zlato je uzela u Seulu. Njenih 377 nedelja na prvom mestu je ženski rekord.',
+    fact: 'Udata je za Andrea Agasija, koji takođe ima sva četiri grend slema i olimpijsko zlato, samo ne u istoj godini.'
+  },
+  {
+    tag: 'Australija',
+    q: 'Ko je jedini teniser koji je dva puta u karijeri osvojio sva četiri grend slema iste godine?', title: 'Rod Lejver',
+    sub: 'Kalendarski slem 1962. i 1969.',
+    f: 'legende',
+    info: '11 grend slem titula',
+    desc: 'Od muškaraca je kalendarski slem u singlu osvojio još samo Don Badž, 1938. Između svoja dva Lejver pet godina nije igrao grend slemove, jer je bio profesionalac.',
+    fact: 'Po njemu se zove glavni teren u Melburnu, a Lejver kup je ekipni turnir Evrope protiv ostatka sveta.'
+  },
+  {
+    tag: 'Nemačka',
+    q: 'Ko je sa 17 godina osvojio Vimbldon, a nije bio ni nosilac?', title: 'Boris Beker',
+    sub: 'Vimbldon 1985',
+    f: 'legende',
+    info: '6 grend slem titula',
+    desc: 'I danas je najmlađi pobednik Vimbldona u muškom singlu. Poznat je po servisu i po bacanju po travi. Od kraja 2013. do 2016. trenirao je Đokovića.',
+    fact: 'U Britaniji je 2022. osuđen zbog skrivanja imovine u stečaju i proveo je oko osam meseci u zatvoru.'
+  },
+  {
+    tag: 'Švedska',
+    q: 'Ko je od 1976. do 1980. osvojio pet Vimbldona zaredom?', title: 'Bjern Borg',
+    sub: '11 grend slem titula',
+    f: 'legende',
+    info: 'Vimbldon 5, Rolan Garos 6',
+    desc: 'Hladnokrvan na terenu, pa su ga zvali Ledeni. Finale protiv Makinroa 1980. i danas je među najboljim mečevima ikad. Prestao je da igra ozbiljno sa 26 godina.',
+    fact: 'US Open nikad nije osvojio, iako je četiri puta igrao finale.'
+  },
+  {
+    tag: 'Čehoslovačka i SAD',
+    q: 'Koja teniserka je devet puta osvojila Vimbldon u singlu?', title: 'Martina Navratilova',
+    sub: '18 titula u singlu, 59 ukupno',
+    f: 'legende',
+    info: 'Rođena u Pragu',
+    desc: 'Rekord Vimbldona u singlu. Sa 18 godina je zatražila azil u SAD. Sa dublom i miksom ima 59 grend slem titula, najviše u eri od 1968.',
+    fact: 'Poslednju je osvojila u miksu na US Openu 2006, pred pedeseti rođendan.'
+  },
+  {
+    tag: 'Španija',
+    q: 'Ko je u Melburnu 2026. postao najmlađi muškarac sa sva četiri grend slema u karijeri?', title: 'Karlos Alkaraz',
+    sub: 'Australija 2026',
+    f: 'legende',
+    info: 'U finalu pobedio Đokovića',
+    desc: 'Imao je 22 godine. Pre njega su sva četiri u singlu osvojili Peri, Badž, Emerson, Lejver, Agasi, Federer, Nadal i Đoković.',
+    fact: 'To je bilo Đokovićevo jedanaesto finale u Melburnu i prvo koje je izgubio.'
+  },
+  {
+    tag: 'London, trava',
+    q: 'Koji je najstariji teniski turnir na svetu?', title: 'Vimbldon',
+    sub: 'Od 1877, na travi',
+    f: 'turniri',
+    info: 'Pobednici 2026: Janik Siner i Linda Noskova',
+    desc: 'Jedini grend slem na travi. Igrači moraju da budu u belom, a publika jede jagode sa pavlakom.',
+    fact: 'Od 2025. nema linijskih sudija, linije zove elektronika. Tako je završena tradicija duga skoro vek i po.'
+  },
+  {
+    tag: 'Pariz, šljaka',
+    q: 'Koji grend slem se igra na šljaci?', title: 'Rolan Garos',
+    sub: 'Pariz, maj i jun',
+    f: 'turniri',
+    info: 'Pobednici 2026: Aleksandar Zverev i Mira Andrejeva',
+    desc: 'Podloga je crvena i spora, poeni su dugi, pa se pobednici često razlikuju od onih na travi. Pit Sampras i Boris Beker ga nikad nisu osvojili.',
+    fact: 'Rolan Garos nije bio teniser, nego pilot. Prvi je bez sletanja preleteo Sredozemno more, 1913. godine.'
+  },
+  {
+    tag: 'Melburn, tvrda podloga',
+    q: 'Koji je prvi grend slem u godini?', title: 'Australijan open',
+    sub: 'Melburn, januar',
+    f: 'turniri',
+    info: 'Pobednici 2026: Karlos Alkaraz i Elena Ribakina',
+    desc: 'Do 1987. se igrao na travi. Rekorder je Đoković, sa deset titula.',
+    fact: 'Januar je u Australiji leto. Zbog vrućine postoji pravilo po kom se zatvara krov ili prekida igra.'
+  },
+  {
+    tag: 'Njujork, tvrda podloga',
+    q: 'Koji je poslednji grend slem u godini?', title: 'US open',
+    sub: 'Njujork, avgust i septembar',
+    f: 'turniri',
+    info: 'Pobednici 2026: Aleksandar Zverev i Elena Ribakina',
+    desc: 'Menjao je podlogu: prvo trava, od 1975. do 1977. šljaka, od 1978. tvrda. Glavni teren nosi ime Artura Eša i najveći je teniski stadion na svetu.',
+    fact: 'Prvi je izjednačio nagrade za muškarce i žene, 1973. godine. Vimbldon je to uradio tek 2007.'
+  },
+  {
+    tag: 'Vimbldon 2010',
+    q: 'Između koga je odigran najduži teniski meč u istoriji?', title: 'Izner i Mai',
+    sub: '11 sati i 5 minuta, tri dana',
+    f: 'rekordi',
+    info: 'Peti set: 70:68',
+    desc: 'Džon Izner i Nikola Mai su igrali prvo kolo Vimbldona 2010. Dva puta je prekidano zbog mraka. Samo peti set je trajao preko osam sati.',
+    fact: 'Semafor je stao na 47:47, jer nije bio programiran za više. Danas to ne može da se ponovi: kod 6:6 u petom setu igra se taj-brejk do 10.'
+  },
+  {
+    tag: 'Pravila',
+    q: 'Kako se u tenisu kaže kad je rezultat 40:40?', title: 'Djus',
+    sub: 'Od francuskog à deux',
+    f: 'rekordi',
+    info: 'Zatim ide prednost, pa gem',
+    desc: 'Poeni idu 15, 30, 40. Odakle baš ti brojevi, ne zna se sigurno. Najpoznatija priča je o kazaljkama na satu, ali za nju nema dokaza.',
+    fact: 'Nula se na engleskom kaže „love“. Jedno objašnjenje je francusko „l’œuf“, jaje, jer liči na nulu, a drugo da se igra iz ljubavi. Ni to nije dokazano.'
+  }
+];
+
+// "Šopen" i "sopen" treba da nađu isto
+function bezKvacica(s) {
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'dj');
+}
+
+var filter = '';
+
+function buildItem(d) {
+  return '<details class="item"><summary>' +
+    '<span class="item-q">' + d.q + '</span>' +
+    '<span class="item-title' + (d.title.length > 12 ? ' duze' : '') + '">' + d.title + '</span>' +
+    '<span class="item-sub">' + d.sub + '</span><span class="item-tag">' + d.tag + '</span></summary>' +
+    '<div class="item-body">' +
+      (d.info ? '<p class="item-info">' + d.info + '</p>' : '') +
+      '<p>' + d.desc + '</p>' +
+      (d.fact ? '<p class="item-fact">' + d.fact + '</p>' : '') +
+    '</div></details>';
+}
+
+function render() {
+  var q = bezKvacica(document.getElementById('search').value.trim());
+  var found = DATA.filter(function(d) {
+    var text = bezKvacica([d.q, d.tag, d.title, d.sub, d.info || '', d.desc, d.fact || ''].join(' '));
+    return (!filter || d.f === filter) && text.indexOf(q) >= 0;
+  });
+  document.getElementById('count').textContent = 'Pitanja: ' + found.length;
+  document.getElementById('list').innerHTML = found.map(buildItem).join('') || '<p class="empty">Nema rezultata. Probaj kraću reč.</p>';
+}
+
+document.getElementById('search').addEventListener('input', render);
+document.getElementById('controls').addEventListener('click', function(e) {
+  var btn = e.target.closest('.btn');
+  if (!btn) return;
+  this.querySelectorAll('.btn').forEach(function(b) { b.classList.toggle('active', b === btn); });
+  filter = btn.dataset.f;
+  render();
+});
+render();
+</script>
+</body>
+</html>

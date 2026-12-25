@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Srednji vek u svetu — Srednji vek — Pub Quiz</title>
+<link rel="manifest" href="../../../manifest.json">
+<meta name="theme-color" content="#f3cfa4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pub Quiz">
+<link rel="apple-touch-icon" href="../../../assets/img/icon-180.png">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../../assets/font/libre-franklin-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../../assets/font/libre-franklin-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+:root {
+  --bg: #f3cfa4;
+  --tint: #fcf1e4;
+  --tamnija: #e0a866;
+  --surface: #ffffff;
+  --surface2: #fcf1e4;
+  --surface3: #fcf1e4;
+  --accent: #2b2340;
+  --accent-dark: #15102a;
+  --accent-tint: #fcf1e4;
+  --text: #1f1830;
+  --muted: #564e66;
+  --border: rgba(43, 35, 64, 0.14);
+  --border2: rgba(43, 35, 64, 0.26);
+  --hover: #fcf1e4;
+  --sirina: 1000px;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Libre Franklin', system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+.intro-wrap { max-width: var(--sirina); margin: 0 auto; padding: 28px 20px 0; }
+.intro-text {
+  font-size: 16px; color: var(--muted); line-height: 1.75; border-left: 3px solid var(--accent);
+  padding-left: 16px; margin-bottom: 6px;
+}
+.stats-bar { max-width: var(--sirina); margin: 0 auto; padding: 14px 20px 0; }
+.stats-count { font-size: 14px; color: var(--muted); }
+.stats-count span { color: var(--accent); }
+.main-wrap { max-width: var(--sirina); margin: 0 auto; padding: 16px 20px 60px; }
+
+.map-wrap { max-width: var(--sirina); margin: 20px auto 0; padding: 0 20px; }
+.map-box { border: 1px solid var(--border2); border-radius: 10px; overflow: hidden; background: var(--surface); }
+.map-box img { width: 100%; max-height: 340px; object-fit: cover; object-position: center; display: block; }
+.map-caption { padding: 8px 14px; font-size: 14px; color: var(--muted); text-align: center; border-top: 1px solid var(--border); }
+footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2); font-size: 14px; color: var(--muted); }
+
+/* ── ZAJEDNIČKO: zaglavlje, dugmad, fokus ── */
+body { line-height: 1.5; background: var(--bg); color: var(--text); }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.topbar, .page-head { padding-inline: max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.topbar { position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; min-height: 54px; background: var(--bg); }
+.topbar a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; font-weight: 600; }
+.topbar a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 6px; padding-bottom: 20px; }
+.page-head h1 { font-size: 60px; line-height: 1.02; font-weight: 800; letter-spacing: -2.4px; text-wrap: balance; }
+.page-head p { font-size: 20px; line-height: 1.35; margin-top: 8px; }
+.page-head img { width: 124px; height: 124px; flex-shrink: 0; }
+@media (max-width: 600px) { .page-head { gap: 14px; padding-bottom: 14px; } .page-head h1 { font-size: 36px; letter-spacing: -1.4px; } .page-head p { font-size: 17px; } .page-head img { width: 88px; height: 88px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.timeline { margin-top: 14px; }
+.event { margin-bottom: 12px; cursor: pointer; }
+.event-card { background: var(--surface); border-radius: 28px; overflow: hidden; }
+.event-head { padding: 22px 26px 24px; display: flex; align-items: center; gap: 22px; }
+.event-thumb-wrap { flex-shrink: 0; width: 132px; height: 116px; border-radius: 20px; overflow: hidden; order: 2; }
+.event-thumb { width: 100%; height: 100%; object-fit: cover; display: block; }
+.event-main { flex: 1; min-width: 0; }
+.event-q { color: var(--muted); font-size: 17px; line-height: 1.35; font-weight: 500; }
+.event-title { font-size: 38px; line-height: 1.03; font-weight: 800; letter-spacing: -1.4px; margin: 6px 0; overflow-wrap: break-word; }
+.event-title span { display: block; font-size: 21px; line-height: 1.3; letter-spacing: -0.2px; font-weight: 700; margin-top: 6px; }
+.event-date { font-size: 18px; font-weight: 700; }
+.event-arrow { order: 3; flex-shrink: 0; width: 10px; height: 10px; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform 0.15s; }
+.event.open .event-arrow { transform: rotate(225deg); }
+.event-body { display: none; padding: 0 26px 28px; }
+.event.open .event-body { display: block; }
+.event-img { width: 100%; max-height: 420px; object-fit: cover; object-position: center 25%; border-radius: 20px; display: block; }
+.event-img-caption { font-size: 15px; color: var(--muted); margin: 8px 0 16px; }
+.event-desc { font-size: 18px; line-height: 1.6; max-width: 70ch; margin-bottom: 18px; }
+.event-meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px 24px; margin-bottom: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
+.event-meta-label { font-size: 15px; color: var(--muted); }
+.event-meta-val { font-size: 17px; font-weight: 700; line-height: 1.35; }
+.event-fact, .event-significance { background: var(--tint); border-radius: 20px; padding: 16px 20px; font-size: 18px; line-height: 1.55; }
+@media (max-width: 600px) { .event-head { padding: 18px 18px 20px; gap: 12px; } .event-title { font-size: 28px; letter-spacing: -0.9px; } .event-title span { font-size: 18px; } .event-q { font-size: 16px; } .event-thumb-wrap { width: 76px; height: 76px; border-radius: 16px; } .event-body { padding: 0 18px 20px; } .event-desc, .event-fact, .event-significance { font-size: 17px; } .event-meta-grid { grid-template-columns: 1fr; } }
+/* ── ZAJEDNIČKO: raspored, filteri, oznake ── */
+.wrap, .main, .main-wrap, .intro-wrap, .stats-bar { padding-inline: 20px !important; }
+.wrap, .main { padding-top: 14px !important; }
+.controls, .filters-wrap, .cat-tabs, .tabs, .tab-bar { background: none; border: 0; padding: 4px max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.wrap .controls { padding: 0; margin-bottom: 14px; }
+.intro, .intro-text { font-size: 18px; line-height: 1.6; color: var(--text); text-align: left; border: 0; padding: 0; max-width: 68ch; }
+.intro { margin-bottom: 18px; }
+.search-box, .search { min-height: 50px; padding: 0 20px; background: var(--surface); border: 1px solid transparent; border-radius: 24px; font-size: 17px; }
+.filter-btn, .fbtn, .filter button, .filters button { min-height: 44px; padding: 0 16px; background: var(--surface); border: 0; border-radius: 22px; color: var(--text); font-size: 16px; font-weight: 600; }
+.filter-btn:hover, .fbtn:hover { background: var(--accent-tint); }
+.filter-btn.active, .fbtn.active, .filter-btn[aria-pressed="true"] { background: var(--accent) !important; color: #fff !important; font-weight: 600; }
+.filter-label { font-size: 16px; }
+.results-count, .stats-count, .count { font-size: 16px; color: var(--text); }
+th { color: var(--text); }
+thead tr { background: none; border-bottom: 2px solid var(--text); }
+tr.highlight td, tr.nasi td { background: var(--accent-tint) !important; }
+.filter-label, .results-count, .count { color: var(--text); }
+footer { color: var(--text) !important; border: 0 !important; background: none !important; }
+footer a { color: inherit; font-weight: 600; }
+/* Tabele su na beloj ploči */
+table { background: var(--surface); border-collapse: separate !important; border-spacing: 0; border-radius: 28px; overflow: hidden; }
+th { padding-block: 16px !important; }
+thead tr { border: 0; }
+td { border-bottom: 1px solid var(--border); }
+tbody tr { border: 0 !important; }
+tbody tr:last-child td { border-bottom: 0; }
+th:first-child, td:first-child { padding-left: 24px !important; }
+/* Podaci: ime i broj su najveći */
+.btn { min-height: 44px; border-radius: 22px !important; padding: 0 16px; background: var(--surface); border: 0; color: var(--text); font-size: 16px; font-weight: 600; }
+.tab-nav { background: none; border-bottom: 2px solid var(--border); padding: 0 max(4px, calc((100% - var(--sirina)) / 2 + 4px)); }
+.cat-tabs { border-bottom: 2px solid var(--border); padding-block: 0; }
+.tab-btn, .cat-tab { font-size: 16px; font-weight: 600; }
+td { font-size: 16px; }
+td.winner, td.film-title, .td-winner, .td-champ, .td-country { font-size: 21px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; }
+td.year, .td-season, .td-year, .td-score { font-size: 17px; font-weight: 800; }
+.td-gold, .td-silver, .td-bronze, .td-total { font-size: 18px; font-weight: 700; color: var(--text); }
+.td-total { color: var(--accent); }
+.nin-card, .m-card, .ath-card, .mob-card, .wc-card, .winner-card, .stat-card, .leg-card, .promena-card, .figure-card, .sport-card, .club-card, .record-card, .league-header, .city-card, .card { border-color: transparent !important; border-radius: 28px !important; }
+.m-card.highlight, .m-card.nasi, .mob-card.highlight, .mob-card.nasi, .winner-card.nasi-card, .nin-card.highlight, .ath-card.highlight { background: var(--accent-tint) !important; }
+.nin-card-winner, .m-winner, .m-champ, .m-name, .mob-winner, .ath-name { font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -1.1px; color: var(--accent); }
+.nin-card-year, .m-season, .mob-year { font-size: 17px; font-weight: 700; color: var(--text); }
+.nin-card-roman { font-size: 18px; font-weight: 700; }
+.nin-card-meta, .m-runner, .m-mvp, .m-scorer, .m-fact, .mob-detail, .mob-fact, .card-fact, .card-athletes { font-size: 16px; }
+.m-score, .ath-sport { font-size: 18px; font-weight: 700; color: var(--text); }
+.ath-desc { font-size: 16px; }
+.wc-name { font-size: 17px; }
+.wc-count, .stat-card .stat-value { font-size: 48px; line-height: 1; font-weight: 800; letter-spacing: -1px; }
+.section-title { font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -1.1px; color: var(--text); border: 0; }
+.note { font-size: 16px; border: 0; padding-inline: 0; }
+.cat-badge, .era-tag, .season-tag, .pos-tag, .tag-season, .status-tag, .promena-tag, .figure-tag, .tag, .region-tag { background: var(--tint) !important; border: 0 !important; border-radius: 14px !important; padding: 3px 10px !important; color: var(--text) !important; font-weight: 500; }
+.year-badge { background: none; border: 0; padding: 0; font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -1.6px; color: var(--text); }
+.card-list { gap: 10px !important; }
+.tab-btn, .cat-tab { color: var(--text); }
+.no-results, .empty { color: var(--text); }
+.wrap h2, .main h2 { font-size: 32px; line-height: 1.1; font-weight: 800; letter-spacing: -1.1px; color: var(--text); }
+.btn[aria-pressed="true"], .btn.active, .btn.on { background: var(--accent); color: #fff; }
+.map-box { border: 0; border-radius: 28px; overflow: hidden; background: var(--surface); }
+.map-caption { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Navigacija">
+  <a href="../../../index.html" class="header-back">&#8592; Pub Quiz</a>
+  <a href="../../../index.html#istorija">Istorija</a>
+</nav>
+<header class="page-head">
+  <div>
+    <h1>Srednji vek u svetu</h1>
+    <p>Od Justinijana do pada Carigrada 1453.</p>
+  </div>
+  <img src="../../../assets/img/crtezi/istorija.svg" alt="" width="124" height="124">
+</header>
+
+<div class="intro-wrap">
+  <p class="intro-text">Srednji vek traje skoro hiljadu godina, od pada Rima do pada Carigrada. Na kvizu se uglavnom vrti oko petnaestak godina i imena, i ona su ovde. Nemanjići imaju svoju stranicu, a Kosovska bitka je i ovde jer bez nje ne ide.</p>
+</div>
+
+<div class="stats-bar">
+  <div class="stats-count">Događaja: <span id="eventCount">16</span></div>
+</div>
+
+<div class="main-wrap">
+  <div class="timeline" id="timeline"></div>
+</div>
+
+<footer><a href="../../../kviz/index.html?k=istorija">Kviz iz ove runde</a></footer>
+
+<script>
+var EVENTS = [
+  {
+    displayYear: '527–565.',
+    q: 'Koji vizantijski car je sagradio Aja Sofiju?', title: 'Justinijan I — zakonik, crkva i skoro izgubljen presto',
+    img: '../../../assets/img/srednjivek/aja-sofija.jpg',
+    imgCaption: 'Aja Sofija danas. Minareti su dodati posle 1453.',
+    desc: 'Justinijan je hteo da vrati staro Rimsko carstvo, i delom je uspeo: osvojio je severnu Afriku i Italiju. Pravnici su mu sredili rimsko pravo u jedan zbornik, a iz njega evropski pravnici uče i danas. Presto je umalo izgubio 532, kad su se navijači sa hipodroma udružili i skoro nedelju dana palili grad. Bio je spreman da beži, a žena Teodora ga je, po Prokopiju, ubedila da ostane. Na zgarištu je za manje od šest godina podigao Aja Sofiju.',
+    place: 'Carigrad, danas Istanbul, Turska',
+    figures: 'Justinijan I, Teodora, Velizar',
+    fact: 'Rođen je u selu Taurezijumu, verovatno kod današnjeg Skoplja. Blizu rodnog kraja je podigao grad Justinijana Prima, a to je najverovatnije Caričin grad kod Lebana.'
+  },
+  {
+    displayYear: '622.',
+    q: 'Od kog događaja muslimani računaju godine?', title: 'Hidžra — Muhamedov odlazak iz Meke u Medinu',
+    desc: 'Muhamed je u Meki propovedao jednog Boga, a grad je živeo od hodočasnika koji su dolazili zbog mnogih. Kad je postalo opasno, 622. je sa sledbenicima otišao u Medinu. Tamo je od verske zajednice nastala i država. Vratio se u Meku kao pobednik 630, a umro je dve godine kasnije. Za sledećih sto godina Arapi su stigli od Španije do granica Indije.',
+    place: 'Meka i Medina, danas Saudijska Arabija',
+    figures: 'Muhamed, Abu Bekr',
+    fact: 'Islamska godina prati Mesec i kraća je od naše za oko 11 dana. Zato Ramazan svake godine pada ranije, i za 33 godine obiđe ceo kalendar.'
+  },
+  {
+    displayYear: '732.',
+    q: 'Ko je zaustavio Arape kod Poatjea?', title: 'Karlo Martel — bitka kod Poatjea',
+    desc: 'Arapi su 711. prešli u Španiju i osvojili je za nekoliko godina, pa krenuli preko Pirineja. Franački vojskovođa Karlo Martel ih je sačekao između Tura i Poatjea i pobedio. Dugo se učilo da je tu spasena hrišćanska Evropa. Danas mnogi istoričari misle da je to bio pre veliki pljačkaški pohod nego osvajanje. Karlu je pobeda u svakom slučaju donela toliki ugled da su njegovi potomci postali kraljevi.',
+    place: 'Između Tura i Poatjea, Francuska',
+    figures: 'Karlo Martel, Abd el Rahman',
+    fact: 'Martel znači čekić. Njegov unuk je Karlo Veliki. A Arapi su iz Španije otišli tek 1492, kad je pala Granada.'
+  },
+  {
+    displayYear: '800.',
+    q: 'Ko je na Božić 800. krunisan za cara u Rimu?', title: 'Karlo Veliki — prvi car na Zapadu posle Rima',
+    desc: 'Franački kralj Karlo Veliki je vladao većim delom zapadne Evrope kad mu je papa Lav III stavio carsku krunu. U Carigradu su to videli kao drskost, jer car već postoji i sedi kod njih. Karlo je otvarao škole i skupljao učene ljude sa svih strana. Posle smrti njegovog sina carstvo je podeljeno u Verdenu 843, i od te podele potiču Francuska i Nemačka.',
+    place: 'Rim; prestonica Ahen, danas Nemačka',
+    figures: 'Karlo Veliki, papa Lav III, Alkuin',
+    fact: 'Od njegovog imena, Karolus, potiče naša reč kralj. A po biografu Ajnhardu, veliki prosvetitelj je pod jastukom držao tablice da vežba pisanje, ali je počeo prekasno i nije daleko stigao.'
+  },
+  {
+    displayYear: '863.',
+    q: 'Ko je Slovenima napravio prvo pismo?', title: 'Ćirilo i Metodije — glagoljica i misija u Moravskoj',
+    desc: 'Moravski knez Rastislav je tražio od Carigrada učitelje koji govore slovenski. Car je poslao braću iz Soluna, Konstantina i Metodija. Za prevod crkvenih knjiga Konstantin je sastavio pismo, glagoljicu. Nemački sveštenici su im se protivili, pa su učenici posle Metodijeve smrti proterani. Prihvatila ih je Bugarska, i odatle se slovenska pismenost raširila i do nas.',
+    place: 'Velika Moravska, danas Češka i Slovačka',
+    figures: 'Ćirilo (Konstantin), Metodije, knez Rastislav',
+    fact: 'Ćirilo nije napravio ćirilicu. Ona je nastala nešto kasnije, u Bugarskoj, prema grčkom pismu, i samo je dobila ime po njemu. Ime Ćirilo je uzeo tek pred smrt, kad se zamonašio.'
+  },
+  {
+    displayYear: '1054.',
+    q: 'Koje godine su se razdvojile pravoslavna i katolička crkva?', title: '1054. — Veliki raskol',
+    desc: 'Rim i Carigrad su se vekovima udaljavali: jedni na latinskom, drugi na grčkom, sa sporom oko papine vlasti i jedne reči u Simvolu vere. Te godine je papin izaslanik kardinal Humbert ostavio na oltaru Aja Sofije bulu kojom isključuje patrijarha. Patrijarh Mihailo Kerularije je uzvratio istom merom. Savremenici nisu mislili da je to zauvek. Pravi jaz je napravila tek pljačka Carigrada 1204.',
+    place: 'Carigrad, danas Istanbul',
+    figures: 'Mihailo Kerularije, kardinal Humbert',
+    fact: 'Papa koji je poslao Humberta bio je tada već mrtav nekoliko meseci. A isključenja su dve crkve ukinule tek 1965.'
+  },
+  {
+    displayYear: '1066.',
+    q: 'Ko je pobedio u bici kod Hejstingsa?', title: 'Viljem Osvajač — Normani uzimaju Englesku',
+    img: '../../../assets/img/srednjivek/hejstings.jpg',
+    imgCaption: 'Smrt kralja Harolda na tapiseriji iz Bajea, 11. vek',
+    desc: 'Engleski kralj je umro bez dece, a presto su hteli trojica. Harold je prvo na severu potukao Norvežane, pa za manje od tri nedelje prešao celu zemlju da sačeka Viljema, vojvodu od Normandije. Kod Hejstingsa je 14. oktobra poginuo, i Viljem je na Božić krunisan. Na dvoru se vekovima zatim govorilo francuski. Zato engleski i danas ima dva reda reči: krava je „cow“ dok je hrane seljaci, a „beef“ kad stigne gospodi na sto.',
+    place: 'Hejstings, Engleska',
+    figures: 'Viljem Osvajač, Harold Godvinson',
+    fact: 'Bitka je prikazana na tapiseriji iz Bajea, dugoj skoro 70 metara. Zapravo nije tapiserija nego vez. Na njoj je i Halejeva kometa, koja se videla tog proleća.'
+  },
+  {
+    displayYear: '1096–1099.',
+    q: 'Koji grad su krstaši osvojili 1099?', title: 'Jerusalim — Prvi krstaški rat',
+    desc: 'Papa Urban II je 1095. u Klermonu pozvao vitezove da pomognu Vizantiji i oslobode Jerusalim. Odazvalo se mnogo više ljudi nego što je iko očekivao. Posle tri godine puta, gladi i opsada zauzeli su grad 15. jula 1099. i pobili veliki deo stanovnika, muslimana i Jevreja. Osnovali su nekoliko država koje su se držale skoro dva veka. Jerusalim im je 1187. preoteo Saladin.',
+    place: 'Jerusalim',
+    figures: 'Papa Urban II, Gotfrid Bujonski, Saladin',
+    fact: 'Gotfrid, kaže predanje, nije hteo da se zove kralj u gradu gde je Hristos nosio trnovu krunu, pa je uzeo skromniju titulu. Brat koji ga je nasledio nije imao taj problem.'
+  },
+  {
+    displayYear: '1204.',
+    q: 'Koji grad su krstaši opljačkali u Četvrtom krstaškom ratu?', title: 'Carigrad — hrišćani protiv hrišćana',
+    desc: 'Krstaši su krenuli na Egipat, ali nisu imali da plate Mlečanima brodove. Dug su odrađivali usput: prvo su za Veneciju osvojili Zadar, a onda se umešali u borbu za vizantijski presto. Kad obećani novac nije stigao, u aprilu 1204. zauzeli su Carigrad i pljačkali ga tri dana. Na mestu carstva su napravili Latinsko carstvo, koje je trajalo do 1261. Vizantija se vratila, ali nikad kao pre.',
+    place: 'Carigrad, danas Istanbul',
+    figures: 'Dužd Enriko Dandolo, Aleksije IV',
+    fact: 'Četiri bronzana konja sa bazilike Svetog Marka u Veneciji ukradena su tada. A dužd Dandolo, koji je pohod vodio, bio je slep i imao je oko devedeset godina.'
+  },
+  {
+    displayYear: '1206.',
+    q: 'Ko je ujedinio Mongole i stvorio najveće kopneno carstvo?', title: 'Džingis-kan — Mongolsko carstvo',
+    desc: 'Rodio se kao Temudžin, otac mu je otrovan dok je bio dečak, a porodicu je pleme ostavilo da preživi kako zna. Godine 1206. plemena su ga izabrala za Džingis-kana. Pobeđivao je brzinom, dobrim izviđanjem i strahom, a ljude je unapređivao po sposobnosti, ne po poreklu. Njegovi naslednici su vladali od Koreje do Ukrajine. Trgovci su tada mogli da pređu celu Aziju pod jednom vlašću.',
+    place: 'Mongolija',
+    figures: 'Džingis-kan, Ogotaj, Kublaj-kan',
+    fact: 'Mongoli su 1241. potukli Poljake i Mađare i stigli do Jadrana, pa se iznenada okrenuli. Umro je veliki kan Ogotaj. Da li je to bio pravi razlog, istoričari se i danas spore.'
+  },
+  {
+    displayYear: '1215.',
+    q: 'Kojim dokumentom je engleski kralj prvi put pristao da je i on ispod zakona?', title: 'Magna karta — Velika povelja slobode',
+    desc: 'Kralj Jovan bez Zemlje je izgubio Normandiju i dizao poreze da je vrati. Baroni su se pobunili i naterali ga da na livadi kod Ranimida 15. juna 1215. prihvati povelju. U njoj piše da slobodan čovek ne može u zatvor bez zakonite presude. Većina odredaba se tiče poreza, šuma i nasledstva i brinula je o baronima, a ne o seljacima. Ali na tu jednu rečenicu pozivaju se svi, pa i američki ustav.',
+    place: 'Ranimid, kod Vindzora, Engleska',
+    figures: 'Jovan bez Zemlje',
+    fact: 'Važila je oko dva i po meseca, jer ju je papa na kraljev zahtev poništio. Vratili su je Jovanovi naslednici. Jovan je onaj zli princ iz priča o Robinu Hudu.'
+  },
+  {
+    displayYear: '1271–1295.',
+    q: 'Koji Mlečanin je opisao put na dvor Kublaj-kana?', title: 'Marko Polo — put u Kinu',
+    desc: 'Krenuo je sa 17 godina, sa ocem i stricem, koji su tamo već jednom bili. Po svojoj priči, u službi Kublaj-kana je proveo oko 17 godina. Kad se vratio, zarobili su ga Đenovljani, a u zatvoru je uspomene pričao piscu Rustikelu iz Pize. Knjiga je bila hit u rukopisima, vekovima pre štampe. Mnogi mu nisu verovali, a neki istoričari i danas pitaju zašto nije pomenuo Kineski zid.',
+    place: 'Venecija i Kina',
+    figures: 'Marko Polo, Kublaj-kan, Rustikelo',
+    fact: 'Jedan čitalac je po ivicama knjige pisao beleške: Kristofor Kolumbo. Taj primerak se i danas čuva u Sevilji. A da je Marko doneo špagete iz Kine, to je izmišljeno u 20. veku.'
+  },
+  {
+    displayYear: '1347–1351.',
+    q: 'Kako se zove epidemija kuge koja je pobila trećinu Evrope?', title: 'Crna smrt — kuga stiže brodovima',
+    desc: 'Kuga je iz Azije preko Krima stigla brodovima na Siciliju u jesen 1347. Za četiri godine je pobila između trećine i polovine Evropljana. Niko nije znao uzrok: krivili su vazduh, zvezde i Jevreje, na koje su kretali pogromi. Kad je prošla, radnika je bilo malo, pa su nadnice porasle. Bakteriju je otkrio tek Aleksandar Jersen 1894.',
+    place: 'Cela Evropa',
+    figures: 'Bokačo, koji ju je opisao u „Dekameronu“',
+    fact: 'Reč karantin potiče od „quaranta“, četrdeset dana čekanja. A prvi grad koji je uveo izolaciju za putnike bio je Dubrovnik, 1377, i to na trideset dana.'
+  },
+  {
+    displayYear: '1389.',
+    q: 'Koja bitka je vođena na Vidovdan 1389?', title: 'Kosovska bitka — Lazar i Murat ginu istog dana',
+    img: '../../../assets/img/srednjivek/kosovo.jpg',
+    imgCaption: 'Kosovska bitka, litografija Adama Stefanovića, 1870.',
+    desc: 'Na Kosovu polju su se na Vidovdan, koji danas pada 28. juna, srele vojske kneza Lazara i sultana Murata. Poginula su oba vladara, što je u istoriji velika retkost. Ishod je bio nejasan i savremenicima, a prve vesti na Zapadu su javljale hrišćansku pobedu. Srbija je ipak ostala bez vojske i ubrzo je Lazarev sin Stefan priznao tursku vlast. Prava propast države došla je tek 70 godina kasnije, padom Smedereva 1459.',
+    place: 'Kosovo polje, kod Prištine',
+    figures: 'Knez Lazar, Murat I, Vuk Branković, Bajazit',
+    fact: 'Da je Vuk Branković izdao, to kaže predanje, a u izvorima iz tog vremena toga nema. On se Turcima posle bitke opirao duže nego Lazareva porodica.'
+  },
+  {
+    displayYear: '1429–1431.',
+    q: 'Koja devojka je preokrenula Stogodišnji rat?', title: 'Jovanka Orleanka — i rat od 116 godina',
+    desc: 'Engleski kraljevi su polagali pravo na francusku krunu, pa se sa prekidima ratovalo 116 godina. Englezi su dugo pobeđivali, a dugi luk je kod Kresija i Aženkura kosio vitezove. Onda se 1429. pojavila seljanka od oko 17 godina koja je govorila da je šalju glasovi svetaca. Oslobodila je Orlean i dovela kralja na krunisanje u Rems. Burgunđani su je zarobili i predali Englezima, i spaljena je u Ruanu 1431.',
+    place: 'Francuska',
+    figures: 'Jovanka Orleanka, Šarl VII, Henri V',
+    fact: 'Jedna od glavnih tačaka optužbe bila je da nosi mušku odeću. Ista crkva ju je 1456. oslobodila krivice, a 1920. proglasila sveticom.'
+  },
+  {
+    displayYear: '1453.',
+    q: 'Koje godine je pao Carigrad?', title: '1453. — kraj Vizantije',
+    desc: 'Sultan Mehmed II je imao 21 godinu, ogromnu vojsku i top koji je izlio majstor Urban. Urban je prvo ponudio posao Vizantincima, ali nisu imali da ga plate. Zaliv je bio zatvoren lancem, pa su Turci brodove prevukli preko brda. Grad je pao 29. maja, a poslednji car Konstantin XI je poginuo na zidinama. Time je posle više od hiljadu godina nestalo Istočno rimsko carstvo.',
+    place: 'Carigrad, danas Istanbul',
+    figures: 'Mehmed II Osvajač, Konstantin XI Dragaš',
+    fact: 'Poslednji vizantijski car bio je po majci Srbin: Jelena Dragaš je bila ćerka velmože Konstantina Dejanovića. A u sultanovoj vojsci je bio i odred koji je morao da pošalje despot Đurađ Branković.'
+  }
+];
+
+function buildEvent(e, uid) {
+  var thumbHtml = e.img
+    ? '<img src="' + e.img + '" alt="" class="event-thumb" loading="lazy" onerror="this.style.display=\'none\'">'
+    : '';
+  var imgHtml = e.img
+    ? '<img src="' + e.img + '" alt="' + e.title + '" class="event-img" loading="lazy" onerror="this.style.display=\'none\';var c=this.nextElementSibling;if(c)c.style.display=\'none\'">' +
+      '<p class="event-img-caption">' + (e.imgCaption || '') + '</p>'
+    : '';
+  return '<div class="event" id="' + uid + '" onclick="toggleEvent(\'' + uid + '\')">' +
+    '<div class="event-card">' +
+      '<div class="event-head">' +
+        (thumbHtml ? '<div class="event-thumb-wrap">' + thumbHtml + '</div>' : '') +
+        
+        '<div class="event-main"><div class="event-q">' + e.q + '</div><div class="event-title">' + e.title.replace(/ — (.*)/, '<span>$1</span>') + '</div><div class="event-date">' + e.displayYear + '</div></div>' +
+        '<div class="event-arrow" aria-hidden="true"></div>' +
+      '</div>' +
+      '<div class="event-body">' +
+        imgHtml +
+        '<div class="event-desc">' + e.desc + '</div>' +
+        '<div class="event-meta-grid">' +
+          (e.place   ? '<div class="event-meta-item"><div class="event-meta-label">Lokacija</div><div class="event-meta-val">' + e.place + '</div></div>' : '') +
+          (e.figures ? '<div class="event-meta-item"><div class="event-meta-label">Li&#269;nosti</div><div class="event-meta-val">' + e.figures + '</div></div>' : '') +
+        '</div>' +
+        (e.fact ? '<div class="event-fact">' + e.fact + '</div>' : '') +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+function toggleEvent(uid) {
+  var el = document.getElementById(uid);
+  if (!el) return;
+  var isOpen = el.classList.contains('open');
+  document.querySelectorAll('.event.open').forEach(function(e) { e.classList.remove('open'); });
+  if (!isOpen) el.classList.add('open');
+}
+
+var tl = document.getElementById('timeline');
+var html = '';
+EVENTS.forEach(function(e, idx) { html += buildEvent(e, 'ev-' + idx); });
+tl.innerHTML = html;
+document.getElementById('eventCount').textContent = EVENTS.length;
+</script>
+</body>
+</html>

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prvi svetski rat — Savremeno — Pub Quiz</title>
+<link rel="manifest" href="../../manifest.json">
+<meta name="theme-color" content="#f3cfa4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pub Quiz">
+<link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+:root {
+  --bg: #f3cfa4;
+  --tint: #fcf1e4;
+  --tamnija: #e0a866;
+  --surface: #ffffff;
+  --surface2: #fcf1e4;
+  --surface3: #fcf1e4;
+  --accent: #2b2340;
+  --accent-dark: #15102a;
+  --accent-tint: #fcf1e4;
+  --text: #1f1830;
+  --muted: #564e66;
+  --border: rgba(43, 35, 64, 0.14);
+  --border2: rgba(43, 35, 64, 0.26);
+  --hover: #fcf1e4;
+  --sirina: 1000px;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Libre Franklin', system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+.intro-wrap { max-width: var(--sirina); margin: 0 auto; padding: 28px 20px 0; }
+.intro-text {
+  font-size: 16px; color: var(--muted); line-height: 1.75; border-left: 3px solid var(--accent);
+  padding-left: 16px; margin-bottom: 6px;
+}
+.stats-bar { max-width: var(--sirina); margin: 0 auto; padding: 14px 20px 0; }
+.stats-count { font-size: 14px; color: var(--muted); }
+.stats-count span { color: var(--accent); }
+.main-wrap { max-width: var(--sirina); margin: 0 auto; padding: 16px 20px 60px; }
+
+.map-wrap { max-width: var(--sirina); margin: 20px auto 0; padding: 0 20px; }
+.map-box { border: 1px solid var(--border2); border-radius: 10px; overflow: hidden; background: var(--surface); }
+.map-box img { width: 100%; max-height: 340px; object-fit: cover; object-position: center; display: block; }
+.map-caption { padding: 8px 14px; font-size: 14px; color: var(--muted); text-align: center; border-top: 1px solid var(--border); }
+footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2); font-size: 14px; color: var(--muted); }
+
+/* ── ZAJEDNIČKO: zaglavlje, dugmad, fokus ── */
+body { line-height: 1.5; background: var(--bg); color: var(--text); }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.topbar, .page-head { padding-inline: max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.topbar { position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; min-height: 54px; background: var(--bg); }
+.topbar a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; font-weight: 600; }
+.topbar a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 6px; padding-bottom: 20px; }
+.page-head h1 { font-size: 60px; line-height: 1.02; font-weight: 800; letter-spacing: -2.4px; text-wrap: balance; }
+.page-head p { font-size: 20px; line-height: 1.35; margin-top: 8px; }
+.page-head img { width: 124px; height: 124px; flex-shrink: 0; }
+@media (max-width: 600px) { .page-head { gap: 14px; padding-bottom: 14px; } .page-head h1 { font-size: 36px; letter-spacing: -1.4px; } .page-head p { font-size: 17px; } .page-head img { width: 88px; height: 88px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.timeline { margin-top: 14px; }
+.event { margin-bottom: 12px; cursor: pointer; }
+.event-card { background: var(--surface); border-radius: 28px; overflow: hidden; }
+.event-head { padding: 22px 26px 24px; display: flex; align-items: center; gap: 22px; }
+.event-thumb-wrap { flex-shrink: 0; width: 132px; height: 116px; border-radius: 20px; overflow: hidden; order: 2; }
+.event-thumb { width: 100%; height: 100%; object-fit: cover; display: block; }
+.event-main { flex: 1; min-width: 0; }
+.event-q { color: var(--muted); font-size: 17px; line-height: 1.35; font-weight: 500; }
+.event-title { font-size: 38px; line-height: 1.03; font-weight: 800; letter-spacing: -1.4px; margin: 6px 0; overflow-wrap: break-word; }
+.event-title span { display: block; font-size: 21px; line-height: 1.3; letter-spacing: -0.2px; font-weight: 700; margin-top: 6px; }
+.event-date { font-size: 18px; font-weight: 700; }
+.event-arrow { order: 3; flex-shrink: 0; width: 10px; height: 10px; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform 0.15s; }
+.event.open .event-arrow { transform: rotate(225deg); }
+.event-body { display: none; padding: 0 26px 28px; }
+.event.open .event-body { display: block; }
+.event-img { width: 100%; max-height: 420px; object-fit: cover; object-position: center 25%; border-radius: 20px; display: block; }
+.event-img-caption { font-size: 15px; color: var(--muted); margin: 8px 0 16px; }
+.event-desc { font-size: 18px; line-height: 1.6; max-width: 70ch; margin-bottom: 18px; }
+.event-meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px 24px; margin-bottom: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
+.event-meta-label { font-size: 15px; color: var(--muted); }
+.event-meta-val { font-size: 17px; font-weight: 700; line-height: 1.35; }
+.event-fact, .event-significance { background: var(--tint); border-radius: 20px; padding: 16px 20px; font-size: 18px; line-height: 1.55; }
+@media (max-width: 600px) { .event-head { padding: 18px 18px 20px; gap: 12px; } .event-title { font-size: 28px; letter-spacing: -0.9px; } .event-title span { font-size: 18px; } .event-q { font-size: 16px; } .event-thumb-wrap { width: 76px; height: 76px; border-radius: 16px; } .event-body { padding: 0 18px 20px; } .event-desc, .event-fact, .event-significance { font-size: 17px; } .event-meta-grid { grid-template-columns: 1fr; } }
+/* ── ZAJEDNIČKO: raspored, filteri, oznake ── */
+.wrap, .main, .main-wrap, .intro-wrap, .stats-bar { padding-inline: 20px !important; }
+.wrap, .main { padding-top: 14px !important; }
+.controls, .filters-wrap, .cat-tabs, .tabs, .tab-bar { background: none; border: 0; padding: 4px max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.wrap .controls { padding: 0; margin-bottom: 14px; }
+.intro, .intro-text { font-size: 18px; line-height: 1.6; color: var(--text); text-align: left; border: 0; padding: 0; max-width: 68ch; }
+.intro { margin-bottom: 18px; }
+.search-box, .search { min-height: 50px; padding: 0 20px; background: var(--surface); border: 1px solid transparent; border-radius: 24px; font-size: 17px; }
+.filter-btn, .fbtn, .filter button, .filters button { min-height: 44px; padding: 0 16px; background: var(--surface); border: 0; border-radius: 22px; color: var(--text); font-size: 16px; font-weight: 600; }
+.filter-btn:hover, .fbtn:hover { background: var(--accent-tint); }
+.filter-btn.active, .fbtn.active, .filter-btn[aria-pressed="true"] { background: var(--accent) !important; color: #fff !important; font-weight: 600; }
+.filter-label { font-size: 16px; }
+.results-count, .stats-count, .count { font-size: 16px; color: var(--text); }
+th { color: var(--text); }
+thead tr { background: none; border-bottom: 2px solid var(--text); }
+tr.highlight td, tr.nasi td { background: var(--accent-tint) !important; }
+.filter-label, .results-count, .count { color: var(--text); }
+footer { color: var(--text) !important; border: 0 !important; background: none !important; }
+footer a { color: inherit; font-weight: 600; }
+/* Tabele su na beloj ploči */
+table { background: var(--surface); border-collapse: separate !important; border-spacing: 0; border-radius: 28px; overflow: hidden; }
+th { padding-block: 16px !important; }
+thead tr { border: 0; }
+td { border-bottom: 1px solid var(--border); }
+tbody tr { border: 0 !important; }
+tbody tr:last-child td { border-bottom: 0; }
+th:first-child, td:first-child { padding-left: 24px !important; }
+/* Podaci: ime i broj su najveći */
+.btn { min-height: 44px; border-radius: 22px !important; padding: 0 16px; background: var(--surface); border: 0; color: var(--text); font-size: 16px; font-weight: 600; }
+.tab-nav { background: none; border-bottom: 2px solid var(--border); padding: 0 max(4px, calc((100% - var(--sirina)) / 2 + 4px)); }
+.cat-tabs { border-bottom: 2px solid var(--border); padding-block: 0; }
+.tab-btn, .cat-tab { font-size: 16px; font-weight: 600; }
+td { font-size: 16px; }
+td.winner, td.film-title, .td-winner, .td-champ, .td-country { font-size: 21px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; }
+td.year, .td-season, .td-year, .td-score { font-size: 17px; font-weight: 800; }
+.td-gold, .td-silver, .td-bronze, .td-total { font-size: 18px; font-weight: 700; color: var(--text); }
+.td-total { color: var(--accent); }
+.nin-card, .m-card, .ath-card, .mob-card, .wc-card, .winner-card, .stat-card, .leg-card, .promena-card, .figure-card, .sport-card, .club-card, .record-card, .league-header, .city-card, .card { border-color: transparent !important; border-radius: 28px !important; }
+.m-card.highlight, .m-card.nasi, .mob-card.highlight, .mob-card.nasi, .winner-card.nasi-card, .nin-card.highlight, .ath-card.highlight { background: var(--accent-tint) !important; }
+.nin-card-winner, .m-winner, .m-champ, .m-name, .mob-winner, .ath-name { font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -1.1px; color: var(--accent); }
+.nin-card-year, .m-season, .mob-year { font-size: 17px; font-weight: 700; color: var(--text); }
+.nin-card-roman { font-size: 18px; font-weight: 700; }
+.nin-card-meta, .m-runner, .m-mvp, .m-scorer, .m-fact, .mob-detail, .mob-fact, .card-fact, .card-athletes { font-size: 16px; }
+.m-score, .ath-sport { font-size: 18px; font-weight: 700; color: var(--text); }
+.ath-desc { font-size: 16px; }
+.wc-name { font-size: 17px; }
+.wc-count, .stat-card .stat-value { font-size: 48px; line-height: 1; font-weight: 800; letter-spacing: -1px; }
+.section-title { font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -1.1px; color: var(--text); border: 0; }
+.note { font-size: 16px; border: 0; padding-inline: 0; }
+.cat-badge, .era-tag, .season-tag, .pos-tag, .tag-season, .status-tag, .promena-tag, .figure-tag, .tag, .region-tag { background: var(--tint) !important; border: 0 !important; border-radius: 14px !important; padding: 3px 10px !important; color: var(--text) !important; font-weight: 500; }
+.year-badge { background: none; border: 0; padding: 0; font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -1.6px; color: var(--text); }
+.card-list { gap: 10px !important; }
+.tab-btn, .cat-tab { color: var(--text); }
+.no-results, .empty { color: var(--text); }
+.wrap h2, .main h2 { font-size: 32px; line-height: 1.1; font-weight: 800; letter-spacing: -1.1px; color: var(--text); }
+.btn[aria-pressed="true"], .btn.active, .btn.on { background: var(--accent); color: #fff; }
+.map-box { border: 0; border-radius: 28px; overflow: hidden; background: var(--surface); }
+.map-caption { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Navigacija">
+  <a href="../../index.html" class="header-back">&#8592; Pub Quiz</a>
+  <a href="../../index.html#istorija">Istorija</a>
+</nav>
+<header class="page-head">
+  <div>
+    <h1>Prvi svetski rat</h1>
+    <p>Od Sarajeva 1914. do Versaja 1919.</p>
+  </div>
+  <img src="../../assets/img/crtezi/istorija.svg" alt="" width="124" height="124">
+</header>
+
+<div class="intro-wrap">
+  <p class="intro-text">Rat koji je počeo napadom na Srbiju i u kom je ona izgubila veći deo stanovništva nego gotovo iko drugi. Zato se kod nas pita i Marna i Kolubara. Ovde su i svetske i naše bitke, redom.</p>
+</div>
+
+<div class="stats-bar">
+  <div class="stats-count">Događaja: <span id="eventCount">16</span></div>
+</div>
+
+<div class="main-wrap">
+  <div class="timeline" id="timeline"></div>
+</div>
+
+<footer><a href="../../kviz/index.html?k=istorija">Kviz iz ove runde</a></footer>
+
+<script>
+var EVENTS = [
+  {
+    displayYear: '28. jun 1914.',
+    q: 'Ko je ubio Franca Ferdinanda?', title: 'Gavrilo Princip — Sarajevski atentat',
+    desc: 'Austrougarski prestolonaslednik je na Vidovdan došao u Sarajevo. Nedeljko Čabrinović je bacio bombu, ali se odbila od automobila. Posle prijema je vozač pogrešno skrenuo i stao tačno ispred Principa. On je sa dva hica ubio Franca Ferdinanda i njegovu ženu Sofiju. Princip je bio član Mlade Bosne i imao je 19 godina.',
+    place: 'Sarajevo, danas Bosna i Hercegovina',
+    figures: 'Gavrilo Princip, Franc Ferdinand, Nedeljko Čabrinović',
+    fact: 'Princip je bio premlad za smrtnu kaznu, pa je dobio dvadeset godina. Umro je od tuberkuloze u Terezinu u aprilu 1918, pola godine pre kraja rata. Priča da je baš tada jeo sendvič izmišljena je mnogo kasnije.'
+  },
+  {
+    displayYear: '28. jul 1914.',
+    q: 'Koja država je prva objavila rat, i kome?', title: 'Austrougarska Srbiji — telegramom',
+    desc: 'Beč je Srbiji dao ultimatum od deset tačaka i 48 sati. Srbija je prihvatila skoro sve, osim da austrijski organi vode istragu na njenoj teritoriji. Rat je objavljen 28. jula, i to običnim telegramom. Onda je krenula lančana reakcija saveza: Rusija, Nemačka, Francuska, Britanija. Za nedelju dana ratovala je skoro cela Evropa.',
+    place: 'Beč i Niš',
+    figures: 'Franc Jozef, Nikola Pašić, Vilhelm II',
+    fact: 'Telegram je stigao Nikoli Pašiću u Niš, za vreme ručka. Vlada je tamo pobegla iz Beograda, pa je Niš bio ratna prestonica Srbije.'
+  },
+  {
+    displayYear: 'Avgust 1914.',
+    q: 'Koja bitka je prva saveznička pobeda u ratu?', title: 'Cerska bitka — Stepa Stepanović postaje vojvoda',
+    desc: 'Austrougari su prešli Drinu 12. avgusta i mislili da će brzo biti gotovo. Srpska vojska ih je sačekala na planini Cer, i to posle usiljenog marša, noću i po kiši. Za nekoliko dana su vraćeni preko reke. Stepa Stepanović je zbog te pobede postao vojvoda. U Mačvi su za to vreme austrougarske jedinice ubile hiljade civila.',
+    place: 'Planina Cer, zapadna Srbija',
+    figures: 'Stepa Stepanović, Oskar Poćorek',
+    fact: 'Zločine u Mačvi je istražio Švajcarac Arčibald Rajs, jedan od pionira forenzike. Ostao je u Srbiji do smrti, a njegovo srce je u urni odneto na Kajmakčalan.'
+  },
+  {
+    displayYear: 'Septembar 1914.',
+    q: 'Na kojoj reci su Francuzi zaustavili Nemce pred Parizom?', title: 'Marna — i počinje rovovski rat',
+    desc: 'Nemački plan je bio da se Francuska slomi za šest nedelja, pa da se sve okrene na Rusiju. Stigli su na nekoliko desetina kilometara od Pariza. Na Marni su ih Francuzi i Britanci zaustavili i vratili. Obe strane su se ukopale, i linija rovova je išla od Severnog mora do Švajcarske. Sledeće tri i po godine jedva da se pomerila.',
+    place: 'Reka Marna, Francuska',
+    figures: 'Žozef Žofr, Helmut fon Moltke Mlađi',
+    fact: 'Nekoliko hiljada vojnika je na front odvezeno pariskim taksijima. Taksimetri su radili, a račun od 70.012 franaka platila je država.'
+  },
+  {
+    displayYear: 'Decembar 1914.',
+    q: 'Koja bitka se i danas proučava zbog srpskog preokreta u decembru 1914?', title: 'Kolubarska bitka — Živojin Mišić se povlači, pa napada',
+    desc: 'Austrougari su zauzeli i Beograd, a srpska vojska je ostala bez granata. Mišić je tražio da se Prva armija povuče, da se ljudi odmore i dočekaju municiju iz Francuske. Onda je početkom decembra krenuo u napad koji niko nije očekivao. Za dve nedelje je cela zemlja bila slobodna. Poćorek je smenjen, a Mišić je postao vojvoda.',
+    place: 'Reka Kolubara i Suvobor',
+    figures: 'Živojin Mišić, Radomir Putnik, kralj Petar I',
+    fact: 'Stari kralj Petar je sa puškom došao među vojnike na front. Po čuvenoj priči im je rekao da ko hoće može kući, a on ostaje. U bici je bio i đački bataljon, čuvenih 1.300 kaplara.'
+  },
+  {
+    displayYear: 'Božić 1914.',
+    q: 'Šta se spontano dogodilo u rovovima na zapadu za Božić 1914?', title: 'Božićno primirje — neprijatelji se rukuju',
+    desc: 'Na delovima fronta u Flandriji nemački vojnici su na Badnje veče stavili jelke na ivicu rova i zapevali. Britanci su odgovorili pesmom. Sutradan su izašli na ničiju zemlju, sahranili mrtve i razmenili cigarete, dugmad i konzerve. Tu i tamo se igrao i fudbal. Komande su to zabranile, i sledećih godina se više nije ponovilo u toj meri.',
+    place: 'Flandrija, Belgija',
+    figures: 'Obični vojnici obe strane',
+    fact: 'Priča o velikoj fudbalskoj utakmici je verovatno naduvana. Loptalo se na nekoliko mesta, a čuveni rezultat, 3:2 za Nemce, potiče iz priče koju je Robert Grejvs objavio 1962.'
+  },
+  {
+    displayYear: '1915.',
+    q: 'Gde su Turci odbili veliko savezničko iskrcavanje 1915?', title: 'Galipolje — propada Čerčilov plan',
+    desc: 'Saveznici su hteli da probiju Dardanele, zauzmu Istanbul i otvore put do Rusije. Iskrcali su se 25. aprila 1915. i ostali zaglavljeni ispod turskih brda. Posle osam i po meseci su se povukli. Čerčil je, kao ministar mornarice, izgubio položaj. Turska odbrana je proslavila oficira Mustafu Kemala, kasnijeg Ataturka.',
+    place: 'Poluostrvo Galipolje, Turska',
+    figures: 'Vinston Čerčil, Mustafa Kemal Ataturk',
+    fact: 'Australija i Novi Zeland 25. april slave kao dan svojih vojnika, dan ANZAK. Najuspešniji deo cele operacije bilo je povlačenje: izvučeno je preko 100.000 ljudi gotovo bez gubitaka.'
+  },
+  {
+    displayYear: 'Oktobar 1915.',
+    q: 'Ko je vojnicima u odbrani Beograda rekao da su izbrisani iz spiska živih?', title: 'Major Dragutin Gavrilović — odbrana Beograda',
+    desc: 'U oktobru 1915. na Srbiju su udarili Nemci, Austrougari i, sa leđa, Bugari. Major Gavrilović je 7. oktobra na Dorćolu poveo ostatke jedinice u juriš na Dunavu. Rekao im je da je vrhovna komanda njihov puk već izbrisala iz svog brojnog stanja i da više ne moraju da brinu za svoje živote. Skoro svi su izginuli. Gavrilović je teško ranjen, ali je preživeo.',
+    place: 'Dunavski kej, Dorćol, Beograd',
+    figures: 'Dragutin Gavrilović, August fon Makenzen',
+    fact: 'Nemački feldmaršal Makenzen je u Beogradu podigao spomenik srpskim vojnicima, sa natpisom „Ovde počivaju srpski junaci“. Stoji i danas na Banovom brdu, u Ulici kneza Višeslava.'
+  },
+  {
+    displayYear: 'Zima 1915–1916.',
+    q: 'Preko koje zemlje se srpska vojska povukla na more?', title: 'Albanija — Albanska golgota i ostrvo Krf',
+    desc: 'Vojska nije htela da se preda, pa je u novembru i decembru krenula preko zavejanih planina Albanije i Crne Gore. Išli su vojnici, kralj, vlada i desetine hiljada civila. Od hladnoće, gladi, bolesti i napada umrli su mnogi, a procene se veoma razlikuju. Savezničkim brodovima je do kraja februara na Krf prebačeno oko 135.000 ljudi. Na ostrvu Vido su toliko umirali da su ih spuštali u more.',
+    place: 'Albanija i Krf, Grčka',
+    figures: 'Petar I, Radomir Putnik, regent Aleksandar',
+    fact: 'O morskom groblju kod Vida govori „Plava grobnica“ Milutina Bojića. Pesnik je i sam umro u Solunu 1917, sa 25 godina. A na Krfu je tada nastala i pesma „Tamo daleko“.'
+  },
+  {
+    displayYear: '1916.',
+    q: 'Koja bitka u Francuskoj je 1916. trajala oko 300 dana?', title: 'Verden — „Neće proći“',
+    desc: 'Nemci su u februaru 1916. napali utvrđeni Verden, koji Francuzi nisu mogli da puste zbog ponosa. Izginulo je ili ranjeno oko 700.000 ljudi, a linija je na kraju ostala skoro ista. Branio ga je Filip Peten, tada junak. U Drugom svetskom ratu će isti čovek voditi vladu koja sarađuje sa Hitlerom. U julu iste godine počela je i bitka na Somi.',
+    place: 'Verden, Francuska',
+    figures: 'Filip Peten, Erih fon Falkenhajn',
+    fact: 'Na Somi su 1. jula Britanci imali 57.000 izbačenih iz stroja za jedan dan, najgori dan u istoriji njihove vojske. Tamo su se u septembru prvi put pojavili i tenkovi.'
+  },
+  {
+    displayYear: 'Septembar 1916.',
+    q: 'Koji planinski vrh je srpska vojska osvojila 1916. i tako se vratila u otadžbinu?', title: 'Kajmakčalan — 2.521 metar',
+    desc: 'Sa Krfa je vojska prebačena na Solunski front. U septembru 1916. napali su bugarske položaje na najvišem vrhu Nidže, na golom kamenu. Vrh je nekoliko puta prelazio iz ruke u ruku i konačno je zauzet 30. septembra. U novembru je oslobođen i Bitolj. Bio je to prvi komad zemlje na koji su se vratili posle skoro godinu dana.',
+    place: 'Planina Nidže, granica Grčke i Severne Makedonije',
+    figures: 'Vojvoda Mišić, Vojvoda Vuk, Živko Pavlović',
+    fact: 'Na vrhu je kapela sa natpisom: „Mojim div-junacima, neustrašivim i vernim, koji grudima svojim otvoriše vrata slobodi…“ Potpisan je Aleksandar, tada regent.'
+  },
+  {
+    displayYear: '1917.',
+    q: 'Koja velika sila je ušla u rat 1917, a koja je iz njega izašla?', title: 'Ušle SAD, izašla Rusija — godina preokreta',
+    desc: 'Nemačka je počela da potapa sve brodove oko Britanije, a uz to je tajno ponudila Meksiku savez protiv SAD. Britanci su telegram dešifrovali, i Amerika je u aprilu objavila rat. U Rusiji je u martu pao car, a u novembru su vlast uzeli Lenjin i boljševici. Mir sa Nemačkom su potpisali u Brest-Litovsku u martu 1918. Nemci su time dobili ruke da krenu na zapad pre nego što Amerikanci stignu u punom broju.',
+    place: 'Vašington i Petrograd',
+    figures: 'Vudro Vilson, Lenjin, Nikolaj II',
+    fact: 'Lenjina su Nemci sami prevezli iz Švajcarske, vozom kroz svoju zemlju, da oslabi Rusiju. A Oktobarska revolucija je bila u novembru, jer je Rusija još koristila stari kalendar.'
+  },
+  {
+    displayYear: '15. septembar 1918.',
+    q: 'Koji front je probijen u septembru 1918, posle čega je Bugarska izašla iz rata?', title: 'Solunski front — proboj kod Dobrog polja',
+    desc: 'Srpske i francuske jedinice su kod Dobrog polja probile planinske položaje koji su važili za neosvojive. Bugarska je kapitulirala 29. septembra, prva od Centralnih sila. Srpska vojska je napredovala tako brzo da snabdevanje nije moglo da je stigne. Beograd je oslobođen 1. novembra. Za 45 dana pređeno je oko 600 kilometara, uglavnom peške.',
+    place: 'Dobro polje, danas Severna Makedonija',
+    figures: 'Franše d’Epere, Živojin Mišić, Petar Bojović',
+    fact: 'Francuz Franše d’Epere je dobio titulu počasnog vojvode srpske vojske, a njegovo ime i danas nosi bulevar u Beogradu. Nemački car je bugarskom poslao telegram: sramota, 62.000 Srba odlučilo je rat.'
+  },
+  {
+    displayYear: '11. novembar 1918.',
+    q: 'Kog dana i u koliko sati je završen Prvi svetski rat?', title: '11. 11. u 11 sati — primirje u Kompijenju',
+    desc: 'Primirje je potpisano u železničkom vagonu u šumi kod Kompijenja, oko pet ujutru, a stupilo je na snagu u jedanaest. U međuvremenu se i dalje ginulo. Rat je odneo oko devet miliona vojnika i milione civila. Nestala su četiri carstva: austrougarsko, nemačko, rusko i osmansko. Srbija je izgubila veći deo stanovništva nego gotovo iko drugi, a procene idu i do četvrtine.',
+    place: 'Kompijenj, Francuska',
+    figures: 'Ferdinand Foš, Matijas Ercberger',
+    fact: 'Hitler je 1940. naredio da se isti vagon izvuče iz muzeja, na isto mesto, da u njemu Francuska potpiše svoju predaju. U Srbiji je Dan primirja praznik, a amblem je cvet Natalijina ramonda.'
+  },
+  {
+    displayYear: '1. decembar 1918.',
+    q: 'Koja država je proglašena 1. decembra 1918. u Beogradu?', title: 'Kraljevstvo SHS — Srba, Hrvata i Slovenaca',
+    desc: 'Regent Aleksandar je u kući Krsmanovića na Terazijama proglasio ujedinjenje. Nekoliko dana ranije Srbiji su se pripojile Vojvodina i Crna Gora. Prvi put su Južni Sloveni živeli u jednoj državi, ali svako ju je drugačije zamišljao. Ime Jugoslavija je dobila 1929, kad je kralj Aleksandar ukinuo parlament.',
+    place: 'Terazije, Beograd',
+    figures: 'Regent Aleksandar Karađorđević, Svetozar Pribićević',
+    fact: 'Kralj Petar I je tada još bio živ, ali star i bolestan, pa je umesto njega vladao sin. Petar je umro 1921.'
+  },
+  {
+    displayYear: '28. jun 1919.',
+    q: 'Kojim mirom je Nemačka kažnjena posle Prvog svetskog rata?', title: 'Versajski mir — tačno pet godina posle atentata',
+    desc: 'Nemačka je morala da prihvati krivicu za rat, da plati ogromnu odštetu i da svede vojsku na 100.000 ljudi. Izgubila je Alzas i Lorenu i sve kolonije. Osnovano je Društvo naroda, preteča UN, a SAD u njega nikad nisu ušle, iako je ideja bila njihova. U Nemačkoj su mir doživeli kao poniženje. Od toga će Hitler napraviti karijeru.',
+    place: 'Versaj, Francuska',
+    figures: 'Vudro Vilson, Žorž Klemanso, Dejvid Lojd Džordž',
+    fact: 'Maršal Foš je, navodno, rekao: ovo nije mir, nego primirje na dvadeset godina. Pogodio je u godinu. Poslednju ratu duga vezanog za odštetu Nemačka je platila 2010.'
+  }
+];
+
+function buildEvent(e, uid) {
+  var thumbHtml = e.img
+    ? '<img src="' + e.img + '" alt="" class="event-thumb" loading="lazy" onerror="this.style.display=\'none\'">'
+    : '';
+  var imgHtml = e.img
+    ? '<img src="' + e.img + '" alt="' + e.title + '" class="event-img" loading="lazy" onerror="this.style.display=\'none\';var c=this.nextElementSibling;if(c)c.style.display=\'none\'">' +
+      '<p class="event-img-caption">' + (e.imgCaption || '') + '</p>'
+    : '';
+  return '<div class="event" id="' + uid + '" onclick="toggleEvent(\'' + uid + '\')">' +
+    '<div class="event-card">' +
+      '<div class="event-head">' +
+        (thumbHtml ? '<div class="event-thumb-wrap">' + thumbHtml + '</div>' : '') +
+        
+        '<div class="event-main"><div class="event-q">' + e.q + '</div><div class="event-title">' + e.title.replace(/ — (.*)/, '<span>$1</span>') + '</div><div class="event-date">' + e.displayYear + '</div></div>' +
+        '<div class="event-arrow" aria-hidden="true"></div>' +
+      '</div>' +
+      '<div class="event-body">' +
+        imgHtml +
+        '<div class="event-desc">' + e.desc + '</div>' +
+        '<div class="event-meta-grid">' +
+          (e.place   ? '<div class="event-meta-item"><div class="event-meta-label">Lokacija</div><div class="event-meta-val">' + e.place + '</div></div>' : '') +
+          (e.figures ? '<div class="event-meta-item"><div class="event-meta-label">Li&#269;nosti</div><div class="event-meta-val">' + e.figures + '</div></div>' : '') +
+        '</div>' +
+        (e.fact ? '<div class="event-fact">' + e.fact + '</div>' : '') +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+function toggleEvent(uid) {
+  var el = document.getElementById(uid);
+  if (!el) return;
+  var isOpen = el.classList.contains('open');
+  document.querySelectorAll('.event.open').forEach(function(e) { e.classList.remove('open'); });
+  if (!isOpen) el.classList.add('open');
+}
+
+var tl = document.getElementById('timeline');
+var html = '';
+EVENTS.forEach(function(e, idx) { html += buildEvent(e, 'ev-' + idx); });
+tl.innerHTML = html;
+document.getElementById('eventCount').textContent = EVENTS.length;
+</script>
+</body>
+</html>
