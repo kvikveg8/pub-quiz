@@ -29,13 +29,14 @@ pub-quiz/
 ├── index.html                    # Home page — 8 rounds, all topic cards
 ├── manifest.json                 # PWA manifest
 ├── sw.js                         # Service worker (offline caching)
-├── icon.svg                      # App icon (white PQ on burgundy)
+├── icon.svg                      # App icon (dark PQ on yellow)
 ├── CLAUDE.md                     # This file
 │
 ├── assets/
 │   ├── font/                     # Libre Franklin, self-hosted (OFL)
 │   └── img/
 │       ├── icon-180/192/512.png  # PWA icons, rendered from icon.svg
+│       ├── crtezi/              # One drawing per round (SVG)
 │       ├── mape/                 # Continent maps (SVG), loaded by geografija/zastave
 │       ├── zastave/              # One flag per country, <ISO code>.webp
 │       ├── egipat/ grcka/ rim/ kina/ indija/
@@ -102,7 +103,24 @@ pub-quiz/
 
 ## Design System
 
-Light gray page, white cards, **one accent colour (burgundy)**. No second accent, no rainbow categories, no emoji in titles, buttons or cards for topics. Exceptions: flags, chemical element groups, the dark sky in `suncevSistem`.
+**Pastelne velike karte.** Every round has its own pastel page colour and its own drawing. On top of it: white cards with very large, dark titles. Text, buttons and active states are always dark ink. No other colours. Exceptions: flags, chemical element groups, the dark sky in `suncevSistem`.
+
+### Round colours
+
+| Round | `--bg` | `--tint` | `--tamnija` |
+|---|---|---|---|
+| film | `#ffc9b8` | `#fff0eb` | `#f29c82` |
+| geografija | `#b9dcf7` | `#eaf5fd` | `#86bfe8` |
+| knjizevnost | `#fbe08a` | `#fdf6d9` | `#e9bf3f` |
+| svastara1 | `#d6c6fa` | `#f2edfd` | `#b49cf0` |
+| sport | `#b8e6c1` | `#eaf7ed` | `#8fcf9d` |
+| istorija | `#f3cfa4` | `#fcf1e4` | `#e0a866` |
+| muzika | `#c3cdfb` | `#eef1fe` | `#98a8f2` |
+| svastara2 | `#f9c3dc` | `#fdeef5` | `#ee94bd` |
+
+- Topic pages set the three variables in `:root`, and the same `--bg` in `meta name="theme-color"`.
+- `index.html` and `kviz/index.html` hold all rounds as `[data-round="..."]`, and JS sets `data-round` on `body`. Without a round the page is yellow (`#fbe08a`).
+- `assets/img/crtezi/<round>.svg` is the drawing: only `#2b2340` and white, viewBox 120x120. `mix.svg` is for all rounds together.
 
 ### CSS Custom Properties
 
@@ -110,28 +128,28 @@ Always use variables, never hardcode hex:
 
 ```css
 :root {
-  --bg: #f1efef;          /* page */
-  --surface: #ffffff;     /* cards, buttons, inputs */
-  --surface2: #f7f5f5;
-  --surface3: #e9e5e6;    /* small tags */
-  --accent: #8a1f3d;      /* answers, links, active buttons */
-  --accent-dark: #6d1730; /* hover on accent */
-  --accent-tint: #f6e9ed; /* fun-fact box, highlighted row, hover */
-  --text: #221c1e;
-  --muted: #665a5e;       /* questions, helper text */
-  --border: #ddd7d9;
-  --border2: #c6bdc0;
-  --sirina: 860px;        /* content width of the page, aligns the header */
+  --bg: #b9dcf7;          /* page, colour of the round */
+  --tint: #eaf5fd;        /* fun-fact box, tags, hover */
+  --tamnija: #86bfe8;     /* quiz answers, map countries */
+  --surface: #ffffff;     /* cards, inputs, filter buttons */
+  --accent: #2b2340;      /* ink: titles, active buttons, main button */
+  --accent-dark: #15102a; /* hover on accent */
+  --text: #1f1830;
+  --muted: #564e66;       /* questions, helper text */
+  --border: rgba(43, 35, 64, 0.14);
+  --border2: rgba(43, 35, 64, 0.26);
+  --sirina: 1180px;       /* content width: 1180px for grids and wide tables, 1000px for reading */
 }
 ```
 
-### Typography
+### Typography and shapes
 
 - Font: `'Libre Franklin', system-ui, sans-serif`, loaded with two `@font-face` rules (latin, latin-ext) from `assets/font/`. Never from Google Fonts.
-- Page `h1`: 42px (32px on phone), weight 800, tight letter-spacing.
-- The answer (name, title, winner, number) is always the biggest thing on a card: 22–28px, weight 800, `--accent`.
+- Page `h1`: 60px on desktop, 36px on phone, weight 800, tight letter-spacing.
+- The answer (name, title, winner, number) is always the biggest thing on a card: 28–48px, weight 800. On `.item` cards, titles longer than 12 characters get the class `duze` and a smaller size.
 - Sentence case. No uppercase, no wide letter-spacing, no italics.
-- Corners 6px. No shadows or gradients.
+- Corners: 28–32px on cards and tables, 20px on boxes inside cards, full pill on buttons, filters and search. No gradients.
+- Phone and desktop are designed separately: cards go 3 per row on desktop, 1 on phone. On the home page the rounds are stacked bands: full width on phone, a column next to the daily question on desktop. Check both 390px and 1280px.
 
 ### Page header (all pages except `index.html`)
 
@@ -141,8 +159,11 @@ Always use variables, never hardcode hex:
   <a href="../../index.html#sport">Sport</a>
 </nav>
 <header class="page-head">
-  <h1>Naslov</h1>
-  <p>Kratak opis</p>
+  <div>
+    <h1>Naslov</h1>
+    <p>Kratak opis</p>
+  </div>
+  <img src="../../assets/img/crtezi/sport.svg" alt="" width="124" height="124">
 </header>
 ```
 
@@ -226,7 +247,7 @@ Topic cards are real links. A topic that does not exist yet is a `<div class="to
 
 ## Stranice sa karticama
 
-`film/reditelji`, `film/citati`, `knjizevnost/srpskiPisci`, `muzika/kompozitori`, `svastara1/zivotinje`, `svastara2/pronalasci` i `svastara2/bogovi` imaju isti kod: `DATA` sa poljima `q` (pitanje), `tag`, `title` (odgovor), `sub`, `f` (filter), `info`, `desc`, `fact`, a prikaz je `<details>`. Nova stavka je samo nov objekat u `DATA`. Kartica izgleda kao pitanje i odgovor: `q` je sivo, `title` najveći, ispod je `sub`. Pitanje ne sme da sadrži odgovor i mora imati samo jedan tačan. U `film/citati` nema `q`, jer je naslov sam citat. U `film/citati` film sme da stoji samo u `info`, `desc` i `fact`, jer se oni vide tek kad se kartica otvori.
+`film/reditelji`, `film/citati`, `knjizevnost/srpskiPisci`, `muzika/kompozitori`, `svastara1/zivotinje`, `svastara2/pronalasci` i `svastara2/bogovi` imaju isti kod: `DATA` sa poljima `q` (pitanje), `tag`, `title` (odgovor), `sub`, `f` (filter), `info`, `desc`, `fact`, a prikaz je `<details>`. Nova stavka je samo nov objekat u `DATA`. Kartica izgleda kao pitanje i odgovor: `q` je manje i sivo, `title` najveći, ispod je `sub`. Pitanje ne sme da sadrži odgovor i mora imati samo jedan tačan. U `film/citati` nema `q`, jer je naslov sam citat. U `film/citati` film sme da stoji samo u `info`, `desc` i `fact`, jer se oni vide tek kad se kartica otvori.
 
 U `muzika/evrovizija` posle svakog takmičenja dodati red u `POBEDNICI` i `NASI` i proveriti karticu Rekordi.
 

@@ -1,10 +1,19 @@
 // Povećaj broj verzije kad dodaš novu stranicu na spisak ili promeniš ovaj fajl.
-var CACHE = 'pubquiz-v8';
+var CACHE = 'pubquiz-v9';
 var PRECACHE = [
   './',
   'manifest.json',
   'icon.svg',
   'assets/font/libre-franklin-latin.woff2',
+  'assets/img/crtezi/film.svg',
+  'assets/img/crtezi/geografija.svg',
+  'assets/img/crtezi/knjizevnost.svg',
+  'assets/img/crtezi/svastara1.svg',
+  'assets/img/crtezi/sport.svg',
+  'assets/img/crtezi/istorija.svg',
+  'assets/img/crtezi/muzika.svg',
+  'assets/img/crtezi/svastara2.svg',
+  'assets/img/crtezi/mix.svg',
   'assets/font/libre-franklin-latin-ext.woff2',
   'assets/img/icon-180.png',
   'film/citati/index.html',
