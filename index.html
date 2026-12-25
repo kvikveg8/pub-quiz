@@ -67,8 +67,8 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .plan-link strong { display: block; font-size: 26px; line-height: 1.15; font-weight: 800; letter-spacing: -0.8px; }
 .btn-main { display: flex; align-items: center; justify-content: center; min-height: 68px; margin-top: 16px; background: var(--accent); color: #fff; text-decoration: none; font-size: 21px; font-weight: 700; border-radius: 34px; }
 .btn-main:hover { background: var(--accent-dark); }
-.btn-row { display: flex; gap: 10px; margin-top: 10px; }
-.btn-row a { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 56px; background: var(--surface); color: var(--text); text-decoration: none; font-size: 18px; font-weight: 700; border-radius: 28px; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.btn-row a { flex: 1 1 40%; display: flex; align-items: center; justify-content: center; min-height: 56px; background: var(--surface); color: var(--text); text-decoration: none; font-size: 18px; font-weight: 700; border-radius: 28px; }
 .btn-row a:hover { background: var(--tint); }
 
 .daily { background: var(--surface); border-radius: 32px; padding: 32px 36px 36px; }
@@ -197,10 +197,9 @@ footer { text-align: center; padding: 20px; font-size: 16px; }
         <a href="kviz/index.html" class="btn-main">Počni kviz</a>
         <div class="btn-row">
           <a href="kviz/index.html?k=ekipa">Kviz za ekipu</a>
+          <a href="kviz/index.html?k=slike">Pitanja sa slikom</a>
+          <a href="kviz/index.html?k=aktuelnosti">Aktuelnosti</a>
           <a href="kviz/index.html?k=greske">Moje greške</a>
-        </div>
-        <div class="btn-row">
-          <a href="kviz/index.html?k=aktuelnosti">Aktuelnosti: vesti, sport, nagrade</a>
         </div>
       </section>
       <section aria-label="Runde i teme">

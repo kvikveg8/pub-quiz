@@ -1,5 +1,5 @@
 // Povećaj broj verzije kad dodaš novu stranicu na spisak ili promeniš ovaj fajl.
-var CACHE = 'pubquiz-v11';
+var CACHE = 'pubquiz-v12';
 var PRECACHE = [
   './',
   'manifest.json',
