@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Filmski citati — Pub Quiz</title>
+<link rel="manifest" href="../../manifest.json">
+<meta name="theme-color" content="#241508">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pub Quiz">
+<link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #1a0f05;
+  --surface: #241508;
+  --surface2: #2e1c0a;
+  --surface3: #3a2410;
+  --gold: #c9a227;
+  --gold2: #e8c84a;
+  --gold-dim: #a58a3c;
+  --text: #f0e6d0;
+  --muted: #b39b78;
+  --border: #3a2a12;
+  --border2: #4a3518;
+  --era-color: #e07a5f;
+}
+body { background: var(--bg); color: var(--text); font-family: Georgia, 'Times New Roman', serif; min-height: 100vh; line-height: 1.5; }
+button, input { font-family: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
+header {
+  background: var(--surface); border-bottom: 2px solid var(--border2);
+  padding: 14px 24px; display: flex; align-items: center; gap: 20px;
+  position: sticky; top: 0; z-index: 100;
+}
+.header-back { color: var(--gold2); text-decoration: none; font-size: 14px; padding: 8px 12px; border: 1px solid var(--border2); border-radius: 6px; white-space: nowrap; }
+.header-back:hover { background: var(--surface3); }
+.header-title { flex: 1; text-align: center; }
+.header-title h1 { font-size: 22px; line-height: 1.2; color: var(--gold2); font-weight: normal; letter-spacing: 1px; }
+.header-title p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.header-spacer { width: 100px; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 24px 20px 60px; }
+.intro { font-size: 16px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; max-width: 65ch; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+.search { flex: 1 1 220px; background: var(--surface); border: 1px solid var(--border2); border-radius: 6px; padding: 10px 14px; color: var(--text); font-size: 16px; }
+.search::placeholder { color: var(--muted); }
+.btn { background: none; border: 1px solid var(--border2); border-radius: 6px; color: var(--muted); padding: 9px 13px; font-size: 14px; cursor: pointer; }
+.btn:hover { color: var(--text); border-color: var(--era-color); }
+.btn.active { background: var(--era-color); border-color: var(--era-color); color: var(--bg); }
+.count { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+.empty { color: var(--muted); padding: 40px 0; text-align: center; }
+footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2); font-size: 13px; color: var(--muted); }
+footer a { color: var(--gold2); }
+.item { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; }
+.item[open] { border-color: var(--era-color); }
+.item summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 116px 1fr 18px; gap: 4px 16px; align-items: baseline; padding: 14px 16px; }
+.item summary::-webkit-details-marker { display: none; }
+.item summary::after { content: '\25B8'; color: var(--muted); grid-column: 3; grid-row: 1; transition: transform 0.15s; }
+.item[open] summary::after { transform: rotate(90deg); color: var(--era-color); }
+.item-tag { color: var(--era-color); font-size: 15px; }
+.item-title { font-size: 18px; line-height: 1.3; }
+.item-sub { grid-column: 2; font-size: 14px; color: var(--muted); }
+.item-body { padding: 0 16px 18px 148px; }
+.item-body p { font-size: 15px; line-height: 1.7; max-width: 65ch; }
+.item-info { color: var(--gold2); margin-bottom: 8px; }
+.item-fact { background: var(--surface2); border-radius: 6px; padding: 12px 14px; margin-top: 12px; }
+@media (max-width: 600px) {
+  .item summary { grid-template-columns: 1fr 18px; }
+  .item summary::after { grid-column: 2; }
+  .item-tag, .item-title, .item-sub { grid-column: 1; }
+  .item-body { padding: 0 16px 16px; }
+}
+@media (max-width: 600px) {
+  header { padding: 10px 14px; gap: 12px; }
+  .header-back { flex-shrink: 0; }
+  .header-title { text-align: left; min-width: 0; }
+  .header-title h1 { font-size: 18px; }
+  .header-spacer { display: none; }
+  .wrap { padding: 18px 14px 48px; }
+  .search { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="../../index.html" class="header-back">&#8592; Pub Quiz</a>
+  <div class="header-title">
+    <h1>💬 FILMSKI CITATI</h1>
+    <p>Prepoznaj film po rečenici</p>
+  </div>
+  <div class="header-spacer"></div>
+</header>
+
+<main class="wrap">
+  <p class="intro">Pročitaj rečenicu, seti se filma, pa dodirni da proveriš. Ispod svake stoji prevod ili mali trag, a rešenje je sakriveno dok ne otvoriš karticu.</p>
+  <div class="controls" id="controls">
+    <input type="search" class="search" id="search" placeholder="Pretraži citat, film ili glumca" aria-label="Pretraži citat, film ili glumca">
+    <button class="btn active" data-f="">Sve</button>
+    <button class="btn" data-f="strani">Strani</button>
+    <button class="btn" data-f="domaci">Domaći</button>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div id="list"></div>
+</main>
+
+<footer><a href="../../kviz/index.html?k=film">Kviz iz ove runde</a></footer>
+
+<script>
+var DATA = [
+  {
+    tag: '1930-e',
+    title: '„Frankly, my dear, I don\'t give a damn.“',
+    sub: 'Iskreno, draga, baš me briga.',
+    f: 'strani',
+    info: 'Gone with the Wind (1939), Ret Batler (Klark Gejbl)',
+    desc: 'Skarlet pita šta će s njom biti, a Ret joj odgovori ovo i ode kroz maglu.',
+    fact: 'Američki filmski institut stavio je ovu rečenicu na prvo mesto liste od sto najboljih filmskih citata.'
+  },
+  {
+    tag: '1930-e',
+    title: '„Toto, I\'ve a feeling we\'re not in Kansas anymore.“',
+    sub: 'Toto, čini mi se da više nismo u Kanzasu.',
+    f: 'strani',
+    info: 'The Wizard of Oz (1939), Doroti (Džudi Garland)',
+    desc: 'Tornado je odneo kuću, a Doroti otvara vrata u svet u boji. Toto je njen pas.'
+  },
+  {
+    tag: '1930-e',
+    title: '„Elementary, my dear Watson.“',
+    sub: 'Elementarno, dragi moj Votsone.',
+    f: 'strani',
+    info: 'The Adventures of Sherlock Holmes (1939), Šerlok Holms (Bejzil Ratbon)',
+    desc: 'Najpoznatija rečenica najpoznatijeg detektiva.',
+    fact: 'Ovako spojena ne postoji ni u jednoj priči Artura Konana Dojla. Proslavio ju je film.'
+  },
+  {
+    tag: '1940-e',
+    title: '„Rosebud.“',
+    sub: 'Ružin pupoljak. Jedna reč koju ceo film pokušavaju da objasne.',
+    f: 'strani',
+    info: 'Citizen Kane (1941), Čarls Foster Kejn (Orson Vels)',
+    desc: 'Magnat umire i izgovara samo ovo. Novinar zatim traži šta je hteo da kaže.'
+  },
+  {
+    tag: '1940-e',
+    title: '„Here\'s looking at you, kid.“',
+    sub: 'U tvoje zdravlje, mala.',
+    f: 'strani',
+    info: 'Casablanca (1942), Rik (Hemfri Bogart)',
+    desc: 'Rik nazdravlja Ilzi, prvo u Parizu, a na kraju na aerodromu.',
+    fact: 'Iz istog filma svi citiraju „Play it again, Sam“, a to niko ne kaže. Ilza kaže samo „Play it, Sam“.'
+  },
+  {
+    tag: '1950-e',
+    title: '„All right, Mr. DeMille, I\'m ready for my close-up.“',
+    sub: 'U redu, gospodine DeMil, spremna sam za krupni plan.',
+    f: 'strani',
+    info: 'Sunset Boulevard (1950), Norma Dezmond (Glorija Svonson)',
+    desc: 'Zaboravljena zvezda nemog filma silazi niz stepenice pred kamere, uverena da ponovo snima.',
+    fact: 'Svonson je i sama bila velika zvezda nemog filma.'
+  },
+  {
+    tag: '1950-e',
+    title: '„Stella! Hey, Stella!“',
+    sub: 'Jedno ime, vikano iz sveg glasa pod prozorom.',
+    f: 'strani',
+    info: 'A Streetcar Named Desire (1951), Stenli Kovalski (Marlon Brando)',
+    desc: 'U pocepanoj majici, Stenli doziva ženu koja je od njega pobegla kod komšinice.'
+  },
+  {
+    tag: '1950-e',
+    title: '„Well, nobody\'s perfect.“',
+    sub: 'Pa, niko nije savršen.',
+    f: 'strani',
+    info: 'Some Like It Hot (1959), Ozgud (Džo E. Braun)',
+    desc: 'Džek Lemon, prerušen u ženu, skida periku i priznaje da je muškarac. Milioner koji ga prosi odgovara ovako.',
+    fact: 'Ovo je i poslednja rečenica filma.'
+  },
+  {
+    tag: '1960-e',
+    title: '„A boy\'s best friend is his mother.“',
+    sub: 'Najbolji drug svakom dečaku je njegova majka.',
+    f: 'strani',
+    info: 'Psycho (1960), Norman Bejts (Entoni Perkins)',
+    desc: 'Ljubazni vlasnik motela priča o mami. Rečenica zvuči nevino samo prvi put.'
+  },
+  {
+    tag: '1960-e',
+    title: '„Bond. James Bond.“',
+    sub: 'Prezime, pa ime i prezime.',
+    f: 'strani',
+    info: 'Dr. No (1962), Džejms Bond (Šon Koneri)',
+    desc: 'Predstavlja se za kockarskim stolom, sa cigaretom u ustima.'
+  },
+  {
+    tag: '1960-e',
+    title: '„Gentlemen, you can\'t fight in here! This is the War Room!“',
+    sub: 'Gospodo, ne možete ovde da se tučete! Ovo je ratni štab!',
+    f: 'strani',
+    info: 'Dr. Strangelove (1964), predsednik Mafli (Piter Selers)',
+    desc: 'Svet je na ivici nuklearnog rata, a američki general i sovjetski ambasador se rvu.',
+    fact: 'Selers u filmu igra tri uloge.'
+  },
+  {
+    tag: '1960-e',
+    title: '„Open the pod bay doors, HAL.“',
+    sub: 'Otvori vrata, HAL.',
+    f: 'strani',
+    info: '2001: A Space Odyssey (1968), Dejv Boumen (Kir Dulej)',
+    desc: 'Astronaut moli računar da ga pusti u brod. Računar je učtiv i odbija.'
+  },
+  {
+    tag: '1970-e',
+    title: '„I\'m gonna make him an offer he can\'t refuse.“',
+    sub: 'Daću mu ponudu koju ne može da odbije.',
+    f: 'strani',
+    info: 'The Godfather (1972), Vito Korleone (Marlon Brando)',
+    desc: 'Kum obećava pevaču da će mu srediti filmsku ulogu. Producent se posle budi pored konjske glave.'
+  },
+  {
+    tag: '1970-e',
+    title: '„Keep your friends close, but your enemies closer.“',
+    sub: 'Drži prijatelje blizu, a neprijatelje još bliže.',
+    f: 'strani',
+    info: 'The Godfather Part II (1974), Majkl Korleone (Al Paćino)',
+    desc: 'Majkl ponavlja ono što ga je naučio otac.',
+    fact: 'Rečenicu često pripisuju Sun Cuu ili Makijaveliju, ali kod njih je niko nije našao.'
+  },
+  {
+    tag: '1970-e',
+    title: '„You\'re gonna need a bigger boat.“',
+    sub: 'Trebaće vam veći brod.',
+    f: 'strani',
+    info: 'Jaws (1975), šerif Brodi (Roj Šajder)',
+    desc: 'Šerif prvi put izbliza vidi ajkulu i unazad ulazi u kabinu.'
+  },
+  {
+    tag: '1970-e',
+    title: '„You talkin\' to me?“',
+    sub: 'Meni se obraćaš?',
+    f: 'strani',
+    info: 'Taxi Driver (1976), Trevis Bikl (Robert De Niro)',
+    desc: 'Usamljeni taksista vežba svađu sam pred ogledalom.',
+    fact: 'U scenariju je pisalo samo da priča sam sa sobom. Reči je smislio De Niro.'
+  },
+  {
+    tag: '1970-e',
+    title: '„I\'m as mad as hell, and I\'m not going to take this anymore!“',
+    sub: 'Besan sam kao ris i neću više ovo da trpim!',
+    f: 'strani',
+    info: 'Network (1976), Hauard Bil (Piter Finč)',
+    desc: 'Voditelj vesti puca pred kamerama i poziva gledaoce da viču kroz prozor.',
+    fact: 'Finč je dobio Oskara posle smrti.'
+  },
+  {
+    tag: '1970-e',
+    title: '„Yo, Adrian!“',
+    sub: 'Ime devojke, izgovoreno filadelfijskim akcentom.',
+    f: 'strani',
+    info: 'Rocky (1976), Roki Balboa (Silvester Stalone)',
+    desc: 'Bokser iz siromašnog kraja doziva devojku iz prodavnice kućnih ljubimaca.'
+  },
+  {
+    tag: '1970-e',
+    title: '„May the Force be with you.“',
+    sub: 'Neka Sila bude s tobom.',
+    f: 'strani',
+    info: 'Star Wars (1977)',
+    desc: 'Pozdrav koji ide od lika do lika. Na listi Američkog filmskog instituta vodi se pod imenom Hana Soloa (Harison Ford).',
+    fact: 'Zbog igre reči „May the Fourth“ obožavaoci 4. maja slave Dan Ratova zvezda.'
+  },
+  {
+    tag: '1970-e',
+    title: '„I love the smell of napalm in the morning.“',
+    sub: 'Volim miris napalma ujutru.',
+    f: 'strani',
+    info: 'Apocalypse Now (1979), pukovnik Kilgor (Robert Duval)',
+    desc: 'Granate padaju svuda oko njega, a on priča kao da pije kafu na terasi.'
+  },
+  {
+    tag: '1980-e',
+    title: '„Here\'s Johnny!“',
+    sub: 'Evo Džonija!',
+    f: 'strani',
+    info: 'The Shining (1980), Džek Torens (Džek Nikolson)',
+    desc: 'Sekirom je razbio vrata kupatila i provirio kroz rupu.',
+    fact: 'Tako se najavljivao voditelj Džoni Karson u popularnoj američkoj emisiji.'
+  },
+  {
+    tag: '1980-e',
+    title: '„Don\'t call me Shirley.“',
+    sub: 'Šala koja radi samo na engleskom: „surely“ i Širli zvuče isto.',
+    f: 'strani',
+    info: 'Airplane! (1980), dr Rumak (Lesli Nilsen)',
+    desc: 'Neko mu kaže: „Surely you can\'t be serious.“ On odgovara da jeste ozbiljan i da ga ne zovu Širli.'
+  },
+  {
+    tag: '1980-e',
+    title: '„E.T. phone home.“',
+    sub: 'E.T. zove kući.',
+    f: 'strani',
+    info: 'E.T. the Extra-Terrestrial (1982), E.T.',
+    desc: 'Mali vanzemaljac je naučio nekoliko reči i odmah objasnio šta mu treba.'
+  },
+  {
+    tag: '1980-e',
+    title: '„Say hello to my little friend!“',
+    sub: 'Pozdravite mog malog druga!',
+    f: 'strani',
+    info: 'Scarface (1983), Toni Montana (Al Paćino)',
+    desc: '„Mali drug“ je puška sa bacačem granata.'
+  },
+  {
+    tag: '1980-e',
+    title: '„I\'ll be back.“',
+    sub: 'Vratiću se.',
+    f: 'strani',
+    info: 'The Terminator (1984), Terminator (Arnold Švarceneger)',
+    desc: 'Ne puštaju ga u policijsku stanicu, pa se ljubazno najavi. Vrati se kolima, kroz zid.'
+  },
+  {
+    tag: '1980-e',
+    title: '„Nobody puts Baby in a corner.“',
+    sub: 'Niko neće Bejbi da gura u ćošak.',
+    f: 'strani',
+    info: 'Dirty Dancing (1987), Džoni Kasl (Patrik Svejzi)',
+    desc: 'Džoni dolazi po Bejbi za poslednji ples sezone.'
+  },
+  {
+    tag: '1980-e',
+    title: '„Greed, for lack of a better word, is good.“',
+    sub: 'Pohlepa je, u nedostatku bolje reči, dobra.',
+    f: 'strani',
+    info: 'Wall Street (1987), Gordon Geko (Majkl Daglas)',
+    desc: 'Berzanski mešetar drži govor akcionarima. Zamišljen je kao negativac, a mnogi su ga uzeli za uzor.'
+  },
+  {
+    tag: '1980-e',
+    title: '„Carpe diem. Seize the day, boys.“',
+    sub: 'Iskoristite dan, momci.',
+    f: 'strani',
+    info: 'Dead Poets Society (1989), profesor Kiting (Robin Vilijams)',
+    desc: 'Profesor književnosti pokazuje đacima slike nekadašnjih učenika.',
+    fact: '„Carpe diem“ je Horacijev stih, star više od dve hiljade godina.'
+  },
+  {
+    tag: '1980-e',
+    title: '„I\'ll have what she\'s having.“',
+    sub: 'Ja ću isto što i ona.',
+    f: 'strani',
+    info: 'When Harry Met Sally... (1989), gošća u restoranu (Estel Rajner)',
+    desc: 'Sali je usred restorana glumila orgazam, a gospođa za susednim stolom naručuje.',
+    fact: 'Gošću igra majka reditelja Roba Rajnera.'
+  },
+  {
+    tag: '1990-e',
+    title: '„Hasta la vista, baby.“',
+    sub: 'Doviđenja, bejbi. Na španskom.',
+    f: 'strani',
+    info: 'Terminator 2: Judgment Day (1991), Terminator (Arnold Švarceneger)',
+    desc: 'Dečak ga je naučio uličnom govoru, a on to primeni pred zaleđenim protivnikom.'
+  },
+  {
+    tag: '1990-e',
+    title: '„A census taker once tried to test me. I ate his liver with some fava beans and a nice Chianti.“',
+    sub: 'Popisivača je pojeo uz bob i dobro vino.',
+    f: 'strani',
+    info: 'The Silence of the Lambs (1991), Hanibal Lektor (Entoni Hopkins)',
+    desc: 'Lektor ovako dočekuje mladu agentkinju FBI.'
+  },
+  {
+    tag: '1990-e',
+    title: '„You can\'t handle the truth!“',
+    sub: 'Ne možeš da podneseš istinu!',
+    f: 'strani',
+    info: 'A Few Good Men (1992), pukovnik Džesep (Džek Nikolson)',
+    desc: 'Advokat (Tom Kruz) u sudnici viče da hoće istinu, a dobije ovo.'
+  },
+  {
+    tag: '1990-e',
+    title: '„My mama always said life was like a box of chocolates.“',
+    sub: 'Mama je uvek govorila da je život kao kutija bombonjere.',
+    f: 'strani',
+    info: 'Forrest Gump (1994), Forest Gamp (Tom Henks)',
+    desc: 'Forest na klupi čeka autobus i priča nepoznatima svoj život.'
+  },
+  {
+    tag: '1990-e',
+    title: '„Houston, we have a problem.“',
+    sub: 'Hjustone, imamo problem.',
+    f: 'strani',
+    info: 'Apollo 13 (1995), Džim Lovel (Tom Henks)',
+    desc: 'Eksplozija na putu ka Mesecu.',
+    fact: 'Pravi astronauti rekli su to u prošlom vremenu: „Houston, we\'ve had a problem.“'
+  },
+  {
+    tag: '1990-e',
+    title: '„Show me the money!“',
+    sub: 'Pokaži mi pare!',
+    f: 'strani',
+    info: 'Jerry Maguire (1996), Rod Tidvel (Kjuba Guding Mlađi)',
+    desc: 'Fudbaler tera svog menadžera da ovo viče u telefon.',
+    fact: 'Guding je za ulogu dobio Oskara.'
+  },
+  {
+    tag: '1990-e',
+    title: '„I\'m the king of the world!“',
+    sub: 'Ja sam kralj sveta!',
+    f: 'strani',
+    info: 'Titanic (1997), Džek Doson (Leonardo Dikaprio)',
+    desc: 'Raširenih ruku, na pramcu broda.',
+    fact: 'Reditelj Džejms Kameron ponovio je rečenicu kada je primao Oskara.'
+  },
+  {
+    tag: '1990-e',
+    title: '„I see dead people.“',
+    sub: 'Vidim mrtve ljude.',
+    f: 'strani',
+    info: 'The Sixth Sense (1999), Kol (Hejli Džoel Osment)',
+    desc: 'Dečak šapuće svoju tajnu psihologu, a publika još ne zna koliko mu je važna.'
+  },
+  {
+    tag: '2000-e',
+    title: '„My precious.“',
+    sub: 'Moje dragoceno.',
+    f: 'strani',
+    info: 'The Lord of the Rings: The Two Towers (2002), Golum (Endi Serkis)',
+    desc: 'Golum govori o prstenu, i pomalo sam sa sobom.'
+  },
+  {
+    tag: '1970-e',
+    title: '„Sehen Sie diese Stadt? Das ist Walter!“',
+    sub: 'Vidite li ovaj grad? To je...',
+    f: 'domaci',
+    info: 'Valter brani Sarajevo (1972), nemački oficir fon Ditrih',
+    desc: 'Oficir koji je ceo film tražio jednog čoveka na kraju shvata da je tražio ceo grad. Film je režirao Hajrudin Krvavac.',
+    fact: 'U Kini ga je, prema procenama, videlo oko 300 miliona ljudi. Po njemu je nazvano i pivo.'
+  },
+  {
+    tag: '1980-e',
+    title: '„I tata bi, sine!“',
+    sub: 'Roditeljska podrška, u pogrešnom trenutku.',
+    f: 'domaci',
+    info: 'Ko to tamo peva (1980), kondukter Krstić (Pavle Vuisić)',
+    desc: 'Putnici kroz žbunje gledaju mladence, a kondukter teši sina.'
+  },
+  {
+    tag: '1980-e',
+    title: '„Vozi, Miško!“',
+    sub: 'Komanda vozaču kome su oči vezane.',
+    f: 'domaci',
+    info: 'Ko to tamo peva (1980), kondukter Krstić (Pavle Vuisić)',
+    desc: 'Miško se opkladio da ume da vozi vezanih očiju, a putnici sede u autobusu.'
+  },
+  {
+    tag: '1980-e',
+    title: '„Laki je malo nervozan.“',
+    sub: 'Najblaži opis porodičnog problema u domaćem filmu.',
+    f: 'domaci',
+    info: 'Maratonci trče počasni krug (1982)',
+    desc: 'Porodica Topalović pravi kovčege i živi u svađi, po scenariju Dušana Kovačevića.'
+  },
+  {
+    tag: '1980-e',
+    title: '„Ko je vas poznavao, ni pakao mu neće teško pasti.“',
+    sub: 'Poruka porodici, iz testamenta.',
+    f: 'domaci',
+    info: 'Maratonci trče počasni krug (1982), testament najstarijeg Topalovića',
+    desc: 'Porodica se okupila da čuje šta je kome ostavljeno. Dobila je mišljenje o sebi.'
+  },
+  {
+    tag: '1980-e',
+    title: '„Samo tetki da odnesem lek!“',
+    sub: 'Izgovor za izlazak kad nije vreme za izlazak.',
+    f: 'domaci',
+    info: 'Balkan ekspres (1983)',
+    desc: 'Grupa sitnih lopova pokušava da preživi okupaciju glumeći muzičare.'
+  },
+  {
+    tag: '1980-e',
+    title: '„Đura će ti oprostiti što te je tukao.“',
+    sub: 'Izvinjenje koje traži od pretučenog da bude zahvalan.',
+    f: 'domaci',
+    info: 'Balkanski špijun (1984), Ilija Čvorović (Danilo Bata Stojković)',
+    desc: 'Ilija veruje da mu je podstanar špijun, pa ga sa bratom Đurom saslušava na svoju ruku.'
+  },
+  {
+    tag: '1980-e',
+    title: '„Nikada oni mene ne mogu toliko malo da plate koliko ja mogu malo da radim!“',
+    sub: 'Radnička filozofija u jednoj rečenici.',
+    f: 'domaci',
+    info: 'Jagode u grlu (1985)',
+    desc: 'Film nastavlja priču serije Grlom u jagode, desetak godina kasnije.'
+  },
+  {
+    tag: '1990-e',
+    title: '„Deco, je l\' volite brzu vožnju?“',
+    sub: 'Pita neko ko ima rogove i nema dobre namere.',
+    f: 'domaci',
+    info: 'Mi nismo anđeli (1992), đavo',
+    desc: 'Anđeo i đavo se nadmeću za dušu beogradskog zavodnika.'
+  },
+  {
+    tag: '1990-e',
+    title: '„Bila jednom jedna zemlja.“',
+    sub: 'Kao početak bajke, a stoji na kraju.',
+    f: 'domaci',
+    info: 'Podzemlje (1995), Ivan',
+    desc: 'Svi su ponovo za istim stolom, a komad zemlje se odvaja i plovi. Film je Kusturici doneo drugu Zlatnu palmu.'
+  },
+  {
+    tag: '1990-e',
+    title: '„Kako Tanjug javlja, ja te volim.“',
+    sub: 'Izjava ljubavi preko novinske agencije.',
+    f: 'domaci',
+    info: 'Lajanje na zvezde (1998), Filozof (Dragan Mićanović)',
+    desc: 'Gimnazijalac Filozof udvara se Danici onako kako samo on ume. Režirao je Zdravko Šotra.'
+  }
+];
+
+// "Šopen" i "sopen" treba da nađu isto
+function bezKvacica(s) {
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'dj');
+}
+
+var filter = '';
+
+function buildItem(d) {
+  return '<details class="item"><summary>' +
+    '<span class="item-tag">' + d.tag + '</span>' +
+    '<span class="item-title">' + d.title + '</span>' +
+    '<span class="item-sub">' + d.sub + '</span></summary>' +
+    '<div class="item-body">' +
+      (d.info ? '<p class="item-info">' + d.info + '</p>' : '') +
+      '<p>' + d.desc + '</p>' +
+      (d.fact ? '<p class="item-fact">' + d.fact + '</p>' : '') +
+    '</div></details>';
+}
+
+function render() {
+  var q = bezKvacica(document.getElementById('search').value.trim());
+  var found = DATA.filter(function(d) {
+    var text = bezKvacica([d.tag, d.title, d.sub, d.info || '', d.desc, d.fact || ''].join(' '));
+    return (!filter || d.f === filter) && text.indexOf(q) >= 0;
+  });
+  document.getElementById('count').textContent = 'Citata: ' + found.length;
+  document.getElementById('list').innerHTML = found.map(buildItem).join('') || '<p class="empty">Nema rezultata. Probaj kraću reč.</p>';
+}
+
+document.getElementById('search').addEventListener('input', render);
+document.getElementById('controls').addEventListener('click', function(e) {
+  var btn = e.target.closest('.btn');
+  if (!btn) return;
+  this.querySelectorAll('.btn').forEach(function(b) { b.classList.toggle('active', b === btn); });
+  filter = btn.dataset.f;
+  render();
+});
+render();
+</script>
+</body>
+</html>

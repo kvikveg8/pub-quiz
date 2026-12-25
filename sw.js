@@ -1,11 +1,14 @@
 // Povećaj broj verzije kad dodaš novu stranicu na spisak ili promeniš ovaj fajl.
-var CACHE = 'pubquiz-v6';
+var CACHE = 'pubquiz-v7';
 var PRECACHE = [
   './',
   'manifest.json',
   'icon.svg',
   'assets/img/icon-180.png',
+  'film/citati/index.html',
   'film/oskarovci/index.html',
+  'film/reditelji/index.html',
+  'geografija/planineReke/index.html',
   'geografija/suncevSistem/index.html',
   'geografija/zastave/index.html',
   'index.html',
@@ -25,6 +28,7 @@ var PRECACHE = [
   'knjizevnost/glasovnePromene/index.html',
   'knjizevnost/nin/index.html',
   'knjizevnost/nobelovci/index.html',
+  'knjizevnost/srpskiPisci/index.html',
   'knjizevnost/stilskeFigure/index.html',
   'kviz/index.html',
   'muzika/evrovizija/index.html',
