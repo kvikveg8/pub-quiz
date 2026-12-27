@@ -60,7 +60,8 @@ pub-quiz/
 ├── film/
 │   ├── oskarovci/index.html      # Oscar winners reference table
 │   ├── reditelji/                # Directors
-│   └── citati/                   # Guess the film by its quote
+│   ├── citati/                   # Guess the film by its quote
+│   └── hajdeDaSeVolimo/          # The team's topic for the quiz on 30 December 2026
 │
 ├── geografija/
 │   ├── planineReke/              # Peaks, rivers, lakes
@@ -252,6 +253,7 @@ Topic cards are real links. A topic that does not exist yet is a `<div class="to
 - **Aktuelnosti** (`?k=aktuelnosti`): pitanja iz poslednjih nedelja, u listi `aktuelnosti`, sa datumom događaja u polju `d`. Pri svakoj dopuni: nova pitanja na vrh, činjenice iz izvora na mreži (ne po sećanju), promeniti `AKTUELNO_DO`, izbaciti pitanja starija od tri meseca i ona čiji se odgovor promenio. Što vredi trajno, prebaciti u svoju rundu bez `d`. U kvizu za ekipu ova lista nije unapred izabrana.
 - **Moje greške** (`?k=greske`): a missed question goes to `pq-greske`, keyed by its text, and leaves after two correct answers. Up to a third of every regular quiz is missed questions from the same round. Rewording a question drops it from the list.
 - **Kviz za ekipu** (`?k=ekipa`): one person reads, taps who got it right, 1 point each. Answers are not offered by default, so a question must make sense without its options. The running game is in `pq-ekipa`, questions already read are in `pq-ekipa-bilo`.
+- **Tema ekipe** (`?k=tema`): questions about the topic our team picked for the next quiz, in the list `tema`, with its name and page in `TEMA`. They stay out of "Sve runde pomešano" and are not preselected in team mode. For a new topic replace the list, `TEMA`, and `NASA_TEMA` in `plan/index.html`, which puts the topic on the day before that one quiz.
 
 ### Pitanja sa slikom
 
@@ -294,7 +296,7 @@ Stoje u `var SLIKE` u `kviz/index.html`, odvojeno od `QB`, i sama se dodaju svoj
 
 ## Stranice sa karticama
 
-`film/reditelji`, `film/citati`, `knjizevnost/srpskiPisci`, `muzika/kompozitori`, `svastara1/zivotinje`, `svastara1/hrana`, `svastara1/mitologija`, `svastara1/brendovi`, `svastara1/rekordi`, `svastara1/jezici`, `svastara2/pronalasci`, `svastara2/bogovi`, `sport/tenis`, `sport/formula1`, `sport/evropskoprvenstvo`, `sport/zlatneekipe` i `sport/pravila` imaju isti kod: `DATA` sa poljima `q` (pitanje), `tag`, `title` (odgovor), `sub`, `f` (filter), `info`, `desc`, `fact`, a prikaz je `<details>`. Nova stavka je samo nov objekat u `DATA`. Kartica izgleda kao pitanje i odgovor: `q` je manje i sivo, `title` najveći, ispod je `sub`. Pitanje ne sme da sadrži odgovor i mora imati samo jedan tačan. U `film/citati` nema `q`, jer je naslov sam citat. U `film/citati` film sme da stoji samo u `info`, `desc` i `fact`, jer se oni vide tek kad se kartica otvori.
+`film/reditelji`, `film/citati`, `film/hajdeDaSeVolimo` (uz to i `FILMOVI` na vrhu), `knjizevnost/srpskiPisci`, `muzika/kompozitori`, `svastara1/zivotinje`, `svastara1/hrana`, `svastara1/mitologija`, `svastara1/brendovi`, `svastara1/rekordi`, `svastara1/jezici`, `svastara2/pronalasci`, `svastara2/bogovi`, `sport/tenis`, `sport/formula1`, `sport/evropskoprvenstvo`, `sport/zlatneekipe` i `sport/pravila` imaju isti kod: `DATA` sa poljima `q` (pitanje), `tag`, `title` (odgovor), `sub`, `f` (filter), `info`, `desc`, `fact`, a prikaz je `<details>`. Nova stavka je samo nov objekat u `DATA`. Kartica izgleda kao pitanje i odgovor: `q` je manje i sivo, `title` najveći, ispod je `sub`. Pitanje ne sme da sadrži odgovor i mora imati samo jedan tačan. U `film/citati` nema `q`, jer je naslov sam citat. U `film/citati` film sme da stoji samo u `info`, `desc` i `fact`, jer se oni vide tek kad se kartica otvori.
 
 U `muzika/evrovizija` posle svakog takmičenja dodati red u `POBEDNICI` i `NASI` i proveriti karticu Rekordi.
 

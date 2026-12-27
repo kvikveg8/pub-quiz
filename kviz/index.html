@@ -35,6 +35,7 @@
 [data-round="muzika"] { --bg: #c3cdfb; --tint: #eef1fe; --tamnija: #98a8f2; }
 [data-round="svastara2"] { --bg: #f9c3dc; --tint: #fdeef5; --tamnija: #ee94bd; }
 [data-round="aktuelnosti"] { --bg: #b3e4df; --tint: #e8f7f5; --tamnija: #7fcac3; }
+[data-round="tema"] { --bg: #ffc9b8; --tint: #fff0eb; --tamnija: #f29c82; }
 
 /* ── ZAJEDNIČKO: zaglavlje, dugmad, fokus ── */
 body { line-height: 1.5; background: var(--bg); color: var(--text); }
@@ -68,8 +69,8 @@ button { font-family: inherit; color: inherit; }
 .cat-mix { grid-column: span 4; min-height: 96px; justify-content: center; background: var(--surface); }
 .cat-mix img { top: 22px; }
 .cat-mix .cat-name { max-width: 75%; }
-.cat-card[data-round="aktuelnosti"] { grid-column: 1 / -1; min-height: 96px; justify-content: center; }
-.cat-card[data-round="aktuelnosti"] img { bottom: 22px; }
+.cat-card[data-round="aktuelnosti"], .cat-card[data-round="tema"] { grid-column: 1 / -1; min-height: 96px; justify-content: center; }
+.cat-card[data-round="aktuelnosti"] img, .cat-card[data-round="tema"] img { bottom: 22px; }
 #teamCats .cat-mix { grid-column: 1 / -1; }
 .num-row { display: flex; gap: 8px; align-items: center; margin-bottom: 20px; }
 .section-label { font-size: 18px; font-weight: 700; margin-right: auto; }
@@ -201,8 +202,8 @@ button { font-family: inherit; color: inherit; }
   .cat-name { font-size: 20px; }
   .cat-mix { grid-column: 1 / -1; min-height: 76px; }
   .cat-mix img { top: 14px; }
-  .cat-card[data-round="aktuelnosti"] { min-height: 76px; }
-  .cat-card[data-round="aktuelnosti"] img { bottom: 16px; }
+  .cat-card[data-round="aktuelnosti"], .cat-card[data-round="tema"] { min-height: 76px; }
+  .cat-card[data-round="aktuelnosti"] img, .cat-card[data-round="tema"] img { bottom: 16px; }
 }
 @media (max-width: 600px) {
   .home-wrap, .quiz-wrap, .result-wrap { padding: 8px 20px 32px; }
@@ -1184,9 +1185,70 @@ var QB = {
     {q:'Koja Španjolka je 2026. osvojila <em>Zlatnu loptu treći put</em>?', a:'Aleksija Puteljas', w:['Aitana Bonmati','Klaudija Pina','Viki Lopes'], d:'2026-10-26'},
     {q:'Ko je u oktobru 2026. izabran za <em>predsednika Brazila</em>, i to četvrti put?', a:'Lula da Silva', w:['Žair Bolsonaro','Flavio Bolsonaro','Dilma Rusef'], d:'2026-10-25'},
     {q:'Koja zemlja je pobedila na <em>Dečjoj Evroviziji 2026</em>?', a:'Jermenija', w:['Gruzija','Malta','Francuska'], d:'2026-10-24'}
+  ],
+
+  // Tema koju je naša ekipa izabrala za sledeći kviz; stranica za učenje je u TEMA
+  tema: [
+    {q:'Koje godine je snimljen <em>prvi film „Hajde da se volimo“</em>?', a:'1987.', w:['1985.','1989.','1990.']},
+    {q:'Koje godine je izašao <em>drugi deo</em> filma „Hajde da se volimo“?', a:'1989.', w:['1988.','1990.','1991.']},
+    {q:'Koje godine je izašao <em>treći deo</em> filma „Hajde da se volimo“?', a:'1990.', w:['1989.','1991.','1992.']},
+    {q:'Ko je režirao <em>prvi film</em> „Hajde da se volimo“?', a:'Aleksandar Đorđević', w:['Stanko Crnobrnja','Zoran Čalić','Slobodan Šijan']},
+    {q:'Ko je režirao <em>drugi i treći deo</em> filma „Hajde da se volimo“?', a:'Stanko Crnobrnja', w:['Aleksandar Đorđević','Zoran Čalić','Mihailo Vukobratović']},
+    {q:'Koju čuvenu ratnu seriju i film je radio <em>reditelj prvog dela</em>, Aleksandar Đorđević?', a:'Otpisane', w:['Vruć vetar','Boško Buha','Salaš u Malom Ritu']},
+    {q:'Ko je napisao scenario za <em>prva dva</em> filma „Hajde da se volimo“?', a:'Jovan Marković', w:['Radoslav Pavlović','Siniša Pavić','Dušan Kovačević']},
+    {q:'Ko je napisao scenario za <em>„Udaje se Lepa Brena“</em>?', a:'Radoslav Pavlović', w:['Jovan Marković','Siniša Pavić','Gordan Mihić']},
+    {q:'Koji je podnaslov <em>trećeg dela</em> filma „Hajde da se volimo“?', a:'Udaje se Lepa Brena', w:['Još jednom','Slatki greh','Čik pogodi']},
+    {q:'Koji je podnaslov <em>drugog dela</em> filma „Hajde da se volimo“?', a:'Još jednom', w:['Udaje se Lepa Brena','Audicija','Četiri godine']},
+    {q:'Kako se u filmu „Hajde da se volimo“ zove <em>šofer autobusa</em>?', a:'Gile', w:['Bale','Čaki','Mili']},
+    {q:'Koji glumac igra <em>šofera Gileta</em>?', a:'Dragomir Bojanić Gidra', w:['Bata Živojinović','Bata Paskaljević','Nikola Simić']},
+    {q:'Koji član benda u prvom filmu važi za <em>Breninog dečka</em>, zbog lažne vesti u novinama?', a:'Bale', w:['Saša','Žile','Zoki']},
+    {q:'Ko u prvom filmu „Hajde da se volimo“ <em>igra Balea</em>?', a:'Svetislav Goncić', w:['Nikola Kojo','Dragan Bjelogrlić','Milan Štrljić']},
+    {q:'Koji <em>instrument</em> svira Bale u filmu „Hajde da se volimo“?', a:'Flautu', w:['Bubnjeve','Harmoniku','Trubu']},
+    {q:'Ko igra Breninog <em>menadžera Svetislava</em> u prvom filmu?', a:'Mima Karadžić', w:['Boro Stjepanović','Bogdan Diklić','Raka Đokić']},
+    {q:'U koji <em>grad Brena putuje</em> u prvom filmu, na sastanak sa stranim producentom?', a:'Dubrovnik', w:['Split','Sarajevo','Budva']},
+    {q:'Ko u prvom filmu <em>unajmljuje otmičare</em> da spreče Brenu?', a:'Konkurentska izdavačka kuća', w:['Ljubomorni obožavalac','Tanjin otac','Njen menadžer']},
+    {q:'Koga igra <em>Bata Živojinović</em> u prvom filmu „Hajde da se volimo“?', a:'Komandira milicije', w:['Doktora','Upravnika hotela','Šefa bande']},
+    {q:'Koga igra <em>Bata Živojinović</em> u drugom filmu „Hajde da se volimo“?', a:'Doktora', w:['Komandira milicije','Predsednika opštine','Profesora']},
+    {q:'Ko u prvom filmu igra <em>šefa bande</em> otmičara?', a:'Milan Štrljić', w:['Lazar Ristovski','Josif Tatić','Boro Stjepanović']},
+    {q:'Koji komičar igra <em>milicionera Milivoja</em> u prvom filmu?', a:'Miodrag Andrić, Ljuba Moljac', w:['Čkalja','Nikola Simić','Žika Milenković']},
+    {q:'Sa kog <em>mosta „Brena“ skače</em> u prvom filmu?', a:'Sa Starog mosta u Mostaru', w:['Sa mosta na Drini u Višegradu','Sa mosta na Đurđevića Tari','Sa Latinske ćuprije']},
+    {q:'Ko je <em>umesto Brene skočio</em> sa Starog mosta u Mostaru?', a:'Jadranko Fink', w:['Emir Balić','Saša Popović','Dragomir Bojanić Gidra']},
+    {q:'Na kom <em>ostrvu</em> je sniman drugi deo filma „Hajde da se volimo“?', a:'Lopud', w:['Hvar','Korčula','Mljet']},
+    {q:'Kojoj grupi ostrva pripada <em>Lopud</em>, gde je sniman „Hajde da se volimo 2“?', a:'Elafitskim', w:['Kornatskim','Brionskim','Paklenim']},
+    {q:'Šta je greškom objavljeno u novinama u <em>drugom filmu</em> „Hajde da se volimo“?', a:'Audicija za specijalnog gosta', w:['Vest o Breninoj udaji','Vest o raspadu benda','Oglas za novog šofera']},
+    {q:'Čije se takmičenje sprema na ostrvu u <em>drugom filmu</em> „Hajde da se volimo“?', a:'Vatrogasaca', w:['Kuvara','Ribara','Spasilaca']},
+    {q:'Glumci iz koje <em>sarajevske predstave</em> igraju vatrogasce u drugom filmu?', a:'Audicija', w:['Top lista nadrealista','Tetovirano pozorište','Mećava']},
+    {q:'Iz koje predstave su došli <em>profesori koji se svađaju</em> u drugom filmu?', a:'Šovinistička farsa', w:['Audicija','Balkanski špijun','Radovan III']},
+    {q:'Koja dva glumca igraju <em>profesore Mihajlovića i Draha</em>?', a:'Josif Tatić i Predrag Ejdus', w:['Bora Todorović i Mira Banjac','Petar Božović i Bogdan Diklić','Boro Stjepanović i Milan Štrljić']},
+    {q:'Koji pevač igra <em>šibicara</em> u drugom filmu „Hajde da se volimo“?', a:'Džej Ramadanovski', w:['Šaban Šaulić','Alen Islamović','Sinan Sakić']},
+    {q:'Ko igra <em>Čakija</em> u drugom filmu „Hajde da se volimo“?', a:'Saša Petrović', w:['Senad Bašić','Mladen Nelević','Enver Petrovci']},
+    {q:'Iz koje zemlje dolazi bogataš koji hoće da <em>oženi Brenu</em> u trećem filmu?', a:'Iz Australije', w:['Iz Amerike','Iz Nemačke','Iz Kanade']},
+    {q:'Ko igra Miloja, koji u trećem filmu <em>podmeće lažnu Brenu</em>?', a:'Lazar Ristovski', w:['Bogdan Diklić','Milan Štrljić','Predrag Ejdus']},
+    {q:'Koliko <em>dolara</em> Miloje hoće da zaradi na lažnoj Breni?', a:'100.000', w:['10.000','50.000','1.000.000']},
+    {q:'Koja voditeljka je pozajmila <em>glas lažnoj Breni</em> u trećem filmu?', a:'Olja Bećković', w:['Suzana Mančić','Mira Adanja Polak','Tanja Bošković']},
+    {q:'Ko igra <em>Vanju</em> u filmu „Udaje se Lepa Brena“?', a:'Dragan Bjelogrlić', w:['Nikola Kojo','Emir Hadžihafiz\u00ADbegović','Svetislav Goncić']},
+    {q:'Ko igra <em>Željka</em> u filmu „Udaje se Lepa Brena“?', a:'Nikola Kojo', w:['Dragan Bjelogrlić','Žarko Laušević','Mima Karadžić']},
+    {q:'Koga Brena <em>ljubi u helikopteru</em> u trećem filmu?', a:'Dragana Bjelogrlića', w:['Nikolu Koja','Lazara Ristovskog','Emira Hadžihafiz\u00ADbegovića']},
+    {q:'Ko igra <em>Loru</em> u trećem filmu „Hajde da se volimo“?', a:'Ivana Žigon', w:['Danica Maksimović','Gorica Popović','Eva Ras']},
+    {q:'Ko igra <em>Amera</em> u trećem filmu „Hajde da se volimo“?', a:'Emir Hadžihafiz\u00ADbegović', w:['Senad Bašić','Admir Glamočak','Saša Petrović']},
+    {q:'Koga u trećem filmu igra <em>Bogdan Diklić</em>?', a:'Trenera lažne Brene', w:['Urednika novina','Vozača tenka','Amerovog oca']},
+    {q:'U kojoj <em>afričkoj zemlji</em> je sniman deo filma „Udaje se Lepa Brena“?', a:'U Keniji', w:['U Egiptu','U Tanzaniji','U Maroku']},
+    {q:'Koja Brenina pesma ima <em>spot snimljen u Keniji</em>?', a:'Tamba lamba', w:['Robinja','Čik pogodi','Jablane']},
+    {q:'Kojom pesmom <em>počinje prvi film</em> „Hajde da se volimo“?', a:'Evo, zima će', w:['Hajde da se volimo','Sanjam','Golube']},
+    {q:'Koju pesmu Brena peva <em>sa Gidrom</em>, iz filma „Hajde da se volimo“?', a:'Udri, Mujo', w:['Učenici','Zbog tebe','Suze brišu sve']},
+    {q:'Koju pesmu iz 1989. Brena peva sa <em>Alenom Islamovićem, Danijelom i Vladom Kalemberom</em>?', a:'Jugoslovenka', w:['Živela Jugoslavija','Robinja','Četiri godine']},
+    {q:'Ko je komponovao <em>muziku za prvi film</em> „Hajde da se volimo“?', a:'Kornelije Kovač', w:['Laza Ristovski','Goran Bregović','Zoran Simjanović']},
+    {q:'Ko je komponovao muziku za <em>drugi i treći film</em> „Hajde da se volimo“?', a:'Laza Ristovski', w:['Kornelije Kovač','Oliver Mandić','Vojislav Kostić']},
+    {q:'Koji album prati treći film, <em>„Udaje se Lepa Brena“</em>?', a:'Boli me uvo za sve', w:['Četiri godine','Uske pantalone','Zaljubiška']},
+    {q:'Koji Brenin menadžer je <em>smislio i producirao</em> filmove „Hajde da se volimo“?', a:'Raka Đokić', w:['Vladimir Cvetković','Saša Popović','Milovan Ilić Minimaks']},
+    {q:'Kako se zove <em>Brenin bend</em> u filmovima „Hajde da se volimo“?', a:'Slatki greh', w:['Južni vetar','Zlatni prsti','Srebrna krila']},
+    {q:'Koliko je otprilike ljudi u bioskopu videlo <em>„Hajde da se volimo 2“</em>?', a:'1,2 miliona', w:['120.000','400.000','5 miliona']},
+    {q:'Koliko dugo posle premijere je RTS <em>prvi put prikazao</em> film „Hajde da se volimo“?', a:'21 godinu', w:['5 godina','11 godina','30 godina']},
+    {q:'Koje vozilo u trećem filmu vozi <em>Mima Karadžić</em>?', a:'Tenk', w:['Autobus','Kamion','Traktor']}
   ]
 };
 
+var TEMA = { ime: 'Hajde da se volimo', stranica: '../film/hajdeDaSeVolimo/index.html' };
 var AKTUELNO_DO = '25. decembra';
 
 // ── PITANJA SA SLIKOM ─────────────────────────────────
@@ -1339,13 +1401,14 @@ var CATS = [
   { id: 'muzika', name: 'Muzika' },
   { id: 'svastara2', name: 'Svaštara II' },
   { id: 'aktuelnosti', name: 'Aktuelnosti' },
+  { id: 'tema', name: TEMA.ime },
   { id: 'mix', name: 'Sve runde pomešano' },
   { id: 'slike', name: 'Pitanja sa slikom' },
   { id: 'greske', name: 'Moje greške' }
 ];
 var RUNDE = CATS.slice(0, 9);
-// Ekipa može da doda i rundu samo sa slikama; nije uključena dok je neko ne izabere
-var RUNDE_EKIPA = RUNDE.concat(catOf('slike'));
+// Ekipa može da doda i temu i rundu samo sa slikama; nisu uključene dok ih neko ne izabere
+var RUNDE_EKIPA = RUNDE.concat(catOf('tema'), catOf('slike'));
 var TIME = 20;
 var RING = 213.6; // obim kruga u tajmeru
 
@@ -1423,6 +1486,7 @@ function renderHome() {
       '<img src="../assets/img/crtezi/' + c.id + '.svg" alt="" width="52" height="52">' +
       '<span class="cat-name">' + c.name + '</span>' +
       (g ? '<span class="cat-best">' + (n ? brojPitanja(n) + ' za ponavljanje' : 'Ovde stižu pitanja koja promašiš') + '</span>' : '') +
+      (c.id === 'tema' ? '<span class="cat-best">Tema naše ekipe</span>' : '') +
       (c.id === 'aktuelnosti' ? '<span class="cat-best">Dopunjeno ' + AKTUELNO_DO + '</span>' : '') +
       (best[c.id] !== undefined ? '<span class="cat-best">Najbolje: ' + best[c.id] + '%</span>' : '') + '</button>';
   }).join('');
@@ -1468,7 +1532,7 @@ function startQuiz() {
     state.questions = shuffle(mojeGreske()).slice(0, state.numQ);
   } else {
     // Do trećine kviza su ranije promašena pitanja iz iste runde, ostalo je nasumično
-    var pool = shuffle(state.cat === 'mix' ? svaPitanja() : pitanja(state.cat)).filter(mozeSada(state.cat));
+    var pool = shuffle(state.cat === 'mix' ? svaPitanja().filter(function(q) { return q._cat !== 'tema'; }) : pitanja(state.cat)).filter(mozeSada(state.cat));
     var stara = pool.filter(jeGreska).slice(0, Math.ceil(state.numQ / 3));
     var ostala = pool.filter(function(q) { return stara.indexOf(q) < 0; });
     state.questions = shuffle(stara.concat(ostala.slice(0, state.numQ - stara.length)));
@@ -1650,7 +1714,7 @@ function showResults() {
     (record && hadBest ? '. Novi lični rekord!' : '');
   el('otherBtn').style.display = plan ? 'none' : '';
   el('studyBtn').textContent = plan ? 'Nazad na plan' : 'Obnovi gradivo';
-  el('studyBtn').href = plan ? '../plan/index.html' : '../index.html' + (QB[state.cat] ? '#' + state.cat : '');
+  el('studyBtn').href = plan ? '../plan/index.html' : state.cat === 'tema' ? TEMA.stranica : '../index.html' + (QB[state.cat] ? '#' + state.cat : '');
 
   el('breakdown').innerHTML = state.answers.map(function(a) {
     return '<div class="breakdown-item">' +
@@ -1909,7 +1973,7 @@ function otvori(id) {
   if (id === 'ekipa') renderPriprema(); else renderHome();
   showScreen(id);
   // Na telefonu su ove karte ispod ivice ekrana
-  if (id === 'home' && (state.cat === 'aktuelnosti' || state.cat === 'slike')) document.querySelector('#catGrid .selected').scrollIntoView({ block: 'center' });
+  if (id === 'home' && (['aktuelnosti', 'tema', 'slike'].indexOf(state.cat) >= 0)) document.querySelector('#catGrid .selected').scrollIntoView({ block: 'center' });
 }
 document.querySelectorAll('.mode-btn').forEach(function(btn) {
   btn.addEventListener('click', function() { otvori(btn.dataset.mode); });

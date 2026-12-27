@@ -26,6 +26,7 @@
   --sport: #b8e6c1;
   --istorija: #f3cfa4;
   --svastara2: #f9c3dc;
+  --film: #ffc9b8;
   --sirina: 1180px;
 }
 
@@ -67,6 +68,7 @@ button { font-family: inherit; color: inherit; }
 .korak.sport { background: var(--sport); }
 .korak.istorija { background: var(--istorija); }
 .korak.svastara2 { background: var(--svastara2); }
+.korak.film { background: var(--film); }
 .korak .btn { background: rgba(255, 255, 255, 0.7); }
 .korak.bela .btn { background: var(--tint); }
 .korak .btn:hover { background: var(--surface); }
@@ -75,6 +77,7 @@ button { font-family: inherit; color: inherit; }
 .korak .btn.glavno:hover, .korak.bela .btn.glavno:hover { background: var(--accent-dark); }
 .korak-vrh { display: flex; justify-content: space-between; gap: 12px; font-size: 17px; font-weight: 600; margin-bottom: 6px; }
 .korak h3 { font-size: 48px; line-height: 1.04; font-weight: 800; letter-spacing: -1.9px; text-wrap: balance; }
+.korak p a { color: inherit; font-weight: 700; }
 .korak p { font-size: 18px; line-height: 1.4; margin-top: 8px; }
 .dugmad { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 
@@ -128,7 +131,7 @@ button { font-family: inherit; color: inherit; }
 <script>
 // ── TEME ──────────────────────────────────────────────
 // Redosled čitanja: sport i istorija naizmenično. Nova stranica iz ove dve runde ide i ovde.
-var RUNDE = { sport: 'Sport', istorija: 'Istorija', svastara2: 'Svaštara II' };
+var RUNDE = { sport: 'Sport', istorija: 'Istorija', svastara2: 'Svaštara II', film: 'Tema naše ekipe' };
 var TEME = [
   ['istorija/novivek/srbija', 'Srbija 1804–1914'],
   ['sport/tenis', 'Tenis'],
@@ -168,6 +171,8 @@ var TEME = [
   return { id: t[0], ime: t[1], runda: t[0].split('/')[0], url: '../' + t[0] + (/html$/.test(t[0]) ? '' : '/index.html') };
 });
 var SVASTARA = { id: 'svastara2', ime: 'Tema za Svaštaru II', runda: 'svastara2', url: '../index.html#svastara2' };
+// Kad se tema zna unapred, za taj jedan kviz dolazi umesto Svaštare II
+var NASA_TEMA = { id: 'film/hajdeDaSeVolimo', ime: 'Hajde da se volimo', runda: 'film', url: '../film/hajdeDaSeVolimo/index.html', kviz: Date.UTC(2026, 11, 30) / 86400000 };
 
 // ── DATUMI ────────────────────────────────────────────
 // Dan je redni broj dana od 1. 1. 1970, koji je bio četvrtak. Kviz je svake druge srede.
@@ -215,7 +220,7 @@ function redTema(dan) {
 function raspored(dan, kviz) {
   var red = redTema(dan), dani = [];
   for (var d = dan; d <= (kviz === null ? dan : kviz); d++) {
-    dani.push({ dan: d, tema: d === kviz ? null : d + 1 === kviz ? SVASTARA : red.shift() });
+    dani.push({ dan: d, tema: d === kviz ? null : d + 1 === kviz ? (kviz === NASA_TEMA.kviz ? NASA_TEMA : SVASTARA) : red.shift() });
   }
   return dani;
 }
@@ -246,9 +251,10 @@ function crtaj() {
     html += '<div class="korak ' + tema.runda + '"><div class="korak-vrh"><span>' + RUNDE[tema.runda] + '</span><span>' + (procitana ? '✓ Pročitano' : 'oko 8 minuta') + '</span></div>' +
       '<h3>' + tema.ime + '</h3>' +
       (tema === SVASTARA ? '<p>Tema se objavljuje danas. Čim je saznaš, pošalji je u projekat, a stranicu pročitaj večeras.</p>' : '') +
+      (tema === NASA_TEMA ? '<p>Posle čitanja uradi i <a href="../kviz/index.html?k=tema">pitanja o filmovima</a>.</p>' : '') +
       '<div class="dugmad"><a class="btn' + (procitana ? '' : ' glavno') + '" href="' + tema.url + '">' + (procitana ? 'Pročitaj ponovo' : 'Pročitaj') + '</a>' +
       (procitana ? '' : '<button class="btn" data-radi="procitano">Pročitano</button>' +
-        (tema === SVASTARA ? '' : '<button class="btn" data-radi="druga">Daj drugu temu</button>')) + '</div></div>';
+        (tema === SVASTARA || tema === NASA_TEMA ? '' : '<button class="btn" data-radi="druga">Daj drugu temu</button>')) + '</div></div>';
   }
   html += '<div class="korak bela"><div class="korak-vrh"><span>Kviz</span><span>' + (gotov ? '✓ Gotovo' : n === 10 ? 'oko 4 minuta' : 'oko 7 minuta') + '</span></div>' +
     '<h3>' + (gotov ? gotov.tacno + ' od ' + gotov.od + ' tačno' : n + ' pitanja') + '</h3>' +
