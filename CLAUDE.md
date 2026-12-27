@@ -256,6 +256,15 @@ Topic cards are real links. A topic that does not exist yet is a `<div class="to
 - **Kviz za ekipu** (`?k=ekipa`): one person reads, taps who got it right, 1 point each. Answers are not offered by default, so a question must make sense without its options. The running game is in `pq-ekipa`, questions already read are in `pq-ekipa-bilo`.
 - **Tema ekipe** (`?k=tema`): questions about the topic our team picked for the next quiz, in the list `tema`, with its name and page in `TEMA`. They stay out of "Sve runde pomešano" and are not preselected in team mode. For a new topic replace the list, `TEMA`, and `NASA_TEMA` in `plan/index.html`, which puts the topic on the day before that one quiz.
 
+### Pitanja sa prošlih kvizova
+
+Stoje u `var PROSLI` u `kviz/index.html`: rekonstrukcija po listićima koje je ekipa predala. Sama se dodaju svojoj rundi (`r`) i čine posebnu rundu `?k=prosli`.
+
+- `l: [kviz, broj]` je mesto na listiću, `opis` rečenica posle odgovora. `bilo` je pogrešan odgovor ekipe (prazno ako nisu ništa napisali), `pola: true` znači pola poena. Iz toga `saListica()` pravi napomenu šta je pouzdano, a šta pretpostavka.
+- Kad je odgovor na listiću pogrešan, tačan se traži u izvoru. Ako se pitanje ne može pogoditi, izostaviti ga, ne izmišljati.
+- Muziku ne dodavati: na kvizu puste pesmu, a pogađaju se izvođač i naslov.
+- Novi listić: dodati pitanja sa sledećim brojem kviza i dopuniti `saListica()`.
+
 ### Pitanja sa slikom
 
 Stoje u `var SLIKE` u `kviz/index.html`, odvojeno od `QB`, i sama se dodaju svojoj rundi (`r`). Uz to čine posebnu rundu `?k=slike`, koja se nudi i ekipi.
