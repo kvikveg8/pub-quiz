@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hajde da se volimo — Pub Quiz</title>
+<link rel="manifest" href="../../manifest.json">
+<meta name="theme-color" content="#ffc9b8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pub Quiz">
+<link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+:root {
+  --bg: #ffc9b8;
+  --tint: #fff0eb;
+  --tamnija: #f29c82;
+  --surface: #ffffff;
+  --surface2: #fff0eb;
+  --surface3: #fff0eb;
+  --accent: #2b2340;
+  --accent-dark: #15102a;
+  --accent-tint: #fff0eb;
+  --text: #1f1830;
+  --muted: #564e66;
+  --border: rgba(43, 35, 64, 0.14);
+  --border2: rgba(43, 35, 64, 0.26);
+  --hover: #fff0eb;
+  --sirina: 1180px;
+}
+body { background: var(--bg); color: var(--text); font-family: 'Libre Franklin', system-ui, sans-serif; min-height: 100vh; line-height: 1.5; }
+button, input { font-family: inherit; }
+
+.wrap { max-width: var(--sirina); margin: 0 auto; padding: 24px 20px 60px; }
+.intro { font-size: 16px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; max-width: 65ch; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+.search { flex: 1 1 220px; background: var(--surface); border: 1px solid var(--border2); border-radius: 6px; padding: 10px 14px; color: var(--text); font-size: 16px; }
+.search::placeholder { color: var(--muted); }
+.btn { background: none; border: 1px solid var(--border2); border-radius: 6px; color: var(--muted); padding: 9px 13px; font-size: 15px; cursor: pointer; }
+.btn:hover { color: var(--text); border-color: var(--accent); }
+.btn.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.count { font-size: 15px; color: var(--muted); margin-bottom: 12px; }
+.empty { color: var(--muted); padding: 40px 0; text-align: center; }
+footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2); font-size: 15px; color: var(--muted); }
+footer a { color: var(--accent); }
+
+@media (max-width: 600px) {
+
+  .wrap { padding: 18px 14px 48px; }
+  .search { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ── ZAJEDNIČKO: zaglavlje, dugmad, fokus ── */
+body { line-height: 1.5; background: var(--bg); color: var(--text); }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.topbar, .page-head { padding-inline: max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.topbar { position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; min-height: 54px; background: var(--bg); }
+.topbar a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; font-weight: 600; }
+.topbar a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 6px; padding-bottom: 20px; }
+.page-head h1 { font-size: 60px; line-height: 1.02; font-weight: 800; letter-spacing: -2.4px; text-wrap: balance; }
+.page-head p { font-size: 20px; line-height: 1.35; margin-top: 8px; }
+.page-head img { width: 124px; height: 124px; flex-shrink: 0; }
+@media (max-width: 600px) { .page-head { gap: 14px; padding-bottom: 14px; } .page-head h1 { font-size: 36px; letter-spacing: -1.4px; } .page-head p { font-size: 17px; } .page-head img { width: 88px; height: 88px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.karte { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; gap: 14px; align-items: start; }
+.item { background: var(--surface); border-radius: 28px; }
+.item[open] { grid-column: 1 / -1; }
+.item summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) 14px; gap: 0 14px; padding: 22px 24px 24px; border-radius: 28px; }
+.item summary::-webkit-details-marker { display: none; }
+.item summary::after { content: ''; grid-column: 2; grid-row: 1 / span 4; align-self: center; width: 10px; height: 10px; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform 0.15s; }
+.item[open] summary::after { transform: rotate(225deg); }
+.item-q { grid-column: 1; color: var(--muted); font-size: 16px; line-height: 1.35; font-weight: 500; }
+.item-title { grid-column: 1; font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -1.8px; margin: 6px 0 5px; overflow-wrap: break-word; }
+.item-title.duze { font-size: 32px; line-height: 1.05; letter-spacing: -1.1px; }
+.item-sub { grid-column: 1; font-size: 19px; line-height: 1.3; font-weight: 700; }
+.item-tag { grid-column: 1; color: var(--muted); font-size: 16px; margin-top: 2px; }
+.item-body { padding: 0 24px 26px; }
+.item-body p { font-size: 18px; line-height: 1.6; max-width: 68ch; }
+.item-info { font-weight: 600; margin-bottom: 8px; }
+.item-fact { background: var(--tint); border-radius: 20px; padding: 16px 20px; margin-top: 16px; }
+@media (max-width: 1000px) { .karte { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .karte { grid-template-columns: minmax(0, 1fr); gap: 10px; } .item-title.duze { font-size: 34px; } .item-body p { font-size: 17px; } }
+/* ── ZAJEDNIČKO: raspored, filteri, oznake ── */
+.wrap, .main, .main-wrap, .intro-wrap, .stats-bar { padding-inline: 20px !important; }
+.wrap, .main { padding-top: 14px !important; }
+.controls, .filters-wrap, .cat-tabs, .tabs, .tab-bar { background: none; border: 0; padding: 4px max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.wrap .controls { padding: 0; margin-bottom: 14px; }
+.intro, .intro-text { font-size: 18px; line-height: 1.6; color: var(--text); text-align: left; border: 0; padding: 0; max-width: 68ch; }
+.intro { margin-bottom: 18px; }
+.search-box, .search { min-height: 50px; padding: 0 20px; background: var(--surface); border: 1px solid transparent; border-radius: 24px; font-size: 17px; }
+.filter-btn, .fbtn, .filter button, .filters button { min-height: 44px; padding: 0 16px; background: var(--surface); border: 0; border-radius: 22px; color: var(--text); font-size: 16px; font-weight: 600; }
+.filter-btn:hover, .fbtn:hover { background: var(--accent-tint); }
+.filter-btn.active, .fbtn.active, .filter-btn[aria-pressed="true"] { background: var(--accent) !important; color: #fff !important; font-weight: 600; }
+.filter-label { font-size: 16px; }
+.results-count, .stats-count, .count { font-size: 16px; color: var(--text); }
+th { color: var(--text); }
+thead tr { background: none; border-bottom: 2px solid var(--text); }
+tr.highlight td, tr.nasi td { background: var(--accent-tint) !important; }
+.filter-label, .results-count, .count { color: var(--text); }
+footer { color: var(--text) !important; border: 0 !important; background: none !important; }
+footer a { color: inherit; font-weight: 600; }
+/* Tabele su na beloj ploči */
+table { background: var(--surface); border-collapse: separate !important; border-spacing: 0; border-radius: 28px; overflow: hidden; }
+th { padding-block: 16px !important; }
+thead tr { border: 0; }
+td { border-bottom: 1px solid var(--border); }
+tbody tr { border: 0 !important; }
+tbody tr:last-child td { border-bottom: 0; }
+th:first-child, td:first-child { padding-left: 24px !important; }
+/* Podaci: ime i broj su najveći */
+.btn { min-height: 44px; border-radius: 22px !important; padding: 0 16px; background: var(--surface); border: 0; color: var(--text); font-size: 16px; font-weight: 600; }
+.tab-nav { background: none; border-bottom: 2px solid var(--border); padding: 0 max(4px, calc((100% - var(--sirina)) / 2 + 4px)); }
+.cat-tabs { border-bottom: 2px solid var(--border); padding-block: 0; }
+.tab-btn, .cat-tab { font-size: 16px; font-weight: 600; }
+td { font-size: 16px; }
+td.winner, td.film-title, .td-winner, .td-champ, .td-country { font-size: 21px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; }
+td.year, .td-season, .td-year, .td-score { font-size: 17px; font-weight: 800; }
+.td-gold, .td-silver, .td-bronze, .td-total { font-size: 18px; font-weight: 700; color: var(--text); }
+.td-total { color: var(--accent); }
+.nin-card, .m-card, .ath-card, .mob-card, .wc-card, .winner-card, .stat-card, .leg-card, .promena-card, .figure-card, .sport-card, .club-card, .record-card, .league-header, .city-card, .card { border-color: transparent !important; border-radius: 28px !important; }
+.m-card.highlight, .m-card.nasi, .mob-card.highlight, .mob-card.nasi, .winner-card.nasi-card, .nin-card.highlight, .ath-card.highlight { background: var(--accent-tint) !important; }
+.nin-card-winner, .m-winner, .m-champ, .m-name, .mob-winner, .ath-name { font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -1.1px; color: var(--accent); }
+.nin-card-year, .m-season, .mob-year { font-size: 17px; font-weight: 700; color: var(--text); }
+.nin-card-roman { font-size: 18px; font-weight: 700; }
+.nin-card-meta, .m-runner, .m-mvp, .m-scorer, .m-fact, .mob-detail, .mob-fact, .card-fact, .card-athletes { font-size: 16px; }
+.m-score, .ath-sport { font-size: 18px; font-weight: 700; color: var(--text); }
+.ath-desc { font-size: 16px; }
+.wc-name { font-size: 17px; }
+.wc-count, .stat-card .stat-value { font-size: 48px; line-height: 1; font-weight: 800; letter-spacing: -1px; }
+.section-title { font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -1.1px; color: var(--text); border: 0; }
+.note { font-size: 16px; border: 0; padding-inline: 0; }
+.cat-badge, .era-tag, .season-tag, .pos-tag, .tag-season, .status-tag, .promena-tag, .figure-tag, .tag, .region-tag { background: var(--tint) !important; border: 0 !important; border-radius: 14px !important; padding: 3px 10px !important; color: var(--text) !important; font-weight: 500; }
+.year-badge { background: none; border: 0; padding: 0; font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -1.6px; color: var(--text); }
+.card-list { gap: 10px !important; }
+.tab-btn, .cat-tab { color: var(--text); }
+.no-results, .empty { color: var(--text); }
+.wrap h2, .main h2 { font-size: 32px; line-height: 1.1; font-weight: 800; letter-spacing: -1.1px; color: var(--text); }
+.empty { grid-column: 1 / -1; }
+.btn[aria-pressed="true"], .btn.active, .btn.on { background: var(--accent); color: #fff; }
+/* ── TRI FILMA ───────────────────────────────────────── */
+.item-title.duze { font-size: 32px; line-height: 1.05; letter-spacing: -1.1px; }
+.filmovi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; margin-bottom: 34px; }
+.film { background: var(--surface); border-radius: 28px; padding: 22px 24px 24px; }
+.film .film-broj { margin: 0; font-size: 16px; font-weight: 500; color: var(--muted); }
+.film .film-godina { font-size: 48px; line-height: 1; font-weight: 800; letter-spacing: -1.8px; margin: 6px 0; }
+.film h3 { font-size: 24px; line-height: 1.1; font-weight: 800; letter-spacing: -0.7px; }
+.film > p { font-size: 17px; line-height: 1.4; margin-top: 6px; }
+.film dl { margin-top: 14px; }
+.film dl div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; padding: 7px 0; border-top: 1px solid var(--border); font-size: 16px; line-height: 1.35; }
+.film dt { color: var(--muted); }
+.film dd { font-weight: 700; }
+.film details { margin-top: 12px; background: var(--tint); border-radius: 20px; padding: 0 16px; }
+.film summary { display: flex; align-items: center; justify-content: space-between; list-style: none; min-height: 48px; font-size: 17px; font-weight: 700; cursor: pointer; }
+.film summary::-webkit-details-marker { display: none; }
+.film summary::after { content: ''; width: 9px; height: 9px; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+.film details[open] summary::after { transform: rotate(225deg); }
+.film details dl { margin: 0 0 12px; }
+.film details dl div { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.film details dt { color: var(--text); font-weight: 700; }
+.film details dd { font-weight: 400; }
+.wrap h2 { margin-bottom: 14px; }
+.vezba { display: flex; align-items: center; justify-content: center; min-height: 60px; padding: 0 30px; margin-bottom: 28px; background: var(--accent); color: #fff; border-radius: 30px; font-size: 20px; font-weight: 700; text-decoration: none; width: fit-content; }
+.vezba:hover { background: var(--accent-dark); }
+@media (max-width: 900px) { .filmovi { grid-template-columns: minmax(0, 1fr); gap: 10px; } .vezba { width: auto; } }
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Navigacija">
+  <a href="../../index.html" class="header-back">&#8592; Pub Quiz</a>
+  <a href="../../index.html#film">Film</a>
+</nav>
+<header class="page-head">
+  <div>
+    <h1>Hajde da se volimo</h1>
+    <p>Sva tri filma sa Lepom Brenom, 1987–1990.</p>
+  </div>
+  <img src="../../assets/img/crtezi/film.svg" alt="" width="124" height="124">
+</header>
+
+<main class="wrap">
+  <p class="intro">Brena u sva tri filma igra samu sebe, sa bendom „Slatki greh“. Prvo nauči po čemu se filmovi razlikuju, pa ko koga igra, pa priče sa snimanja.</p>
+  <a class="vezba" href="../../kviz/index.html?k=tema">Vežbaj pitanja o filmovima</a>
+  <h2>Tri filma</h2>
+  <div class="filmovi" id="filmovi"></div>
+  <h2>Pitanja i odgovori</h2>
+  <div class="controls" id="controls">
+    <input type="search" class="search" id="search" placeholder="Pretraži glumca, ulogu ili pesmu" aria-label="Pretraži glumca, ulogu ili pesmu">
+    <button class="btn active" data-f="">Sve</button>
+    <button class="btn" data-f="prvi">Prvi film</button>
+    <button class="btn" data-f="drugi">Drugi film</button>
+    <button class="btn" data-f="treci">Treći film</button>
+    <button class="btn" data-f="pesme">Pesme i muzika</button>
+    <button class="btn" data-f="kamera">Iza kamere</button>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="karte" id="list"></div>
+</main>
+
+<footer><a href="../../kviz/index.html?k=tema">Vežbaj pitanja o filmovima</a></footer>
+
+<script>
+var DATA = [
+  {
+    tag: '1987.',
+    q: 'Zbog čega Brena u prvom filmu putuje u Dubrovnik?', title: 'Zbog stranog producenta',
+    sub: 'Treba da mu pokaže svoj spot',
+    f: 'prvi',
+    info: 'Put vodi preko Zlatibora i Mostara',
+    desc: 'Brena i „Slatki greh“ su na turneji, a u Dubrovniku čeka producent koji bi mogao da je uvede u Mondoviziju, veliki televizijski muzički program. Konkurentska izdavačka kuća to hoće da spreči, pa za autobusom šalje otmičare. Za otmičarima ide policija, a u autobusu svako ima svoju muku.',
+    fact: 'Ljubavne priče u filmu nema namerno. Scenarista Jovan Marković je menadžeru Raki Đokiću rekao da Brena „mora da bude nedodirljiva“, jer pripada svima.'
+  },
+  {
+    tag: '1987.',
+    q: 'Ko u prvom filmu šalje otmičare na Brenu?', title: 'Konkurentska izdavačka kuća',
+    sub: 'Šefa bande igra Milan Štrljić',
+    f: 'prvi',
+    desc: 'Cilj je da Brena ne stigne u Dubrovnik na sastanak sa stranim producentom. Otmičara je troje sa šefom, i ništa im ne polazi za rukom. Prate ih policajci, koji su otprilike isto toliko vešti.',
+    fact: 'Milan Štrljić se vraća i u trećem filmu, ali kao mornar.'
+  },
+  {
+    tag: '1987.',
+    q: 'Kako se zove šofer autobusa?', title: 'Gile',
+    sub: 'Dragomir Bojanić Gidra',
+    f: 'prvi',
+    info: 'Pojavljuje se i u drugom filmu',
+    desc: 'Gile je nervozan, svađa se sa svima i stalno gunđa, i zato ga publika najviše pamti. Gidra je do tada bio poznat po ozbiljnijim i opasnijim ulogama, od partizanskih filmova do italijanskih vesterna.',
+    fact: 'Gidra i peva: na albumu je sa Brenom otpevao „Udri, Mujo“.'
+  },
+  {
+    tag: '1987.',
+    q: 'Za kog člana benda novinari izmisle da je Brenin dečko?', title: 'Bale',
+    sub: 'Svetislav Bule Goncić',
+    f: 'prvi',
+    info: 'Svira flautu',
+    desc: 'Čim se lažna vest pojavi u novinama, žene po celoj zemlji navale na njega, i Bale ne može da se odbrani. Uz to ga juri i jedan otac, uveren da mu je Bale osramotio ćerku, i hoće da ga vodi pred matičara.',
+    fact: 'Pazi na imena: u pravom „Slatkom grehu“ svira Bane (Branislav Mijatović), i on u filmu igra sebe. Balea igra glumac. Čak ih i neki opisi filma pomešaju.'
+  },
+  {
+    tag: '1987.',
+    q: 'Kako se zove devojka čiji otac juri Balea?', title: 'Tanja',
+    sub: 'Tatjana Pujin',
+    f: 'prvi',
+    info: 'Oca igra Mihajlo Viktorović, a brata Mladen Nedeljković',
+    desc: 'Otac je siguran da je Bale osramotio Tanju i da ima samo jedno rešenje, venčanje. Tako Balea u isto vreme jure obožavateljke, novinari i budući tast.'
+  },
+  {
+    tag: '1987.',
+    q: 'Ko igra Breninog menadžera Svetislava?', title: 'Mima Karadžić',
+    sub: 'Milutin Karadžić',
+    f: 'prvi',
+    info: 'Lik se zove Svetislav Jovanović',
+    desc: 'Menadžer vodi turneju i pokušava da sve drži pod kontrolom, što sa Giletom za volanom nije lako. U stvarnom životu taj posao je radio Raka Đokić, koji je filmove i smislio.',
+    fact: 'Karadžić je i u trećem filmu, ali tamo vozi tenk.'
+  },
+  {
+    tag: '1987.',
+    q: 'Koga igra Bata Živojinović u prvom filmu?', title: 'Komandira Milanovića',
+    sub: 'Policajac. U drugom filmu je doktor',
+    f: 'prvi',
+    info: 'Pomoćnika igra Boro Stjepanović',
+    desc: 'Čuveni Valter ovde vodi poteru za otmičarima. Njegovi milicioneri su Milivoje, kog igra Miodrag Andrić, poznatiji kao Ljuba Moljac, i Gaga, kog igra Kole Angelovski.',
+    fact: 'Bata je po sopstvenoj priči na premijeri upoznao Brenu sa svojim prezimenjakom, teniserom Bobom Živojinovićem.'
+  },
+  {
+    tag: '1987.',
+    q: 'Ko je u stvari skočio sa Starog mosta u Mostaru?', title: 'Jadranko Fink',
+    sub: 'Skakač iz Mostara, Brenin dubler',
+    f: 'prvi',
+    desc: 'Reditelj ga je video na mostu i izabrao za skok u Neretvu. Obukli su ga u Breninu odeću i stavili mu plavu periku. Naočare za sunce su mu pri udaru o vodu posekle čelo. Po priči njegovog brata Gorana, za skok je dobio milion dinara. Goran je i sam bio dubler, jednog od otmičara.',
+    fact: 'Jadranka je 1993, u ratu, ubio snajperista. Iste godine je srušen i Stari most, a obnovljen je 2004. Njegovo ime je uklesano na stepenicama od mosta ka reci.'
+  },
+  {
+    tag: '1989.',
+    q: 'Na kom ostrvu je sniman drugi film?', title: 'Lopud',
+    sub: 'Elafitska ostrva, kod Dubrovnika',
+    f: 'drugi',
+    desc: 'Brena i bend dolaze na ostrvo na radni odmor, da se sklone od publike i spreme novu turneju. Na Lopudu je snimljen i spot za „Čuvala me mama“.',
+    fact: 'Meštani pričaju da se Brena na snimanju ubola na štiklu i da su morali da je ušivaju, a u jednoj kafani, kažu, i dalje čuvaju čašu iz koje je pila.'
+  },
+  {
+    tag: '1989.',
+    q: 'Koja greška pokreće radnju drugog filma?', title: 'Pogrešan oglas u novinama',
+    sub: 'Audicija za specijalnog gosta turneje',
+    f: 'drugi',
+    desc: 'Zabunom izlazi konkurs po kome „Slatki greh“ traži specijalnog gosta, i to na audiciji baš na ostrvu gde se odmaraju. Od mira nema ništa: stižu svi koji misle da umeju da pevaju, a Brena i bend nemaju pojma šta ih je snašlo.'
+  },
+  {
+    tag: '1989.',
+    q: 'Koje takmičenje se u drugom filmu sprema na ostrvu?', title: 'Takmičenje vatrogasaca',
+    sub: 'Amatera, i to vrlo nespretnih',
+    f: 'drugi',
+    info: 'Vatrogasce igraju glumci iz predstave „Audicija“',
+    desc: 'Vatrogasci toliko vežbaju da na kraju sami zapale ostrvo. Komandira igra Mladen Nelević, zamenika Senad Bašić, a vatrogasce Jasmin Geljo, Željko Ninčić i Željko Kecojević. Admir Glamočak je predsednik opštine.',
+    fact: '„Audicija“ je kultna sarajevska komedija iz osamdesetih. Film dakle ima dve audicije: jednu u radnji i jednu u glumačkoj ekipi.'
+  },
+  {
+    tag: '1989.',
+    q: 'Iz koje predstave su profesori koji se svađaju?', title: '„Šovinistička farsa“',
+    sub: 'Josif Tatić i Predrag Ejdus',
+    f: 'drugi',
+    info: 'Slobodan Mihajlović, Srbin, i Bernard Drah, Hrvat',
+    desc: 'Komedija o srpskom i hrvatskom profesoru koji se beskrajno prepiru igrala se od 1985. Njih dvojica su samo prešetala u film i nastavila raspravu na letovanju. Dve godine kasnije ta šala više nije bila smešna.',
+    fact: '„Šovinističku farsu“ je napisao Radoslav Pavlović. On je posle toga napisao i scenario za treći film.'
+  },
+  {
+    tag: '1989.',
+    q: 'Ko u drugom filmu igra Čakija?', title: 'Saša Petrović',
+    sub: 'Aleksandar Saša Petrović, glumac iz Sarajeva',
+    f: 'drugi',
+    desc: 'Čaki je jedan od glavnih novih likova u drugom delu. Pazi da ga ne pomešaš sa rediteljem „Skupljača perja“, koji se isto zove Aleksandar Saša Petrović.'
+  },
+  {
+    tag: '1989.',
+    q: 'Koji pevač u drugom filmu igra šibicara?', title: 'Džej Ramadanovski',
+    sub: 'Njegov filmski debi',
+    f: 'drugi',
+    info: 'U sceni peva „Slažeš li se ti“',
+    desc: 'Džej na ostrvu muva sa šibicama, a kad mu priđe čovek u uniformi, objasni da je „Brenin gost“. Onda pusti tranzistor, zaigra i zapeva svoj hit.'
+  },
+  {
+    tag: '1989.',
+    q: 'Koga u drugom filmu igra Emir Hadžihafizbegović?', title: 'Konobara',
+    sub: 'Iz Bosanskog Grahova',
+    f: 'drugi',
+    desc: 'Danas je jedan od najpoznatijih bosanskih glumaca, a tada je tek počinjao. U trećem filmu ima mnogo veću ulogu, Amera.',
+    fact: 'U drugom filmu je i Enver Petrovci, kao Omer.'
+  },
+  {
+    tag: '1989.',
+    q: 'Koliko ljudi je u bioskopu gledalo drugi film?', title: 'Oko 1,2 miliona',
+    sub: 'Prodato i oko 80.000 video-kaseta',
+    f: 'drugi',
+    desc: 'To je brojka koja se navodi za bioskope u celoj Jugoslaviji. Potražnja za kasetama je bila tolika da su ih video-klubovi izdavali na sat, a ne na dan.'
+  },
+  {
+    tag: '1990.',
+    q: 'Koji je podnaslov trećeg filma?', title: '„Udaje se Lepa Brena“',
+    sub: 'Drugi film ima podnaslov „Još jednom“',
+    f: 'treci',
+    desc: 'Novine objave da se Brena udaje za bogatog Australijanca našeg porekla. Brena o tome ne zna ništa, pa juri preko cele zemlje da zaustavi lažnu svadbu i kaže istinu. Film je parodija na ono što su novine godinama pisale o njenom životu.',
+    fact: 'Brena se zaista udala godinu dana kasnije, u decembru 1991, za Bobu Živojinovića. Venčanje je snimao Stanko Crnobrnja, reditelj drugog i trećeg filma.'
+  },
+  {
+    tag: '1990.',
+    q: 'Ko u trećem filmu smisli prevaru sa lažnom Brenom?', title: 'Miloje, zvani Mili',
+    sub: 'Lazar Ristovski',
+    f: 'treci',
+    info: 'Hoće da zaradi 100.000 dolara',
+    desc: 'Bogataš iz Australije plaća Miloju da ga upozna sa Brenom, jer hoće da je oženi. Miloje nema Brenu, ali ima plan: nađe devojku koja liči na nju i podmetne je kao pravu. Lažnoj Breni treba i trener, a njega igra Bogdan Diklić.'
+  },
+  {
+    tag: '1990.',
+    q: 'Koja voditeljka je dala glas lažnoj Breni?', title: 'Olja Bećković',
+    sub: 'Kasnije autorka „Utiska nedelje“',
+    f: 'treci',
+    desc: 'Olja Bećković je po struci glumica, završila je glumu na FDU. Lažnoj Breni je dala samo glas, iako se često piše da je igrala dvojnicu. „Utisak nedelje“ je pokrenula 1991, godinu dana posle filma.'
+  },
+  {
+    tag: '1990.',
+    q: 'Ko igra Vanju i Željka?', title: 'Dragan Bjelogrlić i Nikola Kojo',
+    sub: 'Bjelogrlić je Vanja, Kojo je Željko',
+    f: 'treci',
+    info: 'Vanja vozi ford kapri',
+    desc: 'Dva besposlena mladića odluče da spreče Breninu udaju, i to ih odvede preko cele zemlje. Loru igra Ivana Žigon.',
+    fact: 'U helikopteru se Brena i Bjelogrlić ljube. Ona to nije htela, rekla je da nije glumica. Reditelj je odgovorio da sada jeste i tražio pravi, profesionalan poljubac.'
+  },
+  {
+    tag: '1990.',
+    q: 'Koga u trećem filmu igra Emir Hadžihafizbegović?', title: 'Amera',
+    sub: 'Majku mu igra Semka Sokolović-Bertok',
+    f: 'treci',
+    desc: 'Bogataš iz Australije dolazi u rodnu Bosnu da napravi ogromnu svadbu sa najvećom zvezdom Jugoslavije. Upamti ko je u kom filmu: u drugom je Emir konobar, u trećem Amer.'
+  },
+  {
+    tag: '1990.',
+    q: 'U koju afričku zemlju Brena stiže u trećem filmu?', title: 'Kenija',
+    sub: 'Snimano u Najrobiju i na safariju',
+    f: 'treci',
+    info: 'Tamo je snimljen spot za „Tamba lamba“',
+    desc: 'Brena u spotu igra sa pripadnicima naroda Masai. Na safariju je ekipi prišla porodica slonova sa mladunčetom, slonica je krenula na njih, a džip nije hteo da upali. Svi su se razbežali, a scena je snimljena tek kad su se slonovi sklonili.',
+    fact: 'Ljudi su Brenu na ulici u Keniji zaustavljali i pitali kako neko tako mlad već ima sedu kosu. Bila je pepeljasto plava.'
+  },
+  {
+    tag: '1990.',
+    q: 'Gde je u Jugoslaviji sniman treći film?', title: 'Srbija i Crna Gora',
+    sub: 'Budva, Sveti Stefan, Žabljak, Kopaonik',
+    f: 'treci',
+    info: 'I Beograd, Tara, Durmitor, Crno jezero, aerodromi u Tivtu i Vršcu',
+    desc: 'Treći deo je najviše film u pokretu: avioni, helikopteri, splav, pa čak i tenk. Svaki od tri filma je usput i turistička reklama za Jugoslaviju.',
+    fact: 'U filmu je i pravi snimak iz Sofije, iz jula 1990: Brena helikopterom sleće na stadion „Vasil Levski“. Na tom koncertu je, kako se navodi, bilo više od 100.000 ljudi.'
+  },
+  {
+    tag: '1987.',
+    q: 'Kojom pesmom počinje prvi film?', title: '„Evo, zima će“',
+    sub: 'Tekst Marina Tucaković',
+    f: 'pesme',
+    info: 'Album „Hajde da se volimo“, oktobar 1987, Diskoton',
+    desc: 'Na albumu su i „Hajde da se volimo“, „Golube“, „Učenici“, „Sanjam“, „On ne voli me“, „Zbog tebe“, „Udri, Mujo“, „Rodiše me nežnu i sirotu“ i „Suze brišu sve“. Scene iz filma su posle korišćene kao spotovi. Album je prodat u oko 850.000 primeraka.',
+    fact: 'Spot za naslovnu pesmu ima dve verzije: jednu snimljenu u Dubrovniku i jednu u Londonu, na engleskom, „Let\'s Fall in Love“.'
+  },
+  {
+    tag: '1989.',
+    q: 'Koju pesmu Brena peva sa Alenom Islamovićem, Danijelom i Vladom Kalemberom?', title: '„Jugoslovenka“',
+    sub: 'Drugi film, album „Četiri godine“',
+    f: 'pesme',
+    desc: 'Četiri glasa iz raznih republika: Brena, Alen Islamović iz Bijelog dugmeta, Danijel Popović iz Crne Gore i Vlado Kalember iz „Srebrnih krila“. Islamović i Danijel se pojavljuju i u samom filmu.',
+    fact: 'Na istom albumu su „Jablane“ i „Igraj, dragi“, obe je napisao Dino Merlin. Tu su i „Četiri godine“, „Čuvala me mama“, „Biseru beli“, „Imam pesmu da vam pevam“ i „Robinja“.'
+  },
+  {
+    tag: '1990.',
+    q: 'Koji Brenin album prati treći film?', title: '„Boli me uvo za sve“',
+    sub: 'Izašao kad i film, u novembru 1990.',
+    f: 'pesme',
+    desc: 'Pesme koje treba znati: „Boli me uvo za sve“, „Čik pogodi“, „Tamba lamba“, „Biće belaja“ i „Pokloni mi noć“.'
+  },
+  {
+    tag: '1987.',
+    q: 'Ko je napisao muziku za prvi film?', title: 'Kornelije Kovač',
+    sub: 'Za drugi i treći: Laza Ristovski',
+    f: 'pesme',
+    desc: 'Obojica dolaze iz roka. Kovač je osnovao Korni grupu, a Ristovski je svirao klavijature u Smaku i Bijelom dugmetu. Pesme koje Brena peva pisali su i drugi, najviše Marina Tucaković.'
+  },
+  {
+    tag: '1987.',
+    q: 'Ko je režirao prvi film?', title: 'Aleksandar Đorđević',
+    sub: 'Reditelj „Otpisanih“',
+    f: 'kamera',
+    info: 'Scenario: Jovan Marković',
+    desc: 'Isti čovek koji je snimio „Otpisane“ i „Povratak otpisanih“ režirao je i prvi Brenin film, a posle toga „Tesnu kožu 3“ i „Balkan ekspres 2“. Zato potere i skokovi u prvom delu izgledaju kao u pravom akcionom filmu.'
+  },
+  {
+    tag: '1989. i 1990.',
+    q: 'Ko je režirao drugi i treći film?', title: 'Stanko Crnobrnja',
+    sub: 'Reditelj emisije „Beograd noću“',
+    f: 'kamera',
+    info: 'Scenario za drugi: Jovan Marković, za treći: Radoslav Pavlović',
+    desc: 'Crnobrnja je 1981. sa Oliverom Mandićem snimio „Beograd noću“ i osvojio Zlatnu ružu u Montreu. Kaže da je hteo da napravi mjuzikl, jer ih kod nas skoro nema, i da je Brena bila izuzetan profesionalac.'
+  },
+  {
+    tag: '1987–1990.',
+    q: 'Čija je ideja bila da Brena snimi film?', title: 'Raka Đokić',
+    sub: 'Menadžer Brene i „Slatkog greha“, producent sva tri filma',
+    f: 'kamera',
+    desc: 'Đokić je smislio da novi album prati film u kome Brena igra samu sebe. Film prodaje ploču, ploča prodaje film, a oba prodaju turneju. To je radio od 1984, kad je preuzeo posao.',
+    fact: 'Brena je i pre toga bila na filmu: u „Tesnoj koži“ iz 1982. i u „Nema problema“ iz 1984.'
+  },
+  {
+    tag: '1987.',
+    q: 'Gde je Brena upoznala Bobu Živojinovića?', title: 'Na premijeri filma',
+    sub: 'Dom sindikata u Beogradu',
+    f: 'kamera',
+    info: 'Za koji film? Izvori se ne slažu',
+    desc: 'Najčešće se navodi premijera prvog filma, u novembru 1987. To se slaže i sa Breninom pričom da su se upoznali dve godine posle pesme „Bobo“ iz 1985. Neki izvori, među njima i Vikipedija na engleskom, pišu da je to bila premijera drugog.',
+    fact: 'Brena kaže da ju je Raka Đokić posle premijere zaključao u kancelariju sa novinarom, zbog intervjua, a onda otključao vrata i uveo Bobu.'
+  },
+  {
+    tag: '2008.',
+    q: 'Kada je RTS prvi put prikazao prvi film?', title: '2008. godine',
+    sub: 'Punih 21 godinu posle bioskopa',
+    f: 'kamera',
+    desc: 'Često se piše da je film bio zabranjen zbog jedne rečenice: konobar u hotelu podigne slušalicu i kaže „Maršal je na liniji“, što je zvučalo kao šala na račun Tita. Drugi kažu da je televiziji bio previše šund. Treće objašnjenje je najdosadnije: nisu se dogovorili oko prava za prikazivanje. Priča o zabrani zato nije potvrđena.'
+  },
+  {
+    tag: '1987–1990.',
+    q: 'Ko su članovi „Slatkog greha“ u filmu?', title: 'Saša, Dule, Bane, Ljubiša, Žile i Zoki',
+    sub: 'Igraju sami sebe',
+    f: 'kamera',
+    info: 'Saša Popović, Dušan Trifunčević, Branislav Mijatović, Ljubiša Marković, Živojin Matić, Zoran Radanov',
+    desc: 'Saša Popović je bio frontmen benda i pre Brene. Bend se tada zvao Lira šou, a „Slatki greh“ je postao 1981. Saša u početku nije hteo pevačicu, a kasnije su zajedno napravili Grand produkciju.'
+  }
+];
+
+// Uloge po filmovima: glumac, uloga
+var FILMOVI = [
+  { broj: 'Prvi', godina: '1987.', naslov: 'Hajde da se volimo',
+    red: [['Premijera', '20. novembar 1987.'], ['Trajanje', '87 minuta'], ['Režija', 'Aleksandar Đorđević'], ['Scenario', 'Jovan Marković'], ['Muzika', 'Kornelije Kovač'], ['Mesto', 'Dubrovnik, Mostar, Užice, Kosjerić']],
+    radnja: 'Turneja, otmičari i put u Dubrovnik.',
+    uloge: [['Dragomir Bojanić Gidra', 'šofer Gile'], ['Svetislav Goncić', 'Bale, flautista'], ['Mima Karadžić', 'menadžer Svetislav'], ['Bata Živojinović', 'komandir Milanović'], ['Boro Stjepanović', 'komandirov pomoćnik'], ['Miodrag Andrić (Ljuba Moljac)', 'milicioner Milivoje'], ['Kole Angelovski', 'milicioner Gaga'], ['Milan Štrljić', 'šef bande'], ['Danica Maksimović', 'šefica recepcije'], ['Tatjana Pujin', 'Tanja'], ['Mihajlo Viktorović', 'Tanjin otac'], ['Bata Paskaljević', 'upravnik hotela'], ['Milan Srdoč', 'čika Milija']] },
+  { broj: 'Drugi', godina: '1989.', naslov: 'Još jednom',
+    red: [['Premijera', '17. oktobar 1989.'], ['Trajanje', '95 minuta'], ['Režija', 'Stanko Crnobrnja'], ['Scenario', 'Jovan Marković'], ['Muzika', 'Laza Ristovski'], ['Mesto', 'Ostrvo Lopud']],
+    radnja: 'Odmor na ostrvu, lažni oglas i vatrogasci.',
+    uloge: [['Dragomir Bojanić Gidra', 'šofer Gile'], ['Bata Živojinović', 'doktor'], ['Saša Petrović', 'Čaki'], ['Josif Tatić', 'profesor Slobodan Mihajlović'], ['Predrag Ejdus', 'profesor Bernard Drah'], ['Mladen Nelević', 'komandir vatrogasaca'], ['Senad Bašić', 'zamenik komandira'], ['Jasmin Geljo, Željko Ninčić, Željko Kecojević', 'vatrogasci'], ['Admir Glamočak', 'predsednik opštine'], ['Emir Hadžihafizbegović', 'konobar iz Bosanskog Grahova'], ['Enver Petrovci', 'Omer'], ['Džej Ramadanovski', 'šibicar'], ['Milenko Pavlov', 'pacijent sa zavojima']] },
+  { broj: 'Treći', godina: '1990.', naslov: 'Udaje se Lepa Brena',
+    red: [['Premijera', '19. novembar 1990.'], ['Trajanje', '92 minuta'], ['Režija', 'Stanko Crnobrnja'], ['Scenario', 'Radoslav Pavlović'], ['Muzika', 'Laza Ristovski'], ['Mesto', 'Srbija, Crna Gora, Kenija']],
+    radnja: 'Bogati Australijanac i lažna Brena.',
+    uloge: [['Lazar Ristovski', 'Miloje, zvani Mili'], ['Emir Hadžihafizbegović', 'Amer'], ['Semka Sokolović-Bertok', 'Amerova majka'], ['Dragan Bjelogrlić', 'Vanja'], ['Nikola Kojo', 'Željko'], ['Ivana Žigon', 'Lora'], ['Jovan Radovanović', 'novinar Jova'], ['Bogdan Diklić', 'trener lažne Brene'], ['Olja Bećković', 'glas lažne Brene'], ['Predrag Ejdus', 'sudija Rade'], ['Josif Tatić', 'Đura'], ['Ivan Bekjarev', 'urednik novina'], ['Mima Karadžić', 'vozač tenka'], ['Milan Štrljić', 'mornar'], ['Rahela Ferari', 'putnica u avionu'], ['Eva Ras', 'žena na splavu'], ['Gorica Popović', 'policajka']] }
+];
+
+// "Šopen" i "sopen" treba da nađu isto
+function bezKvacica(s) {
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'dj');
+}
+
+var filter = '';
+
+function buildItem(d) {
+  return '<details class="item"><summary>' +
+    '<span class="item-q">' + d.q + '</span>' +
+    '<span class="item-title' + (d.title.length > 12 ? ' duze' : '') + '">' + d.title + '</span>' +
+    '<span class="item-sub">' + d.tag + ' ' + d.sub + '</span></summary>' +
+    '<div class="item-body">' +
+      (d.info ? '<p class="item-info">' + d.info + '</p>' : '') +
+      '<p>' + d.desc + '</p>' +
+      (d.fact ? '<p class="item-fact">' + d.fact + '</p>' : '') +
+    '</div></details>';
+}
+
+function render() {
+  var q = bezKvacica(document.getElementById('search').value.trim());
+  var found = DATA.filter(function(d) {
+    var text = bezKvacica([d.q, d.tag, d.title, d.sub, d.info || '', d.desc, d.fact || ''].join(' '));
+    return (!filter || d.f === filter) && text.indexOf(q) >= 0;
+  });
+  document.getElementById('count').textContent = 'Pitanja: ' + found.length;
+  document.getElementById('list').innerHTML = found.map(buildItem).join('') || '<p class="empty">Nema rezultata. Probaj kraću reč.</p>';
+}
+
+document.getElementById('search').addEventListener('input', render);
+document.getElementById('controls').addEventListener('click', function(e) {
+  var btn = e.target.closest('.btn');
+  if (!btn) return;
+  this.querySelectorAll('.btn').forEach(function(b) { b.classList.toggle('active', b === btn); });
+  filter = btn.dataset.f;
+  render();
+});
+render();
+
+function spisak(red) {
+  return '<dl>' + red.map(function(r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl>';
+}
+document.getElementById('filmovi').innerHTML = FILMOVI.map(function(m) {
+  return '<section class="film"><p class="film-broj">' + m.broj + ' film</p><p class="film-godina">' + m.godina + '</p>' +
+    '<h3>' + m.naslov + '</h3><p>' + m.radnja + '</p>' + spisak(m.red) +
+    '<details><summary>Ko koga igra</summary>' + spisak(m.uloge) + '</details></section>';
+}).join('');
+</script>
+</body>
+</html>
