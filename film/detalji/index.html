@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detalji iz filmova i serija — Pub Quiz</title>
+<link rel="manifest" href="../../manifest.json">
+<meta name="theme-color" content="#ffc9b8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pub Quiz">
+<link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+:root {
+  --bg: #ffc9b8;
+  --tint: #fff0eb;
+  --tamnija: #f29c82;
+  --surface: #ffffff;
+  --surface2: #fff0eb;
+  --surface3: #fff0eb;
+  --accent: #2b2340;
+  --accent-dark: #15102a;
+  --accent-tint: #fff0eb;
+  --text: #1f1830;
+  --muted: #564e66;
+  --border: rgba(43, 35, 64, 0.14);
+  --border2: rgba(43, 35, 64, 0.26);
+  --hover: #fff0eb;
+  --sirina: 1180px;
+}
+body { background: var(--bg); color: var(--text); font-family: 'Libre Franklin', system-ui, sans-serif; min-height: 100vh; line-height: 1.5; }
+button, input { font-family: inherit; }
+
+.wrap { max-width: var(--sirina); margin: 0 auto; padding: 24px 20px 60px; }
+.intro { font-size: 16px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; max-width: 65ch; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+.search { flex: 1 1 220px; background: var(--surface); border: 1px solid var(--border2); border-radius: 6px; padding: 10px 14px; color: var(--text); font-size: 16px; }
+.search::placeholder { color: var(--muted); }
+.btn { background: none; border: 1px solid var(--border2); border-radius: 6px; color: var(--muted); padding: 9px 13px; font-size: 15px; cursor: pointer; }
+.btn:hover { color: var(--text); border-color: var(--accent); }
+.btn.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.count { font-size: 15px; color: var(--muted); margin-bottom: 12px; }
+.empty { color: var(--muted); padding: 40px 0; text-align: center; }
+footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2); font-size: 15px; color: var(--muted); }
+footer a { color: var(--accent); }
+
+@media (max-width: 600px) {
+
+  .wrap { padding: 18px 14px 48px; }
+  .search { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ── ZAJEDNIČKO: zaglavlje, dugmad, fokus ── */
+body { line-height: 1.5; background: var(--bg); color: var(--text); }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.topbar, .page-head { padding-inline: max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.topbar { position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; min-height: 54px; background: var(--bg); }
+.topbar a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; font-weight: 600; }
+.topbar a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 6px; padding-bottom: 20px; }
+.page-head h1 { font-size: 60px; line-height: 1.02; font-weight: 800; letter-spacing: -2.4px; text-wrap: balance; }
+.page-head p { font-size: 20px; line-height: 1.35; margin-top: 8px; }
+.page-head img { width: 124px; height: 124px; flex-shrink: 0; }
+@media (max-width: 600px) { .page-head { gap: 14px; padding-bottom: 14px; } .page-head h1 { font-size: 36px; letter-spacing: -1.4px; } .page-head p { font-size: 17px; } .page-head img { width: 88px; height: 88px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.karte { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; gap: 14px; align-items: start; }
+.item { background: var(--surface); border-radius: 28px; }
+.item[open] { grid-column: 1 / -1; }
+.item summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) 14px; gap: 0 14px; padding: 22px 24px 24px; border-radius: 28px; }
+.item summary::-webkit-details-marker { display: none; }
+.item summary::after { content: ''; grid-column: 2; grid-row: 1 / span 4; align-self: center; width: 10px; height: 10px; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform 0.15s; }
+.item[open] summary::after { transform: rotate(225deg); }
+.item-q { grid-column: 1; color: var(--muted); font-size: 16px; line-height: 1.35; font-weight: 500; }
+.item-title { grid-column: 1; font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -1.8px; margin: 6px 0 5px; overflow-wrap: break-word; }
+.item-title.duze { font-size: 32px; line-height: 1.05; letter-spacing: -1.1px; }
+.item-sub { grid-column: 1; font-size: 19px; line-height: 1.3; font-weight: 700; }
+.item-tag { grid-column: 1; color: var(--muted); font-size: 16px; margin-top: 2px; }
+.item-body { padding: 0 24px 26px; }
+.item-body p { font-size: 18px; line-height: 1.6; max-width: 68ch; }
+.item-info { font-weight: 600; margin-bottom: 8px; }
+.item-fact { background: var(--tint); border-radius: 20px; padding: 16px 20px; margin-top: 16px; }
+@media (max-width: 1000px) { .karte { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .karte { grid-template-columns: minmax(0, 1fr); gap: 10px; } .item-title.duze { font-size: 34px; } .item-body p { font-size: 17px; } }
+/* ── ZAJEDNIČKO: raspored, filteri, oznake ── */
+.wrap, .main, .main-wrap, .intro-wrap, .stats-bar { padding-inline: 20px !important; }
+.wrap, .main { padding-top: 14px !important; }
+.controls, .filters-wrap, .cat-tabs, .tabs, .tab-bar { background: none; border: 0; padding: 4px max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.wrap .controls { padding: 0; margin-bottom: 14px; }
+.intro, .intro-text { font-size: 18px; line-height: 1.6; color: var(--text); text-align: left; border: 0; padding: 0; max-width: 68ch; }
+.intro { margin-bottom: 18px; }
+.search-box, .search { min-height: 50px; padding: 0 20px; background: var(--surface); border: 1px solid transparent; border-radius: 24px; font-size: 17px; }
+.filter-btn, .fbtn, .filter button, .filters button { min-height: 44px; padding: 0 16px; background: var(--surface); border: 0; border-radius: 22px; color: var(--text); font-size: 16px; font-weight: 600; }
+.filter-btn:hover, .fbtn:hover { background: var(--accent-tint); }
+.filter-btn.active, .fbtn.active, .filter-btn[aria-pressed="true"] { background: var(--accent) !important; color: #fff !important; font-weight: 600; }
+.filter-label { font-size: 16px; }
+.results-count, .stats-count, .count { font-size: 16px; color: var(--text); }
+th { color: var(--text); }
+thead tr { background: none; border-bottom: 2px solid var(--text); }
+tr.highlight td, tr.nasi td { background: var(--accent-tint) !important; }
+.filter-label, .results-count, .count { color: var(--text); }
+footer { color: var(--text) !important; border: 0 !important; background: none !important; }
+footer a { color: inherit; font-weight: 600; }
+/* Tabele su na beloj ploči */
+table { background: var(--surface); border-collapse: separate !important; border-spacing: 0; border-radius: 28px; overflow: hidden; }
+th { padding-block: 16px !important; }
+thead tr { border: 0; }
+td { border-bottom: 1px solid var(--border); }
+tbody tr { border: 0 !important; }
+tbody tr:last-child td { border-bottom: 0; }
+th:first-child, td:first-child { padding-left: 24px !important; }
+/* Podaci: ime i broj su najveći */
+.btn { min-height: 44px; border-radius: 22px !important; padding: 0 16px; background: var(--surface); border: 0; color: var(--text); font-size: 16px; font-weight: 600; }
+.tab-nav { background: none; border-bottom: 2px solid var(--border); padding: 0 max(4px, calc((100% - var(--sirina)) / 2 + 4px)); }
+.cat-tabs { border-bottom: 2px solid var(--border); padding-block: 0; }
+.tab-btn, .cat-tab { font-size: 16px; font-weight: 600; }
+td { font-size: 16px; }
+td.winner, td.film-title, .td-winner, .td-champ, .td-country { font-size: 21px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; }
+td.year, .td-season, .td-year, .td-score { font-size: 17px; font-weight: 800; }
+.td-gold, .td-silver, .td-bronze, .td-total { font-size: 18px; font-weight: 700; color: var(--text); }
+.td-total { color: var(--accent); }
+.nin-card, .m-card, .ath-card, .mob-card, .wc-card, .winner-card, .stat-card, .leg-card, .promena-card, .figure-card, .sport-card, .club-card, .record-card, .league-header, .city-card, .card { border-color: transparent !important; border-radius: 28px !important; }
+.m-card.highlight, .m-card.nasi, .mob-card.highlight, .mob-card.nasi, .winner-card.nasi-card, .nin-card.highlight, .ath-card.highlight { background: var(--accent-tint) !important; }
+.nin-card-winner, .m-winner, .m-champ, .m-name, .mob-winner, .ath-name { font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -1.1px; color: var(--accent); }
+.nin-card-year, .m-season, .mob-year { font-size: 17px; font-weight: 700; color: var(--text); }
+.nin-card-roman { font-size: 18px; font-weight: 700; }
+.nin-card-meta, .m-runner, .m-mvp, .m-scorer, .m-fact, .mob-detail, .mob-fact, .card-fact, .card-athletes { font-size: 16px; }
+.m-score, .ath-sport { font-size: 18px; font-weight: 700; color: var(--text); }
+.ath-desc { font-size: 16px; }
+.wc-name { font-size: 17px; }
+.wc-count, .stat-card .stat-value { font-size: 48px; line-height: 1; font-weight: 800; letter-spacing: -1px; }
+.section-title { font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -1.1px; color: var(--text); border: 0; }
+.note { font-size: 16px; border: 0; padding-inline: 0; }
+.cat-badge, .era-tag, .season-tag, .pos-tag, .tag-season, .status-tag, .promena-tag, .figure-tag, .tag, .region-tag { background: var(--tint) !important; border: 0 !important; border-radius: 14px !important; padding: 3px 10px !important; color: var(--text) !important; font-weight: 500; }
+.year-badge { background: none; border: 0; padding: 0; font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -1.6px; color: var(--text); }
+.card-list { gap: 10px !important; }
+.tab-btn, .cat-tab { color: var(--text); }
+.no-results, .empty { color: var(--text); }
+.wrap h2, .main h2 { font-size: 32px; line-height: 1.1; font-weight: 800; letter-spacing: -1.1px; color: var(--text); }
+.empty { grid-column: 1 / -1; }
+.item-title.duze { font-size: 27px; line-height: 1.12; letter-spacing: -0.8px; }
+.btn[aria-pressed="true"], .btn.active, .btn.on { background: var(--accent); color: #fff; }
+.sakrij { min-height: 44px; padding: 0 18px; background: var(--accent); border: 0; border-radius: 22px; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; }
+.sakrij:hover { background: var(--accent-dark); }
+.skriveno .item:not([open]) .item-title { display: none; }
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Navigacija">
+  <a href="../../index.html" class="header-back">&#8592; Pub Quiz</a>
+  <a href="../../index.html#film">Film</a>
+</nav>
+<header class="page-head">
+  <div>
+    <h1>Detalji iz filmova i serija</h1>
+    <p>Sitnice koje voditelj voli da pita</p>
+  </div>
+  <img src="../../assets/img/crtezi/film.svg" alt="" width="124" height="124">
+</header>
+
+<main class="wrap">
+  <p class="intro">Začin iz „Dine“, šifra kofera, broj sobe: ovde su takve sitnice, sa kratkom pričom ispod svake. Dodirni karticu da pročitaš još. Kad hoćeš da se proveriš, sakrij odgovore, pa otvaraj jednu po jednu.</p>
+  <div class="controls" id="controls">
+    <input type="search" class="search" id="search" placeholder="Pretraži film, seriju ili detalj" aria-label="Pretraži film, seriju ili detalj">
+    <button class="btn active" data-f="">Sve</button>
+    <button class="btn" data-f="domace">Domaće</button>
+    <button class="btn" data-f="filmovi">Strani filmovi</button>
+    <button class="btn" data-f="serije">Strane serije</button>
+  </div>
+  <div class="controls">
+    <button class="sakrij" id="sakrij" aria-pressed="false">Sakrij odgovore</button>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="karte" id="list"></div>
+</main>
+
+<footer><a href="../../kviz/index.html?k=film">Kviz iz ove runde</a></footer>
+
+<script>
+// Ista pitanja su i u kvizu (kviz/index.html, početak runde film): ispravku uneti na oba mesta
+var DATA = [
+  {
+    q: 'Kako se zove začin zbog kog se ratuje u „Dini“?',
+    tag: 'Strani film', title: 'Melanž', sub: 'Dina (2021)', f: 'filmovi',
+    desc: 'Melanž produžava život i širi svest, a bez njega nema međuzvezdanih putovanja. Zato je pustinja u kojoj ga ima najvrednije mesto u svemiru. U filmu ga najčešće zovu samo „začin“.'
+  },
+  {
+    q: 'Na kojoj planeti se iskopava začin u „Dini“?',
+    tag: 'Strani film', title: 'Arakis', sub: 'Dina (2021)', f: 'filmovi',
+    desc: 'Arakis je jedini izvor začina. Car ga oduzima Harkonenima i daje porodici Atreid, a to je zamka.'
+  },
+  {
+    q: 'Koju rudu ljudi kopaju na Pandori u filmu „Avatar“?',
+    tag: 'Strani film', title: 'Unobtanijum', sub: 'Avatar (2009)', f: 'filmovi',
+    desc: 'Pandora je mesec, ne planeta, i to vole da pitaju. Rudnik bi uništio dom Navija, plavih stanovnika Pandore. Ime rude je šala: „unobtainium“ znači „ono što se ne može nabaviti“.'
+  },
+  {
+    q: 'Od kog metala Vakanda pravi svoju tehnologiju u filmu „Crni Panter“?',
+    tag: 'Strani film', title: 'Vibranijum', sub: 'Crni Panter (2018)', f: 'filmovi',
+    desc: 'Metal je u Vakandu stigao meteoritom. Zemlja ga krije od sveta i pravi se da je siromašna. Biljka u obliku srca, izmenjena tim metalom, daje kralju nadljudsku snagu.'
+  },
+  {
+    q: 'Koliko milja na sat mora da dostigne Delorean u filmu „Povratak u budućnost“?',
+    tag: 'Strani film', title: '88', sub: 'Povratak u budućnost (1985)', f: 'filmovi',
+    desc: 'To je oko 142 kilometra na sat. Marti slučajno pređe tu brzinu dok beži i završi u 1955. godini.'
+  },
+  {
+    q: 'Kolika snaga, u gigavatima, treba Deloreanu za put kroz vreme u „Povratku u budućnost“?',
+    tag: 'Strani film', title: '1,21', sub: 'Povratak u budućnost (1985)', f: 'filmovi',
+    desc: 'Dok 1955. nema plutonijum, pa mu toliku snagu može dati samo grom. Srećom, Marti ima letak na kom piše kad će udariti u sat na sudnici.'
+  },
+  {
+    q: 'Koja šifra otvara tajanstveni kofer u „Petparačkim pričama“?',
+    tag: 'Strani film', title: '666', sub: 'Petparačke priče (1994)', f: 'filmovi',
+    desc: 'To je „broj zveri“. Šta je u koferu, film nikad ne kaže, a Tarantino tvrdi da objašnjenja i nema.'
+  },
+  {
+    q: 'Kako se u Parizu zove čizburger o kom Vinsent priča u „Petparačkim pričama“?',
+    tag: 'Strani film', title: 'Royale with Cheese', sub: 'Petparačke priče (1994)', f: 'filmovi',
+    desc: 'Vinsent to objašnjava Džulsu u kolima, na putu za posao. Džuls pred ubistvo izgovara i čuveni odlomak iz Knjige proroka Jezekilja, dobrim delom izmišljen.'
+  },
+  {
+    q: 'Koje boje je pilula koju Neo proguta u „Matriksu“?',
+    tag: 'Strani film', title: 'Crvena', sub: 'Matriks (1999)', f: 'filmovi',
+    desc: 'Crvena pokazuje istinu, a plava te vraća u stari život. Pilule nudi Morfeus.'
+  },
+  {
+    q: 'Kako se zove Morfeusov brod u „Matriksu“?',
+    tag: 'Strani film', title: 'Nabukodonosor', sub: 'Matriks (1999)', f: 'filmovi',
+    desc: 'To je letelica iz stvarnog sveta, nazvana po vavilonskom kralju. Stvarni svet je negde oko 2199. godine, iako Neo misli da je kraj 20. veka.'
+  },
+  {
+    q: 'Kako se zove svemirski brod posade Elen Ripli u filmu „Osmi putnik“?',
+    tag: 'Strani film', title: 'Nostromo', sub: 'Osmi putnik (1979)', f: 'filmovi',
+    desc: 'Nostromo je teretni tegljač koji se vraća na Zemlju sa sedam članova posade. Ime je iz romana Džozefa Konrada.'
+  },
+  {
+    q: 'Kako se zove dijamantska ogrlica u filmu „Titanik“?',
+    tag: 'Strani film', title: 'Srce okeana', sub: 'Titanik (1997)', f: 'filmovi',
+    desc: 'Lovac na blago Brok Lovet traži ogrlicu u olupini, a umesto nje nalazi crtež mlade žene koja je nosi. Tako počinje Rouzina priča.'
+  },
+  {
+    q: 'Za koji sport je lopta Vilson, jedini drug Toma Henksa u filmu „Cast Away“?',
+    tag: 'Strani film', title: 'Odbojka', sub: 'Cast Away (2000)', f: 'filmovi',
+    desc: 'Čak se poseče, u besu baci loptu i ostavi krvav otisak šake. Od njega napravi lice, a ime uzme od proizvođača lopte.'
+  },
+  {
+    q: 'DNK koje životinje je popunila praznine u genomu dinosaurusa u „Parku iz doba Jure“?',
+    tag: 'Strani film', title: 'Žabe', sub: 'Park iz doba Jure (1993)', f: 'filmovi',
+    desc: 'DNK dinosaurusa uzimaju iz komaraca sačuvanih u ćilibaru. Baš zbog žaba dinosaurusi uspevaju da se množe, iako su sve ženke: neke žabe mogu da promene pol.'
+  },
+  {
+    q: 'Kako se zove ostrvo na kom je „Park iz doba Jure“?',
+    tag: 'Strani film', title: 'Isla Nublar', sub: 'Park iz doba Jure (1993)', f: 'filmovi',
+    desc: 'Izmišljeno ostrvo je kod obale Kostarike. Vlasnik parka je Džon Hamond.'
+  },
+  {
+    q: 'U kom meksičkom mestu Endi sanja da živi posle zatvora u filmu „Bekstvo iz Šošenka“?',
+    tag: 'Strani film', title: 'Sivataneho', sub: 'Bekstvo iz Šošenka (1994)', f: 'filmovi',
+    desc: 'To je gradić na pacifičkoj obali Meksika. Snimljeno je po noveli Stivena Kinga „Rita Hejvort i Šošenkovo iskupljenje“.'
+  },
+  {
+    q: 'Koji insekt nalaze u grlu žrtve u filmu „Kad jagnjad utihnu“?',
+    tag: 'Strani film', title: 'Noćni leptir mrtvačka glava', sub: 'Kad jagnjad utihnu (1991)', f: 'filmovi',
+    desc: 'Lutke mrtvačke glave ubica naručuje iz Surinama. Po tom tragu FBI dolazi do njegovog imena.'
+  },
+  {
+    q: 'Šta Forest Gamp lovi brodom, da bi ispunio obećanje dato Babi?',
+    tag: 'Strani film', title: 'Škampe', sub: 'Forest Gamp (1994)', f: 'filmovi',
+    desc: 'Brod kupuje od novca zarađenog reklamom za rekete za stoni tenis. Ortak mu postaje poručnik Den.'
+  },
+  {
+    q: 'U koji grad porodica Mekalister odlazi na praznike kad zaboravi Kevina, u prvom filmu „Sam u kući“?',
+    tag: 'Strani film', title: 'Pariz', sub: 'Sam u kući (1990)', f: 'filmovi',
+    desc: 'Dok porodica leti za Pariz, Kevin ostaje sam u kući u predgrađu Čikaga. U drugom delu slučajno odleti u Njujork.'
+  },
+  {
+    q: 'Kako sebe zovu provalnici Hari i Marv u prvom filmu „Sam u kući“?',
+    tag: 'Strani film', title: 'Mokri banditi', sub: 'Sam u kući (1990)', f: 'filmovi',
+    desc: 'Tako sebe zovu jer u opljačkanim kućama puštaju vodu. U drugom delu postaju „Lepljivi banditi“.'
+  },
+  {
+    q: 'Koji koktel stalno pije Djud u filmu „Veliki Lebovski“?',
+    tag: 'Strani film', title: 'Beli Rus', sub: 'Veliki Lebovski (1998)', f: 'filmovi',
+    desc: 'Beli Rus je votka, liker od kafe i pavlaka ili mleko. Lik Djuda je delom napravljen po Džefu Daudu, koji je zaista voleo to piće.'
+  },
+  {
+    q: 'Koji od sedam smrtnih grehova na kraju filma „Sedam“ preuzima detektiv Mils?',
+    tag: 'Strani film', title: 'Gnev', sub: 'Sedam (1995)', f: 'filmovi',
+    desc: 'Ubica Džon Dou za sebe uzima zavist, a Milsa natera na gnev. U kutiji je glava Milsove žene Trejsi.'
+  },
+  {
+    q: 'U koju sobu Deni ne sme da uđe u filmu „Isijavanje“?',
+    tag: 'Strani film', title: '237', sub: 'Isijavanje (1980)', f: 'filmovi',
+    desc: 'Upozorava ga kuvar Dik Haloran, koji ima isti dar kao Deni. U romanu Stivena Kinga soba ima broj 217.'
+  },
+  {
+    q: 'Kako se zove hotel u filmu „Isijavanje“?',
+    tag: 'Strani film', title: 'Overluk', sub: 'Isijavanje (1980)', f: 'filmovi',
+    desc: 'Hotel je u planinama Kolorada i zimi je zatvoren. Džek Torens dolazi kao zimski čuvar.'
+  },
+  {
+    q: 'Koliko dolara ukrade Merion Krejn na početku filma „Psiho“?',
+    tag: 'Strani film', title: '40.000', sub: 'Psiho (1960)', f: 'filmovi',
+    desc: 'Merion je sekretarica u agenciji za nekretnine u Finiksu. S novcem beži i zaustavlja se u motelu Bejts.'
+  },
+  {
+    q: 'U čemu Dart Vejder zamrzava Hana Soloa u filmu „Imperija uzvraća udarac“?',
+    tag: 'Strani film', title: 'U karbonitu', sub: 'Imperija uzvraća udarac (1980)', f: 'filmovi',
+    desc: 'Vejder hoće da proveri da li zamrzavanje ubija, jer isto sprema Luku. Han preživi i preda ga lovcu na ucene Bobi Fetu.'
+  },
+  {
+    q: 'Na kojoj pustinjskoj planeti odrasta Luk Skajvoker?',
+    tag: 'Strani film', title: 'Tatuin', sub: 'Ratovi zvezda (1977)', f: 'filmovi',
+    desc: 'Luka su odgajili ujna i ujak na farmi. Na istu planetu padaju droidi R2-D2 i C-3PO sa planovima Zvezde smrti.'
+  },
+  {
+    q: 'Kako se zove računarska mreža koja u filmu „Terminator“ diže mašine protiv ljudi?',
+    tag: 'Strani film', title: 'Skajnet', sub: 'Terminator (1984)', f: 'filmovi',
+    desc: 'Skajnet je napravila kompanija Cyberdyne Systems. Terminatora šalje u 1984. da ubije Saru Konor, majku budućeg vođe otpora.'
+  },
+  {
+    q: 'Od kog slatkiša je džin koji ruši grad na kraju filma „Isterivači duhova“?',
+    tag: 'Strani film', title: 'Od belog sleza (maršmelou)', sub: 'Isterivači duhova (1984)', f: 'filmovi',
+    desc: 'Zove se Stay Puft i maskota je slatkiša iz Rejovog detinjstva. Rej je pomislio na nešto bezazleno, a Gozer je baš to pretvorio u čudovište.'
+  },
+  {
+    q: 'Koji predmet Kob zavrti na kraju filma „Početak“ (Inception)?',
+    tag: 'Strani film', title: 'Čigru', sub: 'Početak (2010)', f: 'filmovi',
+    desc: 'Čigra je Kobov totem: u snu se vrti zauvek, na javi padne. Film se završava pre nego što vidimo da li je pala.'
+  },
+  {
+    q: 'Kako se zove modni časopis u filmu „Đavo nosi Pradu“?',
+    tag: 'Strani film', title: 'Runway', sub: 'Đavo nosi Pradu (2006)', f: 'filmovi',
+    desc: 'Glavna urednica je Miranda Pristli, a Endi joj je pomoćnica. „Runway“ je izmišljen.'
+  },
+  {
+    q: 'Uz koju pesmu se Fil svakog jutra budi u filmu „Dan mrmota“?',
+    tag: 'Strani film', title: 'I Got You Babe', sub: 'Dan mrmota (1993)', f: 'filmovi',
+    desc: 'Pesmu pevaju Soni i Šer. Radio se uključuje u gradiću Panksatoniju u Pensilvaniji, uvek 2. februara.'
+  },
+  {
+    q: 'Kako se zove mesto u kom Truman živi u filmu „Trumanov šou“?',
+    tag: 'Strani film', title: 'Sihejven', sub: 'Trumanov šou (1998)', f: 'filmovi',
+    desc: 'Ceo grad je ogroman studio u Los Anđelesu, a svi osim Trumana su glumci. Emisiju vodi Kristof, a Truman na kraju beži jedrilicom.'
+  },
+  {
+    q: 'Do kojih vodopada Karl kućom na balone leti u crtanom filmu „Do neba“ (Up)?',
+    tag: 'Strani film', title: 'Rajski vodopadi', sub: 'Do neba (2009)', f: 'filmovi',
+    desc: 'Vodopadi su u Venecueli. O njima je sanjala Karlova žena Eli, po uzoru na istraživača Čarlsa Manca.'
+  },
+  {
+    q: 'Kako se zove strogi kritičar hrane u crtanom filmu „Ratatouille“?',
+    tag: 'Strani film', title: 'Anton Ego', sub: 'Ratatouille (2007)', f: 'filmovi',
+    desc: 'Pacov se zove Remi, a slavni kuvar kom se divi je Ogist Gusto. Remi kuva uz pomoć mladog Lingvinija.'
+  },
+  {
+    q: 'Kako se zove kraljevstvo u kom vlada Elsa u „Zaleđenom kraljevstvu“?',
+    tag: 'Strani film', title: 'Arendel', sub: 'Zaleđeno kraljevstvo (2013)', f: 'filmovi',
+    desc: 'Elsa ima moć da stvara led, a sestra Ana kreće za njom. Prate je Kristof, irvas Sven i sneško Olaf.'
+  },
+  {
+    q: 'Kako otac iz bunkera šalje poruku sinu na kraju filma „Parazit“?',
+    tag: 'Strani film', title: 'Morzeovom azbukom, svetlom', sub: 'Parazit (2019)', f: 'filmovi',
+    desc: 'Otac se krije u bunkeru ispod kuće Parkovih i pali i gasi svetlo. Sin poruku čita s brda iznad kuće.'
+  },
+  {
+    q: 'Koji predmet iz očeve bašte Amelija Pulen šalje na put oko sveta?',
+    tag: 'Strani film', title: 'Baštenskog patuljka', sub: 'Amélie (2001)', f: 'filmovi',
+    desc: 'Patuljka po svetu nosi prijateljica stjuardesa i ocu šalje fotografije pred znamenitostima. Amelija tako hoće da ga natera da i sam otputuje.'
+  },
+  {
+    q: 'Koja je nagrada za hiljadu poena u igri koju otac izmišlja sinu u filmu „Život je lep“?',
+    tag: 'Strani film', title: 'Tenk', sub: 'Život je lep (1997)', f: 'filmovi',
+    desc: 'Otac Gvido sinu predstavlja logor kao igru. Poene gubi ko plače, traži mamu ili kaže da je gladan.'
+  },
+  {
+    q: 'Čije zlato je prokleto u prvom filmu „Pirati s Kariba“?',
+    tag: 'Strani film', title: 'Astečko', sub: 'Pirati s Kariba (2003)', f: 'filmovi',
+    desc: 'U škrinji su bila 882 komada zlata. Ko ga ukrade, ne može da umre, a na mesečini se vidi da je kostur. Brod se zove „Crni biser“.'
+  },
+  {
+    q: 'Kako se zove ostrvsko mesto koje napada „Ajkula“ u Spilbergovom filmu?',
+    tag: 'Strani film', title: 'Amiti', sub: 'Ajkula (1975)', f: 'filmovi',
+    desc: 'Šef policije je Martin Brodi. On hoće da zatvori plaže, a gradonačelnik Von neće zbog turista.'
+  },
+  {
+    q: 'Koji nadimak Maksimus nosi kao gladijator u filmu „Gladijator“?',
+    tag: 'Strani film', title: 'Španac', sub: 'Gladijator (2000)', f: 'filmovi',
+    desc: 'Prezime mu je Decim Meridije, a bio je rimski general. Prijatelji iz arene su mu Juba iz Kartagine i Hagen iz Germanije.'
+  },
+  {
+    q: 'Koju pesmu Sem svira na klaviru za Ilsu u „Kazablanki“?',
+    tag: 'Strani film', title: 'As Time Goes By', sub: 'Kazablanka (1942)', f: 'filmovi',
+    desc: 'Rik je Semu zabranio da je svira, jer ga podseća na Pariz. Rečenica „Sviraj to ponovo, Sem“ u filmu se zapravo ne čuje.'
+  },
+  {
+    q: 'Od kog dragog kamena su Dorotine cipelice u filmu „Čarobnjak iz Oza“?',
+    tag: 'Strani film', title: 'Od rubina', sub: 'Čarobnjak iz Oza (1939)', f: 'filmovi',
+    desc: 'U knjizi su cipelice srebrne, a za film su postale crvene. Pre toga ih je nosila zla veštica na koju je pala kuća.'
+  },
+  {
+    q: 'Kako se zove mačka Holi Golajtli u filmu „Doručak kod Tifanija“?',
+    tag: 'Strani film', title: 'Mačka (Cat)', sub: 'Doručak kod Tifanija (1961)', f: 'filmovi',
+    desc: 'Holi mu ne daje ime jer smatra da ne pripadaju jedno drugom. Mačka na kraju izbaci iz taksija, pa je traži po kiši.'
+  },
+  {
+    q: 'Kako se zove majstor koji Nevesti iskuje mač u filmu „Kill Bill“?',
+    tag: 'Strani film', title: 'Hatori Hanzo', sub: 'Kill Bill (2003)', f: 'filmovi',
+    desc: 'Hanzo živi na Okinavi, drži suši bar i zakleo se da više neće praviti mačeve. Pristaje kad čuje da je meta Bil.'
+  },
+  {
+    q: 'Čime Anton Čigur odlučuje o životu prodavca na pumpi u filmu „Nema zemlje za starce“?',
+    tag: 'Strani film', title: 'Bacanjem novčića', sub: 'Nema zemlje za starce (2007)', f: 'filmovi',
+    desc: 'Prodavac pogodi i ostane živ. Čigurovo oružje je pištolj na vazduh za omamljivanje stoke.'
+  },
+  {
+    q: 'Koju životinju od papira Dekard nalazi na podu na kraju filma „Blejd raner“?',
+    tag: 'Strani film', title: 'Jednoroga', sub: 'Blejd raner (1982)', f: 'filmovi',
+    desc: 'Figurice pravi policajac Gaf. Zbog jednoroga se i danas raspravlja da li je i sam Dekard replikant. Replikante otkrivaju testom Vojt-Kampf.'
+  },
+  {
+    q: 'Kako se zove sprava koja briše pamćenje u filmu „Ljudi u crnom“?',
+    tag: 'Strani film', title: 'Neuralizator', sub: 'Ljudi u crnom (1997)', f: 'filmovi',
+    desc: 'Kad agent njime blicne, ljudi zaborave šta su videli. Agenti se zovu samo po slovima: K i Džej (J).'
+  },
+  {
+    q: 'U koji gradić se seli Bela na početku filma „Sumrak“?',
+    tag: 'Strani film', title: 'Forks', sub: 'Sumrak (2008)', f: 'filmovi',
+    desc: 'Forks je pravi gradić u državi Vašington. Bela dolazi iz Finiksa da živi s ocem, a tamo upoznaje porodicu Kalen.'
+  },
+  {
+    q: 'Iz kog distrikta je Ketnis u „Igrama gladi“?',
+    tag: 'Strani film', title: 'Iz dvanaestog', sub: 'Igre gladi (2012)', f: 'filmovi',
+    desc: 'Distrikt 12 je rudarski. Ketnis se prijavljuje umesto mlađe sestre Prim, a s njom ide Pita.'
+  },
+  {
+    q: 'Kojim komadom odeće Hari Poter oslobodi kućnog vilenjaka Dobija?',
+    tag: 'Strani film', title: 'Čarapom', sub: 'Hari Poter i Dvorana tajni (2002)', f: 'filmovi',
+    desc: 'Vilenjak je slobodan kad mu gospodar pokloni odeću. Hari čarapu sakrije u dnevnik i preda ga Lucijusu Malfoju, a ovaj ga gurne Dobiju.'
+  },
+  {
+    q: 'Kako se zove troglavi pas u filmu „Hari Poter i Kamen mudrosti“?',
+    tag: 'Strani film', title: 'Fluffy', sub: 'Hari Poter i Kamen mudrosti (2001)', f: 'filmovi',
+    desc: 'Pas čuva zabranjeni hodnik na trećem spratu. Uspavljuje ga muzika. U istom filmu Hari dobija nevidljivi ogrtač.'
+  },
+  {
+    q: 'Kojom bojom sija Frodov mač kad su orci blizu, u „Gospodaru prstenova“?',
+    tag: 'Strani film', title: 'Plavom', sub: 'Gospodar prstenova (2001)', f: 'filmovi',
+    desc: 'Mač se na engleskom zove Sting i ranije je pripadao Bilbu. Vilenjački mačevi upozoravaju na orke.'
+  },
+  {
+    q: 'Za koju avio-kompaniju se Frenk predstavlja kao pilot u filmu „Uhvati me ako možeš“?',
+    tag: 'Strani film', title: 'Pan Am', sub: 'Uhvati me ako možeš (2002)', f: 'filmovi',
+    desc: 'Frenk Abagnejl se predstavljao i kao lekar i kao pravnik. Koliko je od toga istina, danas je sporno.'
+  },
+  {
+    q: 'Posle kog doba noći nikako ne smeš da nahraniš „Gremline“?',
+    tag: 'Strani film', title: 'Posle ponoći', sub: 'Gremlini (1984)', f: 'filmovi',
+    desc: 'Druga dva pravila: ne izlaži ih jakoj svetlosti i ne kvasi ih. Dobroćudni mogvaj od kog sve počinje zove se Gizmo.'
+  },
+  {
+    q: 'Kako se zove poslovna zgrada u kojoj se Džon Meklejn bori u filmu „Umri muški“?',
+    tag: 'Strani film', title: 'Nakatomi Plaza', sub: 'Umri muški (1988)', f: 'filmovi',
+    desc: 'Radnja je na Badnje veče u Los Anđelesu, na zabavi firme u kojoj radi Meklejnova žena Holi. Otmičare vodi Hans Gruber.'
+  },
+  {
+    q: 'Koju životinju drži osuđenik Del u filmu „Zelena milja“?',
+    tag: 'Strani film', title: 'Miša', sub: 'Zelena milja (1999)', f: 'filmovi',
+    desc: 'Miš se zove gospodin Džingls. Čuvar Persi ga zgazi, a Džon Kofi ga oživi.'
+  },
+  {
+    q: 'Kako se zove misteriozni kriminalac kog se svi plaše u filmu „Dežurni krivci“?',
+    tag: 'Strani film', title: 'Kajzer Soze', sub: 'Dežurni krivci (1995)', f: 'filmovi',
+    desc: 'O njemu priča Verbal Kint, kog igra Kevin Spejsi. Advokat koji ga zastupa zove se Kobajaši.'
+  },
+  {
+    q: 'Glavu koje životinje holivudski producent nalazi u krevetu u „Kumu“?',
+    tag: 'Strani film', title: 'Konja', sub: 'Kum (1972)', f: 'filmovi',
+    desc: 'Konj se zvao Kartum, a pripadao je producentu Volcu. Posle toga Džoni Fontejn dobija ulogu.'
+  },
+  {
+    q: 'Koje boje je kaput devojčice u crno-beloj „Šindlerovoj listi“?',
+    tag: 'Strani film', title: 'Crvene', sub: 'Šindlerova lista (1993)', f: 'filmovi',
+    desc: 'Šindler devojčicu vidi dok se prazni krakovski geto, a kasnije prepozna njeno telo na kolicima. Glumila ju je Olivija Dabrovska.'
+  },
+  {
+    q: 'Koju životinju drugari zateknu u kupatilu hotelskog apartmana u filmu „Mamurluk u Vegasu“?',
+    tag: 'Strani film', title: 'Tigra', sub: 'Mamurluk u Vegasu (2009)', f: 'filmovi',
+    desc: 'Tigar je bengalski i pripada Majku Tajsonu. U ormanu je beba, a Stjuu fali zub.'
+  },
+  {
+    q: 'U koje životinje se pretvore Čihirini roditelji u filmu „Začarani grad“ (Spirited Away)?',
+    tag: 'Strani film', title: 'U svinje', sub: 'Začarani grad (2001)', f: 'filmovi',
+    desc: 'Pojeli su hranu namenjenu duhovima. Čihiro zato radi u kupatilu veštice Jubabe, a pomaže joj Haku.'
+  },
+  {
+    q: 'Kakav mali biznis vodi Evelin u filmu „Everything Everywhere All at Once“?',
+    tag: 'Strani film', title: 'Perionicu veša', sub: 'Everything Everywhere All at Once (2022)', f: 'filmovi',
+    desc: 'Usred kontrole poreske uprave Evelin saznaje za paralelne svetove. Muž joj se zove Vejmond, a ćerka Džoj.'
+  },
+  {
+    q: 'Koji nadimak u svetu droge uzima Volter Vajt u seriji „Breaking Bad“?',
+    tag: 'Strana serija', title: 'Hajzenberg', sub: 'Breaking Bad (2008–2013)', f: 'serije',
+    desc: 'Ime je uzeo po nemačkom fizičaru. Volter je bio nastavnik hemije u Albukerkiju, a met koji pravi je plav.'
+  },
+  {
+    q: 'Kako se zove lanac restorana s piletinom Gasa Fringa u seriji „Breaking Bad“?',
+    tag: 'Strana serija', title: 'Los Pollos Hermanos', sub: 'Breaking Bad (2008–2013)', f: 'serije',
+    desc: 'Ime znači „Braća pilići“. Gas Fring je poreklom iz Čilea, a restorani su paravan za drogu.'
+  },
+  {
+    q: 'U kom lancu pekara Sol Gudmen radi pod lažnim imenom u seriji „Better Call Saul“?',
+    tag: 'Strana serija', title: 'Cinnabon', sub: 'Better Call Saul (2015–2022)', f: 'serije',
+    desc: 'Radi u Omahi, u Nebraski, pod imenom Džin Takavik. Pravo ime mu je Džimi Makgil.'
+  },
+  {
+    q: 'Kako se zove kafić u seriji „Prijatelji“?',
+    tag: 'Strana serija', title: 'Central Perk', sub: 'Prijatelji (1994–2004)', f: 'serije',
+    desc: 'Ime je igra reči sa Central parkom. Rejčel je tu bila konobarica, a šef je Ganter.'
+  },
+  {
+    q: 'Kog doktora Džoi iz „Prijatelja“ glumi u sapunici?',
+    tag: 'Strana serija', title: 'Drejka Ramoreja', sub: 'Prijatelji (1994–2004)', f: 'serije',
+    desc: 'Sapunica se zove „Dani našeg života“ i zaista postoji. Dag Ros i Derek Šepard su lekari iz drugih serija.'
+  },
+  {
+    q: 'Koju životinju opeva najpoznatija pesma Fibi iz „Prijatelja“?',
+    tag: 'Strana serija', title: 'Smrdljivu mačku', sub: 'Prijatelji (1994–2004)', f: 'serije',
+    desc: 'Pesma se zove „Smelly Cat“. Fibi radi kao maserka, a ima bliznakinju Ursulu.'
+  },
+  {
+    q: 'Kako se zove beli strašni vuk Džona Snežnog u „Igri prestola“?',
+    tag: 'Strana serija', title: 'Duh', sub: 'Igra prestola (2011–2019)', f: 'serije',
+    desc: 'Bio je najmanji u leglu i jedini beo. Svako dete Starkovih dobilo je vuka, a Džonov mač se zove Dugokandža.'
+  },
+  {
+    q: 'Kako se zove Denerisin treći zmaj, uz Drogona i Regala, u „Igri prestola“?',
+    tag: 'Strana serija', title: 'Viserion', sub: 'Igra prestola (2011–2019)', f: 'serije',
+    desc: 'Drogon je dobio ime po Drogu, a druga dva po Denerisinoj braći Regaru i Viserisu.'
+  },
+  {
+    q: 'Kako se zove bar u kom sede junaci serije „Kako sam upoznao vašu majku“?',
+    tag: 'Strana serija', title: 'MacLaren\'s', sub: 'Kako sam upoznao vašu majku (2005–2014)', f: 'serije',
+    desc: 'Bar je dobio ime po Karlu Maklarenu, asistentu jednog od autora. Karl se zove i barmen.'
+  },
+  {
+    q: 'Kako se zove striptiz klub u seriji „Sopranovi“?',
+    tag: 'Strana serija', title: 'Bada Bing', sub: 'Sopranovi (1999–2007)', f: 'serije',
+    desc: 'Klub vodi Silvio Dante, Tonijev čovek od poverenja. Toni živi u Nju Džerziju i ide kod psihijatra, doktorke Melfi.'
+  },
+  {
+    q: 'Koju hranu obožava Eleven iz serije „Stranger Things“?',
+    tag: 'Strana serija', title: 'Eggo vafle', sub: 'Stranger Things (2016–2025)', f: 'serije',
+    desc: 'Hoper joj vafle ostavlja u kutiji u šumi. Po njima je na kraju i pronađe.'
+  },
+  {
+    q: 'U kom izmišljenom gradiću se dešava serija „Stranger Things“?',
+    tag: 'Strana serija', title: 'Hokins', sub: 'Stranger Things (2016–2025)', f: 'serije',
+    desc: 'Hokins je u Indijani, a radnja je osamdesetih. Blizu grada je tajna laboratorija iz koje beži Eleven.'
+  },
+  {
+    q: 'Koji broj nosi glavni junak Gi-hun u seriji „Igra lignje“ (Squid Game)?',
+    tag: 'Strana serija', title: '456', sub: 'Igra lignje (2021–2025)', f: 'serije',
+    desc: 'To je poslednji broj, jer je igrača ukupno 456. Prva igra je „crveno, zeleno“, a druga izrezivanje oblika iz šećerne pločice.'
+  },
+  {
+    q: 'Čije lice je na maskama pljačkaša u seriji „La casa de papel“?',
+    tag: 'Strana serija', title: 'Salvadora Dalija', sub: 'La casa de papel (2017–2021)', f: 'serije',
+    desc: 'Pljačkaši nose crvene kombinezone, a imena su im po gradovima: Tokio, Berlin, Nairobi... Plan je smislio Profesor.'
+  },
+  {
+    q: 'Koji uzvik Šeldon Kuper dodaje kad se našali?',
+    tag: 'Strana serija', title: 'Bazinga', sub: 'Teorija velikog praska (2007–2019)', f: 'serije',
+    desc: 'Šeldon je fizičar i ne razume sarkazam, pa uzvikom objavi da je bila šala.'
+  },
+  {
+    q: 'Šta u seriji „Sajnfeld“ stoji umesto jelke za praznik Festivus?',
+    tag: 'Strana serija', title: 'Metalna šipka', sub: 'Sajnfeld (1989–1998)', f: 'serije',
+    desc: 'Festivus slavi otac Džordža Kostance, 23. decembra, kao otpor praznicima punim kupovine. Šipka je od aluminijuma i ne kiti se.'
+  },
+  {
+    q: 'Koji broj ima let aviona koji se srušio u seriji „Izgubljeni“ (Lost)?',
+    tag: 'Strana serija', title: '815', sub: 'Izgubljeni (2004–2010)', f: 'serije',
+    desc: 'Let je bio kompanije Oceanic. Broj 815 čine i dva od čuvenih brojeva iz serije: 4, 8, 15, 16, 23 i 42.'
+  },
+  {
+    q: 'Kome agent Kuper snima poruke na diktafon u seriji „Tvin Piks“?',
+    tag: 'Strana serija', title: 'Dajani', sub: 'Tvin Piks (1990–1991)', f: 'serije',
+    desc: 'Kuper istražuje ubistvo Lore Palmer. Obožava kafu i pitu od višanja.'
+  },
+  {
+    q: 'Koje povrće Dvajt Šrut gaji na farmi u seriji „The Office“?',
+    tag: 'Strana serija', title: 'Cveklu', sub: 'The Office (2005–2013)', f: 'serije',
+    desc: 'Farmu drži s rođakom Mouzom i tamo izdaje sobe. U firmi prodaje papir.'
+  },
+  {
+    q: 'Od kog leka je zavisan doktor Haus?',
+    tag: 'Strana serija', title: 'Vikodin', sub: 'Doktor Haus (2004–2012)', f: 'serije',
+    desc: 'Uzima ga zbog bolova u nozi. Lik je napravljen po Šerloku Holmsu, a radi u bolnici Prinston-Plejnsboro.'
+  },
+  {
+    q: 'Koji trag na mestu zločina po zanimanju tumači Dekster Morgan?',
+    tag: 'Strana serija', title: 'Tragove krvi', sub: 'Dekster (2006–2013)', f: 'serije',
+    desc: 'Radi za policiju u Majamiju, a noću ubija ubice. Igra ga Majkl Si Hol.'
+  },
+  {
+    q: 'Koja gljiva pretvara ljude u čudovišta u seriji „The Last of Us“?',
+    tag: 'Strana serija', title: 'Kordiceps', sub: 'The Last of Us (od 2023)', f: 'serije',
+    desc: 'Kordiceps postoji i u prirodi, gde napada insekte. Džoel vodi Eli, koja je otporna na zarazu.'
+  },
+  {
+    q: 'Kako se zove škola u koju ide Sreda Adams u seriji „Wednesday“?',
+    tag: 'Strana serija', title: 'Nevermore', sub: 'Wednesday (od 2022)', f: 'serije',
+    desc: 'Školu su pohađali i njeni roditelji, Gomez i Mortiša. Namenjena je izopštenima i čudovištima.'
+  },
+  {
+    q: 'Kako se zove medijska kompanija porodice Roj u seriji „Nasleđe“ (Succession)?',
+    tag: 'Strana serija', title: 'Waystar Royco', sub: 'Succession (2018–2023)', f: 'serije',
+    desc: 'Osnivač je Logan Roj, a za presto se bore Kendal, Šiv, Roman i najstariji Konor.'
+  },
+  {
+    q: 'Kako Triger uporno zove Rodnija u „Mućkama“?',
+    tag: 'Strana serija', title: 'Dejv', sub: 'Mućke (1981–2003)', f: 'serije',
+    desc: 'Rodni ga ispravi, Triger obeća da neće više, pa ga posle nekoliko sekundi opet zove Dejv.'
+  },
+  {
+    q: 'Koliko točkova ima kombi braće Troter u „Mućkama“?',
+    tag: 'Strana serija', title: 'Tri', sub: 'Mućke (1981–2003)', f: 'serije',
+    desc: 'Kombi je žuti Reliant Regal. Na njemu piše „Trotters Independent Traders“, uz Njujork, Pariz i Pekam.'
+  },
+  {
+    q: 'Kako se zove soliter u kom žive Del Boj i Rodni u „Mućkama“?',
+    tag: 'Strana serija', title: 'Nelson Mandela House', sub: 'Mućke (1981–2003)', f: 'serije',
+    desc: 'Soliter je u londonskom kraju Pekam. Del i Rodni su polubraća, a s njima je živeo prvo deda, pa ujka Albert.'
+  },
+  {
+    q: 'Kako se zove pab u koji svraćaju Del Boj i Rodni u „Mućkama“?',
+    tag: 'Strana serija', title: 'Nag\'s Head', sub: 'Mućke (1981–2003)', f: 'serije',
+    desc: 'Vlasnik paba je Majk. Tu su redovno i Triger, Bojsi i Denzil.'
+  },
+  {
+    q: 'Koji izmišljeni slikar je naslikao „Palu Madonu“ iz serije „Alo, alo“?',
+    tag: 'Strana serija', title: 'Van Klomp', sub: 'Alo, alo (1982–1992)', f: 'serije',
+    desc: 'Slika je iz mesnog zamka, a kriju je u kobasici. Neprestano prave i kopije, pa niko ne zna koja je prava. Glavni junak je kafedžija Rene.'
+  },
+  {
+    q: 'S koje planete dolazi Alf?',
+    tag: 'Strana serija', title: 'Melmak', sub: 'Alf (1986–1990)', f: 'serije',
+    desc: 'Pravo ime mu je Gordon Šamvej, a planeta mu je uništena u nuklearnom ratu. Srušio se u garažu porodice Tener.'
+  },
+  {
+    q: 'Koju životinju bi Alf najradije pojeo?',
+    tag: 'Strana serija', title: 'Mačku', sub: 'Alf (1986–1990)', f: 'serije',
+    desc: 'Kućni mačak Tenerovih zove se Laki, i Alf ga stalno vreba. Kad je kasnije uzeo mačku da je pojede, zavoleo ju je.'
+  },
+  {
+    q: 'Koja dva instrumenta sviraju Romi u filmu „Ko to tamo peva“?',
+    tag: 'Domaće', title: 'Harmoniku i drombulje', sub: 'Ko to tamo peva (1980)', f: 'domace',
+    desc: 'Pevaju „Za Beograd“, pesmu koju je napisao Vojislav Kostić. Na kraju jedino njih dvojica prežive bombu.'
+  },
+  {
+    q: 'Kako se prezivaju vlasnik autobusa i njegov sin Miško u filmu „Ko to tamo peva“?',
+    tag: 'Domaće', title: 'Krstić', sub: 'Ko to tamo peva (1980)', f: 'domace',
+    desc: 'Vlasnik je Krstić stariji, a vozi sin Miško, koga usput regrutuju u vojsku.'
+  },
+  {
+    q: 'Kog datuma 1941. autobus kreće za Beograd u filmu „Ko to tamo peva“?',
+    tag: 'Domaće', title: '5. aprila', sub: 'Ko to tamo peva (1980)', f: 'domace',
+    desc: 'Bila je subota, dan pre bombardovanja Beograda. U grad stižu u nedelju ujutru, 6. aprila.'
+  },
+  {
+    q: 'Koji moderan objekat Topalovići završavaju u filmu „Maratonci trče počasni krug“?',
+    tag: 'Domaće', title: 'Krematorijum', sub: 'Maratonci trče počasni krug (1982)', f: 'domace',
+    desc: 'Radnja je 1935. godine. U krematorijumu strada Đenka, kad ga gluvi Maksimilijan uključi.'
+  },
+  {
+    q: 'Koliko generacija Topalovića živi pod istim krovom na početku filma „Maratonci trče počasni krug“?',
+    tag: 'Domaće', title: 'Šest', sub: 'Maratonci trče počasni krug (1982)', f: 'domace',
+    desc: 'To su Pantelija, Maksimilijan, Aksentije, Milutin, Laki i Mirko. Mirko voli Kristinu, ćerku Bilija Pitona.'
+  },
+  {
+    q: 'Koji zanat hoće da otvori podstanar Petar u filmu „Balkanski špijun“?',
+    tag: 'Domaće', title: 'Krojačku radnju', sub: 'Balkanski špijun (1984)', f: 'domace',
+    desc: 'Podstanar se zove Petar Jakovljević. Ilija ga prati sam, pa mu se pridruži brat Đura.'
+  },
+  {
+    q: 'Iz kog grada se podstanar vratio posle dvadeset godina u filmu „Balkanski špijun“?',
+    tag: 'Domaće', title: 'Iz Pariza', sub: 'Balkanski špijun (1984)', f: 'domace',
+    desc: 'Ilija je bivši staljinista koji je bio na Golom otoku. Žena mu je Danica, a ćerka Sonja, zubarka bez posla.'
+  },
+  {
+    q: 'Koje cveće prodaje Pera Mitić u filmu „Davitelj protiv davitelja“?',
+    tag: 'Domaće', title: 'Karanfile', sub: 'Davitelj protiv davitelja (1984)', f: 'domace',
+    desc: 'Pera ima 48 godina i živi s majkom. Igra ga Taško Načić, a reditelj je Slobodan Šijan.'
+  },
+  {
+    q: 'Kako se zove tunel u kom su opkoljeni vojnici u filmu „Lepa sela lepo gore“?',
+    tag: 'Domaće', title: 'Tunel bratstva i jedinstva', sub: 'Lepa sela lepo gore (1996)', f: 'domace',
+    desc: 'Tunel se svečano otvara 1971, a posle propada. U njemu se dvadesetak godina kasnije skrivaju Milan i njegovi saborci.'
+  },
+  {
+    q: 'Na dan čije smrti je rođen Pinki u filmu „Rane“?',
+    tag: 'Domaće', title: 'Josipa Broza Tita', sub: 'Rane (1998)', f: 'domace',
+    desc: 'Datum je 4. maj 1980. Otac je hteo da ga nazove Tito, ali u opštini nisu dali, pa je dobio ime po partizanu Pinkiju. Najbolji drug mu je Švaba.'
+  },
+  {
+    q: 'Koju životinju Ivan spasava iz bombardovanog zoološkog vrta u filmu „Podzemlje“?',
+    tag: 'Domaće', title: 'Šimpanzu Sonija', sub: 'Podzemlje (1995)', f: 'domace',
+    desc: 'Ivan je čuvar u beogradskom zoološkom vrtu i Markov brat. Soni s njim provodi godine u podrumu.'
+  },
+  {
+    q: 'Čime Perhan ubija Ahmeda na svadbi u filmu „Dom za vešanje“?',
+    tag: 'Domaće', title: 'Viljuškom', sub: 'Dom za vešanje (1988)', f: 'domace',
+    desc: 'Viljuška leti snagom Perhanovih misli, jer može da pomera predmete. Moć je nasledio od babe Hatidže.'
+  },
+  {
+    q: 'Karikatura iz kojih novina oca košta slobode u filmu „Otac na službenom putu“?',
+    tag: 'Domaće', title: 'Iz „Politike“', sub: 'Otac na službenom putu (1985)', f: 'domace',
+    desc: 'Karikatura se rugala sukobu Tita i Staljina. Mešu šalju u logor, a sinu Maliku kažu da je na službenom putu. Malik je mesečar.'
+  },
+  {
+    q: 'Gde Matko i Zare kriju mrtvog dedu, obloženog ledom, u filmu „Crna mačka, beli mačor“?',
+    tag: 'Domaće', title: 'Na tavanu', sub: 'Crna mačka, beli mačor (1998)', f: 'domace',
+    desc: 'Smrt kriju da se ne odloži svadba. Kasnije pored njega polože i Grgu Pitića, pa oba „pokojnika“ ožive.'
+  },
+  {
+    q: 'Koji nadimak iz detinjstva nosi Gojko u filmu „Munje!“?',
+    tag: 'Domaće', title: 'Sisa', sub: 'Munje! (2001)', f: 'domace',
+    desc: 'Drugari su Mare i Pop, a sva radnja staje u jednu beogradsku noć. Gojko je sad vlasnik kluba i studija, i sveti se za staro zadirkivanje.'
+  },
+  {
+    q: 'Kako se zove penzionisani agent Državne bezbednosti koji je pratio Teju Kraja u „Profesionalcu“?',
+    tag: 'Domaće', title: 'Luka Laban', sub: 'Profesionalac (2003)', f: 'domace',
+    desc: 'Luka je Teju pratio deset godina. Njegova ćerka je od izveštaja ukoričila četiri knjige, a kao pisac je potpisan Teja.'
+  },
+  {
+    q: 'Koji zanat ima Mane u filmu „Zona Zamfirova“?',
+    tag: 'Domaće', title: 'Kujundžija (zlatar)', sub: 'Zona Zamfirova (2002)', f: 'domace',
+    desc: 'Zona je ćerka bogataša, pa zanatlija nije prilika za nju. Porodica joj namenjuje Manulaća.'
+  },
+  {
+    q: 'Koga braća voze kući mrtvog, pa ga izgube, u filmu „Mrtav ladan“?',
+    tag: 'Domaće', title: 'Dedu', sub: 'Mrtav ladan (2002)', f: 'domace',
+    desc: 'Braća su Kiza i Lemi. Dedu igra Bata Paskaljević.'
+  },
+  {
+    q: 'Koji automobil vozi Flojd u filmu „Nacionalna klasa“?',
+    tag: 'Domaće', title: 'Fiću', sub: 'Nacionalna klasa (1979)', f: 'domace',
+    desc: 'Pravo ime mu je Branimir Mitrović. Pun naziv filma je „Nacionalna klasa do 785 cm³“.'
+  },
+  {
+    q: 'Šta Flojd pokušava da izbegne tako što na preglede šalje bubrežnog bolesnika, u „Nacionalnoj klasi“?',
+    tag: 'Domaće', title: 'Vojsku', sub: 'Nacionalna klasa (1979)', f: 'domace',
+    desc: 'Zamenjuje ga Mile. Na kraju Flojd izgubi trku i ode u vojsku, a isprati ga samo Mile.'
+  },
+  {
+    q: 'Kako se zove direktor koji zagorčava život Miti Pantiću u filmu „Tesna koža“?',
+    tag: 'Domaće', title: 'Srećko Šojić', sub: 'Tesna koža (1982)', f: 'domace',
+    desc: 'Pantić ima 56 godina i i dalje je mali činovnik. Pantića igra Nikola Simić, a Šojića Milan Lane Gutović.'
+  },
+  {
+    q: 'Iz kog mesta Šurda dolazi u Beograd u seriji „Vruć vetar“?',
+    tag: 'Domaće', title: 'Iz Vlasotinca', sub: 'Vruć vetar (1980)', f: 'domace',
+    desc: 'Živi kod babe, sa ujakom Firgom, penzionisanim zidarom. Bio je berberin, taksista i gastarbajter, a oženi se stjuardesom Vesnom.'
+  },
+  {
+    q: 'U kom odeljenju rade Torbica, Čvarkov i Boškić u seriji „Državni posao“?',
+    tag: 'Domaće', title: 'U arhivi', sub: 'Državni posao (od 2012)', f: 'domace',
+    desc: 'Firma je u Novom Sadu i nema ime. Skoro sve se dešava u jednoj kancelariji, a ostale likove znamo samo iz priče.'
+  },
+  {
+    q: 'Šta Violeta mora da uradi da bi dobila tetkino nasledstvo u seriji „Bolji život“?',
+    tag: 'Domaće', title: 'Da se uda', sub: 'Bolji život (1987–1991)', f: 'domace',
+    desc: 'Saša mora da nađe posao, a Boba da završi četvrtu godinu bar s vrlo dobrim. Tetka se zvala Jovanka.'
+  },
+  {
+    q: 'Šta predaje Ema Popadić u seriji „Bolji život“?',
+    tag: 'Domaće', title: 'Latinski', sub: 'Bolji život (1987–1991)', f: 'domace',
+    desc: 'Predaje u gimnaziji. Muž joj je Dragiša Popadić, poznatiji kao Giga Moravac.'
+  },
+  {
+    q: 'U kom banatskom selu Švaba nasledi kuću u seriji „Vratiće se rode“?',
+    tag: 'Domaće', title: 'Baranda', sub: 'Vratiće se rode (2007–2008)', f: 'domace',
+    desc: 'Švabu igra Nikola Đuričko, a Eksera Dragan Bjelogrlić.'
+  },
+  {
+    q: 'Kako se zovu dvojica kamiondžija koje igraju Čkalja i Pavle Vuisić u seriji „Kamiondžije“?',
+    tag: 'Domaće', title: 'Jare i Paja', sub: 'Kamiondžije (1973)', f: 'domace',
+    desc: 'Čkalja je Jare, a Pavle Vuisić je Paja. Nastavci su snimljeni 1974. i 1984, a nova verzija 2020.'
+  }
+];
+
+// "Šopen" i "sopen" treba da nađu isto
+function bezKvacica(s) {
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'dj');
+}
+
+var filter = '';
+
+function buildItem(d) {
+  return '<details class="item"><summary>' +
+    '<span class="item-q">' + d.q + '</span>' +
+    '<span class="item-title' + (d.title.length > 12 ? ' duze' : '') + '">' + d.title + '</span>' +
+    '<span class="item-sub">' + d.sub + '</span>' +
+    '<span class="item-tag">' + d.tag + '</span></summary>' +
+    '<div class="item-body">' +
+      (d.info ? '<p class="item-info">' + d.info + '</p>' : '') +
+      '<p>' + d.desc + '</p>' +
+      (d.fact ? '<p class="item-fact">' + d.fact + '</p>' : '') +
+    '</div></details>';
+}
+
+function render() {
+  var q = bezKvacica(document.getElementById('search').value.trim());
+  var found = DATA.filter(function(d) {
+    var text = bezKvacica([d.q, d.tag, d.title, d.sub, d.info || '', d.desc, d.fact || ''].join(' '));
+    return (!filter || d.f === filter) && text.indexOf(q) >= 0;
+  });
+  document.getElementById('count').textContent = 'Detalja: ' + found.length;
+  document.getElementById('list').innerHTML = found.map(buildItem).join('') || '<p class="empty">Nema rezultata. Probaj kraću reč.</p>';
+}
+
+document.getElementById('search').addEventListener('input', render);
+document.getElementById('sakrij').addEventListener('click', function() {
+  var skriveno = document.getElementById('list').classList.toggle('skriveno');
+  this.setAttribute('aria-pressed', skriveno);
+  this.textContent = skriveno ? 'Prikaži odgovore' : 'Sakrij odgovore';
+  render();
+});
+document.getElementById('controls').addEventListener('click', function(e) {
+  var btn = e.target.closest('.btn');
+  if (!btn) return;
+  this.querySelectorAll('.btn').forEach(function(b) { b.classList.toggle('active', b === btn); });
+  filter = btn.dataset.f;
+  render();
+});
+render();
+</script>
+</body>
+</html>
