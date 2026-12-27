@@ -17,6 +17,7 @@ var PRECACHE = [
   'assets/img/crtezi/mix.svg',
   'assets/img/crtezi/greske.svg',
   'assets/img/crtezi/tema.svg',
+  'assets/img/crtezi/prosli.svg',
   'assets/font/libre-franklin-latin-ext.woff2',
   'assets/img/icon-180.png',
   'film/citati/index.html',

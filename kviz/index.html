@@ -66,7 +66,7 @@ button { font-family: inherit; color: inherit; }
 .cat-card.selected { box-shadow: 0 0 0 5px var(--accent); }
 .cat-name { font-size: 24px; line-height: 1.1; font-weight: 800; letter-spacing: -0.8px; }
 .cat-best { font-size: 16px; margin-top: 4px; max-width: 60%; }
-.cat-mix { grid-column: span 4; min-height: 96px; justify-content: center; background: var(--surface); }
+.cat-mix { grid-column: span 3; min-height: 96px; justify-content: center; background: var(--surface); }
 .cat-mix img { top: 22px; }
 .cat-mix .cat-name { max-width: 75%; }
 .cat-card[data-round="aktuelnosti"], .cat-card[data-round="tema"] { grid-column: 1 / -1; min-height: 96px; justify-content: center; }
@@ -1541,6 +1541,75 @@ var SLIKE = [
 ];
 SLIKE.forEach(function(q) { QB[q.r].push(q); });
 
+// ── PITANJA SA PROŠLIH KVIZOVA ────────────────────────
+// Rekonstrukcija po listićima ekipe. l: [koji kviz, broj pitanja na listiću],
+// bilo: šta je ekipa napisala kad je pogrešila. Vidi CLAUDE.md.
+var PROSLI = [
+  // Prvi listić (34,5 poena)
+  {r:'film', l:[1,2], q:'Ko je u „Igri prestola“ bio domaćin <em>Crvenog venčanja</em>?', a:'Valder Frej', w:['Ruz Bolton','Tajvin Lanister','Stanis Barateon'], opis:'Venčanje je održano u zamku Blizanci. Frej se tako osvetio Robu Starku, koji je prekršio obećanje da će se oženiti jednom od njegovih kćerki.'},
+  {r:'film', l:[1,3], bilo:'18. februar', q:'Koji datum se iznova ponavlja u filmu <em>„Dan mrmota“</em>?', a:'2. februar', w:['14. februar','18. februar','1. april'], opis:'Tog dana mrmot u gradiću Panksatoniju „predviđa“ koliko će još trajati zima.'},
+  {r:'film', l:[1,4], q:'Kojim jezikom porodica Rosi razgovara kod kuće u oskarovcu <em>„CODA“</em>?', a:'Znakovnim jezikom', w:['Italijanskim','Portugalskim','Esperantom'], opis:'Naslov je engleska skraćenica za dete gluvih roditelja. Rubi je jedina u porodici koja čuje.'},
+  {r:'film', l:[1,5], bilo:'Liberlend', q:'Kako se zove izmišljena država u filmu <em>„Grand Budapest hotel“</em>?', a:'Zubrovka', w:['Liberlend','Ruritanija','Genovija'], opis:'Zove se kao poljska votka sa travkom u flaši. Film je sniman u Nemačkoj, najviše u Gerlicu.'},
+  {r:'film', l:[1,6], q:'Kako se zove kompanija u seriji <em>„Severance“</em>, čiji zaposleni na poslu ne znaju ništa o svom privatnom životu?', a:'Lumon', w:['Darma','Umbrela','Vejland-Jutani'], opis:'Posle zahvata na mozgu, jedna ličnost ide na posao, a druga živi kod kuće.'},
+  {r:'geografija', l:[1,7], q:'Koje dve države imaju glavne gradove <em>Dušanbe i Tarava</em>?', a:'Tadžikistan i Kiribati', w:['Uzbekistan i Tuvalu','Turkmenistan i Nauru','Kirgistan i Vanuatu'], opis:'Dušanbe na tadžičkom znači ponedeljak, po pijaci koja je tu radila tog dana.'},
+  {r:'geografija', l:[1,8], pola:true, q:'U kojim dvema državama, osim Holandije, je <em>holandski zvanični jezik</em>?', a:'Belgija i Surinam', w:['Belgija i Luksemburg','Surinam i Gvajana','Belgija i Južna Afrika'], opis:'Govori se zvanično i na karipskim ostrvima Aruba, Kurasao i Sveti Martin, ali ona pripadaju Kraljevini Holandiji.'},
+  {r:'geografija', l:[1,9], q:'Koja država je 2023. <em>pretekla Kinu</em> po broju stanovnika?', a:'Indija', w:['Indonezija','SAD','Nigerija'], opis:'Po proceni Ujedinjenih nacija, to se desilo u aprilu 2023.'},
+  {r:'geografija', l:[1,10], q:'Pored kog grada je zatvorsko ostrvo <em>Alkatraz</em>?', a:'San Francisko', w:['Los Anđeles','Njujork','Sijetl'], opis:'Zatvor je zatvoren 1963, a ostrvo je danas muzej.'},
+  {r:'geografija', l:[1,12], q:'Koji od ova četiri grada je <em>najjužniji</em>: Pariz, Toronto, Beč ili Minhen?', a:'Toronto', w:['Pariz','Beč','Minhen'], opis:'Toronto je na oko 43,7 stepeni, južnije i od Beograda. Pariz je na skoro 49.'},
+  {r:'knjizevnost', l:[1,13], q:'Koliko <em>samoglasnika</em> ima mađarski jezik?', a:'14', w:['5','8','10'], opis:'A, e, i, o, ö, u i ü, i svaki od njih kratak i dug.'},
+  {r:'knjizevnost', l:[1,15], bilo:'', q:'Kako se zove majmun <em>Pipi Duge Čarape</em>?', a:'Gospodin Nilson', w:['Gospodin Karlson','Efraim','Tomi'], opis:'Ime Pipi je smislila Karin, ćerka Astrid Lindgren, kad je bila bolesna i tražila priču.'},
+  {r:'knjizevnost', l:[1,16], q:'Ko je napisao roman <em>„Predeo slikan čajem“</em>?', a:'Milorad Pavić', w:['Borislav Pekić','Danilo Kiš','Goran Petrović'], opis:'Roman je zamišljen kao ukrštenica, pa može da se čita vodoravno ili uspravno.'},
+  {r:'knjizevnost', l:[1,17], q:'U kom gradu živi Šekspirov zelenaš <em>Šajlok</em>?', a:'Venecija', w:['Verona','Padova','Rim'], opis:'Šajlok je iz „Mletačkog trgovca“ i kao zalog za dug traži funtu mesa.'},
+  {r:'svastara1', l:[1,21], q:'Koje voće je osnova za <em>gvakamole</em>?', a:'Avokado', w:['Mango','Papaja','Zelena banana'], opis:'Botanički je avokado bobica, sa jednom velikom košticom.'},
+  {r:'svastara1', l:[1,22], q:'Nedostatak kog vitamina izaziva <em>skorbut</em>?', a:'Vitamin C', w:['Vitamin A','Vitamin D','Vitamin B12'], opis:'Zbog toga su britanski mornari dobijali sok od limuna, a kasnije od limete.'},
+  {r:'svastara1', l:[1,23], q:'Koja sorta pirinča se najčešće koristi za <em>rižoto</em>?', a:'Arborio', w:['Basmati','Jasmin','Divlji pirinač'], opis:'Ima mnogo skroba, pa je rižoto kremast. Ime nosi po gradiću u Pijemontu.'},
+  {r:'svastara1', l:[1,24], q:'Pod kojim nadimkom je poznat <em>Stojan Čupić</em>, vojvoda iz Prvog srpskog ustanka?', a:'Zmaj od Noćaja', w:['Zmaj Ognjeni Vuk','Zmaj od Bosne','Hajduk Veljko'], opis:'Noćaj je selo u Mačvi. Čupić je umro 1815. u turskoj tamnici u Zvorniku.'},
+  {r:'sport', l:[1,27], q:'Koje tri discipline, tim redom, čine <em>triatlon</em>?', a:'Plivanje, bicikl, trčanje', w:['Trčanje, plivanje, bicikl','Bicikl, plivanje, trčanje','Plivanje, trčanje, bicikl'], opis:'Na Olimpijskim igrama to je 1,5 km plivanja, 40 km bicikla i 10 km trčanja.'},
+  {r:'sport', l:[1,28], q:'Koji trofej osvaja <em>šampion NHL lige</em>?', a:'Stenli kup', w:['Trofej Vinsa Lombardija','Trofej Larija O\'Brajena','Grejov kup'], opis:'Nosi ime po lordu Stenliju, guverneru Kanade. Prvi put je dodeljen 1893.'},
+  {r:'sport', l:[1,29], q:'U kojoj državi se vozila trka Formule 1 za <em>Veliku nagradu San Marina</em>?', a:'Italija', w:['San Marino','Švajcarska','Monako'], opis:'Vozila se u Imoli od 1981. do 2006. Italija je već imala trku u Monci, pa je druga nazvana po susedu.'},
+  {r:'sport', l:[1,30], bilo:'Srebro', q:'Koju medalju je <em>Ivana Španović</em> osvojila na Olimpijskim igrama u Riju 2016?', a:'Bronzu', w:['Zlato','Srebro','Nijednu, bila je četvrta'], opis:'To joj je jedina olimpijska medalja. Svetska prvakinja na otvorenom postala je 2023. u Budimpešti.'},
+  {r:'istorija', l:[1,32], bilo:'Kraljevo', q:'Koji grad je knez Miloš 1818. izabrao za <em>prestonicu Srbije</em>?', a:'Kragujevac', w:['Kraljevo','Smederevo','Požarevac'], opis:'Uz kratak prekid, prestonica je bio do 1841, kada je to postao Beograd.'},
+  {r:'istorija', l:[1,33], q:'U kom manastiru su bile <em>mošti Svetog Save</em> dok ih Turci nisu odneli i spalili?', a:'Mileševa', w:['Studenica','Hilandar','Žiča'], opis:'Preneo ih je kralj Vladislav, koji je manastir i podigao. U Mileševi je i freska „Beli anđeo“.'},
+  {r:'istorija', l:[1,34], q:'Koje dve sile su ratovale u <em>Punskim ratovima</em>?', a:'Rim i Kartagina', w:['Atina i Sparta','Grčka i Persija','Rim i Egipat'], opis:'Bilo ih je tri, od 264. do 146. p.n.e. Rimljani su Kartaginjane zvali Puni.'},
+  {r:'istorija', l:[1,35], q:'Koji slikar je 1911. priveden na ispitivanje zbog <em>krađe „Mona Lize“</em>?', a:'Pablo Pikaso', w:['Salvador Dali','Anri Matis','Amedeo Modiljani'], opis:'Policija ga je ubrzo pustila. Sliku je ukrao Vinćenco Peruđa, radnik Luvra. Pikaso je bio odgovor na oba kviza.'},
+  {r:'istorija', l:[1,36], bilo:'Kod Pitsburga', q:'Kod kog mesta u Pensilvaniji je 1863. zaustavljen <em>prodor generala Lija</em> na sever?', a:'Kod Getisburga', w:['Kod Pitsburga','Kod Filadelfije','Kod Harisburga'], opis:'Bitka je trajala tri dana. Četiri meseca kasnije Linkoln je tu održao svoj najpoznatiji govor.'},
+  {r:'svastara2', l:[1,43], q:'U kom letovalištu se događa <em>drugi film o Torenteu</em>?', a:'Marbelja', w:['Benidorm','Toremolinos','Ibica'], opis:'„Torente 2: Misija u Marbelji“ iz 2001. oborio je rekord gledanosti koji je u Španiji držao prvi deo.'},
+  {r:'svastara2', l:[1,44], q:'Za koji fudbalski klub navija <em>Torente</em>?', a:'Atletiko Madrid', w:['Real Madrid','Barselona','Rajo Valjekano'], opis:'Segura kaže da je klub izabrao jer važi za večitog borca koji na kraju izgubi, baš kao Torente.'},
+  {r:'svastara2', l:[1,46], bilo:'200 miliona pezeta', q:'Koliko novca u filmu <em>„Torente 2“</em> traži zlikovac Spineli da ne gađa Marbelju raketama?', a:'2 milijarde pezeta', w:['200 miliona pezeta','50 miliona pezeta','10 milijardi pezeta'], opis:'50 miliona je suma sa kojom je Torente pobegao na kraju prvog filma, pa je izgubio u kockarnici.'},
+  {r:'svastara2', l:[1,47], bilo:'Almodovar', q:'Ko je <em>režirao filmove o Torenteu</em> i igra glavnu ulogu?', a:'Santjago Segura', w:['Pedro Almodovar','Havijer Bardem','Aleks de la Iglesija'], opis:'Za prvi film dobio je Goju kao najbolji novi reditelj.'},
+
+  // Drugi listić (37 poena)
+  {r:'film', l:[2,1], q:'Kojim stihom učenici pozdravljaju profesora Kitinga na kraju filma <em>„Društvo mrtvih pesnika“</em>?', a:'O kapetane, moj kapetane', w:['Iskoristi dan','Biti ili ne biti','Put kojim se ređe ide'], opis:'To je stih Volta Vitmana, napisan posle ubistva Abrahama Linkolna.'},
+  {r:'film', l:[2,3], q:'Koja serija o hitnim službama ima ime po <em>broju telefona</em>?', a:'9-1-1', w:['Hitna služba','Stanica 19','Čikago u plamenu'], opis:'Događa se u Los Anđelesu, a glavnu ulogu igra Anđela Baset.'},
+  {r:'film', l:[2,4], q:'Koji podnaslov ima film o <em>Osvetnicima</em> iz decembra 2026?', a:'Doomsday', w:['Endgame','Infinity War','Secret Wars'], opis:'Robert Dauni Mlađi se vratio, ali ovog puta kao zlikovac Doktor Dum.'},
+  {r:'film', l:[2,5], q:'Čime se bavi firma <em>Dunder Miflin</em> iz američke serije „The Office“?', a:'Prodajom papira', w:['Prodajom nameštaja','Osiguranjem','Prodajom štampača'], opis:'Kancelarija je u Skrentonu, u Pensilvaniji.'},
+  {r:'film', l:[2,6], q:'Kako <em>Arja Stark</em> zove svoj mač?', a:'Igla (Needle)', w:['Led (Ice)','Dugokandžar (Longclaw)','Zakletvočuvar (Oathkeeper)'], opis:'Poklonio joj ga je Džon Snežni. Dugokandžar je njegov mač, a Led mač njihovog oca Neda.'},
+  {r:'geografija', l:[2,7], q:'Koje dve države su okružene <em>samo državama koje ni same nemaju more</em>?', a:'Lihtenštajn i Uzbekistan', w:['Luksemburg i Kirgistan','Andora i Nepal','San Marino i Lesoto'], opis:'Da bi stigli do mora, moraju da pređu bar dve granice. Na listiću je isti odgovor na pitanjima 7, 8 i 12.'},
+  {r:'geografija', l:[2,10], bilo:'Uzbekistan', q:'U kojoj državi su <em>„Vrata pakla“</em>, krater iz kog decenijama gori gas?', a:'Turkmenistan', w:['Uzbekistan','Kazahstan','Azerbejdžan'], opis:'Krater Darvaza je u pustinji Karakum. Ne zna se tačno kada je i kako zapaljen.'},
+  {r:'geografija', l:[2,11], q:'Koji je <em>glavni grad Lihtenštajna</em>?', a:'Vaduz', w:['Šan','Bern','Andora la Velja'], opis:'Vaduz nije najveće mesto u zemlji: Šan ima malo više stanovnika.'},
+  {r:'knjizevnost', l:[2,13], q:'Kako se zove <em>Hamletova majka</em>?', a:'Gertruda', w:['Ofelija','Kordelija','Dezdemona'], opis:'Udala se za Klaudija, brata i ubicu svog muža, i umire kad popije otrov namenjen Hamletu.'},
+  {r:'knjizevnost', l:[2,14], q:'Koji jezik njegovi govornici zovu <em>euskara</em>?', a:'Baskijski', w:['Estonski','Katalonski','Bretonski'], opis:'Nije u srodstvu ni sa jednim poznatim živim jezikom.'},
+  {r:'knjizevnost', l:[2,15], q:'U kom romanu se <em>Fileas Fog</em> kladi sa članovima svog londonskog kluba?', a:'Put oko sveta za 80 dana', w:['Deca kapetana Granta','Pet nedelja u balonu','Tajanstveno ostrvo'], opis:'Fog misli da je zakasnio, a dobio je ceo dan jer je putovao na istok.'},
+  {r:'svastara1', l:[2,17], q:'Koja slikarka i pesnikinja, rođena u Požarevcu, je u Njujorku <em>crtala za „Vog“</em>?', a:'Milena Pavlović Barili', w:['Nadežda Petrović','Katarina Ivanović','Zora Petrović'], opis:'Umrla je u Njujorku 1945, sa 35 godina. Ona je na listiću odgovor na pitanja 17 i 18, u rundi književnost.'},
+  {r:'svastara1', l:[2,20], q:'Od čega je napravljena <em>vojska prvog kineskog cara</em>?', a:'Od terakote', w:['Od bronze','Od žada','Od mermera'], opis:'Terakota je pečena glina. Grobnicu su 1974. slučajno našli seljaci koji su kopali bunar.'},
+  {r:'svastara1', l:[2,22], q:'Koji sir se stavlja u <em>tiramisu</em>?', a:'Maskarpone', w:['Rikota','Mocarela','Gorgonzola'], opis:'Pravi se od pavlake, pa ima mnogo više masnoće od rikote.'},
+  {r:'svastara1', l:[2,23], q:'Koji mađarski pesnik, po kome se zove i osnovna škola u Novom Sadu, je napisao <em>„Nacionalnu pesmu“</em> 1848?', a:'Šandor Petefi', w:['Endre Adi','Janoš Aranj','Atila Jožef'], opis:'Rođen je kao Petrovič. Nestao je 1849. u bici kod Šegešvara, a telo mu nikad nije nađeno.'},
+  {r:'sport', l:[2,25], bilo:'London', q:'U kom gradu je 1993. na terenu <em>nožem napadnuta Monika Seleš</em>?', a:'Hamburg', w:['London','Pariz','Berlin'], opis:'Napao ju je obožavalac Štefi Graf, u pauzi četvrtfinala protiv Magdalene Malejeve.'},
+  {r:'sport', l:[2,26], q:'Koja reprezentacija je <em>Evropsko prvenstvo 2004</em> osvojila pobedom nad domaćinom u finalu?', a:'Grčka', w:['Češka','Holandija','Danska'], opis:'Portugal su pobedili dvaput, na otvaranju i u finalu. Trener je bio Nemac Oto Rehagel.'},
+  {r:'sport', l:[2,30], bilo:'300 ms', q:'U sprintu je pogrešan start i kad krene <em>posle pucnja, ali prebrzo</em>. Koja je granica?', a:'100 milisekundi', w:['50 milisekundi','200 milisekundi','300 milisekundi'], opis:'Smatra se da niko ne može da čuje pucanj i odreaguje brže od desetinke, pa je sigurno krenuo ranije.'},
+  {r:'istorija', l:[2,32], bilo:'Laza Kostić', q:'Koji srpski pisac je bio i <em>lični lekar kralja Milana</em>?', a:'Laza Lazarević', w:['Laza Kostić','Jovan Jovanović Zmaj','Milovan Glišić'], opis:'I Zmaj je bio lekar, pa je i on mogao da bude odgovor na kvizu. Laza Kostić je bio pravnik.'},
+  {r:'istorija', l:[2,33], bilo:'Katadiopter', q:'Koji deo automobila je 1903. patentirala <em>Meri Anderson</em>?', a:'Brisače', w:['Migavce','Katadioptere','Sirenu'], opis:'Vozač ih je pokretao ručicom iznutra. Proizvođači ih nisu hteli, a kasnije su postali obavezni.'},
+  {r:'istorija', l:[2,34], bilo:'Kairo', q:'U kom gradu u Africi je rođen modni kreator <em>Iv Sen Loran</em>?', a:'Oran', w:['Kairo','Kazablanka','Tunis'], opis:'Oran je u Alžiru, koji je tada bio francuski. U gradu se događa i Kamijeva „Kuga“.'},
+  {r:'istorija', l:[2,35], q:'Iz koje zemlje su bila <em>braća Rajt</em>, koja su prva poletela avionom na motor?', a:'SAD', w:['Velika Britanija','Francuska','Kanada'], opis:'Držali su radnju za bicikle u Dejtonu. Prvi let 1903. trajao je 12 sekundi.'},
+  {r:'svastara2', l:[2,43], q:'Koje su dve osnovne vrste <em>osigurača</em> u kućnoj instalaciji?', a:'Topljivi i automatski', w:['Redni i paralelni','Bakarni i olovni','Suvi i uljni'], opis:'Topljivi se baca kad pregori, a automatski se samo ponovo podigne.'},
+  {r:'svastara2', l:[2,44], bilo:'Solenoid', q:'Koji deo <em>automatskog osigurača</em> prekida struju kad preopterećenje traje duže?', a:'Bimetalna traka', w:['Elektromagnet','Topljiva žica','Kondenzator'], opis:'Traka se greje i savija dok ne okine. Kod kratkog spoja to mnogo brže uradi elektromagnet, to jest solenoid.'},
+  {r:'svastara2', l:[2,45], bilo:'Schneider', q:'Koji nemački inženjer je pronalazač današnjeg <em>automatskog osigurača</em>, patentiranog 1924?', a:'Hugo Štoc', w:['Verner fon Simens','Rudolf Dizel','Karl Benc'], opis:'Patent je uzela firma Braun, Boveri i kompanija, danas ABB. Topljivi osigurač je 1890. patentirao Edison.'},
+  {r:'svastara2', l:[2,46], q:'Kako se <em>osigurač</em> vezuje u strujno kolo?', a:'Redno', w:['Paralelno','U zvezdu','U trougao'], opis:'Kroz njega mora da prođe sva struja, inače ne bi mogao da je prekine.'},
+  {r:'svastara2', l:[2,47], bilo:'Narandžasta', q:'Kojom bojom je označen topljivi osigurač od <em>16 ampera</em>?', a:'Sivom', w:['Crvenom','Plavom','Žutom'], opis:'Crveni je od 10 ampera, plavi od 20, a žuti od 25.'},
+  {r:'svastara2', l:[2,48], bilo:'Osetljivost', q:'Kako se zove osobina da pri kvaru iskoči <em>samo osigurač najbliži kvaru</em>?', a:'Selektivnost', w:['Osetljivost','Tromost','Prekidna moć'], opis:'Zbog nje kvar na jednoj utičnici ne ostavi celu zgradu bez struje.'}
+];
+PROSLI.forEach(function(q) { QB[q.r].push(q); });
+
 // ── STANJE ────────────────────────────────────────────
 var CATS = [
   { id: 'film', name: 'Film' },
@@ -1555,11 +1624,12 @@ var CATS = [
   { id: 'tema', name: TEMA.ime },
   { id: 'mix', name: 'Sve runde pomešano' },
   { id: 'slike', name: 'Pitanja sa slikom' },
+  { id: 'prosli', name: 'Sa prošlih kvizova' },
   { id: 'greske', name: 'Moje greške' }
 ];
 var RUNDE = CATS.slice(0, 9);
-// Ekipa može da doda i temu i rundu samo sa slikama; nisu uključene dok ih neko ne izabere
-var RUNDE_EKIPA = RUNDE.concat(catOf('tema'), catOf('slike'));
+// Ekipa može da doda i temu, rundu samo sa slikama i pitanja sa prošlih kvizova; nisu uključene dok ih neko ne izabere
+var RUNDE_EKIPA = RUNDE.concat(catOf('tema'), catOf('slike'), catOf('prosli'));
 var TIME = 20;
 var RING = 213.6; // obim kruga u tajmeru
 
@@ -1589,6 +1659,7 @@ var PLAN_BILO = 'pq-plan-bilo'; // pitanja koja su već bila u dnevnoj vežbi
 
 function pitanja(cat) {
   if (cat === 'slike') return svaPitanja().filter(function(q) { return q.img; });
+  if (cat === 'prosli') return svaPitanja().filter(function(q) { return q.l; });
   return QB[cat].map(function(q) { return Object.assign({}, q, { _cat: cat }); });
 }
 function svaPitanja() {
@@ -1638,6 +1709,7 @@ function renderHome() {
       '<span class="cat-name">' + c.name + '</span>' +
       (g ? '<span class="cat-best">' + (n ? brojPitanja(n) + ' za ponavljanje' : 'Ovde stižu pitanja koja promašiš') + '</span>' : '') +
       (c.id === 'tema' ? '<span class="cat-best">Tema naše ekipe</span>' : '') +
+      (c.id === 'prosli' ? '<span class="cat-best">Sa naša dva listića</span>' : '') +
       (c.id === 'aktuelnosti' ? '<span class="cat-best">Dopunjeno ' + AKTUELNO_DO + '</span>' : '') +
       (best[c.id] !== undefined ? '<span class="cat-best">Najbolje: ' + best[c.id] + '%</span>' : '') + '</button>';
   }).join('');
@@ -1784,8 +1856,16 @@ function pokaziSliku(okvir, q, spremno) {
   slika.src = putanja(q);
   okvir.replaceChildren(slika);
 }
-// Rečenica o slici i potpis autora, tek posle odgovora
+// Odakle je pitanje i koliko je pouzdano
+function saListica(q) {
+  return (q.l[0] === 1 ? 'Prvi' : 'Drugi') + ' listić, pitanje ' + q.l[1] + '. ' + (
+    q.pola ? 'Odgovor je doneo pola poena, pa je pravo pitanje bilo malo drugačije.' :
+    q.bilo === undefined ? 'Vaš odgovor je bio tačan, a tekst pitanja je pretpostavka.' :
+    (q.bilo ? 'Pisalo je „' + q.bilo + '“, što nije priznato.' : 'Polje je ostalo prazno.') + ' I pitanje i odgovor su pretpostavka.');
+}
+// Rečenica o slici i potpis autora, ili o pitanju sa listića, tek posle odgovora
 function opisSlike(q) {
+  if (q.l) return '<p class="opis">' + q.opis + '<small>' + esc(saListica(q)) + '</small></p>';
   if (!q.img) return '';
   return '<p class="opis">' + q.opis + '<small>' + esc(q.foto) +
     ', <a href="https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(q.izvor) + '" target="_blank" rel="noopener">Wikimedia Commons</a></small></p>';
@@ -1988,7 +2068,7 @@ function zabelezi(q, kljuc) {
 }
 function izaberiPitanja(cat, n, uzeta) {
   return novaPitanja(cat, n, 'pq-ekipa-bilo', uzeta).map(function(q) {
-    return { q: q.q, a: q.a, o: shuffle([q.a].concat(q.w)), cat: cat, img: q.img, opis: q.opis, foto: q.foto, izvor: q.izvor };
+    return { q: q.q, a: q.a, o: shuffle([q.a].concat(q.w)), cat: cat, img: q.img, opis: q.opis, foto: q.foto, izvor: q.izvor, l: q.l, bilo: q.bilo, pola: q.pola };
   });
 }
 
@@ -2124,7 +2204,7 @@ function otvori(id) {
   if (id === 'ekipa') renderPriprema(); else renderHome();
   showScreen(id);
   // Na telefonu su ove karte ispod ivice ekrana
-  if (id === 'home' && (['aktuelnosti', 'tema', 'slike'].indexOf(state.cat) >= 0)) document.querySelector('#catGrid .selected').scrollIntoView({ block: 'center' });
+  if (id === 'home' && (['aktuelnosti', 'tema', 'slike', 'prosli'].indexOf(state.cat) >= 0)) document.querySelector('#catGrid .selected').scrollIntoView({ block: 'center' });
 }
 document.querySelectorAll('.mode-btn').forEach(function(btn) {
   btn.addEventListener('click', function() { otvori(btn.dataset.mode); });
