@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="../../manifest.json">
+<meta name="theme-color" content="#b9dcf7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pub Quiz">
+<link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
+<title>Okruzi Srbije — Pub Quiz</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+:root {
+  --bg: #b9dcf7;
+  --tint: #eaf5fd;
+  --tamnija: #86bfe8;
+  --surface: #ffffff;
+  --accent: #2b2340;
+  --accent-dark: #15102a;
+  --text: #1f1830;
+  --muted: #564e66;
+  --border: rgba(43, 35, 64, 0.14);
+  --border2: rgba(43, 35, 64, 0.26);
+  --more: #dceefb;
+  --sirina: 1180px;
+}
+body { font-family: 'Libre Franklin', system-ui, sans-serif; min-height: 100vh; }
+button, input { font-family: inherit; color: inherit; }
+[hidden] { display: none !important; }
+
+/* ── ZAJEDNIČKO: zaglavlje, dugmad, fokus ── */
+body { line-height: 1.5; background: var(--bg); color: var(--text); }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.topbar, .page-head { padding-inline: max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.topbar { position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; min-height: 54px; background: var(--bg); }
+.topbar a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; font-weight: 600; }
+.topbar a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 6px; padding-bottom: 20px; }
+.page-head h1 { font-size: 60px; line-height: 1.02; font-weight: 800; letter-spacing: -2.4px; text-wrap: balance; }
+.page-head p { font-size: 20px; line-height: 1.35; margin-top: 8px; }
+.page-head img { width: 124px; height: 124px; flex-shrink: 0; }
+@media (max-width: 600px) { .page-head { gap: 14px; padding-bottom: 14px; } .page-head h1 { font-size: 36px; letter-spacing: -1.4px; } .page-head p { font-size: 17px; } .page-head img { width: 88px; height: 88px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.karte { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; gap: 14px; align-items: start; }
+.item { background: var(--surface); border-radius: 28px; }
+.item[open] { grid-column: 1 / -1; }
+.item summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) 14px; gap: 0 14px; padding: 22px 24px 24px; border-radius: 28px; }
+.item summary::-webkit-details-marker { display: none; }
+.item summary::after { content: ''; grid-column: 2; grid-row: 1 / span 4; align-self: center; width: 10px; height: 10px; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform 0.15s; }
+.item[open] summary::after { transform: rotate(225deg); }
+.item-q { grid-column: 1; color: var(--muted); font-size: 16px; line-height: 1.35; font-weight: 500; }
+.item-title { grid-column: 1; font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -1.8px; margin: 6px 0 5px; overflow-wrap: break-word; }
+.item-title.duze { font-size: 32px; line-height: 1.05; letter-spacing: -1.1px; }
+.item-sub { grid-column: 1; font-size: 19px; line-height: 1.3; font-weight: 700; }
+.item-tag { grid-column: 1; color: var(--muted); font-size: 16px; margin-top: 2px; }
+.item-body { padding: 0 24px 26px; }
+.item-body p { font-size: 18px; line-height: 1.6; max-width: 68ch; }
+.item-info { font-weight: 600; margin-bottom: 8px; }
+.item-fact { background: var(--tint); border-radius: 20px; padding: 16px 20px; margin-top: 16px; }
+@media (max-width: 1000px) { .karte { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .karte { grid-template-columns: minmax(0, 1fr); gap: 10px; } .item-title.duze { font-size: 34px; } .item-body p { font-size: 17px; } }
+
+/* ── MAPA I PODACI ── */
+.wrap { max-width: var(--sirina); margin: 0 auto; padding: 0 20px 50px; }
+.intro { font-size: 18px; line-height: 1.6; max-width: 68ch; margin-bottom: 18px; }
+.dugmad { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+.btn { min-height: 44px; padding: 0 16px; background: var(--surface); border: 0; border-radius: 22px; font-size: 16px; font-weight: 600; cursor: pointer; }
+.btn:hover { background: var(--tint); }
+.btn[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.raspored { display: grid; grid-template-columns: minmax(0, 620px) minmax(0, 1fr); gap: 14px; align-items: start; margin-bottom: 34px; }
+.mapa { background: var(--more); border-radius: 28px; padding: 14px; min-height: 300px; }
+.mapa svg { display: block; width: 100%; height: auto; overflow: visible; }
+.mapa path { fill: var(--surface); stroke: var(--tamnija); stroke-width: 2; stroke-linejoin: round; cursor: pointer; }
+.mapa path[data-okrug="beograd"] { fill: var(--tint); }
+.mapa path.izabran { fill: var(--tamnija); }
+.mapa path:focus { outline: none; }
+.mapa path:focus-visible { stroke: var(--accent); stroke-width: 5; }
+.mapa path.sporna-podloga, .mapa path.sporna { fill: none; pointer-events: none; }
+.mapa path.sporna-podloga { stroke: var(--tamnija); stroke-width: 6; }
+.mapa path.sporna { stroke: var(--surface); stroke-dasharray: 10 8; stroke-width: 4; }
+@media (hover: hover) { .mapa path[data-okrug]:not(.izabran):hover { fill: var(--bg); } }
+.mapa circle { fill: var(--accent); pointer-events: none; }
+.mapa text { font-size: 24px; font-weight: 700; letter-spacing: -0.4px; fill: var(--text); text-anchor: middle; paint-order: stroke; stroke: var(--surface); stroke-width: 6px; stroke-linejoin: round; pointer-events: none; }
+.mapa text.izabran { stroke: var(--tamnija); }
+.podaci { position: sticky; top: 68px; background: var(--surface); border-radius: 28px; padding: 26px 28px 28px; }
+.podaci .item-title { font-size: 52px; }
+.podaci .item-title.duze { font-size: 38px; }
+.p-opstine, .p-desc { font-size: 18px; line-height: 1.55; margin-top: 14px; }
+.p-opstine b { display: block; font-size: 16px; font-weight: 500; color: var(--muted); }
+.glavno { min-height: 56px; margin-top: 16px; padding: 0 26px; border: 0; border-radius: 28px; background: var(--accent); color: #fff; font-size: 18px; font-weight: 700; cursor: pointer; }
+.glavno:hover { background: var(--accent-dark); }
+.wrap h2 { font-size: 32px; line-height: 1.1; font-weight: 800; letter-spacing: -1.1px; margin-bottom: 14px; }
+.search { flex: 1 1 220px; min-height: 50px; padding: 0 20px; background: var(--surface); border: 0; border-radius: 24px; font-size: 17px; }
+.search::placeholder { color: var(--muted); }
+.count { font-size: 16px; margin-bottom: 12px; }
+.empty { grid-column: 1 / -1; padding: 40px 0; text-align: center; }
+.napomena { font-size: 16px; line-height: 1.55; max-width: 72ch; margin-top: 26px; }
+footer { text-align: center; padding: 24px; font-size: 15px; }
+footer a { color: inherit; font-weight: 600; }
+@media (max-width: 800px) {
+  .wrap { padding: 0 14px 40px; }
+  .intro { font-size: 17px; }
+  .raspored { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  /* Podaci iznad mape, uvek iste visine, da mapa ne skače na dodir */
+  .podaci { order: -1; position: static; height: 160px; border-radius: 24px; padding: 16px 20px; overflow: hidden; }
+  .podaci .item-title { font-size: 36px; margin: 3px 0; }
+  .podaci .item-title.duze { font-size: 27px; }
+  .podaci .item-sub { font-size: 16px; }
+  .p-opstine b, .p-desc { display: none; }
+  .p-opstine { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 4px; font-size: 16px; line-height: 1.3; }
+  .glavno { min-height: 44px; margin-top: 4px; font-size: 16px; }
+  .mapa { border-radius: 24px; padding: 8px; }
+  .mapa text { font-size: 33px; stroke-width: 8px; }
+  .search { flex-basis: 100%; }
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Navigacija">
+  <a href="../../index.html" class="header-back">&#8592; Pub Quiz</a>
+  <a href="../../index.html#geografija">Geografija</a>
+</nav>
+<header class="page-head">
+  <div>
+    <h1>Okruzi Srbije</h1>
+    <p>Koji grad je sedište kog okruga</p>
+  </div>
+  <img src="../../assets/img/crtezi/geografija.svg" alt="" width="124" height="124">
+</header>
+
+<main class="wrap">
+  <p class="intro">Po Uredbi o upravnim okruzima ima ih 29, a Beograd nije ni u jednom. Najviše zbunjuju okruzi koji nose ime po reci, planini ili starom kraju, jer iz imena ne vidiš grad.</p>
+  <div class="dugmad" id="nacin" role="group" aria-label="Prikaz mape">
+    <button type="button" class="btn" data-n="uci" aria-pressed="true">Sa sedištima</button>
+    <button type="button" class="btn" data-n="proveri" aria-pressed="false">Proveri se</button>
+  </div>
+  <div class="raspored">
+    <div class="mapa" id="mapa"></div>
+    <section class="podaci" id="podaci" aria-live="polite"></section>
+  </div>
+
+  <h2>Svi okruzi</h2>
+  <div class="dugmad" id="filteri">
+    <input type="search" class="search" id="search" placeholder="Pretraži okrug, grad ili opštinu" aria-label="Pretraži okrug, grad ili opštinu">
+    <button type="button" class="btn" data-f="" aria-pressed="true">Svi</button>
+    <button type="button" class="btn" data-f="v" aria-pressed="false">Vojvodina</button>
+    <button type="button" class="btn" data-f="z" aria-pressed="false">Šumadija i zapad</button>
+    <button type="button" class="btn" data-f="j" aria-pressed="false">Jug i istok</button>
+    <button type="button" class="btn" data-f="k" aria-pressed="false">Kosovo i Metohija</button>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="karte" id="list"></div>
+
+  <p class="napomena">Okruzi, sedišta i opštine su po Uredbi o upravnim okruzima („Službeni glasnik RS“, 15/2006). Broj stanovnika je sa popisa 2022, koji nije rađen na Kosovu i Metohiji. Pet okruga na Kosovu i Metohiji postoji u srpskim propisima, a kosovske institucije imaju svoju podelu na sedam okruga. Granice na mapi su pojednostavljene (Natural Earth).</p>
+</main>
+
+<footer><a href="../../kviz/index.html?k=geografija">Kviz iz ove runde</a></footer>
+
+<script>
+// f: v Vojvodina, z Šumadija i zapadna Srbija, j južna i istočna Srbija, k Kosovo i Metohija
+// id je i data-okrug u assets/img/mape/srbija.svg. dx, dy: pomeraj natpisa na mapi.
+var DATA = [
+  {id: 'severnobacki', ime: 'Severnobački', grad: 'Subotica', f: 'v', km: '1.784', ljudi: '160.163',
+   opstine: 'Subotica, Bačka Topola, Mali Iđoš',
+   desc: 'Najseverniji grad u Srbiji i secesijska Gradska kuća, a odmah pored je jezero Palić.',
+   fact: 'Ima samo tri opštine, najmanje od svih okruga, zajedno sa Podunavskim.'},
+  {id: 'srednjobanatski', ime: 'Srednjobanatski', grad: 'Zrenjanin', f: 'v', km: '3.256', ljudi: '157.711',
+   opstine: 'Zrenjanin, Novi Bečej, Nova Crnja, Sečanj, Žitište',
+   desc: 'Ravnica oko Begeja i Tamiša. Kod Zrenjanina je Carska bara, a u Žitištu stoji spomenik Rokiju Balboi.',
+   fact: 'Bio je Veliki Bečkerek, od 1935. Petrovgrad, a od 1946. nosi ime partizana Žarka Zrenjanina.'},
+  {id: 'severnobanatski', ime: 'Severnobanatski', grad: 'Kikinda', f: 'v', km: '2.329', ljudi: '117.896',
+   opstine: 'Kikinda, Ada, Čoka, Kanjiža, Novi Kneževac, Senta',
+   desc: 'Kikinda je poznata po sovama ušarama, koje zimuju na drveću u centru grada, i po skeletu mamuta.',
+   fact: 'Ada, Senta i Kanjiža su u ovom okrugu, iako leže u Bačkoj, na desnoj obali Tise.'},
+  {id: 'juznobanatski', ime: 'Južnobanatski', grad: 'Pančevo', f: 'v', km: '4.245', ljudi: '260.244',
+   opstine: 'Pančevo, Vršac, Alibunar, Bela Crkva, Kovačica, Kovin, Opovo, Plandište',
+   desc: 'Tu su Vršac sa vinogradima, Deliblatska peščara i Kovačica, poznata po slovačkom naivnom slikarstvu.',
+   fact: 'Najveći okrug u Vojvodini po površini. Sedište mu je praktično na pragu Beograda.'},
+  {id: 'zapadnobacki', ime: 'Zapadnobački', grad: 'Sombor', f: 'v', km: '2.420', ljudi: '154.491',
+   opstine: 'Sombor, Apatin, Kula, Odžaci',
+   desc: 'Sombor je poznat po bođošima, drveću duž ulica, a Apatin po pivari. Uz Dunav je Gornje Podunavlje.',
+   fact: 'U Somboru je slika „Bitka kod Sente“ Ferenca Ajzenhuta, velika oko 40 kvadrata. Smatra se najvećom u Srbiji, a stoji u zgradi Županije.'},
+  {id: 'juznobacki', ime: 'Južnobački', grad: 'Novi Sad', f: 'v', km: '4.016', ljudi: '607.178',
+   opstine: 'Novi Sad, Bač, Bačka Palanka, Bački Petrovac, Bečej, Beočin, Srbobran, Sremski Karlovci, Temerin, Titel, Vrbas, Žabalj',
+   desc: 'Najviše stanovnika od svih okruga, jer se Beograd ne računa. Tu su Petrovaradin, Sremski Karlovci i tvrđava Bač.',
+   fact: 'Sremski Karlovci i Beočin su u Sremu, ali pripadaju Južnobačkom okrugu, a ne Sremskom.'},
+  {id: 'sremski', ime: 'Sremski', grad: 'Sremska Mitrovica', f: 'v', km: '3.486', ljudi: '282.547',
+   opstine: 'Sremska Mitrovica, Inđija, Irig, Pećinci, Ruma, Stara Pazova, Šid',
+   desc: 'Sremska Mitrovica stoji na mestu rimskog Sirmijuma. U okrugu je i veći deo Fruške gore sa manastirima.',
+   fact: 'Sirmijum je krajem 3. veka bio jedna od četiri prestonice Rimskog carstva.'},
+  {id: 'macvanski', ime: 'Mačvanski', grad: 'Šabac', f: 'z', km: '3.268', ljudi: '265.377',
+   opstine: 'Šabac, Loznica, Bogatić, Koceljeva, Krupanj, Ljubovija, Mali Zvornik, Vladimirci',
+   desc: 'Ime je po ravnici Mačvi, između Save i Drine. Kod Loznice je Tršić, rodno selo Vuka Karadžića.',
+   fact: 'I Cerska bitka 1914, prva saveznička pobeda u Prvom svetskom ratu, vođena je u ovom kraju.'},
+  {id: 'kolubarski', ime: 'Kolubarski', grad: 'Valjevo', f: 'z', km: '2.474', ljudi: '154.497',
+   opstine: 'Valjevo, Lajkovac, Ljig, Mionica, Osečina, Ub',
+   desc: 'Ime je po reci Kolubari. Blizu Valjeva je Brankovina, selo Nenadovića i Desanke Maksimović.',
+   fact: 'Živojin Mišić, pobednik Kolubarske bitke, rođen je u Struganiku kod Mionice, u istom okrugu.'},
+  {id: 'moravicki', ime: 'Moravički', grad: 'Čačak', f: 'z', km: '3.016', ljudi: '189.281',
+   opstine: 'Čačak, Gornji Milanovac, Ivanjica, Lučani',
+   desc: 'Ime je po reci Moravici, koja teče kroz Ivanjicu. U opštini Lučani je Guča, sa saborom trubača.',
+   fact: 'Ne mešaj ga sa Pomoravskim: Moravički je Čačak, a Pomoravski je Jagodina.'},
+  {id: 'pomoravski', ime: 'Pomoravski', grad: 'Jagodina', f: 'z', km: '2.614', ljudi: '182.047',
+   opstine: 'Jagodina, Ćuprija, Despotovac, Paraćin, Rekovac, Svilajnac',
+   desc: 'Ime je po Velikoj Moravi. Kod Despotovca je manastir Manasija, a kod Ćuprije Ravanica.',
+   fact: 'Jagodina se od 1946. do 1992. zvala Svetozarevo, po Svetozaru Markoviću.'},
+  {id: 'rasinski', ime: 'Rasinski', grad: 'Kruševac', f: 'z', km: '2.667', ljudi: '207.197',
+   opstine: 'Kruševac, Aleksandrovac, Brus, Ćićevac, Trstenik, Varvarin',
+   desc: 'Ime je po reci Rasini. Kruševac je bio prestonica kneza Lazara, a u njemu je crkva Lazarica.',
+   fact: 'Rasina i Raška se lako pobrkaju: Rasinski je Kruševac, a Raški je Kraljevo.'},
+  {id: 'raski', ime: 'Raški', grad: 'Kraljevo', f: 'z', km: '3.918', ljudi: '296.532',
+   opstine: 'Kraljevo, Novi Pazar, Raška, Tutin, Vrnjačka Banja',
+   desc: 'Tu su Žiča, Studenica, Sopoćani, Vrnjačka Banja i Novi Pazar. Ime čuva uspomenu na srednjovekovnu Rašku.',
+   fact: 'U okrugu postoji i opština Raška, ali sedište nije tamo, nego u Kraljevu.'},
+  {id: 'sumadijski', ime: 'Šumadijski', grad: 'Kragujevac', f: 'z', km: '2.387', ljudi: '269.728',
+   opstine: 'Kragujevac, Aranđelovac, Batočina, Knić, Lapovo, Rača, Topola',
+   desc: 'Kragujevac je bio prva prestonica obnovljene Srbije. U Topoli je Oplenac, a kod Aranđelovca Bukovička banja i Orašac.',
+   fact: 'U Orašcu je 1804. podignut Prvi srpski ustanak.'},
+  {id: 'zlatiborski', ime: 'Zlatiborski', grad: 'Užice', f: 'z', km: '6.140', ljudi: '254.659',
+   opstine: 'Užice, Arilje, Bajina Bašta, Čajetina, Kosjerić, Nova Varoš, Požega, Priboj, Prijepolje, Sjenica',
+   desc: 'Najveći okrug po površini. Tu su Zlatibor, Tara, Mokra Gora i manastir Mileševa.',
+   fact: 'Planina Zlatibor je u opštini Čajetina, ali je sedište okruga u Užicu. Okrug je skoro pet puta veći od Podunavskog.'},
+  {id: 'borski', ime: 'Borski', grad: 'Bor', f: 'j', km: '3.507', ljudi: '101.100',
+   opstine: 'Bor, Kladovo, Majdanpek, Negotin',
+   desc: 'Rudnik bakra, Đerdap i Lepenski Vir. Negotin je rodni grad Stevana Mokranjca.',
+   fact: 'Kladovo i hidroelektrana Đerdap I su u Borskom okrugu, a Golubac je već u Braničevskom.'},
+  {id: 'branicevski', ime: 'Braničevski', grad: 'Požarevac', f: 'j', km: '3.865', ljudi: '156.367',
+   opstine: 'Požarevac, Golubac, Kučevo, Malo Crniće, Petrovac na Mlavi, Veliko Gradište, Žabari, Žagubica',
+   desc: 'Ime je po srednjovekovnom gradu Braničevu. Tu su Golubačka tvrđava, Srebrno jezero i rimski Viminacijum.',
+   fact: 'Požarevački mir iz 1718. između Austrije i Turske sklopljen je baš ovde.'},
+  {id: 'zajecarski', ime: 'Zaječarski', grad: 'Zaječar', f: 'j', km: '3.623', ljudi: '96.715',
+   opstine: 'Zaječar, Boljevac, Knjaževac, Sokobanja',
+   desc: 'Kod Zaječara je Feliks Romulijana, palata cara Galerija, a na jugu su Sokobanja i deo Stare planine.',
+   fact: 'Zaječar ima „Gitarijadu“, jedan od najstarijih rok festivala u ovom delu Evrope.'},
+  {id: 'jablanicki', ime: 'Jablanički', grad: 'Leskovac', f: 'j', km: '2.769', ljudi: '184.502',
+   opstine: 'Leskovac, Bojnik, Crna Trava, Lebane, Medveđa, Vlasotince',
+   desc: 'Ime je po reci Jablanici. Leskovac je grad roštilja, a kod Lebana je Caričin grad cara Justinijana.',
+   fact: 'Crna Trava je opština sa najmanje stanovnika u Srbiji, a poznata je po zidarima.'},
+  {id: 'nisavski', ime: 'Nišavski', grad: 'Niš', f: 'j', km: '2.729', ljudi: '343.950',
+   opstine: 'Niš, Aleksinac, Doljevac, Gadžin Han, Merošina, Ražanj, Svrljig',
+   desc: 'Ime je po reci Nišavi. U Nišu su Ćele-kula, Medijana i tvrđava, a rođen je i car Konstantin.',
+   fact: 'Posle Južnobačkog ima najviše stanovnika od svih okruga.'},
+  {id: 'pirotski', ime: 'Pirotski', grad: 'Pirot', f: 'j', km: '2.761', ljudi: '76.700',
+   opstine: 'Pirot, Babušnica, Bela Palanka, Dimitrovgrad',
+   desc: 'Poznat po ćilimu, kačkavalju i peglanoj kobasici. Kroz Dimitrovgrad se ide ka Bugarskoj.',
+   fact: 'Ima najmanje stanovnika od svih okruga obuhvaćenih popisom 2022, za dlaku manje od Topličkog.'},
+  {id: 'podunavski', ime: 'Podunavski', grad: 'Smederevo', f: 'j', km: '1.248', ljudi: '175.573',
+   opstine: 'Smederevo, Smederevska Palanka, Velika Plana',
+   desc: 'Smederevo je bilo poslednja prestonica srpske Despotovine, sa velikom tvrđavom Đurđa Brankovića na Dunavu.',
+   fact: 'Najmanji okrug po površini. Ne mešaj ga sa Pomoravskim, iako kroz njega teče i Velika Morava.'},
+  {id: 'pcinjski', ime: 'Pčinjski', grad: 'Vranje', f: 'j', km: '3.520', ljudi: '193.802',
+   opstine: 'Vranje, Bosilegrad, Bujanovac, Preševo, Surdulica, Trgovište, Vladičin Han',
+   desc: 'Ime je po reci Pčinji. Vranje je grad Bore Stankovića, a u opštini Surdulica je Vlasinsko jezero.',
+   fact: 'Najjužniji je okrug van Kosova i Metohije, na granici sa Severnom Makedonijom i Bugarskom.'},
+  {id: 'toplicki', ime: 'Toplički', grad: 'Prokuplje', f: 'j', km: '2.231', ljudi: '77.341',
+   opstine: 'Prokuplje, Blace, Kuršumlija, Žitorađa',
+   desc: 'Ime je po reci Toplici. Kod Kuršumlije su Đavolja varoš i Prolom banja.',
+   fact: 'Ovde je 1917. izbio Toplički ustanak, veliki ustanak na okupiranoj teritoriji u Prvom svetskom ratu.'},
+  {id: 'kosovski', ime: 'Kosovski', grad: 'Priština', f: 'k',
+   opstine: 'Priština, Glogovac, Kačanik, Kosovo Polje, Lipljan, Obilić, Podujevo, Štimlje, Štrpce, Uroševac',
+   desc: 'Kod Prištine su manastir Gračanica i Gazimestan, u blizini mesta Kosovske bitke.',
+   fact: 'U okrugu je i Štrpce, na severnoj strani Šar-planine, sa skijalištem Brezovica.'},
+  {id: 'pecki', ime: 'Pećki', grad: 'Peć', f: 'k',
+   opstine: 'Peć, Dečani, Đakovica, Istok, Klina',
+   desc: 'Kod Peći je Pećka patrijaršija, a na jugu manastir Visoki Dečani. Oba su na listi Uneska.',
+   fact: 'Ovaj kraj je Metohija. Ime dolazi od grčke reči za manastirsko imanje, metoh.'},
+  {id: 'prizrenski', ime: 'Prizrenski', grad: 'Prizren', f: 'k',
+   opstine: 'Prizren, Gora, Orahovac, Suva Reka',
+   desc: 'U Prizrenu su Bogorodica Ljeviška, tvrđava Kaljaja i Sinan-pašina džamija. Kod grada su ostaci manastira Svetih arhanđela.',
+   fact: 'Svete arhanđele je podigao car Dušan i tu je bio sahranjen. Danas njegove mošti počivaju u crkvi Svetog Marka u Beogradu.'},
+  {id: 'kosovskomitrovacki', ime: 'Kosovsko-mitrovački', grad: 'Kosovska Mitrovica', f: 'k',
+   opstine: 'Kosovska Mitrovica, Leposavić, Srbica, Vučitrn, Zubin Potok, Zvečan',
+   desc: 'Severni deo Kosova, sa rudnicima Trepče i manastirom Banjska kod Zvečana.',
+   fact: 'Banjsku je podigao kralj Milutin da bude njegova grobnica, a njegove mošti su danas u Sofiji.'},
+  {id: 'kosovskopomoravski', ime: 'Kosovsko-pomoravski', grad: 'Gnjilane', f: 'k',
+   opstine: 'Gnjilane, Kosovska Kamenica, Novo Brdo, Vitina',
+   desc: 'Ime je po Binačkoj Moravi, koja teče kroz ovaj kraj. Tu je tvrđava Novo Brdo.',
+   fact: 'Novo Brdo je u 15. veku bilo jedan od najbogatijih rudnika srebra na Balkanu.'}
+];
+
+var BEOGRAD = {id: 'beograd', ime: 'Grad Beograd', grad: 'Nije okrug', km: '3.235', ljudi: '1.681.405',
+  desc: 'Beograd je posebna teritorijalna jedinica sa 17 gradskih opština, pa ne ulazi u broj okruga.'};
+// Pomeraj natpisa na mapi, da se imena ne preklapaju
+var NATPIS = {beograd: [-50, 104], podunavski: [-30, 36], branicevski: [46, -14], sremski: [-10, -14], macvanski: [0, 34], pomoravski: [16, 36], toplicki: [-24, 32], nisavski: [10, -14], kosovski: [20, -14]};
+
+function el(id) { return document.getElementById(id); }
+// "Šabac" i "sabac" treba da nađu isto
+function bezKvacica(s) {
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'dj');
+}
+function brojke(d) { return d.km ? d.km + ' km², ' + d.ljudi + ' stanovnika' : ''; }
+function naslov(s) { return '<span class="item-title' + (s.length > 11 ? ' duze' : '') + '">' + s + '</span>'; }
+
+// ─── MAPA ───────────────────────────────────────────────────────────────────
+var izabran = 'raski', proveri = false, otkriveni = {};
+function okrug(id) { return id === 'beograd' ? BEOGRAD : DATA.filter(function(d) { return d.id === id; })[0]; }
+
+function prikazi() {
+  var d = okrug(izabran), skriveno = proveri && !otkriveni[izabran] && d !== BEOGRAD;
+  el('podaci').innerHTML = !izabran ? '<span class="item-q">Mapa bez sedišta</span>' + naslov('Dodirni okrug') + '<span class="item-sub">Seti se grada, pa proveri</span>' :
+    '<div class="item-q">' + d.ime + (d === BEOGRAD ? '' : ' okrug') + '</div>' +
+    (skriveno ? naslov('Koji grad?') + '<br><button type="button" class="glavno" id="pokazi">Pokaži sedište</button>' :
+      naslov(d.grad) + '<div class="item-sub">' + brojke(d) + '</div>' +
+      (d.opstine ? '<p class="p-opstine"><b>Gradovi i opštine</b>' + d.opstine + '</p>' : '') +
+      '<p class="p-desc">' + d.desc + '</p>' + (d.fact ? '<p class="p-desc item-fact">' + d.fact + '</p>' : ''));
+  el('mapa').querySelectorAll('path[data-okrug]').forEach(function(p) { p.classList.toggle('izabran', p.dataset.okrug === izabran); });
+  el('mapa').querySelectorAll('[data-grad]').forEach(function(t) {
+    t.classList.toggle('izabran', t.dataset.grad === izabran);
+    t.toggleAttribute('hidden', proveri && !otkriveni[t.dataset.grad]);
+  });
+}
+function izaberi(id) { izabran = id; prikazi(); }
+
+el('podaci').addEventListener('click', function(e) {
+  if (e.target.id !== 'pokazi') return;
+  otkriveni[izabran] = true;
+  prikazi();
+});
+el('nacin').addEventListener('click', function(e) {
+  var b = e.target.closest('.btn');
+  if (!b) return;
+  this.querySelectorAll('.btn').forEach(function(x) { x.setAttribute('aria-pressed', x === b); });
+  proveri = b.dataset.n === 'proveri';
+  otkriveni = {};
+  izaberi(proveri ? '' : 'raski');
+});
+
+function dodaj(svg, ime, atributi, tekst) {
+  var n = document.createElementNS('http://www.w3.org/2000/svg', ime);
+  Object.keys(atributi).forEach(function(k) { n.setAttribute(k, atributi[k]); });
+  if (tekst) n.textContent = tekst;
+  svg.appendChild(n);
+}
+fetch('../../assets/img/mape/srbija.svg').then(function(r) {
+  if (!r.ok) throw new Error(r.status);
+  return r.text();
+}).then(function(t) {
+  el('mapa').innerHTML = t;
+  var svg = el('mapa').querySelector('svg');
+  svg.querySelectorAll('path[data-okrug]').forEach(function(p) {
+    var id = p.dataset.okrug, d = okrug(id), x = +p.dataset.x, y = +p.dataset.y, o = NATPIS[id] || [0, -14];
+    p.setAttribute('tabindex', '0');
+    p.setAttribute('role', 'button');
+    p.setAttribute('aria-label', d.ime + (id === 'beograd' ? '' : ' okrug'));
+    p.addEventListener('click', function() { izaberi(id); });
+    p.addEventListener('keydown', function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); izaberi(id); } });
+    if (id === 'beograd') { dodaj(svg, 'text', {x: x + o[0], y: y + o[1]}, 'Beograd'); return; }
+    dodaj(svg, 'circle', {cx: x, cy: y, r: 6, 'data-grad': id});
+    dodaj(svg, 'text', {x: x + o[0], y: y + o[1], 'data-grad': id}, d.grad);
+  });
+  prikazi();
+}).catch(function() {
+  el('mapa').innerHTML = '<p class="empty">Mapa nije učitana. Proveri internet vezu, pa ponovo otvori stranicu.</p>';
+});
+
+// ─── KARTICE ────────────────────────────────────────────────────────────────
+var filter = '';
+function kartica(d) {
+  return '<details class="item"><summary><span class="item-q">' + d.ime + ' okrug</span>' + naslov(d.grad) +
+    '<span class="item-tag">' + d.opstine + '</span></summary>' +
+    '<div class="item-body">' + (d.km ? '<p class="item-info">' + brojke(d) + '</p>' : '') +
+    '<p>' + d.desc + '</p><p class="item-fact">' + d.fact + '</p></div></details>';
+}
+function render() {
+  var q = bezKvacica(el('search').value.trim());
+  var nadjeni = DATA.filter(function(d) {
+    return (!filter || d.f === filter) && bezKvacica([d.ime + ' okrug', d.grad, d.opstine, d.desc, d.fact].join(' ')).indexOf(q) >= 0;
+  });
+  el('count').textContent = 'Okruga: ' + nadjeni.length;
+  el('list').innerHTML = nadjeni.map(kartica).join('') || '<p class="empty">Nema rezultata. Probaj kraću reč.</p>';
+}
+el('search').addEventListener('input', render);
+el('filteri').addEventListener('click', function(e) {
+  var b = e.target.closest('.btn');
+  if (!b) return;
+  this.querySelectorAll('.btn').forEach(function(x) { x.setAttribute('aria-pressed', x === b); });
+  filter = b.dataset.f;
+  render();
+});
+prikazi();
+render();
+</script>
+</body>
+</html>

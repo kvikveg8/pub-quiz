@@ -1,5 +1,5 @@
 // Povećaj broj verzije kad dodaš novu stranicu na spisak ili promeniš ovaj fajl.
-var CACHE = 'pubquiz-v13';
+var CACHE = 'pubquiz-v14';
 var PRECACHE = [
   './',
   'manifest.json',
@@ -23,6 +23,7 @@ var PRECACHE = [
   'film/hajdeDaSeVolimo/index.html',
   'film/oskarovci/index.html',
   'film/reditelji/index.html',
+  'geografija/okruzi/index.html',
   'geografija/planineReke/index.html',
   'geografija/slepeMape/index.html',
   'geografija/suncevSistem/index.html',
@@ -81,6 +82,7 @@ var PRECACHE = [
   'svastara1/jezici/index.html',
   'svastara2/bogovi/index.html',
   'svastara2/pronalasci/index.html',
+  'assets/img/mape/srbija.svg',
   'assets/img/mape/europe.svg',
   'assets/img/mape/asia.svg',
   'assets/img/mape/africa.svg',

@@ -67,6 +67,7 @@ pub-quiz/
 │   ├── planineReke/              # Peaks, rivers, lakes
 │   ├── zastave/index.html        # Flags on continent maps
 │   ├── slepeMape/index.html      # Practice: find the country on a blank map
+│   ├── okruzi/index.html         # Districts of Serbia and their seats, on a map
 │   └── suncevSistem/index.html   # Solar system data
 │
 ├── knjizevnost/
@@ -293,6 +294,14 @@ Stoje u `var SLIKE` u `kviz/index.html`, odvojeno od `QB`, i sama se dodaju svoj
 - Territories are not asked and are drawn pale.
 - `pq-mape` in `localStorage` keeps the last result per kind and country. Missed countries come back first, up to half of a round.
 - Countries too small to see get a dot. A finger tap that covers several small countries zooms in first and does not count as an answer.
+
+## Okruzi Srbije
+
+`geografija/okruzi/index.html`: a map (`assets/img/mape/srbija.svg`) and cards from the same `DATA`. `id` in `DATA` is `data-okrug` in the SVG; `data-x`/`data-y` is where the seat stands, and `NATPIS` moves a label so that names don't overlap.
+
+- 29 districts by the decree on administrative districts ("Sl. glasnik RS" 15/2006), five of them in Kosovo. Beograd is not a district and stands apart as `BEOGRAD`.
+- Borders: Natural Earth 1:10m admin 1, simplified; the five Kosovo districts are put together from its municipalities. The line towards Kosovo is dashed (`.sporna`), as on the other maps.
+- Population: 2022 census, not carried out in Kosovo, so those districts have no numbers.
 
 ## Stranice sa karticama
 
