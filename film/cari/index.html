@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Čari — Pub Quiz</title>
+<link rel="manifest" href="../../manifest.json">
+<meta name="theme-color" content="#ffc9b8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pub Quiz">
+<link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+:root {
+  --bg: #ffc9b8;
+  --tint: #fff0eb;
+  --tamnija: #f29c82;
+  --surface: #ffffff;
+  --surface2: #fff0eb;
+  --surface3: #fff0eb;
+  --accent: #2b2340;
+  --accent-dark: #15102a;
+  --accent-tint: #fff0eb;
+  --text: #1f1830;
+  --muted: #564e66;
+  --border: rgba(43, 35, 64, 0.14);
+  --border2: rgba(43, 35, 64, 0.26);
+  --hover: #fff0eb;
+  --sirina: 1180px;
+}
+body { background: var(--bg); color: var(--text); font-family: 'Libre Franklin', system-ui, sans-serif; min-height: 100vh; line-height: 1.5; }
+button, input { font-family: inherit; }
+
+.wrap { max-width: var(--sirina); margin: 0 auto; padding: 24px 20px 60px; }
+.intro { font-size: 16px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; max-width: 65ch; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+.search { flex: 1 1 220px; background: var(--surface); border: 1px solid var(--border2); border-radius: 6px; padding: 10px 14px; color: var(--text); font-size: 16px; }
+.search::placeholder { color: var(--muted); }
+.btn { background: none; border: 1px solid var(--border2); border-radius: 6px; color: var(--muted); padding: 9px 13px; font-size: 15px; cursor: pointer; }
+.btn:hover { color: var(--text); border-color: var(--accent); }
+.btn.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.count { font-size: 15px; color: var(--muted); margin-bottom: 12px; }
+.empty { color: var(--muted); padding: 40px 0; text-align: center; }
+footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2); font-size: 15px; color: var(--muted); }
+footer a { color: var(--accent); }
+
+@media (max-width: 600px) {
+
+  .wrap { padding: 18px 14px 48px; }
+  .search { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ── ZAJEDNIČKO: zaglavlje, dugmad, fokus ── */
+body { line-height: 1.5; background: var(--bg); color: var(--text); }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.topbar, .page-head { padding-inline: max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.topbar { position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; min-height: 54px; background: var(--bg); }
+.topbar a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; font-weight: 600; }
+.topbar a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 6px; padding-bottom: 20px; }
+.page-head h1 { font-size: 60px; line-height: 1.02; font-weight: 800; letter-spacing: -2.4px; text-wrap: balance; }
+.page-head p { font-size: 20px; line-height: 1.35; margin-top: 8px; }
+.page-head img { width: 124px; height: 124px; flex-shrink: 0; }
+@media (max-width: 600px) { .page-head { gap: 14px; padding-bottom: 14px; } .page-head h1 { font-size: 36px; letter-spacing: -1.4px; } .page-head p { font-size: 17px; } .page-head img { width: 88px; height: 88px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.karte { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; gap: 14px; align-items: start; }
+.item { background: var(--surface); border-radius: 28px; }
+.item[open] { grid-column: 1 / -1; }
+.item summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) 14px; gap: 0 14px; padding: 22px 24px 24px; border-radius: 28px; }
+.item summary::-webkit-details-marker { display: none; }
+.item summary::after { content: ''; grid-column: 2; grid-row: 1 / span 4; align-self: center; width: 10px; height: 10px; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform 0.15s; }
+.item[open] summary::after { transform: rotate(225deg); }
+.item-q { grid-column: 1; color: var(--muted); font-size: 16px; line-height: 1.35; font-weight: 500; }
+.item-title { grid-column: 1; font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -1.8px; margin: 6px 0 5px; overflow-wrap: break-word; }
+.item-title.duze { font-size: 32px; line-height: 1.05; letter-spacing: -1.1px; }
+.item-sub { grid-column: 1; font-size: 19px; line-height: 1.3; font-weight: 700; }
+.item-tag { grid-column: 1; color: var(--muted); font-size: 16px; margin-top: 2px; }
+.item-body { padding: 0 24px 26px; }
+.item-body p { font-size: 18px; line-height: 1.6; max-width: 68ch; }
+.item-info { font-weight: 600; margin-bottom: 8px; }
+.item-fact { background: var(--tint); border-radius: 20px; padding: 16px 20px; margin-top: 16px; }
+@media (max-width: 1000px) { .karte { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .karte { grid-template-columns: minmax(0, 1fr); gap: 10px; } .item-title.duze { font-size: 34px; } .item-body p { font-size: 17px; } }
+/* ── ZAJEDNIČKO: raspored, filteri, oznake ── */
+.wrap, .main, .main-wrap, .intro-wrap, .stats-bar { padding-inline: 20px !important; }
+.wrap, .main { padding-top: 14px !important; }
+.controls, .filters-wrap, .cat-tabs, .tabs, .tab-bar { background: none; border: 0; padding: 4px max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.wrap .controls { padding: 0; margin-bottom: 14px; }
+.intro, .intro-text { font-size: 18px; line-height: 1.6; color: var(--text); text-align: left; border: 0; padding: 0; max-width: 68ch; }
+.intro { margin-bottom: 18px; }
+.search-box, .search { min-height: 50px; padding: 0 20px; background: var(--surface); border: 1px solid transparent; border-radius: 24px; font-size: 17px; }
+.filter-btn, .fbtn, .filter button, .filters button { min-height: 44px; padding: 0 16px; background: var(--surface); border: 0; border-radius: 22px; color: var(--text); font-size: 16px; font-weight: 600; }
+.filter-btn:hover, .fbtn:hover { background: var(--accent-tint); }
+.filter-btn.active, .fbtn.active, .filter-btn[aria-pressed="true"] { background: var(--accent) !important; color: #fff !important; font-weight: 600; }
+.filter-label { font-size: 16px; }
+.results-count, .stats-count, .count { font-size: 16px; color: var(--text); }
+th { color: var(--text); }
+thead tr { background: none; border-bottom: 2px solid var(--text); }
+tr.highlight td, tr.nasi td { background: var(--accent-tint) !important; }
+.filter-label, .results-count, .count { color: var(--text); }
+footer { color: var(--text) !important; border: 0 !important; background: none !important; }
+footer a { color: inherit; font-weight: 600; }
+/* Tabele su na beloj ploči */
+table { background: var(--surface); border-collapse: separate !important; border-spacing: 0; border-radius: 28px; overflow: hidden; }
+th { padding-block: 16px !important; }
+thead tr { border: 0; }
+td { border-bottom: 1px solid var(--border); }
+tbody tr { border: 0 !important; }
+tbody tr:last-child td { border-bottom: 0; }
+th:first-child, td:first-child { padding-left: 24px !important; }
+/* Podaci: ime i broj su najveći */
+.btn { min-height: 44px; border-radius: 22px !important; padding: 0 16px; background: var(--surface); border: 0; color: var(--text); font-size: 16px; font-weight: 600; }
+.tab-nav { background: none; border-bottom: 2px solid var(--border); padding: 0 max(4px, calc((100% - var(--sirina)) / 2 + 4px)); }
+.cat-tabs { border-bottom: 2px solid var(--border); padding-block: 0; }
+.tab-btn, .cat-tab { font-size: 16px; font-weight: 600; }
+td { font-size: 16px; }
+td.winner, td.film-title, .td-winner, .td-champ, .td-country { font-size: 21px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; }
+td.year, .td-season, .td-year, .td-score { font-size: 17px; font-weight: 800; }
+.td-gold, .td-silver, .td-bronze, .td-total { font-size: 18px; font-weight: 700; color: var(--text); }
+.td-total { color: var(--accent); }
+.nin-card, .m-card, .ath-card, .mob-card, .wc-card, .winner-card, .stat-card, .leg-card, .promena-card, .figure-card, .sport-card, .club-card, .record-card, .league-header, .city-card, .card { border-color: transparent !important; border-radius: 28px !important; }
+.m-card.highlight, .m-card.nasi, .mob-card.highlight, .mob-card.nasi, .winner-card.nasi-card, .nin-card.highlight, .ath-card.highlight { background: var(--accent-tint) !important; }
+.nin-card-winner, .m-winner, .m-champ, .m-name, .mob-winner, .ath-name { font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -1.1px; color: var(--accent); }
+.nin-card-year, .m-season, .mob-year { font-size: 17px; font-weight: 700; color: var(--text); }
+.nin-card-roman { font-size: 18px; font-weight: 700; }
+.nin-card-meta, .m-runner, .m-mvp, .m-scorer, .m-fact, .mob-detail, .mob-fact, .card-fact, .card-athletes { font-size: 16px; }
+.m-score, .ath-sport { font-size: 18px; font-weight: 700; color: var(--text); }
+.ath-desc { font-size: 16px; }
+.wc-name { font-size: 17px; }
+.wc-count, .stat-card .stat-value { font-size: 48px; line-height: 1; font-weight: 800; letter-spacing: -1px; }
+.section-title { font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -1.1px; color: var(--text); border: 0; }
+.note { font-size: 16px; border: 0; padding-inline: 0; }
+.cat-badge, .era-tag, .season-tag, .pos-tag, .tag-season, .status-tag, .promena-tag, .figure-tag, .tag, .region-tag { background: var(--tint) !important; border: 0 !important; border-radius: 14px !important; padding: 3px 10px !important; color: var(--text) !important; font-weight: 500; }
+.year-badge { background: none; border: 0; padding: 0; font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -1.6px; color: var(--text); }
+.card-list { gap: 10px !important; }
+.tab-btn, .cat-tab { color: var(--text); }
+.no-results, .empty { color: var(--text); }
+.wrap h2, .main h2 { font-size: 32px; line-height: 1.1; font-weight: 800; letter-spacing: -1.1px; color: var(--text); }
+.empty { grid-column: 1 / -1; }
+.btn[aria-pressed="true"], .btn.active, .btn.on { background: var(--accent); color: #fff; }
+/* ── SESTRE I SEZONE ───────────────────────────────────────── */
+.item-title.duze { font-size: 32px; line-height: 1.05; letter-spacing: -1.1px; }
+.filmovi { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: start; margin-bottom: 34px; }
+.film { background: var(--surface); border-radius: 28px; padding: 22px 24px 24px; }
+.film .film-broj { margin: 0; font-size: 16px; font-weight: 500; color: var(--muted); }
+.film .film-godina { font-size: 48px; line-height: 1; font-weight: 800; letter-spacing: -1.8px; margin: 6px 0; }
+.film h3 { font-size: 24px; line-height: 1.1; font-weight: 800; letter-spacing: -0.7px; }
+.film > p { font-size: 17px; line-height: 1.4; margin-top: 6px; }
+.film dl { margin-top: 14px; }
+.film dl div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; padding: 7px 0; border-top: 1px solid var(--border); font-size: 16px; line-height: 1.35; }
+.film dt { color: var(--muted); }
+.film dd { font-weight: 700; }
+.film details { margin-top: 12px; background: var(--tint); border-radius: 20px; padding: 0 16px; }
+.film summary { display: flex; align-items: center; justify-content: space-between; list-style: none; min-height: 48px; font-size: 17px; font-weight: 700; cursor: pointer; }
+.film summary::-webkit-details-marker { display: none; }
+.film summary::after { content: ''; width: 9px; height: 9px; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+.film details[open] summary::after { transform: rotate(225deg); }
+.film details dl { margin: 0 0 12px; }
+.film details dl div { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.film details dt { color: var(--text); font-weight: 700; }
+.film details dd { font-weight: 400; }
+.wrap h2 { margin-bottom: 14px; }
+.vezba { display: flex; align-items: center; justify-content: center; min-height: 60px; padding: 0 30px; margin-bottom: 28px; background: var(--accent); color: #fff; border-radius: 30px; font-size: 20px; font-weight: 700; text-decoration: none; width: fit-content; }
+.vezba:hover { background: var(--accent-dark); }
+@media (max-width: 900px) { .filmovi { grid-template-columns: minmax(0, 1fr); gap: 10px; } .vezba { width: auto; } }
+.film .ime { font-size: 40px; line-height: 1; letter-spacing: -1.5px; margin: 6px 0; }
+#sestre .film dl div { grid-template-columns: 76px minmax(0, 1fr); }
+@media (min-width: 701px) and (max-width: 1100px) { .filmovi { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Navigacija">
+  <a href="../../index.html" class="header-back">&#8592; Pub Quiz</a>
+  <a href="../../index.html#film">Film</a>
+</nav>
+<header class="page-head">
+  <div>
+    <h1>Čari</h1>
+    <p>Serija „Charmed“, 1998–2006.</p>
+  </div>
+  <img src="../../assets/img/crtezi/film.svg" alt="" width="124" height="124">
+</header>
+
+<main class="wrap">
+  <p class="intro">Prvo nauči četiri sestre: ko koga igra i ko šta ume. Onda pređi osam sezona, pa detalje. Uz naša imena stoje i engleska, ako ih voditelj čita u originalu.</p>
+  <a class="vezba" href="../../kviz/index.html?k=cari">Vežbaj pitanja o seriji</a>
+  <h2>Četiri sestre</h2>
+  <div class="filmovi" id="sestre"></div>
+  <h2>Osam sezona</h2>
+  <div class="filmovi" id="sezone"></div>
+  <h2>Pitanja i odgovori</h2>
+  <div class="controls" id="controls">
+    <input type="search" class="search" id="search" placeholder="Pretraži lik, glumca ili predmet" aria-label="Pretraži lik, glumca ili predmet">
+    <button class="btn active" data-f="">Sve</button>
+    <button class="btn" data-f="serija">O seriji</button>
+    <button class="btn" data-f="sestre">Sestre</button>
+    <button class="btn" data-f="porodica">Porodica</button>
+    <button class="btn" data-f="muskarci">Ljubavi i saveznici</button>
+    <button class="btn" data-f="zlo">Demoni i zlikovci</button>
+    <button class="btn" data-f="detalji">Sitni detalji</button>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="karte" id="list"></div>
+</main>
+
+<footer><a href="../../kviz/index.html?k=cari">Vežbaj pitanja o seriji</a></footer>
+
+<script>
+var DATA = [
+  { tag: 'Osnovno.', q: 'Kako se u originalu zove serija „Čari“?', title: 'Charmed', sub: '1998–2006.', f: 'serija',
+    info: '8 sezona, 178 epizoda, televizija The WB',
+    desc: 'Prva epizoda je prikazana 7. oktobra 1998, a poslednja 21. maja 2006. Sve se događa u San Francisku, gde tri sestre otkriju da su veštice i da moraju da štite nevine od demona i veštaca. Same sebe zovu „the Charmed Ones“, otuda i naslov.',
+    fact: 'Kad se završila, bila je najduža američka serija sa jednočasovnim epizodama u kojoj su sve glavne uloge ženske. Tek 2012. pretekle su je „Očajne domaćice“.' },
+  { tag: 'Osnovno.', q: 'Ko je smislio seriju?', title: 'Konstans M. Burdž', sub: 'Constance M. Burge', f: 'serija',
+    info: 'Producent: Aron Speling. Glavni scenarista posle nje: Bred Kern',
+    desc: 'Prvobitna ideja su bile tri cimerke veštice u Bostonu. Onda je neko predložio da budu sestre, koje su usput i veštice, a grad je postao San Francisko. Burdž je Fibi pisala po sebi, a Pru po svojoj starijoj sestri Lori.',
+    fact: 'Radni naslov je bio „House of Sisters“, „Kuća sestara“.' },
+  { tag: 'Osnovno.', q: 'Koja pesma je na uvodnoj špici?', title: 'How Soon Is Now?', sub: 'Izvodi grupa Love Spit Love', f: 'serija',
+    info: 'Original: The Smiths',
+    desc: 'To je obrada pesme grupe The Smiths. Ako na kvizu puste špicu, izvođač je Love Spit Love, a ne The Smiths. Obrada je prvo snimljena za film „The Craft“ iz 1996, takođe o mladim vešticama.',
+    fact: 'Na DVD-u osme sezone i na nekim striming servisima pesme nema, jer je istekla dozvola. Zamenili su je instrumentalom.' },
+  { tag: 'Osnovno.', q: 'U kom gradu žive sestre Halivel?', title: 'San Francisko', sub: 'Ulica Preskot 1329', f: 'serija',
+    info: '1329 Prescott Street, vila Halivel (Halliwell Manor)',
+    desc: 'Ulica je izmišljena. Prava kuća koju vidimo spolja je Ins haus (Innes House) iz 1887, i nije u San Francisku nego u Los Anđelesu, na adresi Kerol avenija 1329. Broj je, dakle, isti.',
+    fact: 'U priči je kuća srušena u velikom zemljotresu 1906. i ponovo sazidana.' },
+  { tag: 'Osnovno.', q: 'Kako se zove prva epizoda?', title: 'Something Wicca This Way Comes', sub: '7. oktobar 1998.', f: 'serija',
+    desc: 'Naslov je igra reči po stihu iz Šekspirovog „Magbeta“: „Something wicked this way comes“. Gledalo ju je 7,7 miliona ljudi, što je tada bio rekord televizije The WB, i nijedna kasnija epizoda nije imala više gledalaca.',
+    fact: 'Kraj sedme sezone, kad sestre glume da su mrtve, zove se skoro isto: „Something Wicca This Way Goes...?“' },
+  { tag: 'Osnovno.', q: 'Kako se zove poslednja epizoda?', title: 'Forever Charmed', sub: '21. maj 2006.', f: 'serija',
+    desc: 'Pajper se prstenom vraća kroz vreme da spase Fibi i Pejdž, poginule u eksploziji kuće. Na kraju vidimo budućnost: sestre su udate i imaju decu, a stara Pajper i Leo su i dalje zajedno.',
+    fact: 'U poslednjem kadru Pajperina unuka zatvara ulazna vrata pokretom, bez dodira, kao nekada Pru.' },
+  { tag: 'Osnovno.', q: 'Kako se zovu nove sestre u verziji iz 2018?', title: 'Mejsi, Mel i Megi', sub: 'Sestre Vera', f: 'serija',
+    info: 'Televizija The CW, 2018–2022, četiri sezone',
+    desc: 'Nova serija ima isti naslov, ali druge likove. Igraju ih Madlen Mantok, Meloni Dijaz i Sara Džefri. Glumice iz originala su je javno kritikovale. Na kvizu se gotovo sigurno misli na staru seriju.' },
+
+  { tag: 'Najstarija.', q: 'Ko igra Pru Halivel?', title: 'Šanen Doerti', sub: 'Sezone 1–3', f: 'sestre',
+    info: 'Prudence Halliwell. Moći: telekineza i astralna projekcija',
+    desc: 'Pru je najstarija i najstroža. Radi u muzeju, pa u aukcijskoj kući Baklend, a zatim postaje fotograf časopisa „415“. Doerti je pre toga bila Brenda u seriji „Beverli Hils“, takođe u produkciji Arona Spelinga.',
+    fact: 'Epizodu u kojoj Pru gine režirala je sama Šanen Doerti. Umrla je 13. jula 2024, u 54. godini, od raka dojke.' },
+  { tag: 'Srednja.', q: 'Ko igra Pajper Halivel?', title: 'Holi Mari Kombs', sub: 'Svih osam sezona', f: 'sestre',
+    info: 'Piper Halliwell. Moći: zamrzavanje, kasnije i eksplozije',
+    desc: 'Pajper je kuvarica u restoranu „Quake“, a onda otvara klub P3. Posle Prine smrti postaje najstarija. Od svih sestara najviše želi običan život. Moć joj se na engleskom zove „molecular immobilization“: ne zaustavlja vreme, nego usporava molekule.',
+    fact: 'Kombs i Doerti su bile prijateljice u privatnom životu, pa je i ona zamalo otišla posle treće sezone.' },
+  { tag: 'Treća.', q: 'Ko igra Fibi Halivel?', title: 'Alisa Milano', sub: 'Svih osam sezona', f: 'sestre',
+    info: 'Phoebe Halliwell. Moći: predviđanje, levitacija, empatija',
+    desc: 'Fibi se u prvoj epizodi vraća iz Njujorka, nađe Knjigu senki na tavanu i pročita bajalicu koja im budi moći. Prva moć joj je pasivna, samo vidi prošlost i budućnost, pa uči borilačke veštine. Kasnije piše savete u novinama.',
+    fact: 'U probnoj epizodi, koja nikad nije emitovana, Fibi je igrala Lori Rom. Kad je ona odustala, Speling je pozvao Milano, koju je znao iz serije „Melrouz Plejs“.' },
+  { tag: 'Najmlađa.', q: 'Ko igra Pejdž Metjuz?', title: 'Rouz Makgauen', sub: 'Sezone 4–8', f: 'sestre',
+    info: 'Paige Matthews. Moć: predmete premešta tako što ih pozove po imenu',
+    desc: 'Pejdž je polusestra: ista majka, Peti, a otac je Sem, Petin čuvar. Zato je pola veštica, pola čuvar (Whitelighter). Kao bebu su je ostavili časnoj sestri u crkvi, a usvojila ju je porodica Metjuz. Prvo radi u socijalnoj službi.',
+    fact: 'Za ulogu nove sestre pominjale su se Tifani Tisen i Dženifer Lav Hjuit.' },
+  { tag: 'Moći.', q: 'Koju moć Pru dobije u drugoj sezoni?', title: 'Astralna projekcija', sub: 'Na dva mesta odjednom', f: 'sestre',
+    desc: 'Telo ostane kao da spava, a njena slika se pojavi negde drugde. Prvi put joj uspe u epizodi „Ms. Hellfire“, kad se predstavlja kao plaćeni ubica. Prva moć joj je telekineza, koju u početku usmerava očima, a kasnije rukama.' },
+  { tag: 'Moći.', q: 'Kako se zove udružena moć sestara?', title: 'Moć trojstva', sub: 'The Power of Three', f: 'sestre',
+    info: '„The Power of Three will set us free“',
+    desc: 'Rečenicu „The Power of Three will set you free“ našle su na poleđini table za prizivanje duhova, koju im je ostavila majka. U prvoj epizodi je ponavljaju dok ne unište veštca Džeremija. Pejdž je kasnije zauzela Prino mesto, pa ih je opet bilo tri.' },
+  { tag: 'Imena.', q: 'Kojim slovom počinju imena svih sestara?', title: 'Slovom P', sub: 'I majke i bake', f: 'sestre',
+    info: 'Prudence, Piper, Phoebe, Paige, Patty, Penny',
+    desc: 'To je porodična tradicija. Zamka je Fibi: na engleskom se piše Phoebe, pa i ona počinje sa P. Kad je Pejdž data na usvajanje, majka je zamolila samo da joj ime počinje tim slovom.',
+    fact: 'Pajper je prekinula tradiciju sa sinovima Vajatom i Krisom.' },
+  { tag: 'Lažna imena.', q: 'Koje prezime sestre koriste kad glume da su mrtve?', title: 'Benet', sub: 'Osma sezona', f: 'sestre',
+    info: 'Fibi je Džuli, Pejdž je Džo',
+    desc: 'Posle eksplozije na kraju sedme sezone svi misle da su poginule. Čarolijom menjaju izgled za druge ljude i uzimaju prezime svog oca Viktora. Prevara traje samo prvih pet epizoda.' },
+
+  { tag: 'Porodica.', q: 'Kako se zove baka koja je odgajila sestre?', title: 'Peni Halivel', sub: 'Igra je Dženifer Rouds', f: 'porodica',
+    info: 'Penelope „Penny“ Halliwell, sestre je zovu Grams',
+    desc: 'Umrla je pre početka serije, ali se vraća kao duh. Udavala se četiri puta, a verila šest. Šezdesetih je bila hipi, što vidimo u epizodi „Witchstock“.',
+    fact: 'Na svoj verenički prsten bacila je čini. Kad ga Fibi stavi, pretvori se u domaćicu iz pedesetih.' },
+  { tag: 'Porodica.', q: 'Kako se zove majka sestara?', title: 'Peti', sub: 'Igra je Finola Hjuz', f: 'porodica',
+    info: 'Patricia „Patty“ Halliwell',
+    desc: 'Ubio ju je vodeni demon 1978, u jezeru kod letnjeg kampa. Zbog toga je Prin najveći strah davljenje. Fibi je tada imala samo dve godine i majke se ne seća.' },
+  { tag: 'Porodica.', q: 'Kako se zove otac tri starije sestre?', title: 'Viktor Benet', sub: 'Igraju ga dva glumca', f: 'porodica',
+    info: 'Entoni Denison u prvoj sezoni, posle njega Džejms Rid',
+    desc: 'Otišao je dok su sestre bile male. Vrati se u trećoj epizodi i hoće da im uzme Knjigu senki, da bi ih zaštitio. Kasnije se pomire i on postaje dobar deda. Pejdžin otac je Sem Vajlder.' },
+  { tag: 'Porodica.', q: 'Koja veštica je započela lozu i Knjigu senki?', title: 'Melinda Voren', sub: 'Spaljena u 17. veku', f: 'porodica',
+    info: 'Melinda Warren',
+    desc: 'Izdao ju je ljubavnik, veštac Metju Tejt, a ona ga je zatvorila u medaljon. Pre smrti je prorekla da će svaka generacija biti jača, sve dok ne dođu tri sestre, najjače veštice na svetu. Imala je sve tri njihove prve moći.' },
+  { tag: 'Porodica.', q: 'Kako se zovu Pajperini sinovi?', title: 'Vajat i Kris', sub: 'I ćerka Melinda', f: 'porodica',
+    info: 'Wyatt Matthew i Chris Halliwell',
+    desc: 'Vajat je dobio ime po Leovom prezimenu, a srednje ime Metju po Pejdžinom prezimenu Metjuz. Rođen je na dan kad je magija prestala da radi. Melindu vidimo tek u poslednjoj epizodi.',
+    fact: 'Kris prvo dođe iz budućnosti kao odrastao čovek, pod prezimenom Peri. Hoće da spreči da mu stariji brat postane zao.' },
+  { tag: 'Porodica.', q: 'Ko igra odraslog Krisa?', title: 'Dru Fuler', sub: 'Najviše u šestoj sezoni', f: 'porodica',
+    info: 'Drew Fuller',
+    desc: 'Pojavi se na kraju pete sezone i svima je sumnjiv. Da je Leov i Pajperin sin, saznajemo tek u šestoj. Ubije ga Gideon, istog dana kad se Kris rodi kao beba.',
+    fact: 'Ni Fuler, ni glumci koji igraju njegove roditelje, dugo nisu znali ko je Kris. Kombs je ostala trudna, pa se priča lepo uklopila.' },
+  { tag: 'Porodica.', q: 'Kako se zove mačka sestara Halivel?', title: 'Kit', sub: 'Sijamska mačka', f: 'porodica',
+    desc: 'Pojavi se već u prvoj epizodi, sa znakom trojstva na ogrlici. Prvo je pripadala veštici Sereni, koju ubije Džeremi. Ona je „familiar“, životinja koja vodi mlade veštice.',
+    fact: 'Kad je obavila zadatak, za nagradu je pretvorena u ženu. Zove se Katrina, i upoznajemo je u epizodi „Cat House“.' },
+
+  { tag: 'Ljubav.', q: 'Za koga je udata Pajper?', title: 'Leo Vajat', sub: 'Igra ga Brajan Kraus', f: 'muskarci',
+    info: 'Leo Wyatt, čuvar veštica (Whitelighter)',
+    desc: 'Prvo se predstavi kao majstor koji popravlja kuću. Zapravo je čuvar, neka vrsta anđela: leči, premešta se u snopu svetlosti i pazi na veštice. Starešine (Elders) im brane vezu, pa se venčaju tek u trećoj sezoni.',
+    fact: 'Leo je bio bolničar u američkoj vojsci i poginuo je 1942. u Drugom svetskom ratu.' },
+  { tag: 'Ljubav.', q: 'Kako se zove Fibin muž, napola demon?', title: 'Kol Tarner', sub: 'Igra ga Džulijan Makman', f: 'muskarci',
+    info: 'Cole Turner, kao demon Belthazor (Baltazar)',
+    desc: 'Predstavlja se kao pomoćnik javnog tužioca, a Trijada ga je poslala da ubije sestre. Zaljubi se u Fibi. U četvrtoj sezoni postane Izvor sveg zla, a ona nakratko kraljica podzemlja. Konačno ga unište u stotoj epizodi, „Centennial Charmed“.',
+    fact: 'Makman je umro 2. jula 2025, u 57. godini. Van ekrana je kratko bio u vezi sa Šanen Doerti, a ne sa Alisom Milano.' },
+  { tag: 'Ljubav.', q: 'Za koga se Fibi uda na kraju serije?', title: 'Kup', sub: 'Kupidon', f: 'muskarci',
+    info: 'Coop, igra ga Viktor Vebster',
+    desc: 'Starešine ga pošalju da joj vrati veru u ljubav, a on se sam zaljubi. Imaju tri ćerke. Njegov prsten, kojim se putuje kroz vreme, spasava sestre u poslednjoj epizodi.' },
+  { tag: 'Ljubav.', q: 'Za koga se uda Pejdž?', title: 'Henri Mičel', sub: 'Igra ga Ivan Sergej', f: 'muskarci',
+    info: 'Henry Mitchell, službenik za uslovni otpust',
+    desc: 'Običan je čovek, bez ikakvih moći. Upoznaju se u osmoj sezoni, jer je Pejdžin štićenik na uslovnoj slobodi. Imaju bliznakinje i sina Henrija mlađeg.' },
+  { tag: 'Policija.', q: 'Kako se zove policajac koji je Prina ljubav iz škole?', title: 'Endi Trudo', sub: 'Gine na kraju prve sezone', f: 'muskarci',
+    info: 'Andy Trudeau, igra ga Ted King',
+    desc: 'Istražuje čudna ubistva i stalno nailazi na sestre Halivel. Ubije ga demon Rodrigez, koji se predstavlja kao inspektor unutrašnje kontrole.',
+    fact: 'Za tu ulogu su probali i Brajan Kraus, Džulijan Makman i Ker Smit. Sva trojica su kasnije dobila druge uloge u seriji.' },
+  { tag: 'Policija.', q: 'Kako se zove policajac koji sestrama čuva tajnu?', title: 'Deril Moris', sub: 'Igra ga Dorijan Gregori', f: 'muskarci',
+    info: 'Darryl Morris, sezone 1–7',
+    desc: 'Bio je Endijev partner. Tajnu sazna u drugoj sezoni i godinama im čisti tragove. Jednom ga zamalo pogube zbog njih, posle čega ne želi više da pomaže.' },
+  { tag: 'Ljubav.', q: 'Kako se zove komšija sa kojim je Pajper u drugoj sezoni?', title: 'Den Gordon', sub: 'Suparnik Leu', f: 'muskarci',
+    info: 'Dan Gordon, igra ga Greg Von. Živi sa nećakom Dženi',
+    desc: 'Pajper bira između njega i Lea, i jedno vreme izabere Dena. Na kraju Den odlazi u Portland, a Leo ostaje.' },
+
+  { tag: 'Zlo.', q: 'Ko je ubio Pru?', title: 'Šaks', sub: 'Demon, ubica Izvora', f: 'zlo',
+    info: 'Shax. Epizoda „All Hell Breaks Loose“, 17. maj 2001.',
+    desc: 'Liči na vetar koji ruši sve pred sobom. Pru i Pajper baci kroz zid. Leo stigne da izleči Pajper, a za Pru je kasno. U istoj epizodi televizija uživo snimi sestre kako koriste moći, pa ceo grad sazna tajnu, dok se vreme ne vrati.' },
+  { tag: 'Zlo.', q: 'Ko je vladar podzemlja u prve četiri sezone?', title: 'Izvor sveg zla', sub: 'The Source of All Evil', f: 'zlo',
+    desc: 'Prvo mu samo čujemo ime, a u trećoj sezoni ga i vidimo, sa licem prepunim ožiljaka. Sestre ga unište u četvrtoj, ali mu moći pređu na Kola.' },
+  { tag: 'Zlo.', q: 'Kako se zove demon straha?', title: 'Barbas', sub: 'Igra ga Bili Drago', f: 'zlo',
+    desc: 'Vidi čoveku najveći strah i njime ga ubije. Prvi put se pojavi u epizodi „From Fear to Eternity“ i posle se vraća više puta. Pobeđuješ ga samo ako se svog straha ne uplašiš.',
+    fact: 'Prin strah je davljenje, a Fibin da će izgubiti neku od sestara.' },
+  { tag: 'Zlo.', q: 'Koga su sestre prvog uništile?', title: 'Džeremija', sub: 'Pajperin dečko, veštac', f: 'zlo',
+    info: 'Jeremy Burns, igra ga Erik Skot Vuds',
+    desc: 'Predstavlja se kao novinar, a ubija veštice i krade im moći. Pajper je zavodio šest meseci. Otkrije se kad pokuša da je ubije nožem u liftu.' },
+  { tag: 'Zlo.', q: 'Koji Starešina hoće da ubije malog Vajata?', title: 'Gideon', sub: 'Glavni zlikovac šeste sezone', f: 'zlo',
+    info: 'Igra ga Gildart Džekson',
+    desc: 'Vodi Školu magije i svi mu veruju. Misli da je dete previše moćno i da će postati zlo. Ubije odraslog Krisa, a Leo iz osvete ubije njega.' },
+  { tag: 'Zlo.', q: 'Zbog kog demona sestre glume da su poginule?', title: 'Zanku', sub: 'Glavni zlikovac sedme sezone', f: 'zlo',
+    info: 'Zankou, igra ga Oded Fer',
+    desc: 'Ukrade Knjigu senki i hoće moć Neksusa, izvora energije ispod kuće. Sestre unište Neksus zajedno sa njim, a svi misle da su stradale u eksploziji.' },
+  { tag: 'Osma sezona.', q: 'Koju ulogu igra Kejli Kuoko?', title: 'Bili Dženkins', sub: 'Mlada veštica', f: 'zlo',
+    info: 'Billie Jenkins, samo u osmoj sezoni',
+    desc: 'Dolazi kao Pejdžina učenica. Njenu sestru Kristi demoni su oteli kao dete i okrenuli zlu, pa njih dve na kraju napadnu sestre Halivel. Bili se predomisli i u samoodbrani ubije Kristi.',
+    fact: 'Godinu dana kasnije Kuoko je počela da igra Peni u „Teoriji velikog praska“.' },
+
+  { tag: 'Predmet.', q: 'Kako se zove njihova knjiga čarolija?', title: 'Knjiga senki', sub: 'Book of Shadows', f: 'detalji',
+    info: 'Zelene korice, čuva se na tavanu',
+    desc: 'Fibi je nađe u sanduku na tavanu. U njoj su čini, recepti za napitke i spisak demona. Knjiga se sama brani: zlo ne može da je dodirne. Počela je Melinda Voren, a dopunjavala svaka generacija.',
+    fact: 'Crteže u knjizi za snimanje radili su pravi umetnici, ručno, i dodavali nove iz nedelje u nedelju. Ponekad su sebe nacrtali kao demone.' },
+  { tag: 'Znak.', q: 'Koji simbol je na koricama Knjige senki?', title: 'Triketra', sub: 'Tri spojena luka u krugu', f: 'detalji',
+    info: 'Triquetra, znak Moći trojstva',
+    desc: 'Star keltski čvor od jedne linije. U seriji znači tri sestre povezane u jedno. Vidi se i na mačkinoj ogrlici, i na samom kraju poslednje epizode.' },
+  { tag: 'Mesto.', q: 'Kako se zove Pajperin klub?', title: 'P3', sub: 'Po Moći trojstva', f: 'detalji',
+    info: 'Otvoren u drugoj sezoni',
+    desc: 'Ime je od „Power of Three“, a uklapa se i sa tri sestre na slovo P. Tu su svirali pravi bendovi: Dishwalla prvi, a posle Goo Goo Dolls, The Cranberries i The Flaming Lips.' },
+  { tag: 'Mesto.', q: 'Kako se zove restoran u kom Pajper kuva na početku?', title: 'Quake', sub: 'Na engleskom: potres', f: 'detalji',
+    desc: 'Na probi za posao šef joj ne da vremena da doda porto u sos. Ona se uspaniči, on se zamrzne u mestu, i ona tako prvi put otkrije svoju moć. Posao dobije, a kasnije vodi restoran.' },
+  { tag: 'Posao.', q: 'Za koje novine Fibi piše savete?', title: 'The Bay Mirror', sub: 'Rubrika „Ask Phoebe“', f: 'detalji',
+    info: 'Urednica: Eliz Rotman, igra je Rebeka Bolding',
+    desc: 'Posao dobije u četvrtoj sezoni, dok pomaže jednoj ženi iz redakcije. Rubrika je toliko uspešna da Fibi postane lokalna zvezda.' },
+  { tag: 'Posao.', q: 'Kako se zove aukcijska kuća u kojoj radi Pru?', title: 'Baklend', sub: 'Buckland, prva sezona', f: 'detalji',
+    desc: 'Procenjuje antikvitete. Šef Reks Baklend i njegova pomoćnica Hana su vešci koji hoće moći sestara. U drugoj sezoni Pru daje otkaz i odlazi u časopis „415“. Broj je pozivni za San Francisko.' },
+  { tag: 'Mesto.', q: 'Šta se krije ispod kuće Halivel?', title: 'Neksus', sub: 'Izvor magične moći', f: 'detalji',
+    info: 'The Nexus',
+    desc: 'Kuća stoji tačno u sredini petokrake koju čini pet mesta u gradu. Ko vlada Neksusom, ima ogromnu moć, za dobro ili zlo. Fibi je jedina od sestara rođena u kući, pa zlo iz podruma najlakše obuzme nju.' },
+  { tag: 'Bajka.', q: 'U koju junakinju se u epizodi sa bajkama pretvori Pajper?', title: 'Crvenkapa', sub: '„Happily Ever After“', f: 'detalji',
+    info: 'Fibi je Pepeljuga, Pejdž je Snežana',
+    desc: 'Peta sezona, epizoda u kojoj zla veštica koristi bajke da ubije sestre. Lako se pomešaju, pa ih nauči zajedno. U finalu iste sezone postaju boginje: Pajper zemlje, Fibi ljubavi, Pejdž rata.' },
+  { tag: 'Greh.', q: 'Koji smrtni greh u epizodi „Sin Francisco“ dobije Fibi?', title: 'Požudu', sub: 'Treća sezona', f: 'detalji',
+    info: 'Pru gordost, Pajper proždrljivost, Leo lenjost',
+    desc: 'Demon Lukas zarazi svakoga po jednim grehom. Naslov je igra reči: „sin“ je greh, a grad je San Francisko.' },
+  { tag: 'Mač.', q: 'Koji čuveni mač Pajper izvuče iz kamena?', title: 'Ekskalibur', sub: '„Sword and the City“', f: 'detalji',
+    desc: 'Mač je dospeo na njihov tavan. Pejdž se nadala da je njoj suđen, a izvukla ga je Pajper. Pravi vlasnik biće njen sin Vajat. Naslov epizode je šala na „Seks i grad“.' },
+  { tag: 'Životinja.', q: 'U koju životinju se Pru pretvori u trećoj sezoni?', title: 'U psa', sub: '„Look Who\'s Barking“', f: 'detalji',
+    desc: 'Čarolijom postane pas da bi nanjušila banši, demona koji vrišti. Udari je auto, a vozač je odvede kući i neguje. Fibi za to vreme i sama postane banši.' },
+  { tag: 'Putovanje.', q: 'U koju godinu sestre odu u epizodi „Morality Bites“?', title: '2009.', sub: 'Fibi čeka smrt na lomači', f: 'detalji',
+    desc: 'Snimljena je 1999, pa je to bilo deset godina u budućnosti. Fibi je magijom ubila čoveka iz osvete, i sada je spaljuju. Pouka je da moći nisu za kaznu.' },
+  { tag: 'Gosti.', q: 'Koja kasnija zvezda igra tužnu Megi Marfi u drugoj sezoni?', title: 'Ejmi Adams', sub: '„Murphy\'s Luck“', f: 'detalji',
+    info: 'Još gostiju: Džon Čo, Miša Kolins, Zakari Kvinto',
+    desc: 'Megi je buduća čuvarka koju zao duh kune lošom srećom. Džon Čo igra duha Marka u prvoj sezoni, Miša Kolins Erika u drugoj, a Zakari Kvinto veštca u petoj.' }
+];
+
+// "Šopen" i "sopen" treba da nađu isto
+function bezKvacica(s) {
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'dj');
+}
+
+var filter = '';
+
+function buildItem(d) {
+  return '<details class="item"><summary>' +
+    '<span class="item-q">' + d.q + '</span>' +
+    '<span class="item-title' + (d.title.length > 12 ? ' duze' : '') + '">' + d.title + '</span>' +
+    '<span class="item-sub">' + d.tag + ' ' + d.sub + '</span></summary>' +
+    '<div class="item-body">' +
+      (d.info ? '<p class="item-info">' + d.info + '</p>' : '') +
+      '<p>' + d.desc + '</p>' +
+      (d.fact ? '<p class="item-fact">' + d.fact + '</p>' : '') +
+    '</div></details>';
+}
+
+function render() {
+  var q = bezKvacica(document.getElementById('search').value.trim());
+  var found = DATA.filter(function(d) {
+    var text = bezKvacica([d.q, d.tag, d.title, d.sub, d.info || '', d.desc, d.fact || ''].join(' '));
+    return (!filter || d.f === filter) && text.indexOf(q) >= 0;
+  });
+  document.getElementById('count').textContent = 'Pitanja: ' + found.length;
+  document.getElementById('list').innerHTML = found.map(buildItem).join('') || '<p class="empty">Nema rezultata. Probaj kraću reč.</p>';
+}
+
+document.getElementById('search').addEventListener('input', render);
+document.getElementById('controls').addEventListener('click', function(e) {
+  var btn = e.target.closest('.btn');
+  if (!btn) return;
+  this.querySelectorAll('.btn').forEach(function(b) { b.classList.toggle('active', b === btn); });
+  filter = btn.dataset.f;
+  render();
+});
+render();
+
+function spisak(red) {
+  return '<dl>' + red.map(function(r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl>';
+}
+
+// Četiri sestre na vrhu stranice
+var SESTRE = [
+  { ime: 'Pru', red: 'Najstarija, gine', podaci: [['Glumica', 'Šanen Doerti'], ['Sezone', '1–3'], ['Moći', 'Telekineza, astralna projekcija'], ['Posao', 'Muzej, aukcije, fotograf'], ['Ljubav', 'Endi']] },
+  { ime: 'Pajper', red: 'Srednja, posle najstarija', podaci: [['Glumica', 'Holi Mari Kombs'], ['Sezone', '1–8'], ['Moći', 'Zamrzavanje, eksplozije'], ['Posao', 'Kuvarica, klub P3'], ['Ljubav', 'Leo'], ['Deca', 'Vajat, Kris, Melinda']] },
+  { ime: 'Fibi', red: 'Najmlađa, posle srednja', podaci: [['Glumica', 'Alisa Milano'], ['Sezone', '1–8'], ['Moći', 'Predviđanje, levitacija, empatija'], ['Posao', 'Saveti u novinama'], ['Ljubav', 'Kol, na kraju Kup'], ['Deca', 'Tri ćerke']] },
+  { ime: 'Pejdž', red: 'Polusestra', podaci: [['Glumica', 'Rouz Makgauen'], ['Sezone', '4–8'], ['Moći', 'Premeštanje po imenu, lečenje'], ['Posao', 'Socijalna služba, Škola magije'], ['Ljubav', 'Henri'], ['Deca', 'Bliznakinje i sin']] }
+];
+
+var SEZONE = [
+  { ime: 'Prva', red: '1998–1999.', opis: 'Fibi nađe knjigu i sestre dobiju moći. Endi gine na kraju.' },
+  { ime: 'Druga', red: '1999–2000.', opis: 'Pajper otvara P3 i bira između Lea i komšije Dena.' },
+  { ime: 'Treća', red: '2000–2001.', opis: 'Stiže Kol. Pajper se uda za Lea. Šaks ubije Pru.' },
+  { ime: 'Četvrta', red: '2001–2002.', opis: 'Dolazi Pejdž. Izvor je uništen, a Kol zauzme njegovo mesto.' },
+  { ime: 'Peta', red: '2002–2003.', opis: 'Kraj Kola u stotoj epizodi. Rodi se Vajat. Sestre su boginje.' },
+  { ime: 'Šesta', red: '2003–2004.', opis: 'Kris je sin iz budućnosti. Izdajnik je Gideon.' },
+  { ime: 'Sedma', red: '2004–2005.', opis: 'Avatari, pa Zanku. Sestre lažiraju svoju smrt.' },
+  { ime: 'Osma', red: '2005–2006.', opis: 'Bili i Kristi Dženkins. Pejdž i Fibi se udaju.' }
+];
+
+document.getElementById('sestre').innerHTML = SESTRE.map(function(m) {
+  return '<section class="film"><p class="film-broj">' + m.red + '</p><h3 class="ime">' + m.ime + '</h3>' + spisak(m.podaci) + '</section>';
+}).join('');
+document.getElementById('sezone').innerHTML = SEZONE.map(function(m) {
+  return '<section class="film"><p class="film-broj">' + m.red + '</p><h3 class="ime">' + m.ime + '</h3><p>' + m.opis + '</p></section>';
+}).join('');
+</script>
+</body>
+</html>
