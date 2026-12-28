@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avengers: Doomsday — Pub Quiz</title>
+<link rel="manifest" href="../../manifest.json">
+<meta name="theme-color" content="#ffc9b8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pub Quiz">
+<link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+:root {
+  --bg: #ffc9b8;
+  --tint: #fff0eb;
+  --tamnija: #f29c82;
+  --surface: #ffffff;
+  --surface2: #fff0eb;
+  --surface3: #fff0eb;
+  --accent: #2b2340;
+  --accent-dark: #15102a;
+  --accent-tint: #fff0eb;
+  --text: #1f1830;
+  --muted: #564e66;
+  --border: rgba(43, 35, 64, 0.14);
+  --border2: rgba(43, 35, 64, 0.26);
+  --hover: #fff0eb;
+  --sirina: 1180px;
+}
+body { background: var(--bg); color: var(--text); font-family: 'Libre Franklin', system-ui, sans-serif; min-height: 100vh; line-height: 1.5; }
+button, input { font-family: inherit; }
+
+.wrap { max-width: var(--sirina); margin: 0 auto; padding: 24px 20px 60px; }
+.intro { font-size: 16px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; max-width: 65ch; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+.search { flex: 1 1 220px; background: var(--surface); border: 1px solid var(--border2); border-radius: 6px; padding: 10px 14px; color: var(--text); font-size: 16px; }
+.search::placeholder { color: var(--muted); }
+.btn { background: none; border: 1px solid var(--border2); border-radius: 6px; color: var(--muted); padding: 9px 13px; font-size: 15px; cursor: pointer; }
+.btn:hover { color: var(--text); border-color: var(--accent); }
+.btn.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.count { font-size: 15px; color: var(--muted); margin-bottom: 12px; }
+.empty { color: var(--muted); padding: 40px 0; text-align: center; }
+footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2); font-size: 15px; color: var(--muted); }
+footer a { color: var(--accent); }
+
+@media (max-width: 600px) {
+
+  .wrap { padding: 18px 14px 48px; }
+  .search { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ── ZAJEDNIČKO: zaglavlje, dugmad, fokus ── */
+body { line-height: 1.5; background: var(--bg); color: var(--text); }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.topbar, .page-head { padding-inline: max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.topbar { position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; min-height: 54px; background: var(--bg); }
+.topbar a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; font-weight: 600; }
+.topbar a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 6px; padding-bottom: 20px; }
+.page-head h1 { font-size: 60px; line-height: 1.02; font-weight: 800; letter-spacing: -2.4px; text-wrap: balance; }
+.page-head p { font-size: 20px; line-height: 1.35; margin-top: 8px; }
+.page-head img { width: 124px; height: 124px; flex-shrink: 0; }
+@media (max-width: 600px) { .page-head { gap: 14px; padding-bottom: 14px; } .page-head h1 { font-size: 36px; letter-spacing: -1.4px; } .page-head p { font-size: 17px; } .page-head img { width: 88px; height: 88px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.karte { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; gap: 14px; align-items: start; }
+.item { background: var(--surface); border-radius: 28px; }
+.item[open] { grid-column: 1 / -1; }
+.item summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) 14px; gap: 0 14px; padding: 22px 24px 24px; border-radius: 28px; }
+.item summary::-webkit-details-marker { display: none; }
+.item summary::after { content: ''; grid-column: 2; grid-row: 1 / span 4; align-self: center; width: 10px; height: 10px; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform 0.15s; }
+.item[open] summary::after { transform: rotate(225deg); }
+.item-q { grid-column: 1; color: var(--muted); font-size: 16px; line-height: 1.35; font-weight: 500; }
+.item-title { grid-column: 1; font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -1.8px; margin: 6px 0 5px; overflow-wrap: break-word; }
+.item-title.duze { font-size: 32px; line-height: 1.05; letter-spacing: -1.1px; }
+.item-sub { grid-column: 1; font-size: 19px; line-height: 1.3; font-weight: 700; }
+.item-tag { grid-column: 1; color: var(--muted); font-size: 16px; margin-top: 2px; }
+.item-body { padding: 0 24px 26px; }
+.item-body p { font-size: 18px; line-height: 1.6; max-width: 68ch; }
+.item-info { font-weight: 600; margin-bottom: 8px; }
+.item-fact { background: var(--tint); border-radius: 20px; padding: 16px 20px; margin-top: 16px; }
+@media (max-width: 1000px) { .karte { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .karte { grid-template-columns: minmax(0, 1fr); gap: 10px; } .item-title.duze { font-size: 34px; } .item-body p { font-size: 17px; } }
+/* ── ZAJEDNIČKO: raspored, filteri, oznake ── */
+.wrap, .main, .main-wrap, .intro-wrap, .stats-bar { padding-inline: 20px !important; }
+.wrap, .main { padding-top: 14px !important; }
+.controls, .filters-wrap, .cat-tabs, .tabs, .tab-bar { background: none; border: 0; padding: 4px max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.wrap .controls { padding: 0; margin-bottom: 14px; }
+.intro, .intro-text { font-size: 18px; line-height: 1.6; color: var(--text); text-align: left; border: 0; padding: 0; max-width: 68ch; }
+.intro { margin-bottom: 18px; }
+.search-box, .search { min-height: 50px; padding: 0 20px; background: var(--surface); border: 1px solid transparent; border-radius: 24px; font-size: 17px; }
+.filter-btn, .fbtn, .filter button, .filters button { min-height: 44px; padding: 0 16px; background: var(--surface); border: 0; border-radius: 22px; color: var(--text); font-size: 16px; font-weight: 600; }
+.filter-btn:hover, .fbtn:hover { background: var(--accent-tint); }
+.filter-btn.active, .fbtn.active, .filter-btn[aria-pressed="true"] { background: var(--accent) !important; color: #fff !important; font-weight: 600; }
+.filter-label { font-size: 16px; }
+.results-count, .stats-count, .count { font-size: 16px; color: var(--text); }
+th { color: var(--text); }
+thead tr { background: none; border-bottom: 2px solid var(--text); }
+tr.highlight td, tr.nasi td { background: var(--accent-tint) !important; }
+.filter-label, .results-count, .count { color: var(--text); }
+footer { color: var(--text) !important; border: 0 !important; background: none !important; }
+footer a { color: inherit; font-weight: 600; }
+/* Tabele su na beloj ploči */
+table { background: var(--surface); border-collapse: separate !important; border-spacing: 0; border-radius: 28px; overflow: hidden; }
+th { padding-block: 16px !important; }
+thead tr { border: 0; }
+td { border-bottom: 1px solid var(--border); }
+tbody tr { border: 0 !important; }
+tbody tr:last-child td { border-bottom: 0; }
+th:first-child, td:first-child { padding-left: 24px !important; }
+/* Podaci: ime i broj su najveći */
+.btn { min-height: 44px; border-radius: 22px !important; padding: 0 16px; background: var(--surface); border: 0; color: var(--text); font-size: 16px; font-weight: 600; }
+.tab-nav { background: none; border-bottom: 2px solid var(--border); padding: 0 max(4px, calc((100% - var(--sirina)) / 2 + 4px)); }
+.cat-tabs { border-bottom: 2px solid var(--border); padding-block: 0; }
+.tab-btn, .cat-tab { font-size: 16px; font-weight: 600; }
+td { font-size: 16px; }
+td.winner, td.film-title, .td-winner, .td-champ, .td-country { font-size: 21px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; }
+td.year, .td-season, .td-year, .td-score { font-size: 17px; font-weight: 800; }
+.td-gold, .td-silver, .td-bronze, .td-total { font-size: 18px; font-weight: 700; color: var(--text); }
+.td-total { color: var(--accent); }
+.nin-card, .m-card, .ath-card, .mob-card, .wc-card, .winner-card, .stat-card, .leg-card, .promena-card, .figure-card, .sport-card, .club-card, .record-card, .league-header, .city-card, .card { border-color: transparent !important; border-radius: 28px !important; }
+.m-card.highlight, .m-card.nasi, .mob-card.highlight, .mob-card.nasi, .winner-card.nasi-card, .nin-card.highlight, .ath-card.highlight { background: var(--accent-tint) !important; }
+.nin-card-winner, .m-winner, .m-champ, .m-name, .mob-winner, .ath-name { font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -1.1px; color: var(--accent); }
+.nin-card-year, .m-season, .mob-year { font-size: 17px; font-weight: 700; color: var(--text); }
+.nin-card-roman { font-size: 18px; font-weight: 700; }
+.nin-card-meta, .m-runner, .m-mvp, .m-scorer, .m-fact, .mob-detail, .mob-fact, .card-fact, .card-athletes { font-size: 16px; }
+.m-score, .ath-sport { font-size: 18px; font-weight: 700; color: var(--text); }
+.ath-desc { font-size: 16px; }
+.wc-name { font-size: 17px; }
+.wc-count, .stat-card .stat-value { font-size: 48px; line-height: 1; font-weight: 800; letter-spacing: -1px; }
+.section-title { font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -1.1px; color: var(--text); border: 0; }
+.note { font-size: 16px; border: 0; padding-inline: 0; }
+.cat-badge, .era-tag, .season-tag, .pos-tag, .tag-season, .status-tag, .promena-tag, .figure-tag, .tag, .region-tag { background: var(--tint) !important; border: 0 !important; border-radius: 14px !important; padding: 3px 10px !important; color: var(--text) !important; font-weight: 500; }
+.year-badge { background: none; border: 0; padding: 0; font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -1.6px; color: var(--text); }
+.card-list { gap: 10px !important; }
+.tab-btn, .cat-tab { color: var(--text); }
+.no-results, .empty { color: var(--text); }
+.wrap h2, .main h2 { font-size: 32px; line-height: 1.1; font-weight: 800; letter-spacing: -1.1px; color: var(--text); }
+.empty { grid-column: 1 / -1; }
+.btn[aria-pressed="true"], .btn.active, .btn.on { background: var(--accent); color: #fff; }
+/* ── FILM I ULOGE ───────────────────────────────────────── */
+.item-title.duze { font-size: 32px; line-height: 1.05; letter-spacing: -1.1px; }
+.filmovi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; margin-bottom: 34px; }
+.film { background: var(--surface); border-radius: 28px; padding: 22px 24px 24px; }
+.film .film-broj { margin: 0; font-size: 16px; font-weight: 500; color: var(--muted); }
+.film .film-godina { font-size: 48px; line-height: 1; font-weight: 800; letter-spacing: -1.8px; margin: 6px 0; }
+.film h3 { font-size: 24px; line-height: 1.1; font-weight: 800; letter-spacing: -0.7px; }
+.film > p { font-size: 17px; line-height: 1.4; margin-top: 6px; }
+.film dl { margin-top: 14px; }
+.film dl div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 10px; padding: 7px 0; border-top: 1px solid var(--border); font-size: 16px; line-height: 1.35; }
+.film dt { color: var(--muted); }
+.film dd { font-weight: 700; }
+.wrap h2 { margin-bottom: 14px; }
+.vezba { display: flex; align-items: center; justify-content: center; min-height: 60px; padding: 0 30px; margin-bottom: 28px; background: var(--accent); color: #fff; border-radius: 30px; font-size: 20px; font-weight: 700; text-decoration: none; width: fit-content; }
+.vezba:hover { background: var(--accent-dark); }
+.spojler { background: var(--accent); color: #fff; border-radius: 28px; padding: 26px 28px 28px; margin-bottom: 34px; }
+.wrap .spojler h2 { color: #fff; }
+.spojler p { font-size: 18px; line-height: 1.5; max-width: 60ch; margin-bottom: 20px; }
+.spojler .vezba { background: var(--surface); color: var(--text); margin-bottom: 0; }
+.spojler .vezba:hover { background: var(--tint); }
+.vezba { border: 0; cursor: pointer; }
+#radnjaNaslov:focus { outline: none; }
+.koraci { list-style: none; counter-reset: korak; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
+.koraci li { counter-increment: korak; display: grid; grid-template-columns: 62px minmax(0, 1fr); background: var(--surface); border-radius: 28px; padding: 20px 24px; }
+.koraci li::before { content: counter(korak); grid-row: 1 / span 2; font-size: 40px; line-height: 1; font-weight: 800; letter-spacing: -1.6px; }
+.koraci h3 { font-size: 24px; line-height: 1.1; font-weight: 800; letter-spacing: -0.7px; }
+.koraci p { font-size: 17px; line-height: 1.5; margin-top: 6px; }
+@media (max-width: 900px) { .koraci { grid-template-columns: minmax(0, 1fr); gap: 10px; } }
+@media (max-width: 900px) { .filmovi { grid-template-columns: minmax(0, 1fr); gap: 10px; } .vezba { width: auto; } }
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Navigacija">
+  <a href="../../index.html" class="header-back">&#8592; Pub Quiz</a>
+  <a href="../../index.html#film">Film</a>
+</nav>
+<header class="page-head">
+  <div>
+    <h1>Avengers: Doomsday</h1>
+    <p>Kod nas „Osvetnici: Uspon Doktora Duma“, 2026.</p>
+  </div>
+  <img src="../../assets/img/crtezi/film.svg" alt="" width="124" height="124">
+</header>
+
+<main class="wrap">
+  <p class="intro">Prvo ide ono što ne kvari gledanje: ko ga je snimio, ko koga igra i zašto se o njemu toliko priča. Radnja je skrivena dok je ne otvoriš.</p>
+  <h2>Film i uloge</h2>
+  <div class="filmovi" id="filmovi"></div>
+  <section class="spojler" id="spojler">
+    <h2>Pažnja, spojleri</h2>
+    <p>Ispod je cela radnja: ko gine, šta je ispod maske i kako se film završava. I pitanja za vežbu otkrivaju kraj.</p>
+    <button class="vezba" id="otkrij">Prikaži radnju i kraj</button>
+  </section>
+  <section id="radnja" hidden>
+    <h2 id="radnjaNaslov" tabindex="-1">Radnja u deset koraka</h2>
+    <ol class="koraci" id="koraci"></ol>
+    <a class="vezba" href="../../kviz/index.html?k=doomsday">Vežbaj pitanja o filmu</a>
+  </section>
+  <h2>Pitanja i odgovori</h2>
+  <div class="controls" id="controls">
+    <input type="search" class="search" id="search" placeholder="Pretraži lik, glumca ili detalj" aria-label="Pretraži lik, glumca ili detalj">
+    <button class="btn active" data-f="">Sve</button>
+    <button class="btn" data-f="osnovno">O filmu</button>
+    <button class="btn" data-f="radnja" data-spojler hidden>Radnja</button>
+    <button class="btn" data-f="kraj" data-spojler hidden>Kraj</button>
+    <button class="btn" data-f="sitnice" data-spojler hidden>Sitnice i muzika</button>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="karte" id="list"></div>
+</main>
+
+<footer><a href="../../kviz/index.html?k=doomsday">Vežbaj pitanja o filmu (otkrivaju kraj)</a></footer>
+
+<script>
+var DATA = [
+  // ── Bez spojlera ──
+  { tag: '2026.', f: 'osnovno', q: 'Kako se film zove u našim bioskopima?', title: 'Osvetnici: Uspon Doktora Duma', sub: 'Original: „Avengers: Doomsday“',
+    info: 'U Srbiji od 16. decembra, u Americi od 18. decembra 2026.',
+    desc: 'Domaći distributer nije preveo „Doomsday“ kao „Sudnji dan“, nego je u naslov stavio negativca. Original je igra reči: „doomsday“ je sudnji dan, a unutra je i ime Doktora Duma. U Crnoj Gori i Republici Srpskoj novine film zovu „Osvetnici: Sudnji dan“, pa znaj oba naslova.',
+    fact: 'Radni naslov na snimanju bio je „Apple Pie 1“, pita od jabuka.' },
+  { tag: '2026.', f: 'osnovno', q: 'Ko glumi Doktora Duma?', title: 'Robert Dauni Mlađi', sub: 'Ranije Toni Stark, Ajronmen',
+    info: 'Lik se zove Viktor fon Dum i vlada Latverijom',
+    desc: 'Dauni je 2008. filmom „Ajronmen“ pokrenuo ceo Marvelov filmski svet, a 2019. se u „Kraju igre“ sa njim oprostio. Vratio se kao najveći negativac. Šef Marvela Kevin Fajgi je to objasnio ovako: igrao je najpoznatijeg heroja, pa neka igra i najpoznatijeg negativca.',
+    fact: 'Dauni je pristao samo pod uslovom da film režiraju braća Ruso.' },
+  { tag: '2026.', f: 'osnovno', q: 'Ko je režirao film?', title: 'Entoni i Džo Ruso', sub: 'Braća, reditelji „Kraja igre“',
+    info: 'Scenario: Stiven Makfili i Majkl Voldron',
+    desc: 'Braća Ruso su za Marvel snimila „Zimskog vojnika“, „Građanski rat“, „Rat beskraja“ i „Kraj igre“. Posle toga su otišli, a vratili su se tek za ovaj film i njegov nastavak.' },
+  { tag: '2026.', f: 'osnovno', q: 'Ko je napisao muziku za film?', title: 'Alan Silvestri', sub: 'I tema iz prvih „Osvetnika“ je njegova',
+    desc: 'Silvestri je pisao muziku i za „Osvetnike“ iz 2012, „Rat beskraja“ i „Kraj igre“. Stariji ga znaju po „Povratku u budućnost“ i „Forestu Gampu“.' },
+  { tag: '2026.', f: 'osnovno', q: 'Koji je ovo po redu film o Osvetnicima?', title: 'Peti', sub: 'Prvi je bio 2012.',
+    info: '2012, 2015, 2018, 2019, 2026',
+    desc: 'Redom: „Osvetnici“, „Osvetnici: Era Ultrona“, „Osvetnici: Rat beskraja“, „Osvetnici: Kraj igre“ i sada „Uspon Doktora Duma“. Film pripada Šestoj fazi Marvelovog filmskog sveta, delu koji se zove Saga o multiverzumu.' },
+  { tag: '2022.', f: 'osnovno', q: 'Kako je film trebalo da se zove?', title: 'The Kang Dynasty', sub: '„Kangova dinastija“, sa drugim negativcem',
+    info: 'Kanga je igrao Džonatan Mejdžors',
+    desc: 'Marvel je 2022. najavio film o Kangu Osvajaču. Mejdžors je u decembru 2023. osuđen za napad i Marvel ga je odmah otpustio. Tako je ostao film bez negativca, pa je u julu 2024. stigao novi naslov, novi reditelji i Doktor Dum.',
+    fact: 'Prvobitni datum premijere bio je 2. maj 2025, pa 1. maj 2026, i na kraju 18. decembar 2026.' },
+  { tag: '2024.', f: 'osnovno', q: 'Gde je objavljeno da Dauni igra Duma?', title: 'Komik-kon u San Dijegu', sub: 'U julu 2024.',
+    desc: 'Dauni je na sceni skinuo masku Doktora Duma pred punom salom. Istog dana je objavljen i novi naslov filma i povratak braće Ruso.' },
+  { tag: '2025.', f: 'osnovno', q: 'Čime je Marvel objavio glumce u filmu?', title: 'Prenosom sa stolicama', sub: 'Skoro pet i po sati, u martu 2025.',
+    info: '27 imena, poslednji je bio Dauni',
+    desc: 'Na internetu je uživo išao prenos u kom se polako pojavljuju stolice sa imenima glumaca, jedna po jedna. Prenos je imao 275 miliona pregleda. Neki veliki povratnici na stolicama namerno nisu pomenuti.' },
+  { tag: '2025.', f: 'osnovno', q: 'Gde je film sniman?', title: 'Engleska', sub: 'Studio Pajnvud, od aprila do septembra 2025.',
+    desc: 'Pajnvud je kod Londona, i to je isti studio u kom se decenijama snima Džejms Bond. Snimalo se i u velikom parku kod Vindzora i u Bahreinu.' },
+  { tag: '2026.', f: 'osnovno', q: 'Gde je održana svetska premijera?', title: 'Los Anđeles', sub: '14. decembra 2026, dvorana Intuit doum',
+    desc: 'Umesto u bioskopu, premijera je bila u ogromnoj sportskoj dvorani. Intuit doum je teren košarkaškog kluba Los Anđeles Klipers.' },
+  { tag: '2026.', f: 'osnovno', q: 'Koliko je film zaradio za prvi vikend?', title: '977 miliona dolara', sub: 'Drugi najveći početak u istoriji',
+    info: 'Ispred je samo „Kraj igre“',
+    desc: 'U Americi je zaradio 365 miliona, što je tamo rekord svih vremena. Milijardu je prešao za šest dana, a do 27. decembra je stigao do oko 1,5 milijardi. Broj raste, pa na kvizu računaj na prvi vikend.',
+    fact: 'Uz to ima najgoru ocenu od svih Marvelovih filmova na sajtu Roten tomejtous, samo 39 odsto pozitivnih kritika.' },
+  { tag: '2026.', f: 'osnovno', q: 'Koji film je u Americi izašao istog dana?', title: '„Dina: Treći deo“', sub: '18. decembra 2026.',
+    desc: 'Dva ogromna filma istog vikenda, kao nekad „Barbi“ i „Openhajmer“. Zajedno su, po rečima Kevina Fajgija, napravili najveći vikend u istoriji bioskopa.',
+    fact: '„Dina“ je zauzela sve američke IMAX sale na tri nedelje, pa „Osvetnici“ tamo nisu mogli u IMAX.' },
+  { tag: '2027.', f: 'osnovno', q: 'Kako se zove nastavak?', title: 'Secret Wars', sub: '„Tajni ratovi“, 17. decembra 2027.',
+    desc: '„Uspon Doktora Duma“ je prva polovina priče i završava se otvoreno. Nastavak zatvara celu Sagu o multiverzumu, a režiraju ga opet braća Ruso.' },
+  { tag: '2026.', f: 'osnovno', q: 'Kome je film posvećen?', title: 'Patrik Stjuart', sub: 'Profesor X, preminuo u oktobru 2026.',
+    info: 'Na ekranu piše „Ovaj film je posvećen našem Profesoru“',
+    desc: 'Stjuart je Čarlsa Zavijera prvi put zaigrao 2000. u filmu „X-Men“. Ovo je njegova poslednja uloga. Posveta se vidi usred odjavne špice.' },
+  { tag: '2026.', f: 'osnovno', q: 'Ko igra Magneta?', title: 'Ijan Makelen', sub: 'Isti glumac kao u prvim „X-Men“ filmovima',
+    desc: 'Uz njega i Stjuarta vraćaju se i Džejms Marsden kao Kiklop, Rebeka Romajn kao Mistik, Alan Kaming kao Najtkroler i Kelsi Gramer kao Zver. Čening Tejtum je Gambit.',
+    fact: 'Makelen je i Gandalf iz „Gospodara prstenova“, i film se sa tim šali.' },
+  { tag: '1962.', f: 'osnovno', q: 'Čiji je neprijatelj Doktor Dum u stripovima?', title: 'Fantastična četvorka', sub: 'Pojavio se 1962, u petom broju',
+    info: 'Smislili su ga Sten Li i Džek Kirbi',
+    desc: 'Dum je genije nauke i magije, vladar izmišljene države Latverije, u oklopu i zelenom ogrtaču. Sa Ridom Ričardsom, vođom Fantastične četvorke, studirao je na istom fakultetu, i to rivalstvo ga prati ceo život. Voli o sebi da govori u trećem licu.' },
+
+  // ── Radnja ──
+  { tag: 'Radnja.', f: 'radnja', q: 'Kako se zove sudar dva univerzuma?', title: 'Inkurzija', sub: 'Engleski „incursion“',
+    desc: 'Kad se dva univerzuma približe, na nebu se vidi druga Zemlja, i na kraju oba propadnu. Zato svetovi počinju da ruše jedni druge da bi preživeli. Na početku filma ostalo ih je četiri, a posle prvog sukoba tri: svet Osvetnika, svet Fantastične četvorke i svet X-Men.' },
+  { tag: 'Radnja.', f: 'radnja', q: 'Koji Spajdermen gine na početku filma?', title: 'Tobi Megvajer', sub: 'Kaže da se bliži pedesetoj',
+    info: 'Njegov svet je Zemlja 1127',
+    desc: 'Vulverin i Dedpul stižu u Njujork sa bombom od antimaterije, da njegov svet unište pre nego što se sudari sa njihovim. Spajdermen ih zaustavi i traži da spasu oba. Onda Magneto podigne bombu i baci je, i taj svet nestane.',
+    fact: 'Na zgradi piše „Weekly Bugle“ umesto „Daily Bugle“, pa mnogi misle da ovo nije baš onaj Spajdermen iz starih filmova.' },
+  { tag: 'Radnja.', f: 'radnja', q: 'Na čijoj utakmici je Rid Ričards kad se nebo otvori?', title: 'Bruklin Dodžersi', sub: 'Stadion Ebets fild',
+    desc: 'U svetu Fantastične četvorke bejzbol klub Dodžersi nikad nije napustio Bruklin. U našem svetu su 1957. otišli u Los Anđeles, a Ebets fild je srušen.',
+    fact: 'Isti stadion je važan i za Stiva Rodžersa: na utakmici koju mu puštaju kad se probudi u prvom „Kapetanu Americi“ on je zaista bio, 1941.' },
+  { tag: 'Radnja.', f: 'radnja', q: 'Šta su Rid i Dum zajedno napravili?', title: 'Plazma topove', sub: 'Po jedan za svaku od tri Zemlje',
+    desc: 'Plan je da sva tri topa istovremeno pucaju u istu tačku u svemiru i razmaknu planete. Svaki od njih dvojice ima pola ključeva. Rid Dumu veruje jer su nekad bili prijatelji, i to je greška koja košta ceo multiverzum.',
+    fact: 'Studirali su zajedno na MIT-u, gde je studirao i Toni Stark.' },
+  { tag: 'Radnja.', f: 'radnja', q: 'Kako se zove sin Stiva Rodžersa i Pegi Karter?', title: 'Džejms', sub: 'Po Bakiju, Džejmsu Barnsu',
+    desc: 'Stiv je na kraju „Kraja igre“ ostao u prošlosti sa Pegi. Loki ih je sklonio u svet Fantastične četvorke, da ih ne nađe vremenska policija TVA, i tu žive mirno. Dok im na vrata ne pokucaju Fantastična četvorka i Dum.',
+    fact: 'Džejms pita oca ume li da se zapali. To je šala za upućene: Kris Evans je 2005. i 2007. igrao Ljudsku buktinju.' },
+  { tag: 'Radnja.', f: 'radnja', q: 'Zašto se Dum sveti Stivu Rodžersu?', title: 'Zbog žene i sina', sub: 'Valerija i Malahi',
+    info: 'Valeriju igra Sandra Hiler',
+    desc: 'Kad su Stiv i Pegi stigli u njegov svet, energija njihovog dolaska izazvala je eksploziju u Dumovoj laboratoriji. Žena i sin su poginuli, a on je ostao unakažen. Od tada mrzi ceo multiverzum i hoće da ga zameni jednim svetom po svojoj meri.',
+    fact: 'Sandra Hiler je zvezda „Anatomije pada“ i „Zone interesa“, a ovde nema nijednu rečenicu.' },
+  { tag: 'Radnja.', f: 'radnja', q: 'Šta je Dum oteo iz drveta Igdrasil?', title: 'Srce sveta', sub: 'Engleski „World Heart“',
+    desc: 'Loki je na kraju svoje serije ostao da drži na okupu sve grane vremena, spletene u drvo. Dum ga je ubio i uzeo Srce sveta, seme iz kog može da se napravi nov svet. Tor i Stiv Lokija nalaze mrtvog, sa rupom u grudima.' },
+  { tag: 'Radnja.', f: 'radnja', q: 'Koji heroj se žrtvuje u topu Fantastične četvorke?', title: 'Ant-Man', sub: 'Skot Leng, Pol Rad',
+    desc: 'Dum prevari sve i okrene topove na pogrešnu stranu. Skot se smanji, uđe u top, isključi ga i pogine u eksploziji. Pre toga se oprosti sa ćerkom Kesi.',
+    fact: 'Savet koji ostaje iza njega: tortu uvek pojedi, ne čuvaj je u frižideru.' },
+  { tag: 'Radnja.', f: 'radnja', q: 'Ko uništi top kod Nejmorovog podvodnog kraljevstva?', title: 'Su Storm i Nejmor', sub: 'Potope ga',
+    desc: 'Top na Zemlji Osvetnika napaja Talokan, Nejmorovo kraljevstvo. Su oko topa napravi mehur od polja sile i on se sam raznese.',
+    fact: 'Su i Nejmor se u filmu značajno gledaju i rukuju. U stripovima je on godinama zaljubljen u nju.' },
+  { tag: 'Radnja.', f: 'radnja', q: 'Čime se napaja top u svetu X-Men?', title: 'Cerebro', sub: 'Mašina Profesora X',
+    desc: 'Cerebro inače pojačava njegovu telepatiju. Baš taj top Dum na kraju okrene ka samoj planeti. Na heroje pošalje i Sentinele, robote koji love mutante, i svet X-Men propada.' },
+  { tag: 'Radnja.', f: 'radnja', q: 'Koji heroj ostaje na planeti da bi se ostali spasli?', title: 'Kiklop', sub: 'Skot Samers, Džejms Marsden',
+    desc: 'Kiklop zrakom iz očiju drži Sentinele dok ostali beže letelicom, i nestaje sa planetom. Najtkroler u letelici umire od rana, Zveri Dum slomi vrat, a Mistik ostaje i sudbina joj se ne vidi.',
+    fact: 'Pre bitke vikne „K meni, moji X-Men“, čuveni poklič iz stripa. Prvi put je izgovoren u filmu.' },
+  { tag: 'Radnja.', f: 'radnja', q: 'Šta Dum drži zamrznuto u svojoj tvrđavi?', title: 'Zarobljene heroje', sub: 'Kolekcija iz raznih svetova',
+    info: 'Vanda, Hulk, Kapetan Marvel, Doktor Strejndž, Vong, Monika Rambo...',
+    desc: 'Su Storm nađe podrum u Dumštatu, glavnom gradu Latverije, i u njemu nestale heroje. Tu su i Spajdermen Toma Holanda, Vulverin i Dedpul. Dum joj objasni da je on i potop i barka: uništiće sve, a najbolje će poneti u novi svet.' },
+  { tag: 'Radnja.', f: 'radnja', q: 'Kako se zove Dumov verni trio?', title: 'Hazaretske veštice', sub: 'Maskirane, iz zemlje mrtvih',
+    desc: 'Zovu se po dragom kamenju: Smaragd, Ametist i Heliodor. Prerušavaju se u druge, pa je i Mobijus kog Tor i Stiv sretnu u razrušenoj TVA u stvari veštica. Jedna od njih kroz um Profesora X slomi Boba, Sentrija, koji je držao planete razmaknute. Da li je Profesor tu i poginuo, o tome se tekstovi o filmu ne slažu.' },
+  { tag: 'Radnja.', f: 'radnja', q: 'Šta Tor izgovori kad Dumu skine masku?', title: '„Stark“', sub: 'I to ga košta života',
+    desc: 'Tor pred bitku dobije Odinovu snagu i jedini je blizu pobede. Otkine masku i ugleda lice Tonija Starka. Zastane na sekund, i Dum ga ubije.',
+    fact: 'Odina čujemo, ali ga ne vidimo. Glas mu je opet dao Entoni Hopkins.' },
+  { tag: 'Radnja.', f: 'radnja', q: 'Koga Dum žrtvuje da bi napravio novi svet?', title: 'Džejmsa Rodžersa', sub: 'Pred Stivovim očima',
+    desc: 'Za čin mu trebaju tri stvari: sudar planeta kao varnica, Srce sveta kao seme i krv kao voda. Stiv pokuša da pozove Torov čekić, ali Mjolnir ostane na zemlji. Poslednja dva sveta se sudare.' },
+  { tag: 'Kraj.', f: 'kraj', q: 'Kako se zove svet koji Dum napravi?', title: 'Battleworld', sub: 'Sastavljen od komada raznih univerzuma',
+    desc: 'Dum u belom odelu vlada kao „Bog car Dum“, a preživeli su dobili nova sećanja. Rid Ričards propoveda u njegovo ime. Zli do sada nikad nisu ovako čisto pobedili, čak ni Tanos.',
+    fact: 'Belo odelo i ime su iz stripa „Secret Wars“ iz 2015, koji je napisao Džonatan Hikman.' },
+  { tag: 'Kraj.', f: 'kraj', q: 'Šta je Stiv Rodžers na kraju filma?', title: 'Gladijator', sub: 'Publika mu viče „Nomad“',
+    desc: 'Šišaju ga i teraju da se bori u areni. Nomad je ime koje je Stiv u stripu uzeo 1974, kad se razočarao u državu i odbacio štit Kapetana Amerike.',
+    fact: 'Neki tekstovi pišu da se zove Maksimus. To je samo poređenje sa „Gladijatorom“ Rasela Kroua, u filmu se viče „Nomad“.' },
+  { tag: 'Kraj.', f: 'kraj', q: 'Ko se srušio na novi svet u kapsuli?', title: 'Toni Stark', sub: 'Iz drugog univerzuma, opet Dauni',
+    info: 'Na kapsuli piše „Stark Solutions“',
+    desc: 'To je ista kapsula koja na samom početku pobegne iz sudara dve planete, samo tada ne vidimo ko je unutra. On dolazi sa Zemlje 1438. Dakle Dauni u filmu ima dve uloge.',
+    fact: 'Pazi na natpis: nije „Stark Industries“, kako se zove firma iz „Ajronmena“.' },
+  { tag: 'Kraj.', f: 'kraj', q: 'Šta se vidi posle odjavne špice?', title: 'Crveni Hulkovi na dinosaurusima', sub: 'Samo nekoliko sekundi',
+    desc: 'Prvo oko gmizavca izbliza, pa crveni Hulk koji jaše tiranosaurusa, a za njim još njih. To je Divlja zemlja, deo Dumovog sveta. Po izveštajima, scena se prikazuje samo u formatu Infinity Vision, pa je većina gledalaca nije ni videla.' },
+
+  // ── Sitnice ──
+  { tag: 'Sitnica.', f: 'sitnice', q: 'Koliko pokazuje Mobijusov zaustavljeni sat?', title: '12:28', sub: 'Rođendan Stena Lija, 28. decembar',
+    desc: 'Sten Li je rođen 28. decembra 1922, a Amerikanci prvo pišu mesec. U filmu je 12:28 i šifra kojom se otvara poslednji snimak iz TVA.' },
+  { tag: 'Sitnica.', f: 'sitnice', q: 'Po kome su brojevi 828 i 1127?', title: 'Kirbi i Ditko', sub: 'Tvorci junaka iz tih svetova',
+    info: '828 je svet Fantastične četvorke, 1127 Spajdermenov',
+    desc: 'Džek Kirbi je rođen 28. avgusta, a Stiv Ditko u novembru 1927. Svet Osvetnika je 616, a svet X-Men 10005.' },
+  { tag: 'Sitnica.', f: 'sitnice', q: 'Čiji slomljen šlem stoji u Dumovoj prestonoj sali?', title: 'Kangov', sub: 'Trag otpisanog negativca',
+    desc: 'Tako film u jednom kadru kaže da je Dum rešio Kanga, i u priči i u stvarnosti. U sali su još knjiga nalik Darkholdu, polomljen Konšuov štap iz serije „Moon Knight“ i maketa sveta koji će Dum napraviti.' },
+  { tag: 'Sitnica.', f: 'sitnice', q: 'Sa kojim filmskim čarobnjakom porede Duma?', title: 'Gandalf', sub: 'Pita Ben Grim, Stvar',
+    desc: 'Pa se povede rasprava u kojim svetovima postoji „Gospodar prstenova“. Šala je što Ijan Makelen, pravi Gandalf, u istom filmu igra Magneta.' },
+  { tag: 'Sitnica.', f: 'sitnice', q: 'Na koga Ant-Mana podseća Zver?', title: 'Keks čudovište', sub: 'Cookie Monster iz „Ulice Sezam“',
+    desc: 'Oba su plava i čupava. Takvih šala ima još: Crveni čuvar bi top isključio iz struje „kao u Uvodu u anatomiju“, a Ben jednog Nejmorovog ratnika zove Marlon Brando.' },
+  { tag: 'Sitnica.', f: 'sitnice', q: 'U koga se Mistik pretvori usred borbe?', title: 'Jelena Belova', sub: 'Pa se Jelena bije sama sa sobom',
+    desc: 'Jelenu igra Florens Pju. U prvom filmu „X-Men“ iz 2000. Mistik je isto to uradila Vulverinu.' },
+  { tag: 'Muzika.', f: 'sitnice', q: 'Koja pesma ide preko početka filma?', title: '„The End of the World“', sub: 'Pevačica Sijena Spajro',
+    info: 'Original: Skiter Dejvis, 1962.',
+    desc: 'Tužna ljubavna pesma čiji naslov znači „Kraj sveta“, a ovde je to bukvalno. Obrada je izašla kao singl 4. decembra 2026.' },
+  { tag: 'Muzika.', f: 'sitnice', q: 'Kojom pesmom počinje odjavna špica?', title: '„Back in Black“', sub: 'AC/DC',
+    desc: 'Istom pesmom je 2008. počeo prvi „Ajronmen“, dok se Toni Stark vozi kroz Avganistan. Krug se tako zatvara odmah pošto ugledamo novog Tonija.',
+    fact: 'Druga pesma u špici je „All Caps“ repera MF Duma, koji je ime i masku uzeo baš po Doktoru Dumu.' },
+  { tag: 'Sitnica.', f: 'sitnice', q: 'Zašto se Dumov sin zove Malahi?', title: 'Po sinu MF Duma', sub: 'Tako se tumači, nije zvanično',
+    desc: 'Reper MF Dum je celu karijeru nosio masku nalik Dumovoj. Njegov sin Malahi umro je 2017, sa 14 godina.' },
+  { tag: 'Sitnica.', f: 'sitnice', q: 'Koga je Marvel izbrisao iz trejlera?', title: 'Doktora Duma', sub: 'Iz dva kadra',
+    desc: 'Dum u filmu stoji sa Fantastičnom četvorkom na Stivovim vratima, i sa Osvetnicima u kuli. U trejleru je na tim mestima prazno, da se ne otkrije da na početku glumi saveznika.' }
+];
+
+var UVOD = [
+  { broj: 'Novogodišnja tema', godina: '2026.', naslov: 'O filmu',
+    red: [['U Srbiji', '16. decembar 2026.'], ['Trajanje', 'oko 150 minuta'], ['Režija', 'Entoni i Džo Ruso'], ['Scenario', 'Stiven Makfili, Majkl Voldron'], ['Muzika', 'Alan Silvestri'], ['Prethodni', '„Kraj igre“, 2019.'], ['Sledeći', '„Secret Wars“, 17. decembar 2027.']] },
+  { broj: 'Ko koga igra', godina: '616 i 828', naslov: 'Osvetnici i Fantastična četvorka',
+    red: [['Robert Dauni Mlađi', 'Viktor fon Dum'], ['Kris Evans', 'Stiv Rodžers'], ['Kris Hemsvort', 'Tor'], ['Tom Hidlston', 'Loki'], ['Entoni Maki', 'Sem Vilson, novi Kapetan Amerika'], ['Florens Pju', 'Jelena Belova'], ['Sebastijan Sten', 'Baki Barns'], ['Pol Rad', 'Skot Leng, Ant-Man'], ['Dejvid Harbor', 'Crveni čuvar'], ['Luis Pulman', 'Bob, Sentri'], ['Simu Liju', 'Šang-Či'], ['Letiša Rajt', 'Šuri, Crni panter'], ['Tenoč Uerta', 'Nejmor'], ['Hejli Atvel', 'Pegi Karter'], ['Pedro Paskal', 'Rid Ričards'], ['Vanesa Kirbi', 'Su Storm'], ['Džozef Kvin', 'Džoni Storm'], ['Ibon Mos-Bakrak', 'Ben Grim, Stvar']] },
+  { broj: 'Ko koga igra', godina: '10005', naslov: 'X-Men',
+    red: [['Patrik Stjuart', 'Profesor X'], ['Ijan Makelen', 'Magneto'], ['Džejms Marsden', 'Kiklop'], ['Rebeka Romajn', 'Mistik'], ['Alan Kaming', 'Najtkroler'], ['Kelsi Gramer', 'Zver'], ['Čening Tejtum', 'Gambit'], ['Hju Džekmen', 'Vulverin'], ['Rajan Rejnolds', 'Dedpul']] }
+];
+
+var RADNJA = [
+  ['Bomba', 'Svet X-Men i Spajdermenov svet se približavaju. Vulverin i Dedpul nose bombu, Magneto je baci, i Spajdermenov svet nestaje.'],
+  ['Rid zove Duma', 'Ostala su tri sveta koja će se sudariti. Rid moli starog prijatelja Duma za pomoć: tri topa koja će razmaknuti planete.'],
+  ['Stiv', 'U svetu Fantastične četvorke krije se Stiv Rodžers sa Pegi i sinom Džejmsom. Pristaje da pomogne.'],
+  ['Podela', 'Svaki svet dobija jedan top i jednu ekipu. Tor i Stiv idu po Lokija.'],
+  ['Istina', 'Loki je mrtav, a Srce sveta ukradeno. U ruševinama TVA Stiv vidi Dumova sećanja: on je uzrok svega.'],
+  ['Izdaja', 'Dum preuzima topove. Ant-Man gine u jednom, Su i Nejmor potapaju drugi, a trećim Dum uništi svet X-Men.'],
+  ['Napad na Dumštat', 'Preživeli kreću na Dumovu tvrđavu u Latveriji. On ih jednog po jednog zarobljava i zamrzava.'],
+  ['Tor i maska', 'Tor skine Dumu masku, ugleda Starkovo lice, zastane, i Dum ga ubije.'],
+  ['Žrtva', 'Dum žrtvuje Džejmsa, poslednje dve planete se sudaraju, i nastaje Battleworld.'],
+  ['Kraj', 'Dum vlada, Stiv je gladijator, a iz neba pada kapsula sa drugim Tonijem Starkom.']
+];
+
+// "Šopen" i "sopen" treba da nađu isto
+function bezKvacica(s) {
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'dj');
+}
+
+var filter = '';
+var otkriveno = false; // dok se ne otkrije radnja, vide se samo kartice 'osnovno'
+
+function buildItem(d) {
+  return '<details class="item"><summary>' +
+    '<span class="item-q">' + d.q + '</span>' +
+    '<span class="item-title' + (d.title.length > 12 ? ' duze' : '') + '">' + d.title + '</span>' +
+    '<span class="item-sub">' + d.sub + '</span></summary>' +
+    '<div class="item-body">' +
+      (d.info ? '<p class="item-info">' + d.info + '</p>' : '') +
+      '<p>' + d.desc + '</p>' +
+      (d.fact ? '<p class="item-fact">' + d.fact + '</p>' : '') +
+    '</div></details>';
+}
+
+function render() {
+  var q = bezKvacica(document.getElementById('search').value.trim());
+  var found = DATA.filter(function(d) {
+    var text = bezKvacica([d.q, d.tag, d.title, d.sub, d.info || '', d.desc, d.fact || ''].join(' '));
+    return (otkriveno || d.f === 'osnovno') && (!filter || d.f === filter) && text.indexOf(q) >= 0;
+  });
+  document.getElementById('count').textContent = 'Pitanja: ' + found.length;
+  document.getElementById('list').innerHTML = found.map(buildItem).join('') || '<p class="empty">Nema rezultata. Probaj kraću reč.</p>';
+}
+
+document.getElementById('search').addEventListener('input', render);
+document.getElementById('controls').addEventListener('click', function(e) {
+  var btn = e.target.closest('.btn');
+  if (!btn) return;
+  this.querySelectorAll('.btn').forEach(function(b) { b.classList.toggle('active', b === btn); });
+  filter = btn.dataset.f;
+  render();
+});
+render();
+
+function spisak(red) {
+  return '<dl>' + red.map(function(r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl>';
+}
+document.getElementById('filmovi').innerHTML = UVOD.map(function(m) {
+  return '<section class="film"><p class="film-broj">' + m.broj + '</p><p class="film-godina">' + m.godina + '</p>' +
+    '<h3>' + m.naslov + '</h3>' + spisak(m.red) + '</section>';
+}).join('');
+
+document.getElementById('koraci').innerHTML = RADNJA.map(function(r) {
+  return '<li><h3>' + r[0] + '</h3><p>' + r[1] + '</p></li>';
+}).join('');
+
+document.getElementById('otkrij').addEventListener('click', function() {
+  otkriveno = true;
+  document.getElementById('spojler').hidden = true;
+  document.getElementById('radnja').hidden = false;
+  document.querySelectorAll('[data-spojler]').forEach(function(b) { b.hidden = false; });
+  document.getElementById('radnjaNaslov').focus();
+  render();
+});
+</script>
+</body>
+</html>

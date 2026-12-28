@@ -1,5 +1,5 @@
 // Povećaj broj verzije kad dodaš novu stranicu na spisak ili promeniš ovaj fajl.
-var CACHE = 'pubquiz-v15';
+var CACHE = 'pubquiz-v16';
 var PRECACHE = [
   './',
   'manifest.json',
@@ -23,6 +23,7 @@ var PRECACHE = [
   'film/citati/index.html',
   'film/detalji/index.html',
   'film/hajdeDaSeVolimo/index.html',
+  'film/doomsday/index.html',
   'film/oskarovci/index.html',
   'film/reditelji/index.html',
   'geografija/okruzi/index.html',
