@@ -56,6 +56,7 @@ var PRECACHE = [
   'muzika/clash/index.html',
   'muzika/evrovizija/index.html',
   'muzika/kompozitori/index.html',
+  'muzika/domaciRok/index.html',
   'sport/domacini/index.html',
   'sport/evropskelige/index.html',
   'sport/fiba/index.html',
