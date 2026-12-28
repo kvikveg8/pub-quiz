@@ -96,9 +96,9 @@ pub-quiz/
 │       └── indija/index.html         ✅ implemented
 │
 ├── muzika/
-│   ├── domaciRok/                # Yugoslav rock of the 1980s, songs with links to listen
 │   ├── evrovizija/               # Winners, our entries, records
-│   └── kompozitori/
+│   ├── kompozitori/
+│   └── domaciRok/                # Yugoslav rock of the 1980s, songs with links to listen
 ├── svastara1/
 │   ├── elementi/                 # Periodic table
 │   ├── zivotinje/                # Animal records
