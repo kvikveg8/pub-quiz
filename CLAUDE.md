@@ -59,10 +59,10 @@ pub-quiz/
 │
 ├── film/
 │   ├── oskarovci/index.html      # Oscar winners reference table
+│   ├── sitkomi/                  # Sitcoms, topic for 30 December 2026: DATA cards, plus SERIJE on top
 │   ├── reditelji/                # Directors
 │   ├── detalji/                 # Small details from films and series
 │   ├── citati/                   # Guess the film by its quote
-│   ├── sitkomi/                  # Sitcoms, topic for 30 December 2026: DATA cards, plus SERIJE on top
 │   └── hajdeDaSeVolimo/          # The team's topic for the quiz on 30 December 2026
 │
 ├── geografija/
