@@ -59,6 +59,7 @@ pub-quiz/
 │
 ├── film/
 │   ├── oskarovci/index.html      # Oscar winners reference table
+│   ├── sitkomi/                  # Sitcoms, topic for 30 December 2026: DATA cards, plus SERIJE on top
 │   ├── reditelji/                # Directors
 │   ├── detalji/                 # Small details from films and series
 │   ├── cari/                     # Series „Čari“ (Charmed), quiz of 30 December 2026: DATA cards, plus SESTRE and SEZONE on top

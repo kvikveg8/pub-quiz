@@ -26,6 +26,7 @@ var PRECACHE = [
   'film/hajdeDaSeVolimo/index.html',
   'film/oskarovci/index.html',
   'film/reditelji/index.html',
+  'film/sitkomi/index.html',
   'geografija/okruzi/index.html',
   'geografija/planineReke/index.html',
   'geografija/slepeMape/index.html',
