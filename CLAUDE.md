@@ -61,6 +61,7 @@ pub-quiz/
 │   ├── oskarovci/index.html      # Oscar winners reference table
 │   ├── reditelji/                # Directors
 │   ├── detalji/                 # Small details from films and series
+│   ├── cari/                     # Series „Čari“ (Charmed), quiz of 30 December 2026: DATA cards, plus SESTRE and SEZONE on top
 │   ├── citati/                   # Guess the film by its quote
 │   └── hajdeDaSeVolimo/          # The team's topic for the quiz on 30 December 2026
 │

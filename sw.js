@@ -22,6 +22,7 @@ var PRECACHE = [
   'assets/img/icon-180.png',
   'film/citati/index.html',
   'film/detalji/index.html',
+  'film/cari/index.html',
   'film/hajdeDaSeVolimo/index.html',
   'film/oskarovci/index.html',
   'film/reditelji/index.html',
