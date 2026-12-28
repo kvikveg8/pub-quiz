@@ -59,8 +59,10 @@ pub-quiz/
 │
 ├── film/
 │   ├── oskarovci/index.html      # Oscar winners reference table
+│   ├── sitkomi/                  # Sitcoms, topic for 30 December 2026: DATA cards, plus SERIJE on top
 │   ├── reditelji/                # Directors
 │   ├── detalji/                 # Small details from films and series
+│   ├── cari/                     # Series „Čari“ (Charmed), quiz of 30 December 2026: DATA cards, plus SESTRE and SEZONE on top
 │   ├── citati/                   # Guess the film by its quote
 │   ├── doomsday/                 # Avengers: Doomsday, topic for 30 December 2026
 │   └── hajdeDaSeVolimo/          # The team's topic for the quiz on 30 December 2026
@@ -78,6 +80,7 @@ pub-quiz/
 │   └── stilskeFigure/ glasovnePromene/
 │
 ├── istorija/
+│   ├── predsednici/              # US presidents: short lists, question cards, all 47 in order
 │   ├── nemanjici/                # Nemanjić dynasty tree
 │   ├── jugoslavija/ wwii/        # Savremeno
 │   ├── prvisvetski/ hladnirat/   # Savremeno, ista vremenska linija kao starivek
@@ -97,8 +100,10 @@ pub-quiz/
 │       └── indija/index.html         ✅ implemented
 │
 ├── muzika/
+│   ├── clash/                    # The Clash: albums, songs to recognise, cards (quiz of 30 December 2026)
 │   ├── evrovizija/               # Winners, our entries, records
-│   └── kompozitori/
+│   ├── kompozitori/
+│   └── domaciRok/                # Yugoslav rock of the 1980s, songs with links to listen
 ├── svastara1/
 │   ├── elementi/                 # Periodic table
 │   ├── zivotinje/                # Animal records
@@ -316,11 +321,15 @@ Stoje u `var SLIKE` u `kviz/index.html`, odvojeno od `QB`, i sama se dodaju svoj
 
 ## Stranice sa karticama
 
-`film/reditelji`, `film/citati`, `film/detalji`, `film/hajdeDaSeVolimo` (uz to i `FILMOVI` na vrhu), `film/doomsday`, `knjizevnost/srpskiPisci`, `muzika/kompozitori`, `svastara1/zivotinje`, `svastara1/hrana`, `svastara1/mitologija`, `svastara1/brendovi`, `svastara1/rekordi`, `svastara1/jezici`, `svastara2/pronalasci`, `svastara2/bogovi`, `sport/tenis`, `sport/formula1`, `sport/evropskoprvenstvo`, `sport/zlatneekipe` i `sport/pravila` imaju isti kod: `DATA` sa poljima `q` (pitanje), `tag`, `title` (odgovor), `sub`, `f` (filter), `info`, `desc`, `fact`, a prikaz je `<details>`. Nova stavka je samo nov objekat u `DATA`. Kartica izgleda kao pitanje i odgovor: `q` je manje i sivo, `title` najveći, ispod je `sub`. Pitanje ne sme da sadrži odgovor i mora imati samo jedan tačan. U `film/detalji` su ista pitanja kao na početku liste `film` u kvizu, pa ispravku uneti na oba mesta. U `film/citati` nema `q`, jer je naslov sam citat. U `film/citati` film sme da stoji samo u `info`, `desc` i `fact`, jer se oni vide tek kad se kartica otvori.
+`film/reditelji`, `film/citati`, `film/detalji`, `film/hajdeDaSeVolimo` (uz to i `FILMOVI` na vrhu), `film/doomsday`, `muzika/clash` (uz to `ALBUMI` i `PESME` na vrhu), `knjizevnost/srpskiPisci`, `muzika/kompozitori`, `svastara1/zivotinje`, `svastara1/hrana`, `svastara1/mitologija`, `svastara1/brendovi`, `svastara1/rekordi`, `svastara1/jezici`, `svastara2/pronalasci`, `svastara2/bogovi`, `sport/tenis`, `sport/formula1`, `sport/evropskoprvenstvo`, `sport/zlatneekipe` i `sport/pravila` imaju isti kod: `DATA` sa poljima `q` (pitanje), `tag`, `title` (odgovor), `sub`, `f` (filter), `info`, `desc`, `fact`, a prikaz je `<details>`. Nova stavka je samo nov objekat u `DATA`. Kartica izgleda kao pitanje i odgovor: `q` je manje i sivo, `title` najveći, ispod je `sub`. Pitanje ne sme da sadrži odgovor i mora imati samo jedan tačan. U `film/detalji` su ista pitanja kao na početku liste `film` u kvizu, pa ispravku uneti na oba mesta. U `film/citati` nema `q`, jer je naslov sam citat. U `film/citati` film sme da stoji samo u `info`, `desc` i `fact`, jer se oni vide tek kad se kartica otvori.
+
+`istorija/predsednici` je ista takva stranica, uz `SPISKOVI` na vrhu i `PREDSEDNICI` (svih 47 redom) na dnu. Najstariji i živi predsednici zastarevaju.
 
 U `film/doomsday` kartice sa `f: 'osnovno'` ne smeju da otkriju radnju: samo one se vide dok se ne pritisne „Prikaži radnju i kraj“.
 
 U `muzika/evrovizija` posle svakog takmičenja dodati red u `POBEDNICI` i `NASI` i proveriti karticu Rekordi.
+
+`muzika/domaciRok` ima spisak pesama `PESME` (`[naslov, izvođač, godina, najverovatnije, napomena]`) i kartice `DATA`. Godina ostaje prazna ako nije potvrđena u izvoru. „Pusti“ vodi na YouTube pretragu, a ne na jedan snimak, jer snimci nestaju. Pitanja su u listi `domacirok` u kvizu.
 
 ## Service Worker
 

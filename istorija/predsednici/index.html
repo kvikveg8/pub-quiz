@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Američki predsednici — Pub Quiz</title>
+<link rel="manifest" href="../../manifest.json">
+<meta name="theme-color" content="#f3cfa4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pub Quiz">
+<link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+:root {
+  --bg: #f3cfa4;
+  --tint: #fcf1e4;
+  --tamnija: #e0a866;
+  --surface: #ffffff;
+  --surface2: #fcf1e4;
+  --surface3: #fcf1e4;
+  --accent: #2b2340;
+  --accent-dark: #15102a;
+  --accent-tint: #fcf1e4;
+  --text: #1f1830;
+  --muted: #564e66;
+  --border: rgba(43, 35, 64, 0.14);
+  --border2: rgba(43, 35, 64, 0.26);
+  --hover: #fcf1e4;
+  --sirina: 1180px;
+}
+body { background: var(--bg); color: var(--text); font-family: 'Libre Franklin', system-ui, sans-serif; min-height: 100vh; line-height: 1.5; }
+button, input { font-family: inherit; }
+
+.wrap { max-width: var(--sirina); margin: 0 auto; padding: 24px 20px 60px; }
+.intro { font-size: 16px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; max-width: 65ch; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+.search { flex: 1 1 220px; background: var(--surface); border: 1px solid var(--border2); border-radius: 6px; padding: 10px 14px; color: var(--text); font-size: 16px; }
+.search::placeholder { color: var(--muted); }
+.btn { background: none; border: 1px solid var(--border2); border-radius: 6px; color: var(--muted); padding: 9px 13px; font-size: 15px; cursor: pointer; }
+.btn:hover { color: var(--text); border-color: var(--accent); }
+.btn.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.count { font-size: 15px; color: var(--muted); margin-bottom: 12px; }
+.empty { color: var(--muted); padding: 40px 0; text-align: center; }
+footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2); font-size: 15px; color: var(--muted); }
+footer a { color: var(--accent); }
+
+@media (max-width: 600px) {
+
+  .wrap { padding: 18px 14px 48px; }
+  .search { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ── ZAJEDNIČKO: zaglavlje, dugmad, fokus ── */
+body { line-height: 1.5; background: var(--bg); color: var(--text); }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.topbar, .page-head { padding-inline: max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.topbar { position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; min-height: 54px; background: var(--bg); }
+.topbar a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; font-weight: 600; }
+.topbar a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 6px; padding-bottom: 20px; }
+.page-head h1 { font-size: 60px; line-height: 1.02; font-weight: 800; letter-spacing: -2.4px; text-wrap: balance; }
+.page-head p { font-size: 20px; line-height: 1.35; margin-top: 8px; }
+.page-head img { width: 124px; height: 124px; flex-shrink: 0; }
+@media (max-width: 600px) { .page-head { gap: 14px; padding-bottom: 14px; } .page-head h1 { font-size: 36px; letter-spacing: -1.4px; } .page-head p { font-size: 17px; } .page-head img { width: 88px; height: 88px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.karte { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; gap: 14px; align-items: start; }
+.item { background: var(--surface); border-radius: 28px; }
+.item[open] { grid-column: 1 / -1; }
+.item summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) 14px; gap: 0 14px; padding: 22px 24px 24px; border-radius: 28px; }
+.item summary::-webkit-details-marker { display: none; }
+.item summary::after { content: ''; grid-column: 2; grid-row: 1 / span 4; align-self: center; width: 10px; height: 10px; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform 0.15s; }
+.item[open] summary::after { transform: rotate(225deg); }
+.item-q { grid-column: 1; color: var(--muted); font-size: 16px; line-height: 1.35; font-weight: 500; }
+.item-title { grid-column: 1; font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -1.8px; margin: 6px 0 5px; overflow-wrap: break-word; }
+.item-title.duze { font-size: 32px; line-height: 1.05; letter-spacing: -1.1px; }
+.item-sub { grid-column: 1; font-size: 19px; line-height: 1.3; font-weight: 700; }
+.item-tag { grid-column: 1; color: var(--muted); font-size: 16px; margin-top: 2px; }
+.item-body { padding: 0 24px 26px; }
+.item-body p { font-size: 18px; line-height: 1.6; max-width: 68ch; }
+.item-info { font-weight: 600; margin-bottom: 8px; }
+.item-fact { background: var(--tint); border-radius: 20px; padding: 16px 20px; margin-top: 16px; }
+@media (max-width: 1000px) { .karte { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .karte { grid-template-columns: minmax(0, 1fr); gap: 10px; } .item-title.duze { font-size: 34px; } .item-body p { font-size: 17px; } }
+/* ── ZAJEDNIČKO: raspored, filteri, oznake ── */
+.wrap, .main, .main-wrap, .intro-wrap, .stats-bar { padding-inline: 20px !important; }
+.wrap, .main { padding-top: 14px !important; }
+.controls, .filters-wrap, .cat-tabs, .tabs, .tab-bar { background: none; border: 0; padding: 4px max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.wrap .controls { padding: 0; margin-bottom: 14px; }
+.intro, .intro-text { font-size: 18px; line-height: 1.6; color: var(--text); text-align: left; border: 0; padding: 0; max-width: 68ch; }
+.intro { margin-bottom: 18px; }
+.search-box, .search { min-height: 50px; padding: 0 20px; background: var(--surface); border: 1px solid transparent; border-radius: 24px; font-size: 17px; }
+.filter-btn, .fbtn, .filter button, .filters button { min-height: 44px; padding: 0 16px; background: var(--surface); border: 0; border-radius: 22px; color: var(--text); font-size: 16px; font-weight: 600; }
+.filter-btn:hover, .fbtn:hover { background: var(--accent-tint); }
+.filter-btn.active, .fbtn.active, .filter-btn[aria-pressed="true"] { background: var(--accent) !important; color: #fff !important; font-weight: 600; }
+.filter-label { font-size: 16px; }
+.results-count, .stats-count, .count { font-size: 16px; color: var(--text); }
+th { color: var(--text); }
+thead tr { background: none; border-bottom: 2px solid var(--text); }
+tr.highlight td, tr.nasi td { background: var(--accent-tint) !important; }
+.filter-label, .results-count, .count { color: var(--text); }
+footer { color: var(--text) !important; border: 0 !important; background: none !important; }
+footer a { color: inherit; font-weight: 600; }
+/* Tabele su na beloj ploči */
+table { background: var(--surface); border-collapse: separate !important; border-spacing: 0; border-radius: 28px; overflow: hidden; }
+th { padding-block: 16px !important; }
+thead tr { border: 0; }
+td { border-bottom: 1px solid var(--border); }
+tbody tr { border: 0 !important; }
+tbody tr:last-child td { border-bottom: 0; }
+th:first-child, td:first-child { padding-left: 24px !important; }
+/* Podaci: ime i broj su najveći */
+.btn { min-height: 44px; border-radius: 22px !important; padding: 0 16px; background: var(--surface); border: 0; color: var(--text); font-size: 16px; font-weight: 600; }
+.tab-nav { background: none; border-bottom: 2px solid var(--border); padding: 0 max(4px, calc((100% - var(--sirina)) / 2 + 4px)); }
+.cat-tabs { border-bottom: 2px solid var(--border); padding-block: 0; }
+.tab-btn, .cat-tab { font-size: 16px; font-weight: 600; }
+td { font-size: 16px; }
+td.winner, td.film-title, .td-winner, .td-champ, .td-country { font-size: 21px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; }
+td.year, .td-season, .td-year, .td-score { font-size: 17px; font-weight: 800; }
+.td-gold, .td-silver, .td-bronze, .td-total { font-size: 18px; font-weight: 700; color: var(--text); }
+.td-total { color: var(--accent); }
+.nin-card, .m-card, .ath-card, .mob-card, .wc-card, .winner-card, .stat-card, .leg-card, .promena-card, .figure-card, .sport-card, .club-card, .record-card, .league-header, .city-card, .card { border-color: transparent !important; border-radius: 28px !important; }
+.m-card.highlight, .m-card.nasi, .mob-card.highlight, .mob-card.nasi, .winner-card.nasi-card, .nin-card.highlight, .ath-card.highlight { background: var(--accent-tint) !important; }
+.nin-card-winner, .m-winner, .m-champ, .m-name, .mob-winner, .ath-name { font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -1.1px; color: var(--accent); }
+.nin-card-year, .m-season, .mob-year { font-size: 17px; font-weight: 700; color: var(--text); }
+.nin-card-roman { font-size: 18px; font-weight: 700; }
+.nin-card-meta, .m-runner, .m-mvp, .m-scorer, .m-fact, .mob-detail, .mob-fact, .card-fact, .card-athletes { font-size: 16px; }
+.m-score, .ath-sport { font-size: 18px; font-weight: 700; color: var(--text); }
+.ath-desc { font-size: 16px; }
+.wc-name { font-size: 17px; }
+.wc-count, .stat-card .stat-value { font-size: 48px; line-height: 1; font-weight: 800; letter-spacing: -1px; }
+.section-title { font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -1.1px; color: var(--text); border: 0; }
+.note { font-size: 16px; border: 0; padding-inline: 0; }
+.cat-badge, .era-tag, .season-tag, .pos-tag, .tag-season, .status-tag, .promena-tag, .figure-tag, .tag, .region-tag { background: var(--tint) !important; border: 0 !important; border-radius: 14px !important; padding: 3px 10px !important; color: var(--text) !important; font-weight: 500; }
+.year-badge { background: none; border: 0; padding: 0; font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -1.6px; color: var(--text); }
+.card-list { gap: 10px !important; }
+.tab-btn, .cat-tab { color: var(--text); }
+.no-results, .empty { color: var(--text); }
+.wrap h2, .main h2 { font-size: 32px; line-height: 1.1; font-weight: 800; letter-spacing: -1.1px; color: var(--text); }
+.empty { grid-column: 1 / -1; }
+.btn[aria-pressed="true"], .btn.active, .btn.on { background: var(--accent); color: #fff; }
+/* ── SPISKOVI I SVI REDOM ────────────────────────────── */
+.wrap h2 { margin-bottom: 14px; }
+.spiskovi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 34px; }
+.spisak { background: var(--surface); border-radius: 28px; padding: 22px 24px 18px; }
+.spisak h3 { font-size: 26px; line-height: 1.1; font-weight: 800; letter-spacing: -0.8px; margin-bottom: 10px; }
+.spisak dl div { display: grid; grid-template-columns: 2fr 3fr; gap: 12px; padding: 8px 0; border-top: 1px solid var(--border); font-size: 17px; line-height: 1.35; }
+.spisak dt { font-weight: 800; }
+.dugmad { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+.vezba { display: flex; align-items: center; justify-content: center; min-height: 60px; padding: 0 30px; background: var(--accent); color: #fff; border-radius: 30px; font-size: 20px; font-weight: 700; text-align: center; text-decoration: none; }
+.vezba:hover { background: var(--accent-dark); }
+.vezba.bela { background: var(--surface); color: var(--text); }
+.vezba.bela:hover { background: var(--tint); }
+#redom, #pitanja { scroll-margin-top: 66px; }
+#redom { margin-top: 40px; }
+.redom { list-style: none; background: var(--surface); border-radius: 28px; padding: 6px 24px; }
+.redom li { display: grid; grid-template-columns: 52px minmax(0, 5fr) minmax(0, 6fr); gap: 4px 16px; align-items: center; padding: 14px 0; border-top: 1px solid var(--border); }
+.redom li:first-child { border-top: 0; }
+.redom .broj { font-size: 28px; font-weight: 800; letter-spacing: -1px; }
+.redom strong { display: block; font-size: 24px; line-height: 1.1; font-weight: 800; letter-spacing: -0.7px; }
+.redom .kad { font-size: 16px; color: var(--muted); }
+.redom p { font-size: 17px; line-height: 1.4; }
+@media (max-width: 1000px) { .spiskovi { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .spiskovi { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .dugmad { flex-direction: column; }
+  .redom { padding: 4px 18px; }
+  .redom li { grid-template-columns: 40px minmax(0, 1fr); gap: 4px 10px; align-items: baseline; }
+  .redom .broj { font-size: 24px; }
+  .redom p { grid-column: 2; }
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Navigacija">
+  <a href="../../index.html" class="header-back">&#8592; Pub Quiz</a>
+  <a href="../../index.html#istorija">Istorija</a>
+</nav>
+<header class="page-head">
+  <div>
+    <h1>Američki predsednici</h1>
+    <p>Od Vašingtona do Trampa, 1789. do danas.</p>
+  </div>
+  <img src="../../assets/img/crtezi/istorija.svg" alt="" width="124" height="124">
+</header>
+
+<main class="wrap">
+  <p class="intro">Nemoj da učiš svih 47 napamet. Prvo zapamti šest kratkih spiskova, jer se iz njih najčešće pita, pa pređi kartice. Ceo spisak je na dnu, uz svakog po jedna stvar po kojoj se pamti.</p>
+  <div class="dugmad">
+    <a class="vezba" href="../../kviz/index.html?k=predsednici">Vežbaj pitanja</a>
+    <a class="vezba bela" href="#redom">Svi predsednici redom</a>
+  </div>
+  <h2>Prvo ovo zapamti</h2>
+  <div class="spiskovi" id="spiskovi"></div>
+  <h2 id="pitanja">Pitanja i odgovori</h2>
+  <div class="controls" id="controls">
+    <input type="search" class="search" id="search" placeholder="Pretraži ime, godinu ili događaj" aria-label="Pretraži ime, godinu ili događaj">
+    <button class="btn active" data-f="">Sve</button>
+    <button class="btn" data-f="rekordi">Rekordi</button>
+    <button class="btn" data-f="atentati">Atentati</button>
+    <button class="btn" data-f="dogadjaji">Događaji</button>
+    <button class="btn" data-f="privatno">Privatno</button>
+    <button class="btn" data-f="simboli">Simboli i pravila</button>
+    <button class="btn" data-f="citati">Citati</button>
+    <button class="btn" data-f="mi">Veze sa nama</button>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="karte" id="list"></div>
+  <h2 id="redom">Svi predsednici redom</h2>
+  <ol class="redom" id="svi"></ol>
+</main>
+
+<footer><a href="../../kviz/index.html?k=predsednici">Vežbaj pitanja o predsednicima</a></footer>
+
+<script>
+var PREDSEDNICI = [
+  ['1', 'Džordž Vašington', '1789–1797.', 'nestranački', 'Jedini jednoglasno izabran, i to dva puta. Nije živeo u Beloj kući.'],
+  ['2', 'Džon Adams', '1797–1801.', 'federalista', 'Prvi stanar Bele kuće. Umro istog dana kad i Džeferson.'],
+  ['3', 'Tomas Džeferson', '1801–1809.', 'demokratski republikanac', 'Napisao Deklaraciju nezavisnosti, kupio Luizijanu od Francuza.'],
+  ['4', 'Džejms Medison', '1809–1817.', 'demokratski republikanac', '„Otac Ustava“. Najniži, oko 163 cm. Britanci mu zapalili Belu kuću.'],
+  ['5', 'Džejms Monro', '1817–1825.', 'demokratski republikanac', 'Monroova doktrina. Po njemu se zove Monrovija, glavni grad Liberije.'],
+  ['6', 'Džon Kvinsi Adams', '1825–1829.', 'demokratski republikanac', 'Prvi sin nekog predsednika na toj dužnosti. Posle mandata poslanik.'],
+  ['7', 'Endru Džekson', '1829–1837.', 'demokrata', 'U dvoboju ubio čoveka. Jedini otplatio ceo državni dug.'],
+  ['8', 'Martin van Bjuren', '1837–1841.', 'demokrata', 'Maternji jezik mu je bio holandski, a ne engleski.'],
+  ['9', 'Vilijam Henri Harison', '1841.', 'vigovac', 'Najkraći mandat: umro posle 31 dana.'],
+  ['10', 'Džon Tajler', '1841–1845.', 'vigovac, pa isključen', 'Prvi koji je nasledio umrlog predsednika. Imao 15 dece.'],
+  ['11', 'Džejms Polk', '1845–1849.', 'demokrata', 'Rat s Meksikom i velika teritorija na zapadu. Umro 103 dana posle mandata.'],
+  ['12', 'Zakari Tejlor', '1849–1850.', 'vigovac', 'General koji pre toga nikad nije glasao. Umro na dužnosti.'],
+  ['13', 'Milard Filmor', '1850–1853.', 'vigovac', 'Poslednji predsednik iz stranke vigovaca.'],
+  ['14', 'Frenklin Pirs', '1853–1857.', 'demokrata', 'Inauguracioni govor izgovorio napamet.'],
+  ['15', 'Džejms Bjukenan', '1857–1861.', 'demokrata', 'Jedini koji se nikad nije oženio.'],
+  ['16', 'Abraham Linkoln', '1861–1865.', 'republikanac', 'Građanski rat i kraj ropstva. Prvi ubijeni predsednik.'],
+  ['17', 'Endru Džonson', '1865–1869.', 'demokrata', 'Krojač koji nije išao u školu. Prvi opozvan, spasao ga jedan glas. Kupljena Aljaska.'],
+  ['18', 'Julisiz Grant', '1869–1877.', 'republikanac', 'General pobednik Građanskog rata. Prvi nacionalni park, Jeloustoun.'],
+  ['19', 'Raderford Hejz', '1877–1881.', 'republikanac', 'Prvi telefon u Beloj kući. Od kraljice Viktorije dobio čuveni sto.'],
+  ['20', 'Džejms Garfild', '1881.', 'republikanac', 'Drugi ubijeni. Umro 79 dana posle pucnja.'],
+  ['21', 'Čester Artur', '1881–1885.', 'republikanac', 'Poznat po otmenom oblačenju.'],
+  ['22', 'Grover Klivlend', '1885–1889.', 'demokrata', 'Jedini se venčao u Beloj kući.'],
+  ['23', 'Bendžamin Harison', '1889–1893.', 'republikanac', 'Unuk devetog predsednika. Uveo struju u Belu kuću.'],
+  ['24', 'Grover Klivlend', '1893–1897.', 'demokrata', 'Isti čovek, drugi mandat s pauzom. Tajno operisan na jahti.'],
+  ['25', 'Vilijam Mekinli', '1897–1901.', 'republikanac', 'Rat sa Španijom. Treći ubijeni, na izložbi u Bafalu.'],
+  ['26', 'Teodor Ruzvelt', '1901–1909.', 'republikanac', 'Najmlađi predsednik, 42 godine. Po njemu se zove plišani meda.'],
+  ['27', 'Vilijam Hauard Taft', '1909–1913.', 'republikanac', 'Jedini bio i predsednik države i predsednik Vrhovnog suda.'],
+  ['28', 'Vudro Vilson', '1913–1921.', 'demokrata', 'Prvi svetski rat, 14 tačaka, Liga naroda. Jedini s doktoratom.'],
+  ['29', 'Voren Harding', '1921–1923.', 'republikanac', 'Afera „Tipot doum“. Umro na dužnosti u San Francisku.'],
+  ['30', 'Kalvin Kulidž', '1923–1929.', 'republikanac', '„Ćutljivi Kal“. Zakletvu mu je dao rođeni otac.'],
+  ['31', 'Herbert Huver', '1929–1933.', 'republikanac', 'Velika depresija. Naselja od straćara zvala su se „Huvervili“.'],
+  ['32', 'Frenklin D. Ruzvelt', '1933–1945.', 'demokrata', 'Jedini izabran četiri puta. Nju dil i Drugi svetski rat.'],
+  ['33', 'Hari Truman', '1945–1953.', 'demokrata', 'Atomske bombe na Hirošimu i Nagasaki, Maršalov plan.'],
+  ['34', 'Dvajt Ajzenhauer', '1953–1961.', 'republikanac', 'Komandovao Danom D. Nadimak Ajk.'],
+  ['35', 'Džon Kenedi', '1961–1963.', 'demokrata', 'Najmlađi izabran i prvi katolik. Ubijen u Dalasu.'],
+  ['36', 'Lindon Džonson', '1963–1969.', 'demokrata', 'Zakletvu položio u avionu. Zakon o građanskim pravima, Vijetnam.'],
+  ['37', 'Ričard Nikson', '1969–1974.', 'republikanac', 'Jedini podneo ostavku, zbog Votergejta.'],
+  ['38', 'Džerald Ford', '1974–1977.', 'republikanac', 'Nikad izabran, ni za predsednika ni za potpredsednika.'],
+  ['39', 'Džimi Karter', '1977–1981.', 'demokrata', 'Uzgajao kikiriki. Jedini doživeo 100 godina.'],
+  ['40', 'Ronald Regan', '1981–1989.', 'republikanac', 'Holivudski glumac. Preživeo ranjavanje 1981.'],
+  ['41', 'Džordž Buš Stariji', '1989–1993.', 'republikanac', 'Bivši šef CIA. Prvi rat u Zalivu.'],
+  ['42', 'Bil Klinton', '1993–2001.', 'demokrata', 'Svira saksofon. Opozvan zbog afere Levinski, pa oslobođen.'],
+  ['43', 'Džordž V. Buš', '2001–2009.', 'republikanac', '11. septembar, Avganistan i Irak.'],
+  ['44', 'Barak Obama', '2009–2017.', 'demokrata', 'Prvi crni predsednik. Rođen na Havajima.'],
+  ['45', 'Donald Tramp', '2017–2021.', 'republikanac', 'Dva puta opozvan, oba puta oslobođen.'],
+  ['46', 'Džo Bajden', '2021–2025.', 'demokrata', 'Otišao s dužnosti sa 82 godine, kao najstariji do tada.'],
+  ['47', 'Donald Tramp', 'od 2025.', 'republikanac', 'Drugi u istoriji koji se vratio posle pauze.']
+];
+
+var SPISKOVI = [
+  { naslov: 'Četiri ubijena', red: [['Linkoln, 1865.', 'Vašington, Džon Vilks But'], ['Garfild, 1881.', 'Vašington, Čarls Gito'], ['Mekinli, 1901.', 'Bafalo, Leon Čolgoš'], ['Kenedi, 1963.', 'Dalas, Li Harvi Osvald']] },
+  { naslov: 'Umrli na dužnosti, prirodno', red: [['V. H. Harison', '1841.'], ['Zakari Tejlor', '1850.'], ['Voren Harding', '1923.'], ['F. D. Ruzvelt', '1945.']] },
+  { naslov: 'Na novčanicama', red: [['1 dolar', 'Vašington'], ['2 dolara', 'Džeferson'], ['5 dolara', 'Linkoln'], ['20 dolara', 'Džekson'], ['50 dolara', 'Grant'], ['10 i 100', 'Hamilton i Frenklin, koji nisu bili predsednici']] },
+  { naslov: 'Nobel za mir', red: [['T. Ruzvelt', '1906.'], ['Vilson', '1919.'], ['Karter', '2002, posle mandata'], ['Obama', '2009.']] },
+  { naslov: 'Opozvani u Predstavničkom domu', red: [['Endru Džonson', '1868.'], ['Klinton', '1998.'], ['Tramp', '2019. i 2021.'], ['Smenjen', 'niko, Senat ih je sve oslobodio']] },
+  { naslov: 'Isto prezime', red: [['Adams', 'otac i sin'], ['Buš', 'otac i sin'], ['Harison', 'deda i unuk'], ['Ruzvelt', 'daleki rođaci'], ['Džonson', 'nisu rod']] }
+];
+
+var DATA = [
+  { tag: 'Od 1789.', q: 'Koliko je ljudi bilo predsednik SAD, zaključno sa 47. predsednikom?', title: '45', sub: 'Dvojica se broje po dva puta', f: 'rekordi',
+    desc: 'Klivlend je 22. i 24, a Tramp 45. i 47. predsednik. Obojica su izgubila izbore posle prvog mandata, pa se posle četiri godine vratila. Zato predsedništava ima dva više nego predsednika.',
+    fact: 'Zaletiš li se s odgovorom „47“, upao si u najčešću zamku ove teme.' },
+  { tag: '1841.', q: 'Ko je bio predsednik najkraće?', title: 'Vilijam Henri Harison', sub: '31 dan', f: 'rekordi', info: 'Deveti predsednik',
+    desc: 'Na inauguraciji je po hladnom vremenu, bez kaputa i šešira, skoro dva sata čitao najduži inauguracioni govor u istoriji, 8.445 reči. Mesec dana kasnije je umro. Lekari su utvrdili upalu pluća.',
+    fact: 'Prvi je predsednik koji je umro na dužnosti, i niko tada nije tačno znao šta se dalje radi. Potpredsednik Tajler je rešio stvar tako što se sam proglasio pravim predsednikom.' },
+  { tag: '1933–1945.', q: 'Ko je jedini predsednik izabran više od dva puta?', title: 'Frenklin D. Ruzvelt', sub: 'Izabran četiri puta', f: 'rekordi',
+    desc: 'Pobedio je 1932, 1936, 1940. i 1944. Vodio je zemlju kroz Veliku depresiju i skoro ceo Drugi svetski rat, a umro je u aprilu 1945, na početku četvrtog mandata. Od 1951. 22. amandman ne dozvoljava da neko bude izabran više od dva puta.',
+    fact: 'Od 1921. nije mogao da hoda bez pomoći. Lekari su rekli da je dečja paraliza, a noviji radovi sumnjaju na jednu drugu bolest nerava.' },
+  { tag: '1901.', q: 'Ko je najmlađi postao predsednik?', title: 'Teodor Ruzvelt', sub: 'Sa 42 godine, posle ubistva Mekinlija', f: 'rekordi',
+    desc: 'Pazi na reči u pitanju. Najmlađi koji je postao predsednik je Teodor Ruzvelt, a najmlađi koji je izabran na izborima je Džon Kenedi, sa 43. Ruzvelt je dužnost nasledio kao potpredsednik.',
+    fact: 'Kenedi je bio i najmlađi kad se završio mandat: ubijen je sa 46 godina.' },
+  { tag: '2025.', q: 'Ko je bio najstariji na dan inauguracije?', title: 'Donald Tramp', sub: 'Drugi mandat, 78 godina i sedam meseci', f: 'rekordi',
+    desc: 'Pre njega je rekord držao Džo Bajden, koji je na dužnost stupio takođe sa 78, ali nekoliko meseci mlađi. Bajden je otišao sa 82 godine, i to je najviše što je iko imao na kraju mandata.' },
+  { tag: '1924–2024.', q: 'Koji predsednik je najduže živeo?', title: 'Džimi Karter', sub: 'Umro u decembru 2024, sa 100 godina', f: 'rekordi',
+    desc: 'Bio je i najduže bivši predsednik, skoro 44 godine. Pre politike je služio na podmornicama i vodio porodičnu farmu kikirikija u Džordžiji. Nobela za mir je dobio 2002, dvadesetak godina posle mandata.',
+    fact: 'Sa ženom Rozalin bio je u braku 77 godina, duže nego ijedan drugi predsednički par.' },
+  { tag: '1809–1865.', q: 'Ko je bio najviši predsednik?', title: 'Abraham Linkoln', sub: 'Oko 193 cm', f: 'rekordi', info: 'Najniži je Džejms Medison, oko 163 cm',
+    desc: 'Linkoln je u mladosti bio poznat i kao rvač. Bradu je pustio tek 1860, pošto mu je jedanaestogodišnja Grejs Bedel to predložila. Bio je prvi predsednik sa bradom.',
+    fact: 'Linkoln je i jedini predsednik sa patentom, za spravu koja pomaže rečnim brodovima da pređu plićak. Niko je nikad nije proizveo.' },
+  { tag: '1857–1861.', q: 'Koji predsednik se nikad nije oženio?', title: 'Džejms Bjukenan', sub: 'Petnaesti, poslednji pre Građanskog rata', f: 'privatno',
+    desc: 'U mladosti je bio veren, ali je verenica Ana Kolman umrla ubrzo posle raskida. Ulogu prve dame je u Beloj kući imala njegova sestričina Harijet Lejn.',
+    fact: 'Klivlend je u Belu kuću takođe ušao kao neženja, ali se na dužnosti oženio. Zato je tačan odgovor samo Bjukenan.' },
+  { tag: '1789–1797.', q: 'Koji predsednik nije pripadao nijednoj stranci?', title: 'Džordž Vašington', sub: 'I jedini izabran jednoglasno', f: 'rekordi',
+    desc: 'Svi elektori su glasali za njega i 1789. i 1792. Posle dva mandata otišao je sam i time napravio običaj koji je trajao sve do Frenklina Ruzvelta. U Beloj kući nikad nije živeo, jer za njegova života nije bila gotova.',
+    fact: 'Zubi mu nisu bili od drveta, iako to svi ponavljaju. Proteze su bile od slonovače, kostiju, metala i pravih zuba.' },
+  { tag: '1829–1837.', q: 'Koji predsednik je jedini otplatio ceo državni dug?', title: 'Endru Džekson', sub: 'Sedmi predsednik, 1835.', f: 'rekordi',
+    desc: 'General iz bitke kod Nju Orleansa, nadimak „Stari Hikori“, po tvrdom drvetu. U dvoboju je 1806. ubio Čarlsa Dikinsona. Danas ga ljudi najviše gledaju na novčanici od 20 dolara.',
+    fact: 'Protivnici su ga zvali „jackass“, magarac. Njemu se dopalo, i magarac je ostao znak Demokratske stranke.' },
+  { tag: '1865.', q: 'U kom pozorištu je ubijen Abraham Linkoln?', title: 'Fordovo pozorište', sub: 'Vašington, 14. april 1865.', f: 'atentati', info: 'Atentator: glumac Džon Vilks But. Komad: „Naš američki rođak“',
+    desc: 'But je bio poznat glumac i pristalica Juga, pa je kroz pozorište prošao bez problema. Pucao je predsedniku u glavu otpozadi, u loži. Linkoln je umro sledećeg jutra, u kući preko puta.',
+    fact: 'Bilo je to pet dana posle Lijeve predaje kod Apomatoksa. Zavera je trebalo da ubije i potpredsednika i državnog sekretara.' },
+  { tag: '1881.', q: 'Koji pronalazač je detektorom metala tražio metak u ranjenom Garfildu?', title: 'Aleksandar Grejam Bel', sub: 'Smetao je metalni okvir kreveta', f: 'atentati', info: 'Atentator: Čarls Gito, na železničkoj stanici u Vašingtonu',
+    desc: 'Gito je bio uveren da mu vlast duguje posao. Garfild je posle pucnja živeo još 79 dana. Lekari su mu ranu ispitivali neopranim prstima i instrumentima, pa ga je na kraju ubila infekcija.',
+    fact: 'Garfild je bio i matematičar: objavio je svoj dokaz Pitagorine teoreme.' },
+  { tag: '1901.', q: 'U kom gradu je ubijen Vilijam Mekinli?', title: 'Bafalo', sub: 'Na Panameričkoj izložbi', f: 'atentati', info: 'Atentator: anarhista Leon Čolgoš',
+    desc: 'Predsednik se rukovao sa posetiocima. Čolgoš je stao u red s revolverom sakrivenim ispod maramice i pucao iz blizine. Mekinli je umro osam dana kasnije, a nasledio ga je Teodor Ruzvelt.',
+    fact: 'Na istoj izložbi bio je izložen rendgenski aparat. Lekari nisu mogli da nađu metak, ali aparat nisu upotrebili.' },
+  { tag: '1963.', q: 'Ko je ubio Osvalda, dva dana posle atentata na Kenedija?', title: 'Džek Rubi', sub: 'Vlasnik noćnog kluba u Dalasu', f: 'atentati', info: 'Atentat: Dalas, 22. novembar 1963.',
+    desc: 'Osvald je ubijen pred televizijskim kamerama, dok ga je policija prebacivala. Zato suđenja nije bilo, a teorija zavere ima i danas. Zvanična istraga, Vorenova komisija, zaključila je da je Osvald pucao sam.',
+    fact: 'U Vorenovoj komisiji je sedeo i jedan budući predsednik, Džerald Ford.' },
+  { tag: '1912.', q: 'Koga je od metka zaštitio rukopis govora u džepu?', title: 'Teodora Ruzvelta', sub: 'Milvoki, tokom kampanje', f: 'atentati',
+    desc: 'Metak je prošao kroz metalnu futrolu za naočare i presavijen govor od 50 strana, pa mu se zaustavio u grudima. Ruzvelt nije hteo u bolnicu, nego je izašao pred ljude i održao govor u krvavoj košulji.',
+    fact: 'Publici je rekao da los ne može tako lako da se ubije. Njegovu novu stranku su i zvali Stranka losa.' },
+  { tag: '1981.', q: 'Na koju glumicu je atentator na Regana hteo da ostavi utisak?', title: 'Džodi Foster', sub: 'Pucao je Džon Hinkli', f: 'atentati',
+    desc: 'Hinkli je bio opsednut Džodi Foster posle filma „Taksista“. Regan je teško ranjen ispred hotela u Vašingtonu, ali je preživeo. Hinkli je proglašen neuračunljivim i poslat u bolnicu.',
+    fact: 'Regan je ženi Nensi u bolnici rekao: „Dušo, zaboravio sam da se sagnem.“ Rečenicu je pozajmio od boksera Džeka Dempsija.' },
+  { tag: '2024.', q: 'U koji deo tela je Donald Tramp ranjen na skupu u Pensilvaniji?', title: 'Desno uvo', sub: 'Batler, 13. jul 2024.', f: 'atentati',
+    desc: 'Dvadesetogodišnji Tomas Kruks je pucao sa krova obližnje zgrade. Jedan čovek iz publike je poginuo, drugi je kasnije umro od posledica ranjavanja, a napadača su ubili snajperisti. Slika Trampa sa podignutom pesnicom i krvlju na licu obišla je svet.' },
+  { tag: '1974.', q: 'Koji predsednik je jedini podneo ostavku?', title: 'Ričard Nikson', sub: 'Avgust 1974, zbog Votergejta', f: 'dogadjaji',
+    desc: 'U junu 1972. uhvaćeni su provalnici u sedištu Demokratske stranke, u zgradi Votergejt. Novinari Vudvord i Bernstin iz „Vašington posta“ pratili su trag do Bele kuće, uz pomoć izvora zvanog „Duboko grlo“. Nikson je otišao pre nego što bi ga smenili, a Ford ga je pomilovao.',
+    fact: 'Nikson je i prvi američki predsednik koji je na dužnosti posetio Kinu, 1972.' },
+  { tag: '1974–1977.', q: 'Ko je bio predsednik, a nikad nije izabran ni za predsednika ni za potpredsednika?', title: 'Džerald Ford', sub: 'Došao posle dve ostavke', f: 'rekordi',
+    desc: 'Prvo je ostavku dao potpredsednik Spiro Agnju, pa je na njegovo mesto došao Ford. Onda je ostavku dao Nikson. Ford je 1976. izgubio izbore od Kartera.',
+    fact: 'U septembru 1975. na njega su pucale, ili pokušale da pucaju, dve žene u razmaku od 17 dana. Prva je bila iz sekte Čarlsa Mensona.' },
+  { tag: '1963.', q: 'Gde je Lindon Džonson položio zakletvu?', title: 'U avionu', sub: '„Er fors uan“, aerodrom u Dalasu', f: 'dogadjaji',
+    desc: 'Bilo je to dva sata posle Kenedijeve smrti. Pored njega je stajala Džeki Kenedi. Zakletvu mu je dala sudija Sara Hjuz, i to je prvi put da je to uradila žena.',
+    fact: 'Cela porodica je imala inicijale LBJ: žena Lejdi Berd i ćerke Linda i Lusi.' },
+  { tag: '1923.', q: 'Kome je zakletvu dao rođeni otac, usred noći i uz petrolejku?', title: 'Kalvin Kulidž', sub: 'Porodična kuća u Vermontu, 2:47 ujutru', f: 'dogadjaji',
+    desc: 'Harding je iznenada umro, a Kulidž je bio kod oca, koji je bio beležnik i mirovni sudija. Kulidž je ostao poznat kao „Ćutljivi Kal“.',
+    fact: 'Priča se da mu je gošća na večeri rekla da se kladila da će iz njega izvući više od dve reči, a on odgovorio: „Izgubili ste.“ On sam je rekao da se to nije dogodilo.' },
+  { tag: '1909–1913.', q: 'Ko je jedini vodio i državu i Vrhovni sud?', title: 'Vilijam Hauard Taft', sub: 'Predsednik suda od 1921. do 1930.', f: 'rekordi',
+    desc: 'Sudski posao je želeo mnogo više nego predsednički. Bio je i najteži predsednik, sa preko 136 kilograma. Za vreme njegovog mandata napravljena je prva Ovalna kancelarija.',
+    fact: 'Priča da se zaglavio u kadi u Beloj kući nije tačna, iako ga po njoj svi pamte.' },
+  { tag: '1919–1920.', q: 'Čija je žena posle moždanog udara upravljala njegovom kancelarijom?', title: 'Vudro Vilson', sub: 'Prva dama Edit Vilson', f: 'privatno',
+    desc: 'Vilson je posle Prvog svetskog rata predložio 14 tačaka i osnivanje Lige naroda, ali Senat nije dao da SAD uđu u nju. U oktobru 1919. se šlogirao. Edit je do kraja mandata odlučivala šta će stići do njega.',
+    fact: 'Vilson je jedini predsednik sa doktoratom. Pre politike je vodio Univerzitet Prinston.' },
+  { tag: '28. jul 1918.', q: 'Koji predsednik je dao da se nad Belom kućom zavijori srpska zastava?', title: 'Vudro Vilson', sub: 'Na četvrtu godišnjicu napada na Srbiju', f: 'mi',
+    desc: 'Zastava je istaknuta pored američke, u znak podrške Srbiji u Prvom svetskom ratu. Osim američke, nad Belom kućom su se vijorile samo još srpska i francuska.' },
+  { tag: '1970.', q: 'Koji američki predsednik je prvi posetio Jugoslaviju?', title: 'Ričard Nikson', sub: 'Beograd, 30. septembar 1970.', f: 'mi', info: 'Posle njega: Ford 1975. i Karter 1980.',
+    desc: 'Nikson je bio Titov gost u Beogradu. Ford je došao u avgustu 1975, a Karter u junu 1980, i to je poslednja poseta američkog predsednika Beogradu.',
+    fact: 'Karter je stigao nekoliko nedelja posle Titove smrti i obišao njegov grob. Na sahrani ga nije bilo, i mnogi su mu to zamerili.' },
+  { tag: '1885–1897.', q: 'Koji predsednik se jedini venčao u Beloj kući?', title: 'Grover Klivlend', sub: 'Mlada Frensis Folsom, 21 godina', f: 'privatno',
+    desc: 'Venčali su se u junu 1886. On je imao 49 godina i bio prijatelj njenog pokojnog oca. Ona je i danas najmlađa prva dama. Tajler se takođe oženio na dužnosti, ali ne u Beloj kući.',
+    fact: 'Klivlend je pre toga bio šerif i lično obesio dvojicu osuđenih. A 1893. su mu na jahti, u tajnosti, izvadili tumor iz usta.' },
+  { tag: '1790–1862.', q: 'Koji predsednik je imao najviše dece?', title: 'Džon Tajler', sub: 'Petnaestoro, iz dva braka', f: 'privatno',
+    desc: 'Osmoro sa prvom i sedmoro sa drugom ženom, koja je bila trideset godina mlađa. Na kraju života je stao na stranu Juga i izabran je u Kongres Konfederacije.',
+    fact: 'Predsednik je rođen 1790, a poslednji od njegovih unuka je umro tek u maju 2025. Tri generacije su pokrile 235 godina.' },
+  { tag: '1825–1829.', q: 'Ko je prvi predsednik čiji je i otac bio predsednik?', title: 'Džon Kvinsi Adams', sub: 'Sin Džona Adamsa', f: 'privatno', info: 'Drugi takav par su Buševi',
+    desc: 'Harisoni su deda i unuk, a Ruzvelti daleki rođaci. Kvinsi Adams je posle mandata postao običan poslanik i godinama se borio protiv ropstva. Umro je u zgradi Kongresa.',
+    fact: 'Pred Vrhovnim sudom je odbranio pobunjene Afrikance sa broda „Amistad“. Spilberg je o tome snimio film.' },
+  { tag: '4. jul 1826.', q: 'Koja dva predsednika su umrla istog dana, na 50. godišnjicu nezavisnosti?', title: 'Adams i Džeferson', sub: 'Drugi i treći predsednik', f: 'dogadjaji',
+    desc: 'Bili su prijatelji, pa ljuti protivnici, pa opet prijatelji koji se dopisuju. Adams je pred smrt pomenuo da Džeferson još živi. Nije znao da je Džeferson umro nekoliko sati pre njega.',
+    fact: 'I peti predsednik, Monro, umro je 4. jula, 1831. A Kulidž je 4. jula rođen.' },
+  { tag: '1801–1809.', q: 'Od koga je Džeferson kupio Luizijanu?', title: 'Od Francuske', sub: 'Od Napoleona, 1803.', f: 'dogadjaji',
+    desc: 'Teritorija nije bila samo današnja Luizijana, nego ogroman pojas od Meksičkog zaliva do Kanade. SAD su jednom kupovinom postale dvostruko veće.',
+    fact: 'Na nadgrobnom spomeniku, po njegovoj želji, piše da je napisao Deklaraciju nezavisnosti i osnovao Univerzitet Virdžinije. Da je bio predsednik, ne piše.' },
+  { tag: '1867.', q: 'Za vreme kog predsednika su SAD kupile Aljasku od Rusije?', title: 'Endru Džonson', sub: 'Predsednik posle Linkolna', f: 'dogadjaji',
+    desc: 'Džonson je bio krojač i nikad nije išao u školu. Stalno se svađao s Kongresom, pa je 1868. postao prvi opozvani predsednik. U Senatu je do smene falio jedan glas.' },
+  { tag: '1863.', q: 'Koliko dugo je Linkoln govorio kod Getisburga?', title: 'Dva minuta', sub: '271 reč', f: 'dogadjaji',
+    desc: 'Glavni govornik bio je Edvard Everet, koji je pričao oko dva sata. Linkoln je trebalo samo da kaže nekoliko reči. Danas američka deca napamet uče baš tih nekoliko reči.' },
+  { tag: '1927–1941.', q: 'Čije je lice na Maunt Rašmoru drugo sleva?', title: 'Tomas Džeferson', sub: 'Vašington, Džeferson, T. Ruzvelt, Linkoln', f: 'simboli', info: 'Južna Dakota, vajar Gazon Borglum',
+    desc: 'Četvorica stoje za nastanak, širenje, razvoj i očuvanje zemlje. Pamti redosled sleva nadesno, jer se pita: Vašington, Džeferson, Teodor Ruzvelt, Linkoln. Ruzvelt je Teodor, ne Frenklin.',
+    fact: 'Džeferson je prvo bio započet s druge strane Vašingtona. Stena je pukla, pa su ga digli u vazduh i krenuli iz početka.' },
+  { tag: 'Novac', q: 'Koji predsednik je na novčanici od pet dolara?', title: 'Abraham Linkoln', sub: 'Na jednom je Vašington, na 20 Džekson, na 50 Grant', f: 'simboli',
+    desc: 'Na novčanici od dva dolara je Džeferson. Zamka su deset i sto: Aleksandar Hamilton i Bendžamin Frenklin nikad nisu bili predsednici.' },
+  { tag: 'Od 1800.', q: 'Ko je prvi stanovao u Beloj kući?', title: 'Džon Adams', sub: 'Arhitekta: Džejms Hoban, Irac', f: 'simboli',
+    desc: 'Adams se uselio 1800, dok zgrada još nije bila završena. Britanci su je 1814. zapalili, za vreme Medisona. Ima 132 sobe i 35 kupatila.',
+    fact: 'Struju je uveo Bendžamin Harison. On i žena su se toliko plašili udara da prekidače nisu dodirivali.' },
+  { tag: '1880.', q: 'Ko je Beloj kući poklonio čuveni predsednički sto?', title: 'Kraljica Viktorija', sub: 'Sto „Rezolut“, za predsednika Hejza', f: 'simboli',
+    desc: 'Napravljen je od hrastovine britanskog broda „Rezolut“, koji se zaglavio u ledu na Arktiku. Amerikanci su brod našli i vratili, a kraljica im se zahvalila stolom.',
+    fact: 'Na čuvenoj slici, mali Džon Kenedi Mlađi proviruje baš kroz vratanca tog stola.' },
+  { tag: 'Od 1953.', q: 'Po kome je Kemp Dejvid dobio ime?', title: 'Po Ajzenhauerovom unuku', sub: 'I po ocu, obojica su Dejvid', f: 'simboli',
+    desc: 'Predsedničko odmaralište u šumi u Merilendu napravio je Frenklin Ruzvelt i nazvao ga Šangri-La. Ajzenhauer je promenio ime. Tu je Karter 1978. pomirio Egipat i Izrael.' },
+  { tag: '1902.', q: 'Koju igračku smo dobili zato što predsednik nije hteo da puca?', title: 'Plišanog medu', sub: 'Teodor Ruzvelt, lov u Misisipiju', f: 'simboli',
+    desc: 'Domaćini su mu vezali medveda za drvo da bi ga lakše ustrelio. On je to odbio kao nesportski. Karikatura iz „Vašington posta“ je obišla zemlju, a prodavac Moris Mičtom je napravio „Tedijevog medu“.',
+    fact: 'Ruzvelt je mrzeo kad ga neko zove Tedi.' },
+  { tag: '1945–1953.', q: 'Šta znači slovo „S“ u imenu Harija S. Trumana?', title: 'Ništa', sub: 'Nije skraćenica', f: 'privatno',
+    desc: 'Slovo je kompromis u čast oba dede, Andersona Šipa i Solomona. Truman je pre politike imao prodavnicu muške odeće. Na stolu mu je stajala tablica „The buck stops here“, to jest: odgovornost se dalje ne prebacuje.',
+    fact: 'Izbore 1948. je dobio iako su ga svi otpisali. Jedne novine su već odštampale naslov da ga je Djui pobedio, i on se s njima slikao.' },
+  { tag: '1961–1989.', q: 'Koji predsednik je pre toga bio holivudski glumac?', title: 'Ronald Regan', sub: 'I predsednik glumačkog sindikata', f: 'privatno',
+    desc: 'Snimio je pedesetak filmova, pa postao guverner Kalifornije, pa predsednik. U Berlinu je 1987. poručio Gorbačovu: „Srušite ovaj zid.“ Bio je i prvi razvedeni predsednik.',
+    fact: 'U jednom filmu glavni partner mu je bila šimpanza po imenu Bonzo. Protivnici su ga po njoj i zvali.' },
+  { tag: '1961.', q: 'Ko je rekao „Ne pitaj šta zemlja može da učini za tebe“?', title: 'Džon Kenedi', sub: 'Inauguracioni govor, januar 1961.', f: 'citati',
+    desc: 'Nastavak je: „pitaj šta ti možeš da učiniš za svoju zemlju“. Dve godine kasnije je u Berlinu rekao „Ich bin ein Berliner“. Dobio je i Pulicerovu nagradu, za knjigu „Profili hrabrosti“.',
+    fact: 'Priča da je u Berlinu ispao smešan, jer „Berliner“ znači i krofna, nastala je kasnije. Berlinci su ga odlično razumeli.' },
+  { tag: '1933.', q: 'Ko je rekao „Jedino čega treba da se bojimo jeste sam strah“?', title: 'Frenklin D. Ruzvelt', sub: 'Prvi inauguracioni govor', f: 'citati',
+    desc: 'Usred Velike depresije narodu je trebala i hrabrost, ne samo program. Ruzvelt se ljudima obraćao i preko radija, u „razgovorima pored kamina“.',
+    fact: 'Njegov škotski terijer Fala ima spomenik u Vašingtonu, uz gazdin. Nijedan drugi predsednički ljubimac ga tamo nema.' },
+  { tag: '1961.', q: 'Ko je na odlasku upozorio na „vojno-industrijski kompleks“?', title: 'Dvajt Ajzenhauer', sub: 'General koji je vodio iskrcavanje u Normandiji', f: 'citati',
+    desc: 'Upozorenje je došlo od čoveka koji je ceo život proveo u vojsci. Za vreme njegovog mandata napravljena je mreža autoputeva i osnovana NASA.',
+    fact: 'Jedini je Amerikanac koji je dobio sovjetski Orden pobede.' },
+  { tag: '1988.', q: 'Ko je obećao „Čitajte mi sa usana: nema novih poreza“?', title: 'Džordž Buš Stariji', sub: 'Pa je porez ipak povećan', f: 'citati',
+    desc: 'U Drugom svetskom ratu je bio pilot i preživeo je kad su ga oborili. Pre Bele kuće je vodio CIA. Sin mu je postao predsednik osam godina posle njega.' },
+  { tag: '2008.', q: 'Na kog predsednika je novinar u Bagdadu bacio cipele?', title: 'Džordž V. Buš', sub: 'Obe su promašile', f: 'privatno',
+    desc: 'Buš se sagnuo i jednom i drugom. Pre politike je bio suvlasnik bejzbol kluba Teksas Rendžersi, a posle mandata je počeo da slika portrete i pse.',
+    fact: 'Buš, Klinton i Tramp su rođeni istog leta, 1946.' },
+  { tag: '2009–2017.', q: 'U kojoj državi je rođen Barak Obama?', title: 'Havaji', sub: 'Honolulu, 1961.', f: 'privatno',
+    desc: 'Otac mu je iz Kenije, majka iz Kanzasa. Nobela za mir je dobio već prve godine mandata. Ima i dva Gremija, za čitanje svojih knjiga.',
+    fact: 'Porodični pas Bo bio je portugalski vodeni pas.' },
+  { tag: '1993–2001.', q: 'Koji instrument svira Bil Klinton?', title: 'Saksofon', sub: 'U školi je imao i džez trio', f: 'privatno',
+    desc: 'Rođen je kao Vilijam Blajt i prezime je uzeo od očuha. Opozvan je 1998. zbog laganja o vezi sa Monikom Levinski, ali ga je Senat oslobodio.',
+    fact: 'Mačak Klintonovih se zvao Soks i bio je veća zvezda od mnogih ministara.' },
+  { tag: '1837–1841.', q: 'Kom predsedniku engleski nije bio maternji jezik?', title: 'Martin van Bjuren', sub: 'Kod kuće su govorili holandski', f: 'privatno',
+    desc: 'Bio je i prvi predsednik rođen kao američki državljanin, jer su svi pre njega rođeni kao britanski podanici.',
+    fact: 'Nadimak mu je bio „Stari Kinderhuk“, po rodnom mestu. Skraćeno OK, i ta kampanja je pomogla da se reč „okej“ raširi.' },
+  { tag: '1869–1877.', q: 'Ko je pisao memoare da porodicu spase siromaštva, uz pomoć Marka Tvena?', title: 'Julisiz Grant', sub: 'Umro 1885, čim je završio knjigu', f: 'privatno',
+    desc: 'Vodio je vojsku Severa u Građanskom ratu, a posle je ostao bez novca. Tven mu je ponudio 70 odsto zarade, dok su drugi davali deset. Krsno ime mu je bilo Hajram.',
+    fact: 'Kao predsednik je uhapšen zbog prebrze vožnje. Vozio je kočiju.' },
+  { tag: 'Pravila', q: 'Koliko najmanje godina mora da ima predsednik SAD?', title: '35', sub: 'I da je državljanin od rođenja', f: 'simboli', info: 'Uz to, 14 godina života u SAD',
+    desc: 'Predsednika formalno biraju elektori. Ima ih 538, a za pobedu treba 270. Inauguracija je 20. januara, a plata 400.000 dolara godišnje.',
+    fact: 'Može da se pobedi i sa manje glasova birača od protivnika. Tako su prošli i Buš 2000. i Tramp 2016.' },
+  { tag: 'Rodni kraj', q: 'U kojoj državi je rođeno najviše predsednika?', title: 'Virdžinija', sub: 'Osmorica, od Vašingtona do Vilsona', f: 'rekordi',
+    desc: 'Četvorica od prvih pet su iz Virdžinije: Vašington, Džeferson, Medison i Monro. Na drugom mestu je Ohajo, sa sedmoricom.' }
+];
+
+// "Šopen" i "sopen" treba da nađu isto
+function bezKvacica(s) {
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'dj');
+}
+
+var filter = '';
+
+function buildItem(d) {
+  return '<details class="item"><summary>' +
+    '<span class="item-q">' + d.q + '</span>' +
+    '<span class="item-title' + (d.title.length > 12 ? ' duze' : '') + '">' + d.title + '</span>' +
+    '<span class="item-sub">' + d.tag + ' ' + d.sub + '</span></summary>' +
+    '<div class="item-body">' +
+      (d.info ? '<p class="item-info">' + d.info + '</p>' : '') +
+      '<p>' + d.desc + '</p>' +
+      (d.fact ? '<p class="item-fact">' + d.fact + '</p>' : '') +
+    '</div></details>';
+}
+
+function render() {
+  var q = bezKvacica(document.getElementById('search').value.trim());
+  var found = DATA.filter(function(d) {
+    var text = bezKvacica([d.q, d.tag, d.title, d.sub, d.info || '', d.desc, d.fact || ''].join(' '));
+    return (!filter || d.f === filter) && text.indexOf(q) >= 0;
+  });
+  document.getElementById('count').textContent = 'Pitanja: ' + found.length;
+  document.getElementById('list').innerHTML = found.map(buildItem).join('') || '<p class="empty">Nema rezultata. Probaj kraću reč.</p>';
+}
+
+document.getElementById('search').addEventListener('input', render);
+document.getElementById('controls').addEventListener('click', function(e) {
+  var btn = e.target.closest('.btn');
+  if (!btn) return;
+  this.querySelectorAll('.btn').forEach(function(b) { b.classList.toggle('active', b === btn); });
+  filter = btn.dataset.f;
+  render();
+});
+render();
+
+document.getElementById('spiskovi').innerHTML = SPISKOVI.map(function(s) {
+  return '<section class="spisak"><h3>' + s.naslov + '</h3><dl>' + s.red.map(function(r) {
+    return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>';
+  }).join('') + '</dl></section>';
+}).join('');
+document.getElementById('svi').innerHTML = PREDSEDNICI.map(function(p) {
+  return '<li><span class="broj">' + p[0] + '</span><div><strong>' + p[1] + '</strong><span class="kad">' + p[2] + ' ' + p[3] + '</span></div><p>' + p[4] + '</p></li>';
+}).join('');
+</script>
+</body>
+</html>

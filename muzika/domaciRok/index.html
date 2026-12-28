@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Domaći rok osamdesetih — Pub Quiz</title>
+<link rel="manifest" href="../../manifest.json">
+<meta name="theme-color" content="#c3cdfb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pub Quiz">
+<link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+:root {
+  --bg: #c3cdfb;
+  --tint: #eef1fe;
+  --tamnija: #98a8f2;
+  --surface: #ffffff;
+  --surface2: #eef1fe;
+  --surface3: #eef1fe;
+  --accent: #2b2340;
+  --accent-dark: #15102a;
+  --accent-tint: #eef1fe;
+  --text: #1f1830;
+  --muted: #564e66;
+  --border: rgba(43, 35, 64, 0.14);
+  --border2: rgba(43, 35, 64, 0.26);
+  --hover: #eef1fe;
+  --sirina: 1180px;
+}
+body { background: var(--bg); color: var(--text); font-family: 'Libre Franklin', system-ui, sans-serif; min-height: 100vh; line-height: 1.5; }
+button, input { font-family: inherit; }
+
+.wrap { max-width: var(--sirina); margin: 0 auto; padding: 24px 20px 60px; }
+.intro { font-size: 16px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; max-width: 65ch; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+.search { flex: 1 1 220px; background: var(--surface); border: 1px solid var(--border2); border-radius: 6px; padding: 10px 14px; color: var(--text); font-size: 16px; }
+.search::placeholder { color: var(--muted); }
+.btn { background: none; border: 1px solid var(--border2); border-radius: 6px; color: var(--muted); padding: 9px 13px; font-size: 15px; cursor: pointer; }
+.btn:hover { color: var(--text); border-color: var(--accent); }
+.btn.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.count { font-size: 15px; color: var(--muted); margin-bottom: 12px; }
+.empty { color: var(--muted); padding: 40px 0; text-align: center; }
+footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2); font-size: 15px; color: var(--muted); }
+footer a { color: var(--accent); }
+
+@media (max-width: 600px) {
+
+  .wrap { padding: 18px 14px 48px; }
+  .search { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ── ZAJEDNIČKO: zaglavlje, dugmad, fokus ── */
+body { line-height: 1.5; background: var(--bg); color: var(--text); }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.topbar, .page-head { padding-inline: max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.topbar { position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; min-height: 54px; background: var(--bg); }
+.topbar a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; font-weight: 600; }
+.topbar a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 6px; padding-bottom: 20px; }
+.page-head h1 { font-size: 60px; line-height: 1.02; font-weight: 800; letter-spacing: -2.4px; text-wrap: balance; }
+.page-head p { font-size: 20px; line-height: 1.35; margin-top: 8px; }
+.page-head img { width: 124px; height: 124px; flex-shrink: 0; }
+@media (max-width: 600px) { .page-head { gap: 14px; padding-bottom: 14px; } .page-head h1 { font-size: 36px; letter-spacing: -1.4px; } .page-head p { font-size: 17px; } .page-head img { width: 88px; height: 88px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.karte { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; gap: 14px; align-items: start; }
+.item { background: var(--surface); border-radius: 28px; }
+.item[open] { grid-column: 1 / -1; }
+.item summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) 14px; gap: 0 14px; padding: 22px 24px 24px; border-radius: 28px; }
+.item summary::-webkit-details-marker { display: none; }
+.item summary::after { content: ''; grid-column: 2; grid-row: 1 / span 4; align-self: center; width: 10px; height: 10px; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform 0.15s; }
+.item[open] summary::after { transform: rotate(225deg); }
+.item-q { grid-column: 1; color: var(--muted); font-size: 16px; line-height: 1.35; font-weight: 500; }
+.item-title { grid-column: 1; font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -1.8px; margin: 6px 0 5px; overflow-wrap: break-word; }
+.item-title.duze { font-size: 32px; line-height: 1.05; letter-spacing: -1.1px; }
+.item-sub { grid-column: 1; font-size: 19px; line-height: 1.3; font-weight: 700; }
+.item-tag { grid-column: 1; color: var(--muted); font-size: 16px; margin-top: 2px; }
+.item-body { padding: 0 24px 26px; }
+.item-body p { font-size: 18px; line-height: 1.6; max-width: 68ch; }
+.item-info { font-weight: 600; margin-bottom: 8px; }
+.item-fact { background: var(--tint); border-radius: 20px; padding: 16px 20px; margin-top: 16px; }
+@media (max-width: 1000px) { .karte { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .karte { grid-template-columns: minmax(0, 1fr); gap: 10px; } .item-title.duze { font-size: 34px; } .item-body p { font-size: 17px; } }
+/* ── ZAJEDNIČKO: raspored, filteri, oznake ── */
+.wrap, .main, .main-wrap, .intro-wrap, .stats-bar { padding-inline: 20px !important; }
+.wrap, .main { padding-top: 14px !important; }
+.controls, .filters-wrap, .cat-tabs, .tabs, .tab-bar { background: none; border: 0; padding: 4px max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.wrap .controls { padding: 0; margin-bottom: 14px; }
+.intro, .intro-text { font-size: 18px; line-height: 1.6; color: var(--text); text-align: left; border: 0; padding: 0; max-width: 68ch; }
+.intro { margin-bottom: 18px; }
+.search-box, .search { min-height: 50px; padding: 0 20px; background: var(--surface); border: 1px solid transparent; border-radius: 24px; font-size: 17px; }
+.filter-btn, .fbtn, .filter button, .filters button { min-height: 44px; padding: 0 16px; background: var(--surface); border: 0; border-radius: 22px; color: var(--text); font-size: 16px; font-weight: 600; }
+.filter-btn:hover, .fbtn:hover { background: var(--accent-tint); }
+.filter-btn.active, .fbtn.active, .filter-btn[aria-pressed="true"] { background: var(--accent) !important; color: #fff !important; font-weight: 600; }
+.filter-label { font-size: 16px; }
+.results-count, .stats-count, .count { font-size: 16px; color: var(--text); }
+th { color: var(--text); }
+thead tr { background: none; border-bottom: 2px solid var(--text); }
+tr.highlight td, tr.nasi td { background: var(--accent-tint) !important; }
+.filter-label, .results-count, .count { color: var(--text); }
+footer { color: var(--text) !important; border: 0 !important; background: none !important; }
+footer a { color: inherit; font-weight: 600; }
+/* Tabele su na beloj ploči */
+table { background: var(--surface); border-collapse: separate !important; border-spacing: 0; border-radius: 28px; overflow: hidden; }
+th { padding-block: 16px !important; }
+thead tr { border: 0; }
+td { border-bottom: 1px solid var(--border); }
+tbody tr { border: 0 !important; }
+tbody tr:last-child td { border-bottom: 0; }
+th:first-child, td:first-child { padding-left: 24px !important; }
+/* Podaci: ime i broj su najveći */
+.btn { min-height: 44px; border-radius: 22px !important; padding: 0 16px; background: var(--surface); border: 0; color: var(--text); font-size: 16px; font-weight: 600; }
+.tab-nav { background: none; border-bottom: 2px solid var(--border); padding: 0 max(4px, calc((100% - var(--sirina)) / 2 + 4px)); }
+.cat-tabs { border-bottom: 2px solid var(--border); padding-block: 0; }
+.tab-btn, .cat-tab { font-size: 16px; font-weight: 600; }
+td { font-size: 16px; }
+td.winner, td.film-title, .td-winner, .td-champ, .td-country { font-size: 21px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; }
+td.year, .td-season, .td-year, .td-score { font-size: 17px; font-weight: 800; }
+.td-gold, .td-silver, .td-bronze, .td-total { font-size: 18px; font-weight: 700; color: var(--text); }
+.td-total { color: var(--accent); }
+.nin-card, .m-card, .ath-card, .mob-card, .wc-card, .winner-card, .stat-card, .leg-card, .promena-card, .figure-card, .sport-card, .club-card, .record-card, .league-header, .city-card, .card { border-color: transparent !important; border-radius: 28px !important; }
+.m-card.highlight, .m-card.nasi, .mob-card.highlight, .mob-card.nasi, .winner-card.nasi-card, .nin-card.highlight, .ath-card.highlight { background: var(--accent-tint) !important; }
+.nin-card-winner, .m-winner, .m-champ, .m-name, .mob-winner, .ath-name { font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -1.1px; color: var(--accent); }
+.nin-card-year, .m-season, .mob-year { font-size: 17px; font-weight: 700; color: var(--text); }
+.nin-card-roman { font-size: 18px; font-weight: 700; }
+.nin-card-meta, .m-runner, .m-mvp, .m-scorer, .m-fact, .mob-detail, .mob-fact, .card-fact, .card-athletes { font-size: 16px; }
+.m-score, .ath-sport { font-size: 18px; font-weight: 700; color: var(--text); }
+.ath-desc { font-size: 16px; }
+.wc-name { font-size: 17px; }
+.wc-count, .stat-card .stat-value { font-size: 48px; line-height: 1; font-weight: 800; letter-spacing: -1px; }
+.section-title { font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -1.1px; color: var(--text); border: 0; }
+.note { font-size: 16px; border: 0; padding-inline: 0; }
+.cat-badge, .era-tag, .season-tag, .pos-tag, .tag-season, .status-tag, .promena-tag, .figure-tag, .tag, .region-tag { background: var(--tint) !important; border: 0 !important; border-radius: 14px !important; padding: 3px 10px !important; color: var(--text) !important; font-weight: 500; }
+.year-badge { background: none; border: 0; padding: 0; font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -1.6px; color: var(--text); }
+.card-list { gap: 10px !important; }
+.tab-btn, .cat-tab { color: var(--text); }
+.no-results, .empty { color: var(--text); }
+.wrap h2, .main h2 { font-size: 32px; line-height: 1.1; font-weight: 800; letter-spacing: -1.1px; color: var(--text); }
+.empty { grid-column: 1 / -1; }
+.btn[aria-pressed="true"], .btn.active, .btn.on { background: var(--accent); color: #fff; }
+[hidden] { display: none !important; }
+/* ── PESME ───────────────────────────────────────────── */
+.wrap h2 { margin: 34px 0 8px; }
+.wrap h2:first-of-type { margin-top: 8px; }
+.podnaslov { font-size: 18px; line-height: 1.5; max-width: 68ch; margin-bottom: 14px; }
+.dugmad { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+.vezba { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 28px; border: 0; background: var(--accent); color: #fff; border-radius: 28px; font-size: 19px; font-weight: 700; text-decoration: none; cursor: pointer; }
+.vezba:hover { background: var(--accent-dark); }
+.pesme { list-style: none; background: var(--surface); border-radius: 28px; padding: 6px 24px; }
+.pesma { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) auto; gap: 4px 20px; align-items: center; padding: 14px 0; border-top: 1px solid var(--border); }
+.pesma:first-child { border-top: 0; }
+.p-naslov { font-size: 26px; line-height: 1.1; font-weight: 800; letter-spacing: -0.8px; overflow-wrap: break-word; }
+.p-beleska { display: block; font-size: 16px; line-height: 1.4; font-weight: 400; letter-spacing: 0; color: var(--muted); margin-top: 4px; }
+.p-ko { font-size: 20px; line-height: 1.2; font-weight: 700; }
+.p-god { display: block; font-size: 16px; font-weight: 500; color: var(--muted); }
+.p-otkrij { min-height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: var(--tamnija); color: var(--text); font-size: 16px; font-weight: 700; cursor: pointer; }
+.p-pusti { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 22px; background: var(--tint); color: var(--text); font-size: 16px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.p-pusti:hover { background: var(--tamnija); }
+#izvuceno { margin-bottom: 14px; }
+#izvuceno:empty { display: none; }
+@media (max-width: 700px) {
+  .dugmad .vezba { width: 100%; }
+  .pesme { padding: 4px 18px; }
+  .pesma { grid-template-columns: minmax(0, 1fr) auto; }
+  .p-naslov { grid-column: 1 / -1; font-size: 24px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Navigacija">
+  <a href="../../index.html" class="header-back">&#8592; Pub Quiz</a>
+  <a href="../../index.html#muzika">Muzika</a>
+</nav>
+<header class="page-head">
+  <div>
+    <h1>Domaći rok osamdesetih</h1>
+    <p>Pesme i izvođači koje treba prepoznati po zvuku.</p>
+  </div>
+  <img src="../../assets/img/crtezi/muzika.svg" alt="" width="124" height="124">
+</header>
+
+<main class="wrap">
+  <p class="intro">Na kvizu puste pesmu, a vi pišete izvođača i naslov. Zato prvo preslušaj najverovatnije pesme, pa sakrij izvođače i proveri se. Na kraju neka ti neko pusti deset pesama naslepo.</p>
+  <div class="dugmad"><a class="vezba" href="../../kviz/index.html?k=domacirok">Vežbaj pitanja</a></div>
+
+  <h2>Pesme</h2>
+  <p class="podnaslov">„Najverovatnije“ je moj izbor od 70 pesama: prednost imaju one sa lista najboljih domaćih pesama Radija B92 i časopisa Rock Express i najveći hitovi svakog benda. To je procena, a ne spisak sa kviza.</p>
+  <div class="controls" id="pesmeControls">
+    <input type="search" class="search" id="search" placeholder="Pretraži pesmu ili izvođača" aria-label="Pretraži pesmu ili izvođača">
+    <button class="btn active" data-p="1" aria-pressed="true">Najverovatnije</button>
+    <button class="btn" data-p="" aria-pressed="false">Sve pesme</button>
+    <button class="btn" id="sakrij" aria-pressed="false">Sakrij izvođače</button>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <ul class="pesme" id="pesme"></ul>
+
+  <h2>Pogađanje naslepo</h2>
+  <p class="podnaslov">Daj telefon nekom iz ekipe. Taj izvuče deset pesama i pušta ih redom, a ostali pišu izvođača i naslov, kao na kvizu.</p>
+  <ul class="pesme" id="izvuceno"></ul>
+  <div class="dugmad"><button class="vezba" id="izvuci">Izvuci 10 pesama</button></div>
+
+  <h2>Po čemu se ko prepoznaje</h2>
+  <p class="podnaslov">Pevači, prekretnice i pesme koje se lako pomešaju.</p>
+  <div class="controls" id="controls">
+    <button class="btn active" data-f="" aria-pressed="true">Sve</button>
+    <button class="btn" data-f="bg" aria-pressed="false">Srbija</button>
+    <button class="btn" data-f="zg" aria-pressed="false">Hrvatska</button>
+    <button class="btn" data-f="sa" aria-pressed="false">Bosna i Hercegovina</button>
+    <button class="btn" data-f="pazi" aria-pressed="false">Lako se pomeša</button>
+  </div>
+  <div class="karte" id="list"></div>
+</main>
+
+<footer><a href="../../kviz/index.html?k=domacirok">Vežbaj pitanja o domaćem roku</a></footer>
+
+<script>
+// Pesma: [naslov, izvođač, godina, 1 = najverovatnije, napomena]
+var PESME = [
+  ['Lipe cvatu', 'Bijelo dugme', '1984.', 1, 'Peva Mladen Vojičić Tifa.'],
+  ['Đurđevdan', 'Bijelo dugme', '1988.', 1, 'Peva Alen Islamović. Melodija je romska, „Ederlezi“.'],
+  ['Hajdemo u planine', 'Bijelo dugme', '1986.', 1],
+  ['Ružica si bila', 'Bijelo dugme', '1986.', 1],
+  ['Ako možeš, zaboravi', 'Bijelo dugme', '1983.', 1, 'Peva Željko Bebek.'],
+  ['Noćas je k’o lubenica pun mjesec iznad Bosne', 'Bijelo dugme', '1986.', 0],
+  ['Te noći kad umrem, kad odem, kad me ne bude', 'Bijelo dugme', '1986.', 0],
+  ['Padaju zvijezde', 'Bijelo dugme', '1984.', 0],
+  ['Za Esmu', 'Bijelo dugme', '1984.', 0],
+  ['Ha, ha, ha', 'Bijelo dugme', '1980.', 0],
+  ['Evo, zakleću se', 'Bijelo dugme', '1988.', 0],
+  ['Ako ima Boga', 'Bijelo dugme', '1988.', 0],
+  ['Napile se ulice', 'Bijelo dugme', '1988.', 0],
+  ['Pogledaj dom svoj, anđele', 'Riblja čorba', '1985.', 1, 'Prva na listi časopisa Rock Express.'],
+  ['Kad hodaš', 'Riblja čorba', '1984.', 1, 'Napisao ju je Bajaga dok je još svirao u Čorbi.'],
+  ['Dva dinara, druže', 'Riblja čorba', '1981.', 1],
+  ['Kad padne noć (Upomoć)', 'Riblja čorba', '1987.', 1],
+  ['Amsterdam', 'Riblja čorba', '1986.', 1, 'Dve strofe peva Edi Grant.'],
+  ['Avionu slomiću ti krila', 'Riblja čorba', '1988.', 1],
+  ['Ostaću slobodan', 'Riblja čorba', '1981.', 0],
+  ['Neću da ispadnem životinja', 'Riblja čorba', '1981.', 0],
+  ['Na zapadu ništa novo', 'Riblja čorba', '1981.', 0],
+  ['Dobro jutro', 'Riblja čorba', '1982.', 0, 'Nije „Dobro jutro, džezeri“. To je Bajaga.'],
+  ['Zadnji voz za Čačak', 'Riblja čorba', '1987.', 0, 'Obrada „Last Train to Clarksville“ grupe Mankiz.'],
+  ['Gracija', 'Azra', '1980.', 1],
+  ['Lijepe žene prolaze kroz grad', 'Azra', '1980.', 1],
+  ['Odlazak u noć', 'Azra', '1981.', 0],
+  ['Balkan', 'Azra', '1979.', 1, 'Singl je iz 1979, ali se vezuje za osamdesete.'],
+  ['Užas je moja furka', 'Azra', '1981.', 0],
+  ['Krvava Meri', 'Azra', '1980.', 0],
+  ['Marina', 'Azra', '1980.', 0, 'Istoimenu pesmu ima i Prljavo kazalište.'],
+  ['Volim te kad pričaš', 'Azra', '1982.', 0],
+  ['Par godina za nas', 'Ekatarina Velika', '1989.', 1, 'Prva na listi Radija B92.'],
+  ['Krug', 'Ekatarina Velika', '1989.', 1],
+  ['Oči boje meda', 'Ekatarina Velika', '1985.', 1],
+  ['Ti si sav moj bol', 'Ekatarina Velika', '1986.', 1],
+  ['Budi sam na ulici', 'Ekatarina Velika', '1986.', 0],
+  ['Zemlja', 'Ekatarina Velika', '1987.', 0],
+  ['7 dana', 'Ekatarina Velika', '1987.', 0],
+  ['Ljudi iz gradova', 'Ekatarina Velika', '1987.', 0],
+  ['Novac u rukama', 'Ekatarina Velika', '1986.', 0],
+  ['Srce', 'Ekatarina Velika', '1989.', 0],
+  ['Jesen', 'Katarina II', '1984.', 0, 'Isti bend, pre nego što je postao Ekatarina Velika.'],
+  ['Zažmuri', 'Bajaga i Instruktori', '1985.', 1],
+  ['Tekila gerila', 'Bajaga', '1984.', 1],
+  ['Mali slonovi', 'Bajaga', '1984.', 0],
+  ['Marlena', 'Bajaga', '1984.', 0],
+  ['Dobro jutro, džezeri', 'Bajaga i Instruktori', '1985.', 0],
+  ['442 do Beograda', 'Bajaga i Instruktori', '1986.', 1],
+  ['Plavi safir', 'Bajaga i Instruktori', '1988.', 1],
+  ['Život je nekad siv, nekad žut', 'Bajaga i Instruktori', '1988.', 0],
+  ['Berlin', 'Bajaga', '1984.', 0],
+  ['Limene trube', 'Bajaga', '1984.', 0],
+  ['Tamara', 'Bajaga', '1984.', 0, 'Na početku se čuje devojčica koja govori ruski.'],
+  ['Sa druge strane jastuka', 'Bajaga i Instruktori', '1985.', 0],
+  ['Dvadeseti vek', 'Bajaga i Instruktori', '1985.', 0],
+  ['Vidi šta sam ti uradio od pesme, mama', 'Bajaga i Instruktori', '1985.', 0],
+  ['Kao ne zna da je gotivim', 'Bajaga i Instruktori', '1986.', 0],
+  ['Rimljani', 'Bajaga i Instruktori', '1986.', 0],
+  ['Samo nam je ljubav potrebna', 'Bajaga i Instruktori', '1986.', 0, 'Citira „All You Need Is Love“ Bitlsa.'],
+  ['Ruski voz', 'Bajaga i Instruktori', '1988.', 0],
+  ['Maljčiki', 'Idoli', '1981.', 1],
+  ['Retko te viđam sa devojkama', 'Idoli', '1980.', 0],
+  ['Čokolada', 'Idoli', '1983.', 1],
+  ['Rusija', 'Idoli', '1982.', 0],
+  ['Moja si', 'Idoli', '1982.', 0],
+  ['Kenozoik', 'Idoli', '1982.', 0],
+  ['Ona se budi', 'Šarlo akrobata', '1981.', 1, 'Peva Milan Mladenović, kasnije EKV.'],
+  ['Niko kao ja', 'Šarlo akrobata', '1981.', 1],
+  ['Igra rokenrol cela Jugoslavija', 'Električni orgazam', '1988.', 1],
+  ['Krokodili dolaze', 'Električni orgazam', '1981.', 1],
+  ['Nebo', 'Električni orgazam', '1981.', 0],
+  ['Bejbe, ti nisi tu', 'Električni orgazam', '1987.', 0, 'Obrada „Out of Time“ Rolingstonsa.'],
+  ['Zlatni papagaj', 'Električni orgazam', '1981.', 0],
+  ['Kako bubanj kaže', 'Električni orgazam', '1984.', 0],
+  ['Debela devojka', 'Električni orgazam', '1986.', 0],
+  ['Kapetan Esid', 'Električni orgazam', '1986.', 0],
+  ['1000 godina', 'Partibrejkers', '1985.', 1],
+  ['Kreni prema meni', 'Partibrejkers', '1989.', 0],
+  ['Ona živi na brdu', 'Partibrejkers', '1985.', 0],
+  ['Šejn', 'Haustor', '1985.', 1],
+  ['Ena', 'Haustor', '1985.', 1],
+  ['Moja prva ljubav', 'Haustor', '1981.', 1],
+  ['Zamisli život u ritmu muzike za ples', 'Film', '1981.', 1],
+  ['Mi nismo sami', 'Film', '1983.', 1],
+  ['Boje su u nama', 'Film', '1983.', 0],
+  ['Neprilagođen', 'Film', '1981.', 0],
+  ['Zajedno', 'Film', '1981.', 0],
+  ['Srce na cesti', 'Jura Stublić i Film', '1987.', 1],
+  ['Mojoj majci', 'Prljavo kazalište', '1988.', 1, 'U njoj je stih „zadnja ruža hrvatska“.'],
+  ['Marina', 'Prljavo kazalište', '1988.', 0, 'Istoimenu pesmu ima i Azra.'],
+  ['Mi plešemo', 'Prljavo kazalište', '1980.', 1],
+  ['Crno-bijeli svijet', 'Prljavo kazalište', '1980.', 0],
+  ['Ne zovi, mama, doktora', 'Prljavo kazalište', '1985.', 1],
+  ['Ma kog me Boga za tebe pitaju', 'Prljavo kazalište', '1985.', 0],
+  ['Sve je lako kad si mlad', 'Prljavo kazalište', '1983.', 0],
+  ['Moj bijeli labude', 'Prljavo kazalište', '1988.', 0],
+  ['Uhvati ritam', 'Parni valjak', '1984.', 1, 'Prateće glasove pevaju i Bajaga i Dejan Cukić.'],
+  ['Jesen u meni', 'Parni valjak', '1987.', 1],
+  ['Ugasi me', 'Parni valjak', '', 0],
+  ['Bolje biti pijan nego star', 'Plavi orkestar', '1985.', 1],
+  ['Suada', 'Plavi orkestar', '1985.', 1],
+  ['Kaja', 'Plavi orkestar', '1989.', 1],
+  ['Goodbye Teens', 'Plavi orkestar', '1985.', 0],
+  ['Stambol, Pešta, Bečlija', 'Plavi orkestar', '1985.', 0, 'Gosti su Aki Rahimovski, Jura Stublić i Peđa D’Boj.'],
+  ['Zelene su bile oči te', 'Plavi orkestar', '1986.', 0],
+  ['Bježi, kišo, s prozora', 'Crvena jabuka', '1986.', 1],
+  ['Dirlija', 'Crvena jabuka', '1986.', 1],
+  ['Sa tvojih usana', 'Crvena jabuka', '1986.', 1],
+  ['Nek te on ljubi (kad ne mogu ja)', 'Crvena jabuka', '1986.', 0],
+  ['Tugo, nesrećo', 'Crvena jabuka', '1987.', 0],
+  ['Ima nešto od srca do srca', 'Crvena jabuka', '1988.', 0],
+  ['Volio bih da si tu', 'Crvena jabuka', '1989.', 0],
+  ['Zenica blues', 'Zabranjeno pušenje', '1984.', 1],
+  ['Balada o Pišonji i Žugi', 'Zabranjeno pušenje', '1987.', 1],
+  ['Nedjelja kad je otiš’o Hase', 'Zabranjeno pušenje', '1985.', 0],
+  ['Anarhija All Over Baščaršija', 'Zabranjeno pušenje', '1984.', 0],
+  ['Guzonjin sin', 'Zabranjeno pušenje', '1987.', 0],
+  ['Hadžija il’ bos', 'Zabranjeno pušenje', '1987.', 0],
+  ['Dan Republike', 'Zabranjeno pušenje', '1987.', 0],
+  ['Stojin na kantunu', 'Đavoli', '', 1],
+  ['Pričaj mi o ljubavi', 'Đavoli', '1986.', 0],
+  ['Ostani uz mene', 'Đavoli', '1988.', 1],
+  ['Dugo toplo ljeto', 'Đavoli', '1989.', 0],
+  ['Kao ptica na mom dlanu', 'Piloti', '1987.', 1],
+  ['Leto', 'Piloti', '1988.', 0],
+  ['Kada sanjamo', 'Piloti', '1987.', 0],
+  ['Ne veruj u idole', 'Piloti', '1981.', 0],
+  ['Mezimac', 'Kerber', '1983.', 1],
+  ['Hajde da se volimo', 'Kerber', '1986.', 0, 'Isti naslov kao kod Lepe Brene, sasvim druga pesma.'],
+  ['Seobe', 'Kerber', '1986.', 0],
+  ['Čovek od meda', 'Kerber', '1986.', 0, 'Gost je Bora Đorđević.'],
+  ['Na raskršću', 'Kerber', '1988.', 0],
+  ['Digni ruku', 'Galija', '1986.', 1, 'Tu je stih o karti do Prištine.'],
+  ['Još uvek sanjam', 'Galija', '1982.', 0],
+  ['Da li si spavala', 'Galija', '1988.', 0],
+  ['Barakuda', 'Viktorija', '1988.', 1, 'Napisao ju je Kiki Lesendrić iz Pilota.'],
+  ['Dodirni mi kolena', 'Zana', '1982.', 0],
+  ['Majstor za poljupce', 'Zana', '1982.', 0],
+  ['Mladiću moj', 'Zana', '1983.', 1],
+  ['Jabuke i vino', 'Zana', '1983.', 0, 'Duet Zane Nimani i Željka Bebeka.'],
+  ['Vejte, snegovi', 'Zana', '1987.', 0, 'Klarinet svira Boki Milošević.'],
+  ['Princeza', 'Slađana Milošević i Dado Topić', '1984.', 1, 'Na Jugoviziji je bila tek šesta.'],
+  ['Troje', 'Xenia', '1984.', 1],
+  ['Moja prijateljica', 'Xenia', '', 0],
+  ['Program tvog kompjutera', 'Denis & Denis', '1984.', 1],
+  ['Ja sam lažljiva', 'Denis & Denis', '1985.', 0],
+  ['Soba 23', 'Denis & Denis', '1985.', 0],
+  ['Moja mama', 'Videosex', '1983.', 1],
+  ['Detektivska priča', 'Videosex', '1984.', 0],
+  ['Šizika', 'Laki pingvini', '1983.', 1],
+  ['Možda, možda', 'Laki pingvini', '1983.', 0],
+  ['Rudi', 'Bebi Dol', '1983.', 1, 'O zvezdi nemog filma, Rudolfu Valentinu.'],
+  ['Mustafa', 'Bebi Dol', '1981.', 0],
+  ['Siđi do reke', 'U škripcu', '1983.', 0],
+  ['Beograd spava', 'U škripcu', '1983.', 0],
+  ['Nove godine', 'U škripcu', '1983.', 1, 'Idealna za novogodišnji kviz.'],
+  ['Volim te još', 'Valentino', '1984.', 1, 'Bas svira Goran Bregović.'],
+  ['Bez tebe (Đubre, volim te)', 'Valentino', '1985.', 0],
+  ['Motori', 'Divlje jagode', '1982.', 1],
+  ['Šejla', 'Divlje jagode', '1982.', 0],
+  ['Fratello', 'Aerodrom', '1984.', 1],
+  ['Obična ljubavna pjesma', 'Aerodrom', '1982.', 0],
+  ['Stavi pravu stvar', 'Aerodrom', '1981.', 0],
+  ['Nataša', 'Poslednja igra leptira', '1982.', 0],
+  ['Dečko, ’ajde o’ladi', 'Poslednja igra leptira', '1985.', 0],
+  ['Dolazim za 5 minuta', 'Generacija 5', '1980.', 1, 'Leptiri su je parodirali kao „Dolazim za 7, 9, 13 minuta“.'],
+  ['Treba imat dušu', 'Atomsko sklonište', '1982.', 0],
+  ['Nije za nju', 'Oliver Mandić', '1981.', 0],
+  ['Samo nebo zna (Poludeću)', 'Oliver Mandić', '1981.', 0],
+  ['Smejem se, a plakao bih', 'Oliver Mandić', '1982.', 1],
+  ['Pitaju me, pitaju', 'Oliver Mandić', '1984.', 0],
+  ['Pomagajte, drugovi', 'Oliver Mandić', '1985.', 0],
+  ['Odlazim, a volim te', 'Oliver Mandić', '1989.', 1, 'Iz filma „Poslednji krug u Monci“.'],
+  ['Jugoslovenka (Ljupka oko pupka)', 'Peđa D’Boj bend', '1984.', 0, 'Brenina „Jugoslovenka“ je druga pesma.'],
+  ['Mi smo D’Boys', 'D’Boys', '', 0],
+  ['Bolje da nosim kratku kosu', 'Pekinška patka', '1980.', 1],
+  ['Nema nje (Zauvijek)', 'Psihomodo pop', '1988.', 0],
+  ['Ja volim samo sebe', 'Psihomodo pop', '1988.', 0],
+  ['Ramona', 'Psihomodo pop', '1988.', 0, 'Obrada pesme grupe Ramons.'],
+  ['Frida', 'Psihomodo pop', '1988.', 0],
+  ['Čuvam noć od budnih', 'Leb i sol', '1987.', 1],
+  ['Skopje', 'Leb i sol', '1987.', 0],
+  ['Čukni vo drvo', 'Leb i sol', '1989.', 0],
+  ['Mamurni ljudi', 'Leb i sol', '1987.', 0],
+  ['Praslovan', 'Lačni Franz', '1981.', 0],
+  ['Naša Lidija je pri vojakih', 'Lačni Franz', '1983.', 0],
+  ['Dunavom šibaju vetrovi', 'YU grupa', '1988.', 0],
+  ['Od zlata jabuka', 'YU grupa', '1987.', 0],
+  ['Teško meni sa tobom (a još teže bez tebe)', 'Merlin', '1986.', 0],
+  ['Kokuzna vremena', 'Merlin', '1985.', 0],
+  ['Kao pjesma', 'Cacadou Look', '1987.', 0],
+  ['Ogledalo Lune', 'Luna', '1984.', 0],
+  ['Okean', 'La Strada', '1987.', 0, 'Novosadski bend, pevač je Slobodan Tišma.'],
+  ['Sama', 'Via Talas', '1983.', 0],
+  ['Nasloni glavu na moje rame', 'Tutti Frutti', '', 0],
+  ['Ulična molitva', 'Osmi putnik', '', 0],
+  ['Slovenska', 'Đorđe Balašević', '1985.', 0],
+  ['Ne lomite mi bagrenje', 'Đorđe Balašević', '1986.', 0],
+  ['Lepa protina kći', 'Đorđe Balašević', '1982.', 0],
+  ['Priča o Vasi Ladačkom', 'Rani mraz', '1980.', 0, 'Peva Balašević, ali je ploča bila potpisana kao Rani mraz.']
+];
+
+var DATA = [
+  { q: 'Koji bend je u jednoj deceniji promenio tri pevača?', title: 'Bijelo dugme', tag: 'Sarajevo.', sub: 'Bebek, Tifa, Alen', f: 'sa',
+    info: 'Do 1984. Željko Bebek, 1984–86. Mladen Vojičić Tifa, 1986–89. Alen Islamović',
+    desc: 'Po glasu možeš da pogodiš i godinu. Bebek peva „Ako možeš, zaboravi“, Tifa „Lipe cvatu“ i „Za Esmu“, a Alen „Hajdemo u planine“, „Ružica si bila“ i „Đurđevdan“. Autor i gitarista je sve vreme Goran Bregović.',
+    fact: 'Kad je Bebek otišao, prvo su zvali Alena iz „Divljih jagoda“. Odbio je, jer se bojao da će se Bebek vratiti. Došao je tek dve godine kasnije, posle Tife.' },
+  { q: 'Čiji je pevač Bora Đorđević?', title: 'Riblja čorba', tag: 'Beograd.', sub: 'Hrapav glas i oštar tekst', f: 'bg',
+    info: 'U bendu je do 1984. svirao i Momčilo Bajagić',
+    desc: '„Pogledaj dom svoj, anđele“ je njihova najcenjenija pesma, a „Kad hodaš“ najnežnija, i nju je napisao Bajaga. U „Amsterdamu“ uz Boru peva Edi Grant, pa se odjednom čuje rege na engleskom.',
+    fact: 'Grant nije došao zbog njih. Imao je koncert u Beogradu, a oni su ga nagovorili da svrati u studio i otpeva dve strofe.' },
+  { q: 'Ko je 1984. izbačen iz „Riblje čorbe“, a iste godine je imao veliki solo hit album?', title: 'Bajaga', tag: 'Beograd.', sub: 'Momčilo Bajagić i Instruktori', f: 'bg',
+    info: '„Pozitivna geografija“ 1984, „Sa druge strane jastuka“ 1985, „Jahači magle“ 1986, „Prodavnica tajni“ 1988',
+    desc: 'Ploča je trebalo da bude projekat sa strane, ali je pojačala svađe u Čorbi i u julu 1984. Bajaga je otišao. Zvuk je vedriji, sa duvačima, a tekstovi su puni slika. Na listiću priznaju i „Bajaga“, ali napiši „Bajaga i Instruktori“.',
+    fact: 'Poslednji album iz osamdesetih, „Prodavnica tajni“, dobio je ime po knjizi italijanskog pisca Dina Bucatija. Skoro svaka pesma sa njega je bila hit.' },
+  { q: 'Čiji su pevač i klavijaturistkinja Milan Mladenović i Margita Stefanović?', title: 'Ekatarina Velika', tag: 'Beograd.', sub: 'EKV, na početku Katarina II', f: 'bg',
+    info: 'Prvi album 1984. izašao je pod imenom „Katarina II“',
+    desc: 'Prepoznaješ ih po Milanovom glasu i Magijinim klavijaturama. „Oči boje meda“ je prvi veliki hit, a „Par godina za nas“ i „Krug“ su sa istog albuma iz 1989.',
+    fact: 'Na listi Radija B92 imaju čak tri pesme među prvih šest: prvu, treću i šestu.' },
+  { q: 'Koja tri benda su na „Paket aranžmanu“ iz 1981?', title: 'Idoli, Šarlo akrobata, Električni orgazam', tag: 'Beograd.', sub: 'Početak beogradskog novog talasa', f: 'bg',
+    desc: 'Idoli su duhoviti i pevaju „Maljčiki“, Šarlo je nervozan i lomljiv sa „Ona se budi“ i „Niko kao ja“, a Orgazam je najglasniji, sa „Krokodili dolaze“ i „Zlatni papagaj“. Šarlo je trajao samo oko godinu dana, a iz njega su nastali EKV i Disciplina kičme.',
+    fact: 'Spot za „Maljčiki“ je skinut sa televizije kad se pobunila sovjetska ambasada.' },
+  { q: 'Čiji je pevač i autor Branimir Džoni Štulić?', title: 'Azra', tag: 'Zagreb.', sub: 'Gitara, bas, bubanj i mnogo reči', f: 'zg',
+    info: 'Ritam: Mišo Hrnjak i Boris Leiner',
+    desc: 'Štulić gura reči brže nego što melodija stiže, i po tome ga čuješ odmah. Tu su „Gracija“, „Lijepe žene prolaze kroz grad“, „Odlazak u noć“ i „Balkan“.',
+    fact: 'Ime je iz stiha nemačkog pesnika Hajnriha Hajnea.' },
+  { q: 'Čiji je pevač Darko Rundek?', title: 'Haustor', tag: 'Zagreb.', sub: 'Rege, duvači i priče', f: 'zg',
+    desc: '„Šejn“ i „Ena“ su sa albuma „Bolero“ iz 1985. Rani hit je „Moja prva ljubav“, sa mnogo više regea. Ako se u pesmi čuju truba i mirna priča, a ne refren, probaj sa Haustorom.',
+    fact: 'Na „Boleru“ u jednoj pesmi recituje glumac Rade Šerbedžija.' },
+  { q: 'Čiji je pevač Jura Stublić?', title: 'Film', tag: 'Zagreb.', sub: 'Od 1986. Jura Stublić i Film', f: 'zg',
+    desc: 'Prvo su brzi i nervozni, „Neprilagođen“ i „Zamisli život u ritmu muzike za ples“, pa sve veći hitovi: „Boje su u nama“, „Mi nismo sami“. Posle razlaza sa starim bendom Jura 1987. snima „Srce na cesti“.',
+    fact: 'Sa „Neprilagođen“ su 1980. pobedili na Omladini u Subotici, a drugi su bili Šarlo akrobata sa „Ona se budi“.' },
+  { q: 'Koji bend je sa pankerske ploče stigao do „Mojoj majci“?', title: 'Prljavo kazalište', tag: 'Zagreb.', sub: 'Pevači Davorin Bogović, pa Mladen Bodalec', f: 'zg',
+    info: 'Autor je gitarista Jasenko Houra. Na albumu „Heroj ulice“ i peva',
+    desc: 'Bogović peva „Mi plešemo“, „Crno-bijeli svijet“ i „Sve je lako kad si mlad“. Od 1985. peva Bodalec, i to su „Ne zovi, mama, doktora“, „Marina“ i „Mojoj majci“.',
+    fact: '„Mi plešemo“ je trebalo da se zove „Mi pijemo“.' },
+  { q: 'Čiji je pevač Aki Rahimovski?', title: 'Parni valjak', tag: 'Zagreb.', sub: 'Autor je Husein Hasanefendić Hus', f: 'zg',
+    desc: '„Uhvati ritam“ je iz 1984, a balada „Jesen u meni“ iz 1987. Pazi: „Sve još miriše na nju“ je iz devedesetih, pa ne bi trebalo da bude u ovoj temi.',
+    fact: 'Na „Uhvati ritam“ prateće glasove pevaju Bajaga i Dejan Cukić.' },
+  { q: 'Čiji je pevač Saša Lošić Loša?', title: 'Plavi orkestar', tag: 'Sarajevo.', sub: 'Album „Soldatski bal“ iz 1985.', f: 'sa',
+    desc: '„Suada“, „Goodbye Teens“ i „Bolje biti pijan nego star“ su sa prvog albuma. „Kaja“ je sa albuma „Sunce na prozoru“ iz 1989.',
+    fact: '„Bolje biti pijan nego star“ ima neobičan hor: teatrolog Jovan Ćirilov i slikar Dragoš Kalajić.' },
+  { q: 'Koji bend je 1986. izgubio pevača na putu za koncert u Mostaru?', title: 'Crvena jabuka', tag: 'Sarajevo.', sub: 'Dražen Ričl, posle njega Dražen Žerić Žera', f: 'sa',
+    info: 'U nesreći 18. septembra 1986. stradao je i basista Aljoša Buha',
+    desc: 'Ričl peva prvi album: „Bježi, kišo, s prozora“, „Dirlija“, „Sa tvojih usana“. Od albuma „Sanjati“ iz 1988. peva Žera, koji je do tada bio klavijaturista.',
+    fact: 'To je trebalo da bude prvi veliki koncert za taj album.' },
+  { q: 'Čiji je pevač doktor Nele Karajlić?', title: 'Zabranjeno pušenje', tag: 'Sarajevo.', sub: 'Novi primitivizam, priče iz mahale', f: 'sa',
+    desc: 'Pesme su male priče sa junacima: Pišonja i Žuga, Hase, Fikreta. Prvi album „Das ist Walter“ iz 1984. štampan je u malom broju, a prodat je u oko 100.000.',
+    fact: 'Na koncertu u Rijeci 1984. Nele je rekao „Crk’o maršal, mislim na pojačalo“. Zbog te šale su im otkazivali koncerte.' },
+  { q: 'Koji splitski bend vodi Neno Belan?', title: 'Đavoli', tag: 'Split.', sub: 'Gitare iz šezdesetih i more', f: 'zg',
+    desc: '„Stojin na kantunu“, „Pričaj mi o ljubavi“, „Ostani uz mene“ i „Dugo toplo ljeto“ liče na stari američki rokenrol, ali na dalmatinskom.' },
+  { q: 'Koji bend vodi Kiki Lesendrić?', title: 'Piloti', tag: 'Beograd.', sub: '„Kao ptica na mom dlanu“, „Leto“', f: 'bg',
+    desc: 'Počeli su kao novi talas, a slavni su postali sa ljubavnim pesmama 1987. Lesendrić je pisao i za druge: „Barakudu“ za Viktoriju, „Kolačiće“ za Marinu Perazić.' },
+  { q: 'Koja dva hard rok benda iz osamdesetih su iz Niša?', title: 'Kerber i Galija', tag: 'Niš.', sub: 'Pevači Goran Šepa Gale i Nenad Milosavljević', f: 'bg',
+    desc: 'Kerber je žešći i Gale ide u visine: „Mezimac“, „Seobe“, „Hajde da se volimo“. Galija je mirnija i Nenad svira usnu harmoniku: „Digni ruku“, „Još uvek sanjam“, „Da li si spavala“.' },
+  { q: 'Koji bend je dobio ime po pevačici Zani Nimani?', title: 'Zana', tag: 'Beograd.', sub: 'Tekstove je pisala Marina Tucaković', f: 'bg',
+    desc: '„Dodirni mi kolena“ i „Majstor za poljupce“ su iz 1982, „Mladiću moj“ i „Jabuke i vino“ iz 1983. „Vejte, snegovi“ iz 1987. zvuči potpuno drugačije, sa klarinetom Bokija Miloševića.',
+    fact: 'Za duet „Jabuke i vino“ su razmišljali o Oliveru Mandiću, Juri Stubliću i Džoniju Štuliću. Otpevao ga je Bebek.' },
+  { q: 'Čija je „Moja mama“, a čiji „Program tvog kompjutera“?', title: 'Videosex i Denis & Denis', tag: 'Ljubljana i Rijeka.', sub: 'Anja Rupel i Marina Perazić', f: 'pazi',
+    desc: 'Dva sint-pop benda sa ženskim glasom. Videosex su iz Ljubljane, peva Anja Rupel: „Moja mama“, „Detektivska priča“. Denis & Denis su Marina Perazić i Davor Tolja iz Rijeke: „Program tvog kompjutera“, „Ja sam lažljiva“, „Soba 23“.' },
+  { q: 'Koje pesme imaju isti naslov, a različite izvođače?', title: '„Marina“, „Jugoslovenka“, „Hajde da se volimo“', tag: 'Zamke.', sub: 'Na listiću mora da bude pravi izvođač', f: 'pazi',
+    desc: '„Marina“ je i Azrina, iz 1980, i pesma Prljavog kazališta iz 1988. „Jugoslovenka“ je Peđa D’Boj bend 1984, i Lepa Brena 1989. „Hajde da se volimo“ je Kerber 1986, i Lepa Brena 1987.' },
+  { q: 'Ko sve peva „Dobro jutro“?', title: 'Riblja čorba i Bajaga', tag: 'Zamke.', sub: '„Dobro jutro“ i „Dobro jutro, džezeri“', f: 'pazi',
+    desc: 'Čorbino „Dobro jutro“ je iz 1982. Bajagin džez, „Dobro jutro, džezeri“, je iz 1985.' },
+  { q: 'Koji naši hitovi su obrade stranih pesama?', title: '„Bejbe, ti nisi tu“ i „Zadnji voz za Čačak“', tag: 'Zamke.', sub: 'Rolingstonsi i Mankiz', f: 'pazi',
+    desc: 'Električni orgazam je „Out of Time“ Rolingstonsa pretvorio u „Bejbe, ti nisi tu“. Riblja čorba je od „Last Train to Clarksville“ grupe Mankiz napravila „Zadnji voz za Čačak“. Psihomodo pop je obradio „Ramonu“ grupe Ramons.' }
+];
+
+// „Šejn“ i „sejn“ treba da nađu isto
+function bezKvacica(s) {
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'dj').replace(/[,’]/g, '');
+}
+function el(id) { return document.getElementById(id); }
+
+var samoVerovatne = true, sakriveni = false, filter = '';
+
+// Vodi na pretragu, a ne na jedan snimak, jer snimci sa YouTube-a nestaju
+function pusti(p) {
+  return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(p[1] + ' ' + p[0].replace(/’/g, ''));
+}
+function redPesme(p, sakrij) {
+  var ko = '<span class="p-ko">' + p[1] + (p[2] ? '<span class="p-god">' + p[2] + '</span>' : '') + '</span>';
+  // Napomena često odaje izvođača, pa se krije zajedno sa njim
+  return '<li class="pesma"><span class="p-naslov">' + p[0] +
+      (p[4] ? '<span class="p-beleska"' + (sakrij ? ' hidden' : '') + '>' + p[4] + '</span>' : '') + '</span>' +
+    '<span>' + (sakrij ? '<button class="p-otkrij" aria-label="Ko izvodi: ' + p[0] + '">Ko izvodi?</button>' + ko.replace('class="p-ko"', 'class="p-ko" hidden') : ko) + '</span>' +
+    '<a class="p-pusti" href="' + pusti(p) + '" target="_blank" rel="noopener" aria-label="Pusti na YouTube-u: ' + p[0] + '">Pusti &#8599;</a></li>';
+}
+
+function renderPesme() {
+  var q = bezKvacica(el('search').value.trim());
+  // Pretraga ide kroz sve pesme, da ništa ne ostane sakriveno iza filtera
+  var nadjene = PESME.filter(function(p) {
+    return q ? bezKvacica(p[0] + ' ' + p[1]).indexOf(q) >= 0 : !samoVerovatne || p[3];
+  });
+  el('count').textContent = 'Pesama: ' + nadjene.length;
+  el('pesme').innerHTML = nadjene.map(function(p) { return redPesme(p, sakriveni); }).join('') || '<li class="empty">Nema rezultata. Probaj kraću reč.</li>';
+}
+el('search').addEventListener('input', renderPesme);
+el('pesmeControls').addEventListener('click', function(e) {
+  var btn = e.target.closest('.btn');
+  if (!btn) return;
+  if (btn.id === 'sakrij') {
+    sakriveni = !sakriveni;
+    btn.classList.toggle('active', sakriveni);
+    btn.setAttribute('aria-pressed', sakriveni);
+  } else {
+    samoVerovatne = !!btn.dataset.p;
+    oznaci(this.querySelectorAll('[data-p]'), btn);
+  }
+  renderPesme();
+});
+el('pesme').addEventListener('click', function(e) {
+  var btn = e.target.closest('.p-otkrij');
+  if (!btn) return;
+  btn.closest('.pesma').querySelectorAll('[hidden]').forEach(function(x) { x.hidden = false; });
+  btn.remove();
+});
+function oznaci(dugmad, izabrano) {
+  dugmad.forEach(function(b) {
+    b.classList.toggle('active', b === izabrano);
+    b.setAttribute('aria-pressed', b === izabrano);
+  });
+}
+
+// ── POGAĐANJE NASLEPO: sedam verovatnijih i tri ostale ──
+function izvuci(lista, n) {
+  lista = lista.slice();
+  for (var i = lista.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1)), t = lista[i];
+    lista[i] = lista[j]; lista[j] = t;
+  }
+  return lista.slice(0, n);
+}
+el('izvuci').addEventListener('click', function() {
+  var deset = izvuci(PESME.filter(function(p) { return p[3]; }), 7).concat(izvuci(PESME.filter(function(p) { return !p[3]; }), 3));
+  el('izvuceno').innerHTML = izvuci(deset, 10).map(function(p) { return redPesme(p, false); }).join('');
+  this.textContent = 'Izvuci novih 10';
+});
+
+// ── KARTICE ───────────────────────────────────────────
+function buildItem(d) {
+  return '<details class="item"><summary>' +
+    '<span class="item-q">' + d.q + '</span>' +
+    '<span class="item-title' + (d.title.length > 12 ? ' duze' : '') + '">' + d.title + '</span>' +
+    '<span class="item-sub">' + d.tag + ' ' + d.sub + '</span></summary>' +
+    '<div class="item-body">' +
+      (d.info ? '<p class="item-info">' + d.info + '</p>' : '') +
+      '<p>' + d.desc + '</p>' +
+      (d.fact ? '<p class="item-fact">' + d.fact + '</p>' : '') +
+    '</div></details>';
+}
+function render() {
+  el('list').innerHTML = DATA.filter(function(d) { return !filter || d.f === filter; }).map(buildItem).join('');
+}
+el('controls').addEventListener('click', function(e) {
+  var btn = e.target.closest('.btn');
+  if (!btn) return;
+  oznaci(this.querySelectorAll('.btn'), btn);
+  filter = btn.dataset.f;
+  render();
+});
+
+renderPesme();
+render();
+</script>
+</body>
+</html>
