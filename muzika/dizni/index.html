@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muzika iz Diznijevih filmova — Pub Quiz</title>
+<link rel="manifest" href="../../manifest.json">
+<meta name="theme-color" content="#c3cdfb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pub Quiz">
+<link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+:root {
+  --bg: #c3cdfb;
+  --tint: #eef1fe;
+  --tamnija: #98a8f2;
+  --surface: #ffffff;
+  --surface2: #eef1fe;
+  --surface3: #eef1fe;
+  --accent: #2b2340;
+  --accent-dark: #15102a;
+  --accent-tint: #eef1fe;
+  --text: #1f1830;
+  --muted: #564e66;
+  --border: rgba(43, 35, 64, 0.14);
+  --border2: rgba(43, 35, 64, 0.26);
+  --hover: #eef1fe;
+  --sirina: 1180px;
+}
+body { background: var(--bg); color: var(--text); font-family: 'Libre Franklin', system-ui, sans-serif; min-height: 100vh; line-height: 1.5; }
+button, input { font-family: inherit; }
+
+.wrap { max-width: var(--sirina); margin: 0 auto; padding: 24px 20px 60px; }
+.intro { font-size: 16px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; max-width: 65ch; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+.search { flex: 1 1 220px; background: var(--surface); border: 1px solid var(--border2); border-radius: 6px; padding: 10px 14px; color: var(--text); font-size: 16px; }
+.search::placeholder { color: var(--muted); }
+.btn { background: none; border: 1px solid var(--border2); border-radius: 6px; color: var(--muted); padding: 9px 13px; font-size: 15px; cursor: pointer; }
+.btn:hover { color: var(--text); border-color: var(--accent); }
+.btn.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.count { font-size: 15px; color: var(--muted); margin-bottom: 12px; }
+.empty { color: var(--muted); padding: 40px 0; text-align: center; }
+footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2); font-size: 15px; color: var(--muted); }
+footer a { color: var(--accent); }
+
+@media (max-width: 600px) {
+
+  .wrap { padding: 18px 14px 48px; }
+  .search { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ── ZAJEDNIČKO: zaglavlje, dugmad, fokus ── */
+body { line-height: 1.5; background: var(--bg); color: var(--text); }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.topbar, .page-head { padding-inline: max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.topbar { position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; min-height: 54px; background: var(--bg); }
+.topbar a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; font-weight: 600; }
+.topbar a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 6px; padding-bottom: 20px; }
+.page-head h1 { font-size: 60px; line-height: 1.02; font-weight: 800; letter-spacing: -2.4px; text-wrap: balance; }
+.page-head p { font-size: 20px; line-height: 1.35; margin-top: 8px; }
+.page-head img { width: 124px; height: 124px; flex-shrink: 0; }
+@media (max-width: 600px) { .page-head { gap: 14px; padding-bottom: 14px; } .page-head h1 { font-size: 36px; letter-spacing: -1.4px; } .page-head p { font-size: 17px; } .page-head img { width: 88px; height: 88px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.karte { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; gap: 14px; align-items: start; }
+.item { background: var(--surface); border-radius: 28px; }
+.item[open] { grid-column: 1 / -1; }
+.item summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) 14px; gap: 0 14px; padding: 22px 24px 24px; border-radius: 28px; }
+.item summary::-webkit-details-marker { display: none; }
+.item summary::after { content: ''; grid-column: 2; grid-row: 1 / span 4; align-self: center; width: 10px; height: 10px; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform 0.15s; }
+.item[open] summary::after { transform: rotate(225deg); }
+.item-q { grid-column: 1; color: var(--muted); font-size: 16px; line-height: 1.35; font-weight: 500; }
+.item-title { grid-column: 1; font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -1.8px; margin: 6px 0 5px; overflow-wrap: break-word; }
+.item-title.duze { font-size: 32px; line-height: 1.05; letter-spacing: -1.1px; }
+.item-sub { grid-column: 1; font-size: 19px; line-height: 1.3; font-weight: 700; }
+.item-tag { grid-column: 1; color: var(--muted); font-size: 16px; margin-top: 2px; }
+.item-body { padding: 0 24px 26px; }
+.item-body p { font-size: 18px; line-height: 1.6; max-width: 68ch; }
+.item-info { font-weight: 600; margin-bottom: 8px; }
+.item-fact { background: var(--tint); border-radius: 20px; padding: 16px 20px; margin-top: 16px; }
+@media (max-width: 1000px) { .karte { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .karte { grid-template-columns: minmax(0, 1fr); gap: 10px; } .item-title.duze { font-size: 34px; } .item-body p { font-size: 17px; } }
+/* ── ZAJEDNIČKO: raspored, filteri, oznake ── */
+.wrap, .main, .main-wrap, .intro-wrap, .stats-bar { padding-inline: 20px !important; }
+.wrap, .main { padding-top: 14px !important; }
+.controls, .filters-wrap, .cat-tabs, .tabs, .tab-bar { background: none; border: 0; padding: 4px max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.wrap .controls { padding: 0; margin-bottom: 14px; }
+.intro, .intro-text { font-size: 18px; line-height: 1.6; color: var(--text); text-align: left; border: 0; padding: 0; max-width: 68ch; }
+.intro { margin-bottom: 18px; }
+.search-box, .search { min-height: 50px; padding: 0 20px; background: var(--surface); border: 1px solid transparent; border-radius: 24px; font-size: 17px; }
+.filter-btn, .fbtn, .filter button, .filters button { min-height: 44px; padding: 0 16px; background: var(--surface); border: 0; border-radius: 22px; color: var(--text); font-size: 16px; font-weight: 600; }
+.filter-btn:hover, .fbtn:hover { background: var(--accent-tint); }
+.filter-btn.active, .fbtn.active, .filter-btn[aria-pressed="true"] { background: var(--accent) !important; color: #fff !important; font-weight: 600; }
+.filter-label { font-size: 16px; }
+.results-count, .stats-count, .count { font-size: 16px; color: var(--text); }
+th { color: var(--text); }
+thead tr { background: none; border-bottom: 2px solid var(--text); }
+tr.highlight td, tr.nasi td { background: var(--accent-tint) !important; }
+.filter-label, .results-count, .count { color: var(--text); }
+footer { color: var(--text) !important; border: 0 !important; background: none !important; }
+footer a { color: inherit; font-weight: 600; }
+/* Tabele su na beloj ploči */
+table { background: var(--surface); border-collapse: separate !important; border-spacing: 0; border-radius: 28px; overflow: hidden; }
+th { padding-block: 16px !important; }
+thead tr { border: 0; }
+td { border-bottom: 1px solid var(--border); }
+tbody tr { border: 0 !important; }
+tbody tr:last-child td { border-bottom: 0; }
+th:first-child, td:first-child { padding-left: 24px !important; }
+/* Podaci: ime i broj su najveći */
+.btn { min-height: 44px; border-radius: 22px !important; padding: 0 16px; background: var(--surface); border: 0; color: var(--text); font-size: 16px; font-weight: 600; }
+.tab-nav { background: none; border-bottom: 2px solid var(--border); padding: 0 max(4px, calc((100% - var(--sirina)) / 2 + 4px)); }
+.cat-tabs { border-bottom: 2px solid var(--border); padding-block: 0; }
+.tab-btn, .cat-tab { font-size: 16px; font-weight: 600; }
+td { font-size: 16px; }
+td.winner, td.film-title, .td-winner, .td-champ, .td-country { font-size: 21px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; }
+td.year, .td-season, .td-year, .td-score { font-size: 17px; font-weight: 800; }
+.td-gold, .td-silver, .td-bronze, .td-total { font-size: 18px; font-weight: 700; color: var(--text); }
+.td-total { color: var(--accent); }
+.nin-card, .m-card, .ath-card, .mob-card, .wc-card, .winner-card, .stat-card, .leg-card, .promena-card, .figure-card, .sport-card, .club-card, .record-card, .league-header, .city-card, .card { border-color: transparent !important; border-radius: 28px !important; }
+.m-card.highlight, .m-card.nasi, .mob-card.highlight, .mob-card.nasi, .winner-card.nasi-card, .nin-card.highlight, .ath-card.highlight { background: var(--accent-tint) !important; }
+.nin-card-winner, .m-winner, .m-champ, .m-name, .mob-winner, .ath-name { font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -1.1px; color: var(--accent); }
+.nin-card-year, .m-season, .mob-year { font-size: 17px; font-weight: 700; color: var(--text); }
+.nin-card-roman { font-size: 18px; font-weight: 700; }
+.nin-card-meta, .m-runner, .m-mvp, .m-scorer, .m-fact, .mob-detail, .mob-fact, .card-fact, .card-athletes { font-size: 16px; }
+.m-score, .ath-sport { font-size: 18px; font-weight: 700; color: var(--text); }
+.ath-desc { font-size: 16px; }
+.wc-name { font-size: 17px; }
+.wc-count, .stat-card .stat-value { font-size: 48px; line-height: 1; font-weight: 800; letter-spacing: -1px; }
+.section-title { font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -1.1px; color: var(--text); border: 0; }
+.note { font-size: 16px; border: 0; padding-inline: 0; }
+.cat-badge, .era-tag, .season-tag, .pos-tag, .tag-season, .status-tag, .promena-tag, .figure-tag, .tag, .region-tag { background: var(--tint) !important; border: 0 !important; border-radius: 14px !important; padding: 3px 10px !important; color: var(--text) !important; font-weight: 500; }
+.year-badge { background: none; border: 0; padding: 0; font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -1.6px; color: var(--text); }
+.card-list { gap: 10px !important; }
+.tab-btn, .cat-tab { color: var(--text); }
+.no-results, .empty { color: var(--text); }
+.wrap h2, .main h2 { font-size: 32px; line-height: 1.1; font-weight: 800; letter-spacing: -1.1px; color: var(--text); }
+.empty { grid-column: 1 / -1; }
+.btn[aria-pressed="true"], .btn.active, .btn.on { background: var(--accent); color: #fff; }
+/* ── PESME ───────────────────────────────────────────── */
+.vezba { display: flex; align-items: center; justify-content: center; min-height: 60px; padding: 0 30px; margin-bottom: 28px; background: var(--accent); color: #fff; border: 0; border-radius: 30px; font-size: 20px; font-weight: 700; text-decoration: none; width: fit-content; cursor: pointer; }
+.vezba:hover { background: var(--accent-dark); }
+.wrap h2 { margin-bottom: 14px; }
+.naslepo { background: var(--surface); border-radius: 32px; padding: 28px 30px 30px; margin-bottom: 34px; }
+.naslepo h2 { margin-bottom: 8px; }
+.naslepo p { font-size: 18px; line-height: 1.5; max-width: 62ch; }
+.naslepo .vezba { margin: 0; }
+.naslepo .dugmad { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.naslepo .sporedno { background: var(--tint); color: var(--text); }
+.naslepo .sporedno:hover { background: var(--bg); }
+.resenje { background: var(--tint); border-radius: 20px; padding: 18px 22px 20px; margin-top: 18px; }
+.resenje strong { display: block; font-size: 40px; line-height: 1.05; font-weight: 800; letter-spacing: -1.4px; margin-bottom: 6px; overflow-wrap: break-word; }
+.pesma { padding: 22px 24px 24px; }
+.pesma .item-q, .pesma .item-title, .pesma .item-sub { display: block; }
+.pesma .item-title { font-size: 32px; line-height: 1.05; letter-spacing: -1.1px; }
+.pesma .srpski { font-size: 17px; line-height: 1.35; margin-top: 4px; }
+.pesma dl { margin-top: 14px; }
+.pesma dl div { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 10px; padding: 7px 0; border-top: 1px solid var(--border); font-size: 16px; line-height: 1.35; }
+.pesma dt { color: var(--muted); }
+.pesma dd { font-weight: 600; }
+.slusaj { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.slusaj a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 22px; background: var(--accent); color: #fff; font-size: 16px; font-weight: 600; text-decoration: none; }
+.slusaj a:hover { background: var(--accent-dark); }
+.slusaj a + a { background: var(--tint); color: var(--text); }
+.slusaj a + a:hover { background: var(--bg); }
+.pesma details { margin-top: 12px; background: var(--tint); border-radius: 20px; padding: 0 16px; }
+.pesma summary { padding: 0; display: flex; align-items: center; justify-content: space-between; list-style: none; min-height: 48px; font-size: 17px; font-weight: 700; cursor: pointer; }
+.pesma summary::-webkit-details-marker { display: none; }
+.pesma summary::after { content: ''; width: 9px; height: 9px; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+.pesma details[open] summary::after { transform: rotate(225deg); }
+.pesma details p { font-size: 17px; line-height: 1.55; padding-bottom: 14px; }
+@media (max-width: 700px) { .vezba { width: 100%; } .naslepo { padding: 22px 20px 22px; border-radius: 28px; } .resenje strong { font-size: 32px; } }
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Navigacija">
+  <a href="../../index.html" class="header-back">&#8592; Pub Quiz</a>
+  <a href="../../index.html#muzika">Muzika</a>
+</nav>
+<header class="page-head">
+  <div>
+    <h1>Muzika iz Diznijevih filmova</h1>
+    <p>Čuješ pesmu, znaš naslov, film i ko peva.</p>
+  </div>
+  <img src="../../assets/img/crtezi/muzika.svg" alt="" width="124" height="124">
+</header>
+
+<main class="wrap">
+  <p class="intro">Na kvizu puste pesmu, a mogu da puste i originalnu i srpsku verziju. Zato uz svaku piše po čemu se prepoznaje, a srpski naslov i snimak stoje tamo gde su nađeni. Dugmad otvaraju pretragu na YouTube-u, a prava pesma je obično pri vrhu.</p>
+  <a class="vezba" href="../../kviz/index.html?k=dizni">Vežbaj pitanja</a>
+
+  <section class="naslepo" aria-labelledby="naslepoNaslov">
+    <h2 id="naslepoNaslov">Pogodi po sluhu</h2>
+    <p id="naslepoOpis">Neka jedno od vas drži telefon i pušta, a ostali ne gledaju u ekran. Na YouTube-u se vidi naslov.</p>
+    <div id="resenje" role="status"></div>
+    <div class="dugmad" id="naslepoDugmad"><button class="vezba" data-radi="nova">Izvuci pesmu</button></div>
+  </section>
+
+  <h2>Sve pesme</h2>
+  <div class="controls" id="controls">
+    <input type="search" class="search" id="search" placeholder="Pretraži pesmu, film ili pevača" aria-label="Pretraži pesmu, film ili pevača">
+    <button class="btn active" data-f="">Sve</button>
+    <button class="btn" data-f="klasici">1937–1977.</button>
+    <button class="btn" data-f="devedesete">1988–1999.</button>
+    <button class="btn" data-f="dvehiljadite">2000–2010.</button>
+    <button class="btn" data-f="novi">Od 2013.</button>
+    <button class="btn" data-f="oskar">Dobile Oskara</button>
+    <button class="btn" data-f="pop">Imaju pop verziju</button>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="karte" id="list"></div>
+</main>
+
+<footer><a href="../../kviz/index.html?k=dizni">Vežbaj pitanja o Diznijevoj muzici</a></footer>
+
+<script>
+// t: naslov, sr: srpski naslov (samo ako je potvrđen u izvoru), bezSrpske: na YouTube-u nije nađena srpska verzija, org: naslov filma na engleskom, q: po čemu se prepoznaje
+var DATA = [
+  { f: 'klasici', t: 'Heigh-Ho', film: 'Snežana i sedam patuljaka', org: 'Snow White and the Seven Dwarfs', g: 1937,
+    q: 'Muški hor na poslu, koračnica',
+    peva: 'Patuljci, svi osim Ćutka, koji ne govori',
+    desc: 'Patuljci je pevaju dok se vraćaju iz rudnika. Muziku je napisao Frenk Čerčil, a tekst Lari Mori. Iz istog filma su „Whistle While You Work“ i „Someday My Prince Will Come“, obe peva Snežana.',
+    fact: 'Snežana je prvi američki film čija je muzika izašla i na ploči.' },
+  { f: 'klasici', t: 'Someday My Prince Will Come', bezSrpske: 1, film: 'Snežana i sedam patuljaka', org: 'Snow White and the Seven Dwarfs', g: 1937,
+    q: 'Visok, starinski ženski glas, spor valcer',
+    peva: 'Snežana (Adrijana Kazeloti)',
+    desc: 'Snežana je peva patuljcima pred spavanje. Melodija je kasnije postala džez standard, pa može da se pusti i bez reči: najpoznatije je snimanje Majlsa Dejvisa iz 1961.' },
+  { f: 'klasici', t: 'When You Wish Upon a Star', sr: 'Želju kad pod zvezdom sniš', film: 'Pinokio', org: 'Pinocchio', g: 1940, oskar: 1,
+    q: 'Nežan muški glas sa horom, prati Diznijev dvorac na početku filmova',
+    peva: 'Cvrčak Džimini (Klif Edvards)',
+    desc: 'Peva se na početku i na kraju filma. Od osamdesetih melodija prati i Diznijev znak sa dvorcem, pa je mnogi znaju a da film nisu gledali. Napisali su je Li Harlin i Ned Vošington.',
+    fact: 'Ovo je prva Diznijeva pesma koja je dobila Oskara. Na sledećeg za pesmu iz crtaća Dizni je čekao do „Male sirene“, skoro pola veka.' },
+  { f: 'klasici', t: 'Baby Mine', film: 'Dambo', org: 'Dumbo', g: 1941,
+    q: 'Uspavanka, spor i tužan ženski glas',
+    peva: 'Beti Nojz',
+    desc: 'Damboova mama je zatvorena i kroz rešetke ga ljulja surlom. Pesma je bila nominovana za Oskara.' },
+  { f: 'klasici', t: 'Bibbidi-Bobbidi-Boo', sr: 'Bibidi bobidi bu', film: 'Pepeljuga', org: 'Cinderella', g: 1950,
+    q: 'Vesela starija žena peva izmišljene, čarobne reči',
+    peva: 'Dobra vila (Verna Felton)',
+    desc: 'Vila uz ovu pesmu pretvara bundevu u kočiju. Bila je nominovana za Oskara. Na Diznijevom koncertu u Beogradu otpevala ju je Gorica Popović.' },
+  { f: 'klasici', t: 'A Dream Is a Wish Your Heart Makes', sr: 'Želja je glas tvog srca', film: 'Pepeljuga', org: 'Cinderella', g: 1950,
+    q: 'Nežna balada, ženski glas, uz ptičice i miševe',
+    peva: 'Pepeljuga (Ilin Vuds)',
+    desc: 'Pepeljuga je peva ujutru, kad se probudi. Na koncertu u Beogradu pevala ju je Nevena Božović.' },
+  { f: 'klasici', t: 'You Can Fly!', bezSrpske: 1, film: 'Petar Pan', org: 'Peter Pan', g: 1953,
+    q: 'Hor, sve brže, kao da poleće',
+    peva: 'Hor Džada Konlona i The Mellomen',
+    desc: 'Petar, Vendi, Džon i Majkl poleću iznad Londona. Napisali su je Semi Kan i Semi Fejn. Iz istog filma je i „The Second Star to the Right“.' },
+  { f: 'klasici', t: 'He’s a Tramp', bezSrpske: 1, film: 'Maza i Lunja', org: 'Lady and the Tramp', g: 1955,
+    q: 'Zavodljiv džez, ženski glas, a psi zavijaju kao pratnja',
+    peva: 'Pegi Li',
+    desc: 'Peva je Peg, keruša iz šinteraja, o Lunji. Pegi Li je sa Sonijem Berkom napisala pesme za film i dala glas za četiri lika, među njima i sijamskim mačkama u „The Siamese Cat Song“.' },
+  { f: 'klasici', t: 'Bella Notte', film: 'Maza i Lunja', org: 'Lady and the Tramp', g: 1955,
+    q: 'Harmonika i mandolina, italijanski restoran',
+    peva: 'Džordž Givot, kao Toni, vlasnik restorana',
+    desc: 'Čuvena scena sa špagetama: Maza i Lunja jedu isti špaget sa dva kraja i slučajno se poljube. Naslov na italijanskom znači „lepa noć“.' },
+  { f: 'klasici', t: 'Once Upon a Dream', film: 'Uspavana lepotica', org: 'Sleeping Beauty', g: 1959,
+    q: 'Valcer Čajkovskog sa rečima',
+    peva: 'Aurora (Meri Kosta) i princ Filip (Bil Širli)',
+    pop: 'Lana Del Rej, za film „Grdana“ (Maleficent, 2014), sporo i mračno',
+    desc: 'Aurora u šumi igra sa životinjama i sreće princa. Muzika filma je prerađena iz baleta „Uspavana lepotica“ Petra Iljiča Čajkovskog.',
+    fact: 'Ako u muzičkoj rundi pitaju ko je komponovao ovu melodiju, odgovor je Čajkovski.' },
+  { f: 'klasici', t: 'Cruella De Vil', bezSrpske: 1, film: '101 dalmatinac', org: 'One Hundred and One Dalmatians', g: 1961,
+    q: 'Klavir i bluz, muškarac se podsmeva zloj ženi',
+    peva: 'Rodžer, vlasnik dalmatinaca',
+    desc: 'Rodžer je kompozitor i pesmu smisli za svojim klavirom, dok Kruela ulazi u kuću. Na kraju filma ta pesma postane hit na radiju. Napisao ju je Mel Leven.' },
+  { f: 'klasici', t: 'The Bare Necessities', film: 'Knjiga o džungli', org: 'The Jungle Book', g: 1967,
+    q: 'Dubok, opušten muški glas, diksilend',
+    peva: 'Medved Balu (Fil Haris), sa Moglijem',
+    desc: 'Balu objašnjava Mogliju da za sreću treba malo. Bila je nominovana za Oskara. Napisao ju je Teri Gilkison, a sve ostale pesme u filmu braća Šerman.',
+    fact: 'Na beogradskom koncertu se iz ovog filma pevala „Medo, gde si ti“.' },
+  { f: 'klasici', t: 'I Wan’na Be Like You', film: 'Knjiga o džungli', org: 'The Jungle Book', g: 1967,
+    q: 'Sving, truba i sket, hrapav muški glas',
+    peva: 'Kralj Luj (Luj Prima)',
+    desc: 'Orangutan hoće da postane čovek i traži od Moglija tajnu vatre. Luj Prima je bio pevač i trubač iz Nju Orleansa. Pesma je delo braće Šerman.',
+    fact: 'Lešinari iz istog filma liče na Bitlse. Trebalo je da im Bitlsi pozajme glasove, ali je Džon Lenon to odbio.' },
+  { f: 'klasici', t: 'Ev’rybody Wants to Be a Cat', bezSrpske: 1, film: 'Mačke iz visokog društva', org: 'The Aristocats', g: 1970,
+    q: 'Džez džem-sešn, više glasova, na kraju ludnica',
+    peva: 'Džez mačor (Sketmen Kroters), Tomas O’Mali (Fil Haris) i Vojvotkinja (Robi Lester)',
+    desc: 'Mačke u Parizu sviraju dok se ne provali pod. Fil Haris je isti glas kao Balu iz „Knjige o džungli“. Naslovnu pesmu filma peva Moris Ševalije.' },
+  { f: 'klasici', t: 'Oo-De-Lally', bezSrpske: 1, film: 'Robin Hud', org: 'Robin Hood', g: 1973,
+    q: 'Kantri, muški glas i gitara, neko pripoveda priču',
+    peva: 'Petao trubadur Alan-a-Dejl (Rodžer Miler)',
+    desc: 'Otvara priču o Robinu Hudu, ovog puta liscu. Rodžer Miler je kantri pevač, poznat po „King of the Road“. Iz istog filma je i „Love“, koju peva Nensi Adams, nominovana za Oskara.',
+    fact: 'Ubrzana melodija iz ovog filma, „Whistle Stop“, postala je „Hampster Dance“, jedna od prvih internet šala, sa hrčcima koji igraju.' },
+  { f: 'klasici', t: 'Winnie the Pooh', bezSrpske: 1, film: 'Vini Pu', org: 'The Many Adventures of Winnie the Pooh', g: 1977,
+    q: 'Nežan hor, dečja pesmica o medvedu',
+    peva: 'Diznijev studijski hor',
+    desc: 'Braća Šerman, isti autori kao za „Knjigu o džungli“ i „Meri Popins“. Iz filma je i „The Wonderful Thing About Tiggers“, koju peva Tigar.' },
+
+  { f: 'devedesete', t: 'Why Should I Worry?', bezSrpske: 1, film: 'Oliver i družina', org: 'Oliver & Company', g: 1988,
+    q: 'Pop-rok osamdesetih, poznat muški glas sa klavirom',
+    peva: 'Pas Dodžer (Bili Džoel)',
+    desc: '„Oliver Tvist“ sa mačetom i psima u Njujorku. Bili Džoel pozajmljuje glas i peva. Uvodnu pesmu „Once Upon a Time in New York City“ peva Hjui Luis, a „Perfect Isn’t Easy“ Bet Midler, kao pudlica Džordžet.' },
+  { f: 'devedesete', t: 'Under the Sea', sr: 'Pod morem tim', film: 'Mala sirena', org: 'The Little Mermaid', g: 1989, oskar: 1,
+    q: 'Kalipso, karipski ritam i naglasak',
+    peva: 'Rak Sebastijan (Semjuel E. Rajt)',
+    desc: 'Sebastijan pokušava da ubedi Arijel da je pod vodom lepše nego na kopnu. Muzika Alan Menken, tekst Hauard Ešman.',
+    fact: 'Sa „Malom sirenom“ počinje takozvana Diznijeva renesansa, niz velikih mjuzikala koji traje do „Tarzana“ 1999.' },
+  { f: 'devedesete', t: 'Part of Your World', sr: 'Tvoj biću svet', film: 'Mala sirena', org: 'The Little Mermaid', g: 1989,
+    q: 'Devojka nabraja svoje predmete i sanja o kopnu',
+    peva: 'Arijel (Džodi Benson). U srpskoj verziji filma iz 2023. Irina Arsenijević',
+    pop: 'Hali Bejli, igrani film iz 2023.',
+    desc: 'Arijel je u pećini, među stvarima sa brodova. Pesma je umalo izbačena, jer su se deca na probnoj projekciji vrpoljila. Autori su se izborili da ostane.' },
+  { f: 'devedesete', t: 'Kiss the Girl', film: 'Mala sirena', org: 'The Little Mermaid', g: 1989,
+    q: 'Spor kalipso, žabe i cvrčci, romantično',
+    peva: 'Rak Sebastijan (Semjuel E. Rajt)',
+    desc: 'Princ Erik i Arijel su u čamcu, a ona je bez glasa. Sebastijan nagovara Erika da je poljubi. I ova pesma je bila nominovana za Oskara, ali je pobedila „Under the Sea“.' },
+  { f: 'devedesete', t: 'Poor Unfortunate Souls', sr: 'Duša nesrećnih', film: 'Mala sirena', org: 'The Little Mermaid', g: 1989,
+    q: 'Dubok, teatralan ženski glas, zla i zabavna',
+    peva: 'Morska veštica Ursula (Pet Kerol)',
+    desc: 'Ursula nagovara Arijel da joj da glas u zamenu za noge. Na koncertu u Beogradu pevala ju je Zejna.' },
+  { f: 'devedesete', t: 'Beauty and the Beast', film: 'Lepotica i zver', org: 'Beauty and the Beast', g: 1991, oskar: 1,
+    q: 'Spora balada o staroj priči, ples u žutoj haljini',
+    peva: 'Gospođa Pots, čajnik (Andžela Lensberi)',
+    pop: 'Selin Dion i Pibo Brajson (1991); Arijana Grande i Džon Ledžend (2017)',
+    desc: 'Bel i Zver plešu u velikoj sali. Lensberijeva je pesmu snimila praktično iz prvog pokušaja. Autori su Alan Menken i Hauard Ešman.',
+    fact: 'Dizni je Pibu Brajsona doveo zato što nije verovao da bi Selin Dion sama privukla dovoljno publike u Americi.' },
+  { f: 'devedesete', t: 'Be Our Guest', film: 'Lepotica i zver', org: 'Beauty and the Beast', g: 1991,
+    q: 'Kabare, muškarac sa francuskim naglaskom, sve brže',
+    peva: 'Svećnjak Lumijer (Džeri Orbah) i gospođa Pots (Andžela Lensberi)',
+    desc: 'Posuđe i pribor priređuju večeru za Bel. Nominovana za Oskara, kao i „Belle“, uvodna pesma u kojoj peva celo selo.',
+    fact: 'Džeri Orbah je kasnije godinama igrao detektiva Lenija Briskoa u seriji „Red i zakon“.' },
+  { f: 'devedesete', t: 'Gaston', film: 'Lepotica i zver', org: 'Beauty and the Beast', g: 1991,
+    q: 'Kafanska pesma, hor hvali jednog čoveka',
+    peva: 'Lefu (Džesi Korti) i Gaston (Ričard Vajt)',
+    desc: 'Lefu teši Gastona jer ga je Bel odbila, pa cela kafana peva koliko je divan.' },
+  { f: 'devedesete', t: 'A Whole New World', sr: 'Novi svet', film: 'Aladin', org: 'Aladdin', g: 1992, oskar: 1,
+    q: 'Duet, let na ćilimu',
+    peva: 'Aladin (Bred Kejn) i Jasmin (Lea Salonga)',
+    pop: 'Pibo Brajson i Redžina Bel (1992); Zejn i Zavija Vord (2019)',
+    desc: 'Muzika Alan Menken, tekst Tim Rajs. Lea Salonga kasnije peva i kao Mulan.',
+    fact: 'Verzija Piba Brajsona i Redžine Bel je sa prvog mesta u Americi skinula „I Will Always Love You“ Vitni Hjuston, posle rekordnih 14 nedelja.' },
+  { f: 'devedesete', t: 'Friend Like Me', sr: 'Prijatelja dva (crtać), Vakog druga nećeš imati (na koncertu)', film: 'Aladin', org: 'Aladdin', g: 1992,
+    q: 'Brz sving, muškarac stalno menja glasove',
+    peva: 'Duh iz lampe (Robin Vilijams)',
+    pop: 'Vil Smit, igrani film iz 2019.',
+    desc: 'Duh pokazuje šta sve ume. Bila je nominovana za Oskara. Duh peva i „Prince Ali“, kad Aladin ulazi u grad kao princ.' },
+  { f: 'devedesete', t: 'Circle of Life', sr: 'Životni krug', film: 'Kralj lavova', org: 'The Lion King', g: 1994,
+    q: 'Počinje povikom na zulu jeziku',
+    peva: 'Karmen Tvili, a uvod Lebo M',
+    pop: 'Elton Džon',
+    desc: 'Izlazak sunca, životinje dolaze da vide malog Simbu. Muzika Elton Džon, tekst Tim Rajs. Za srpsku verziju se kao pevačica navodi Aleksandra Radović.',
+    fact: 'Uvodni povik u stvari samo najavljuje da dolazi lav.' },
+  { f: 'devedesete', t: 'I Just Can’t Wait to Be King', sr: 'Jedva čekam da postanem kralj', film: 'Kralj lavova', org: 'The Lion King', g: 1994,
+    q: 'Vesela pesma, peva dečak, a ptica mu protivreči',
+    peva: 'Mali Simba (Džejson Viver), Nala (Lora Vilijams) i Zazu (Rouan Atkinson)',
+    pop: 'Elton Džon',
+    desc: 'Simba i Nala beže Zazuu. Zazua igra Rouan Atkinson, dakle Mister Bin.' },
+  { f: 'devedesete', t: 'Hakuna Matata', sr: 'Hakuna matata', film: 'Kralj lavova', org: 'The Lion King', g: 1994,
+    q: 'Dva komičara, život bez brige',
+    peva: 'Timon (Nejtan Lejn), Pumba (Erni Sabela) i Simba (Džejson Viver, pa Džozef Vilijams)',
+    desc: 'Izraz je iz svahilija i znači „nema problema“. Dok pesma traje, Simba od lavića poraste u odraslog lava.',
+    fact: 'Odraslog Simbu peva Džozef Vilijams, pevač grupe Toto i sin kompozitora Džona Vilijamsa.' },
+  { f: 'devedesete', t: 'Can You Feel the Love Tonight', sr: 'Ljubav je u vazduhu', film: 'Kralj lavova', org: 'The Lion King', g: 1994, oskar: 1,
+    q: 'Ljubavna balada, Simba i Nala',
+    peva: 'Džozef Vilijams, Sali Dvorski i Kristl Edvards, uz Timona i Pumbu',
+    pop: 'Elton Džon, na odjavi filma',
+    desc: '„Kralj lavova“ je te godine imao tri pesme nominovane za Oskara: ovu, „Circle of Life“ i „Hakuna Matata“. Pobedila je ova. Elton Džon je za nju dobio i Gremi.' },
+  { f: 'devedesete', t: 'Be Prepared', sr: 'Na moj znak', film: 'Kralj lavova', org: 'The Lion King', g: 1994,
+    q: 'Preteći muški glas i hijene',
+    peva: 'Skar (Džeremi Ajrons), sa hijenama: Vupi Goldberg, Čič Marin i Džim Kamings',
+    desc: 'Skar hijenama objašnjava kako će uzeti presto. Na koncertu u Beogradu pevao ju je Marko Luis.' },
+  { f: 'devedesete', t: 'Colors of the Wind', film: 'Pokahontas', org: 'Pocahontas', g: 1995, oskar: 1,
+    q: 'Žena uči stranca da poštuje prirodu',
+    peva: 'Pokahontas (Džudi Kun)',
+    pop: 'Vanesa Vilijams, na odjavi filma',
+    desc: 'Muzika Alan Menken, tekst Stiven Švarc. Iz istog filma je i „Just Around the Riverbend“, takođe peva Džudi Kun.' },
+  { f: 'devedesete', t: 'You’ve Got a Friend in Me', sr: 'Za tebe tu sam ja', film: 'Priča o igračkama', org: 'Toy Story', g: 1995,
+    q: 'Hrapav muški glas i klavir, o drugarstvu',
+    peva: 'Rendi Njuman',
+    pop: 'Džipsi Kings, na španskom, u trećem filmu',
+    desc: 'Pixarov film u Diznijevoj distribuciji, pa može da se pojavi u ovoj temi. Pesma je bila nominovana za Oskara, ali ga nije dobila.' },
+  { f: 'devedesete', t: 'Someday', bezSrpske: 1, film: 'Zvonar Bogorodičine crkve', org: 'The Hunchback of Notre Dame', g: 1996,
+    q: 'Pop balada na odjavi, muška ili ženska vokalna grupa',
+    peva: 'Na odjavi: All-4-One u Americi, Eternal u Britaniji',
+    desc: 'Iz istog filma su „Hellfire“, koju peva zli Frolo (Toni Džej), „Out There“ (Tom Hals kao Kvazimodo) i „God Help the Outcasts“ (Hajdi Molenhauer kao Esmeralda, a Bet Midler na albumu). Autori su Menken i Švarc.' },
+  { f: 'devedesete', t: 'Go the Distance', bezSrpske: 1, film: 'Herkules', org: 'Hercules', g: 1997,
+    q: 'Mladić sanja da nađe gde pripada, sve jače',
+    peva: 'Mladi Herkules (Rodžer Bart)',
+    pop: 'Majkl Bolton; na španskom Riki Martin',
+    desc: 'Nominovana za Oskara, ali je te godine pobedila „My Heart Will Go On“ iz „Titanika“. Muzika Alan Menken, tekst Dejvid Zipel.' },
+  { f: 'devedesete', t: 'Zero to Hero', film: 'Herkules', org: 'Hercules', g: 1997,
+    q: 'Gospel, pet ženskih glasova, brzo',
+    peva: 'Muze',
+    desc: 'Muze, kao grčki hor koji peva gospel, prepričavaju kako je Herkules postao slavan. Iste pevačice pevaju i „The Gospel Truth“ na početku.' },
+  { f: 'devedesete', t: 'I Won’t Say (I’m in Love)', bezSrpske: 1, film: 'Herkules', org: 'Hercules', g: 1997,
+    q: 'Zvuči kao ženske grupe iz šezdesetih, žena poriče da je zaljubljena',
+    peva: 'Meg (Suzan Igan), sa Muzama',
+    desc: 'Meg tvrdi da nije zaljubljena, a Muze joj ne veruju.' },
+  { f: 'devedesete', t: 'I’ll Make a Man Out of You', bezSrpske: 1, film: 'Mulan', org: 'Mulan', g: 1998,
+    q: 'Vojnička obuka, bubnjevi i muški hor',
+    peva: 'Kapetan Šang (Doni Ozmond)',
+    pop: 'Džeki Čen, na kineskom',
+    desc: 'Šang od nespretnih regruta pravi vojsku, a Mulan se među njima krije kao muškarac. Napisali su je Metju Vajlder i Dejvid Zipel.',
+    fact: 'Metju Vajlder je onaj isti pevač koji je 1983. imao hit „Break My Stride“.' },
+  { f: 'devedesete', t: 'Reflection', bezSrpske: 1, film: 'Mulan', org: 'Mulan', g: 1998,
+    q: 'Devojka gleda svoj odraz, tiha balada',
+    peva: 'Mulan (Lea Salonga)',
+    pop: 'Kristina Agilera, njen prvi solo singl',
+    desc: 'Mulan peva posle propalog susreta sa provodadžikom. Lea Salonga je bila i Jasmin u „Aladinu“.',
+    fact: 'Agilera je posao dobila jer je pogodila jedan vrlo visok ton. Nazvala ga je „ton koji mi je promenio život“.' },
+  { f: 'devedesete', t: 'You’ll Be in My Heart', film: 'Tarzan', org: 'Tarzan', g: 1999, oskar: 1,
+    q: 'Prepoznatljiv muški glas i bubnjevi, uspavanka',
+    peva: 'Glen Klouz (majka Kala) i Fil Kolins',
+    pop: 'Fil Kolins, na odjavi filma',
+    desc: 'Kala uspavljuje malog Tarzana. Kolins je napisao i otpevao pesme u filmu, i to još na francuskom, nemačkom, italijanskom i španskom.' },
+  { f: 'devedesete', t: 'Strangers Like Me', bezSrpske: 1, film: 'Tarzan', org: 'Tarzan', g: 1999,
+    q: 'Fil Kolins, brža, radoznala',
+    peva: 'Fil Kolins',
+    desc: 'Tarzan upoznaje Džejn i uči o ljudima. Kolins peva i „Two Worlds“ i „Son of Man“, pa kad čuješ njegov glas prvo pomisli na „Tarzana“, a onda na „Brata medveda“.' },
+
+  { f: 'dvehiljadite', t: 'My Funny Friend and Me', bezSrpske: 1, film: 'The Emperor’s New Groove', org: 'The Emperor’s New Groove', g: 2000,
+    q: 'Sting, mirna pop pesma o prijateljstvu',
+    peva: 'Sting, na odjavi filma',
+    desc: 'Film o caru Kusku koga pretvore u lamu. Uvodnu „Perfect World“ peva Tom Džons. Iz ranije verzije filma ostala je samo na albumu „Snuff Out the Light“, koju peva Erta Kit.' },
+  { f: 'dvehiljadite', t: 'If I Didn’t Have You', bezSrpske: 1, film: 'Čudovišta iz ormana', org: 'Monsters, Inc.', g: 2001, oskar: 1,
+    q: 'Dva drugara, kao stari mjuzikl',
+    peva: 'Sali (Džon Gudman) i Majk (Bili Kristal)',
+    desc: 'Pixarov film. Rendi Njuman je za ovu pesmu dobio svog prvog Oskara, posle petnaest nominacija bez pobede.' },
+  { f: 'dvehiljadite', t: 'Hawaiian Roller Coaster Ride', bezSrpske: 1, film: 'Lilo i Stič', org: 'Lilo & Stitch', g: 2002,
+    q: 'Havajska muzika i dečji hor, surfovanje',
+    peva: 'Mark Keali’i Ho’omalu i dečji hor škole Kamehameha',
+    desc: 'Lilo obožava Elvisa, pa se u filmu čuju njegove „Suspicious Minds“, „Heartbreak Hotel“, „Hound Dog“, „Stuck on You“ i „Devil in Disguise“. „Burning Love“ peva Vinona Džad, a „Can’t Help Falling in Love“ A-Teens.',
+    fact: 'Ako puste Elvisa u ovoj rundi, film je „Lilo i Stič“.' },
+  { f: 'dvehiljadite', t: 'I’m Still Here', bezSrpske: 1, film: 'Planeta s blagom', org: 'Treasure Planet', g: 2002,
+    q: 'Rok sa akustičnom gitarom, buntovan mladić',
+    peva: 'Džon Režnik iz grupe Goo Goo Dolls',
+    desc: '„Ostrvo s blagom“ u svemiru. Pesma ide uz sećanja na oca koji je otišao.' },
+  { f: 'dvehiljadite', t: 'Look Through My Eyes', bezSrpske: 1, film: 'Brat medved', org: 'Brother Bear', g: 2003,
+    q: 'Fil Kolins, umereni pop',
+    peva: 'Fil Kolins',
+    desc: 'Mladić Kenai se pretvori u medveda. Kolins peva i „On My Way“, a „Great Spirits“ na početku peva Tina Tarner.' },
+  { f: 'dvehiljadite', t: 'Almost There', bezSrpske: 1, film: 'Princeza i žabac', org: 'The Princess and the Frog', g: 2009,
+    q: 'Džez iz Nju Orleansa, žena mašta o svom restoranu',
+    peva: 'Tijana (Anika Noni Rouz)',
+    desc: 'Pesme je napisao Rendi Njuman. Za Oskara su bile nominovane dve: ova i „Down in New Orleans“, koju peva Dr. John. Zlikovac doktor Fasilije (Kit Dejvid) peva „Friends on the Other Side“.' },
+  { f: 'dvehiljadite', t: 'I See the Light', film: 'Zlatokosa i razbojnik', org: 'Tangled', g: 2010,
+    q: 'Nežan duet u čamcu, lampioni',
+    peva: 'Zlatokosa (Mendi Mur) i Flin (Zakari Livaj)',
+    desc: 'Muzika Alan Menken, tekst Glen Slejter. Nominovana za Oskara, a dobila Gremi. Zlatokosa peva i „When Will My Life Begin?“, a veštica Gotel (Dona Marfi) „Mother Knows Best“.' },
+
+  { f: 'novi', t: 'Let It Go', sr: 'Sad je kraj', film: 'Zaleđeno kraljevstvo', org: 'Frozen', g: 2013, oskar: 1,
+    q: 'Klavir na početku, pa snažan ženski glas',
+    peva: 'Elza (Idina Menzel). Na srpskom Jelena Gavrilović',
+    pop: 'Demi Lovato, na odjavi filma',
+    desc: 'Elza beži u planinu i gradi ledeni dvorac. Autori svih pesama su bračni par Kristen Anderson-Lopez i Robert Lopez.' },
+  { f: 'novi', t: 'Do You Want to Build a Snowman?', sr: 'Da li bi da praviš Sneška?', film: 'Zaleđeno kraljevstvo', org: 'Frozen', g: 2013,
+    q: 'Devojčica kuca na vrata, glas joj s godinama raste',
+    peva: 'Ana (Kristen Bel, a kao dete Ejgata Li Mon i Kejti Lopez)',
+    desc: 'Ana godinama zove Elzu da se igraju. U filmu su i „For the First Time in Forever“, duet „Love Is an Open Door“ (Ana i Hans) i „In Summer“, koju peva Sneško Olaf (Džoš Gad).',
+    fact: 'Kejti Lopez, koja peva malu Anu, ćerka je autora pesama.' },
+  { f: 'novi', t: 'Immortals', bezSrpske: 1, film: 'Big Hero 6', org: 'Big Hero 6', g: 2014,
+    q: 'Pop-pank, muški glas, himna',
+    peva: 'Fall Out Boy',
+    desc: 'Pesma ide dok Hiro i drugari prave opremu i postaju tim. U filmu niko od likova ne peva. Robot se zove Bejmaks.' },
+  { f: 'novi', t: 'Try Everything', bezSrpske: 1, film: 'Zootropola', org: 'Zootopia', g: 2016,
+    q: 'Šakira, vedar pop o tome da se ne odustaje',
+    peva: 'Gazela, pop zvezda (Šakira)',
+    desc: 'Među autorima je i Sia. Za drugi film iz 2025. Šakira je snimila „Zoo“, koju je napisala sa Edom Širanom i Blejkom Slatkinom.' },
+  { f: 'novi', t: 'How Far I’ll Go', sr: 'Pučine zov', film: 'Vajana', org: 'Moana', g: 2016,
+    q: 'Devojka peva o moru koje je zove',
+    peva: 'Vajana (Auli’i Kravaljo)',
+    pop: 'Alesija Kara, na odjavi filma',
+    desc: 'Napisao ju je Lin-Manuel Miranda, autor mjuzikla „Hamilton“. Nominovana za Oskara, ali je pobedila „City of Stars“ iz „La La Land“. U filmu je i „We Know the Way“ („Mi znamo put“), koju pevaju Miranda i Opetaja Foa’i.' },
+  { f: 'novi', t: 'You’re Welcome', sr: 'Nema na čemu', film: 'Vajana', org: 'Moana', g: 2016,
+    q: 'Dvejn Džonson se hvali, pola peva, pola repuje',
+    peva: 'Polubog Maui (Dvejn „Stena“ Džonson)',
+    pop: 'Džordan Fišer i Lin-Manuel Miranda',
+    desc: 'Maui nabraja šta je sve uradio za ljude, a usput krade Vajanin čamac.' },
+  { f: 'novi', t: 'Shiny', sr: 'Sjajni', film: 'Vajana', org: 'Moana', g: 2016,
+    q: 'Glem rok u stilu Dejvida Bouvija',
+    peva: 'Džinovska kraba Tamatoa (Džemejn Klement)',
+    desc: 'Tamatoa na leđima nosi sve što sija. Klement je pola novozelandskog dua Flight of the Conchords.' },
+  { f: 'novi', t: 'Remember Me', film: 'Koko i velika tajna', org: 'Coco', g: 2017, oskar: 1,
+    q: 'Meksička gitara, jednom kao uspavanka, jednom kao šou',
+    peva: 'Bendžamin Brat (Ernesto de la Kruz), a uspavanku Gael Garsija Bernal (Hektor)',
+    pop: 'Migel i Natalija Lafurkad',
+    desc: 'Pixarov film. Pesmu su napisali isti autori kao „Let It Go“. Iz filma je i „Un Poco Loco“.' },
+  { f: 'novi', t: 'Into the Unknown', film: 'Zaleđeno kraljevstvo 2', org: 'Frozen 2', g: 2019,
+    q: 'Glas iz daljine doziva sa četiri tona, a žena odgovara',
+    peva: 'Elza (Idina Menzel), a doziva norveška pevačica Aurora',
+    pop: 'Panic! at the Disco, na odjavi filma',
+    desc: 'Nominovana za Oskara. Iz istog filma su i „Show Yourself“ („Otkrij se“, Idina Menzel i Evan Rejčel Vud) i uspavanka „All Is Found“ („Tajna se zna“), a „Lost in the Woods“ peva Kristof (Džonatan Grof).' },
+  { f: 'novi', t: 'We Don’t Talk About Bruno', sr: 'Nema priče o Brunu', film: 'Enkanto', org: 'Encanto', g: 2021,
+    q: 'Latino ritam, svaki član porodice ima svoju strofu',
+    peva: 'Porodica Madrigal: Pepa, Feliks, Dolores, Kamilo, Izabela i Mirabel',
+    desc: 'Napisao ju je Lin-Manuel Miranda. Bila je prva na listama u Americi i Britaniji, ali za Oskara nije ni prijavljena. Dizni je poslao „Dos Oruguitas“, koju na španskom peva Sebastijan Jatra.' },
+  { f: 'novi', t: 'Surface Pressure', sr: 'Stisak', film: 'Enkanto', org: 'Encanto', g: 2021,
+    q: 'Dubok ženski glas, regeton, teret na leđima',
+    peva: 'Snažna sestra Luiza (Džesika Darou)',
+    desc: 'Luiza je najjača u porodici i priznaje da joj je teško. Iz filma je i „What Else Can I Do?“ („Šta još može tu?“), koju peva Izabela.' },
+  { f: 'novi', t: 'This Wish', sr: 'Želja', film: 'Želja', org: 'Wish', g: 2023,
+    q: 'Moderna pop balada, devojka peva zvezdi',
+    peva: 'Aša (Arijana Deboz)',
+    desc: 'Film je napravljen za stogodišnjicu Diznija. Među autorima je Džulija Majkls. Zlog kralja Magnifika glumi i peva Kris Pajn.' },
+  { f: 'novi', t: 'Beyond', film: 'Vajana 2', org: 'Moana 2', g: 2024,
+    q: 'Vajana opet o moru, ali starija',
+    peva: 'Vajana (Auli’i Kravaljo)',
+    desc: 'Nastavak „How Far I’ll Go“, ali ovog puta bez Lin-Manuela Mirande. Napisale su je Abigejl Barlou i Emili Ber, sa Opetajom Foa’ijem. Maui u ovom filmu peva „Can I Get a Chee Hoo?“.' }
+];
+
+// „Šta“ i "sta" treba da nađu isto
+function bezKvacica(s) {
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'dj').replace(/’/g, "'");
+}
+
+function jutjub(tekst) {
+  return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(tekst.replace(/’/g, "'"));
+}
+function original(d) { return jutjub(d.t + ' ' + d.org + ' Disney song'); }
+function srpska(d) { return jutjub(d.t + ' ' + d.org + ' Serbian'); }
+
+function dugmadZaSlusanje(d) {
+  return '<div class="slusaj"><a href="' + original(d) + '" target="_blank" rel="noopener">Slušaj original</a>' +
+    (d.bezSrpske ? '' : '<a href="' + srpska(d) + '" target="_blank" rel="noopener">Slušaj na srpskom</a>') + '</div>';
+}
+
+var filter = '';
+
+function odgovara(d) { return !filter || d.f === filter || (filter === 'oskar' && d.oskar) || (filter === 'pop' && d.pop); }
+
+function buildItem(d) {
+  return '<article class="item pesma">' +
+    '<span class="item-q">' + d.q + '</span>' +
+    '<h3 class="item-title">' + d.t + '</h3>' +
+    '<span class="item-sub">' + d.film + ', ' + d.g + '.</span>' +
+    (d.sr ? '<p class="srpski">Na srpskom: ' + d.sr + '</p>' : '') +
+    '<dl><div><dt>U filmu</dt><dd>' + d.peva + '</dd></div>' +
+      (d.pop ? '<div><dt>Druge verzije</dt><dd>' + d.pop + '</dd></div>' : '') +
+      (d.oskar ? '<div><dt>Nagrada</dt><dd>Oskar za najbolju pesmu</dd></div>' : '') + '</dl>' +
+    dugmadZaSlusanje(d) +
+    '<details><summary>Još o pesmi</summary><p>' + d.desc + '</p>' + (d.fact ? '<p>' + d.fact + '</p>' : '') + '</details></article>';
+}
+
+function render() {
+  var q = bezKvacica(document.getElementById('search').value.trim());
+  var found = DATA.filter(function(d) {
+    var text = bezKvacica([d.q, d.t, d.sr || '', d.film, d.org, d.g, d.peva, d.pop || '', d.desc, d.fact || ''].join(' '));
+    return odgovara(d) && text.indexOf(q) >= 0;
+  });
+  document.getElementById('count').textContent = 'Pesama: ' + found.length;
+  document.getElementById('list').innerHTML = found.map(buildItem).join('') || '<p class="empty">Nema rezultata. Probaj kraću reč.</p>';
+}
+
+document.getElementById('search').addEventListener('input', render);
+document.getElementById('controls').addEventListener('click', function(e) {
+  var btn = e.target.closest('.btn');
+  if (!btn) return;
+  this.querySelectorAll('.btn').forEach(function(b) { b.classList.toggle('active', b === btn); });
+  filter = btn.dataset.f;
+  render();
+});
+render();
+
+// Pogodi po sluhu: pesme idu redom iz promešanog špila, pa se ne ponavljaju dok se ne potroše
+var spil = [], pesma = null;
+function izvuci() {
+  if (!spil.length) {
+    spil = DATA.slice();
+    for (var i = spil.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1)), t = spil[i];
+      spil[i] = spil[j]; spil[j] = t;
+    }
+  }
+  pesma = spil.pop();
+}
+function prikaziNaslepo(otkriveno) {
+  document.getElementById('resenje').innerHTML = otkriveno
+    ? '<div class="resenje"><strong>' + pesma.t + '</strong><p>' + pesma.film + ', ' + pesma.g + '. ' + (pesma.sr ? 'Na srpskom: ' + pesma.sr + '. ' : '') + '</p><p>U filmu peva: ' + pesma.peva + '.</p></div>'
+    : '';
+  document.getElementById('naslepoDugmad').innerHTML =
+    (otkriveno ? '' : '<a class="vezba" target="_blank" rel="noopener" href="' + original(pesma) + '">Pusti pesmu</a><button class="vezba sporedno" data-radi="otkrij">Pokaži odgovor</button>') +
+    '<button class="vezba' + (otkriveno ? '' : ' sporedno') + '" data-radi="nova">Sledeća pesma</button>';
+}
+document.getElementById('naslepoDugmad').addEventListener('click', function(e) {
+  var btn = e.target.closest('button');
+  if (!btn) return;
+  if (btn.dataset.radi === 'nova') izvuci();
+  prikaziNaslepo(btn.dataset.radi === 'otkrij');
+  this.querySelector('.vezba').focus();
+});
+</script>
+</body>
+</html>

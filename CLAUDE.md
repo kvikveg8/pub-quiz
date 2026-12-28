@@ -100,6 +100,7 @@ pub-quiz/
 │       └── indija/index.html         ✅ implemented
 │
 ├── muzika/
+│   ├── dizni/                    # Songs from Disney films, with links to listen
 │   ├── clash/                    # The Clash: albums, songs to recognise, cards (quiz of 30 December 2026)
 │   ├── evrovizija/               # Winners, our entries, records
 │   ├── kompozitori/
@@ -324,6 +325,8 @@ Stoje u `var SLIKE` u `kviz/index.html`, odvojeno od `QB`, i sama se dodaju svoj
 `film/reditelji`, `film/citati`, `film/detalji`, `film/hajdeDaSeVolimo` (uz to i `FILMOVI` na vrhu), `film/doomsday`, `muzika/clash` (uz to `ALBUMI` i `PESME` na vrhu), `knjizevnost/srpskiPisci`, `muzika/kompozitori`, `svastara1/zivotinje`, `svastara1/hrana`, `svastara1/mitologija`, `svastara1/brendovi`, `svastara1/rekordi`, `svastara1/jezici`, `svastara2/pronalasci`, `svastara2/bogovi`, `sport/tenis`, `sport/formula1`, `sport/evropskoprvenstvo`, `sport/zlatneekipe` i `sport/pravila` imaju isti kod: `DATA` sa poljima `q` (pitanje), `tag`, `title` (odgovor), `sub`, `f` (filter), `info`, `desc`, `fact`, a prikaz je `<details>`. Nova stavka je samo nov objekat u `DATA`. Kartica izgleda kao pitanje i odgovor: `q` je manje i sivo, `title` najveći, ispod je `sub`. Pitanje ne sme da sadrži odgovor i mora imati samo jedan tačan. U `film/detalji` su ista pitanja kao na početku liste `film` u kvizu, pa ispravku uneti na oba mesta. U `film/citati` nema `q`, jer je naslov sam citat. U `film/citati` film sme da stoji samo u `info`, `desc` i `fact`, jer se oni vide tek kad se kartica otvori.
 
 `istorija/predsednici` je ista takva stranica, uz `SPISKOVI` na vrhu i `PREDSEDNICI` (svih 47 redom) na dnu. Najstariji i živi predsednici zastarevaju.
+
+`muzika/dizni` ima svoj oblik: `t` (naslov), `sr` (srpski naslov, samo ako je potvrđen u izvoru), `film`, `q` (po čemu se prepoznaje), `peva`, `pop`, `bezSrpske` (nema srpske verzije na YouTube-u, pa nema ni dugmeta). Dugmad za slušanje su pretraga na YouTube-u, sastavljena od tih polja.
 
 U `film/doomsday` kartice sa `f: 'osnovno'` ne smeju da otkriju radnju: samo one se vide dok se ne pritisne „Prikaži radnju i kraj“.
 

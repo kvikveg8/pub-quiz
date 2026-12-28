@@ -1,5 +1,5 @@
 // Povećaj broj verzije kad dodaš novu stranicu na spisak ili promeniš ovaj fajl.
-var CACHE = 'pubquiz-v17';
+var CACHE = 'pubquiz-v18';
 var PRECACHE = [
   './',
   'manifest.json',
@@ -55,6 +55,7 @@ var PRECACHE = [
   'kviz/index.html',
   'plan/index.html',
   'assets/img/crtezi/plan.svg',
+  'muzika/dizni/index.html',
   'muzika/clash/index.html',
   'muzika/evrovizija/index.html',
   'muzika/kompozitori/index.html',
