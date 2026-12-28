@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Clash — Pub Quiz</title>
+<link rel="manifest" href="../../manifest.json">
+<meta name="theme-color" content="#c3cdfb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pub Quiz">
+<link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+:root {
+  --bg: #c3cdfb;
+  --tint: #eef1fe;
+  --tamnija: #98a8f2;
+  --surface: #ffffff;
+  --surface2: #eef1fe;
+  --surface3: #eef1fe;
+  --accent: #2b2340;
+  --accent-dark: #15102a;
+  --accent-tint: #eef1fe;
+  --text: #1f1830;
+  --muted: #564e66;
+  --border: rgba(43, 35, 64, 0.14);
+  --border2: rgba(43, 35, 64, 0.26);
+  --hover: #eef1fe;
+  --sirina: 1180px;
+}
+body { background: var(--bg); color: var(--text); font-family: 'Libre Franklin', system-ui, sans-serif; min-height: 100vh; line-height: 1.5; }
+button, input { font-family: inherit; }
+
+.wrap { max-width: var(--sirina); margin: 0 auto; padding: 24px 20px 60px; }
+.intro { font-size: 16px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; max-width: 65ch; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+.search { flex: 1 1 220px; background: var(--surface); border: 1px solid var(--border2); border-radius: 6px; padding: 10px 14px; color: var(--text); font-size: 16px; }
+.search::placeholder { color: var(--muted); }
+.btn { background: none; border: 1px solid var(--border2); border-radius: 6px; color: var(--muted); padding: 9px 13px; font-size: 15px; cursor: pointer; }
+.btn:hover { color: var(--text); border-color: var(--accent); }
+.btn.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.count { font-size: 15px; color: var(--muted); margin-bottom: 12px; }
+.empty { color: var(--muted); padding: 40px 0; text-align: center; }
+footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2); font-size: 15px; color: var(--muted); }
+footer a { color: var(--accent); }
+
+@media (max-width: 600px) {
+
+  .wrap { padding: 18px 14px 48px; }
+  .search { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ── ZAJEDNIČKO: zaglavlje, dugmad, fokus ── */
+body { line-height: 1.5; background: var(--bg); color: var(--text); }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.topbar, .page-head { padding-inline: max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.topbar { position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; min-height: 54px; background: var(--bg); }
+.topbar a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; font-weight: 600; }
+.topbar a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 6px; padding-bottom: 20px; }
+.page-head h1 { font-size: 60px; line-height: 1.02; font-weight: 800; letter-spacing: -2.4px; text-wrap: balance; }
+.page-head p { font-size: 20px; line-height: 1.35; margin-top: 8px; }
+.page-head img { width: 124px; height: 124px; flex-shrink: 0; }
+@media (max-width: 600px) { .page-head { gap: 14px; padding-bottom: 14px; } .page-head h1 { font-size: 36px; letter-spacing: -1.4px; } .page-head p { font-size: 17px; } .page-head img { width: 88px; height: 88px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.karte { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; gap: 14px; align-items: start; }
+.item { background: var(--surface); border-radius: 28px; }
+.item[open] { grid-column: 1 / -1; }
+.item summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) 14px; gap: 0 14px; padding: 22px 24px 24px; border-radius: 28px; }
+.item summary::-webkit-details-marker { display: none; }
+.item summary::after { content: ''; grid-column: 2; grid-row: 1 / span 4; align-self: center; width: 10px; height: 10px; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform 0.15s; }
+.item[open] summary::after { transform: rotate(225deg); }
+.item-q { grid-column: 1; color: var(--muted); font-size: 16px; line-height: 1.35; font-weight: 500; }
+.item-title { grid-column: 1; font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -1.8px; margin: 6px 0 5px; overflow-wrap: break-word; }
+.item-title.duze { font-size: 32px; line-height: 1.05; letter-spacing: -1.1px; }
+.item-sub { grid-column: 1; font-size: 19px; line-height: 1.3; font-weight: 700; }
+.item-tag { grid-column: 1; color: var(--muted); font-size: 16px; margin-top: 2px; }
+.item-body { padding: 0 24px 26px; }
+.item-body p { font-size: 18px; line-height: 1.6; max-width: 68ch; }
+.item-info { font-weight: 600; margin-bottom: 8px; }
+.item-fact { background: var(--tint); border-radius: 20px; padding: 16px 20px; margin-top: 16px; }
+@media (max-width: 1000px) { .karte { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .karte { grid-template-columns: minmax(0, 1fr); gap: 10px; } .item-title.duze { font-size: 34px; } .item-body p { font-size: 17px; } }
+/* ── ZAJEDNIČKO: raspored, filteri, oznake ── */
+.wrap, .main, .main-wrap, .intro-wrap, .stats-bar { padding-inline: 20px !important; }
+.wrap, .main { padding-top: 14px !important; }
+.controls, .filters-wrap, .cat-tabs, .tabs, .tab-bar { background: none; border: 0; padding: 4px max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.wrap .controls { padding: 0; margin-bottom: 14px; }
+.intro, .intro-text { font-size: 18px; line-height: 1.6; color: var(--text); text-align: left; border: 0; padding: 0; max-width: 68ch; }
+.intro { margin-bottom: 18px; }
+.search-box, .search { min-height: 50px; padding: 0 20px; background: var(--surface); border: 1px solid transparent; border-radius: 24px; font-size: 17px; }
+.filter-btn, .fbtn, .filter button, .filters button { min-height: 44px; padding: 0 16px; background: var(--surface); border: 0; border-radius: 22px; color: var(--text); font-size: 16px; font-weight: 600; }
+.filter-btn:hover, .fbtn:hover { background: var(--accent-tint); }
+.filter-btn.active, .fbtn.active, .filter-btn[aria-pressed="true"] { background: var(--accent) !important; color: #fff !important; font-weight: 600; }
+.filter-label { font-size: 16px; }
+.results-count, .stats-count, .count { font-size: 16px; color: var(--text); }
+th { color: var(--text); }
+thead tr { background: none; border-bottom: 2px solid var(--text); }
+tr.highlight td, tr.nasi td { background: var(--accent-tint) !important; }
+.filter-label, .results-count, .count { color: var(--text); }
+footer { color: var(--text) !important; border: 0 !important; background: none !important; }
+footer a { color: inherit; font-weight: 600; }
+/* Tabele su na beloj ploči */
+table { background: var(--surface); border-collapse: separate !important; border-spacing: 0; border-radius: 28px; overflow: hidden; }
+th { padding-block: 16px !important; }
+thead tr { border: 0; }
+td { border-bottom: 1px solid var(--border); }
+tbody tr { border: 0 !important; }
+tbody tr:last-child td { border-bottom: 0; }
+th:first-child, td:first-child { padding-left: 24px !important; }
+/* Podaci: ime i broj su najveći */
+.btn { min-height: 44px; border-radius: 22px !important; padding: 0 16px; background: var(--surface); border: 0; color: var(--text); font-size: 16px; font-weight: 600; }
+.tab-nav { background: none; border-bottom: 2px solid var(--border); padding: 0 max(4px, calc((100% - var(--sirina)) / 2 + 4px)); }
+.cat-tabs { border-bottom: 2px solid var(--border); padding-block: 0; }
+.tab-btn, .cat-tab { font-size: 16px; font-weight: 600; }
+td { font-size: 16px; }
+td.winner, td.film-title, .td-winner, .td-champ, .td-country { font-size: 21px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; }
+td.year, .td-season, .td-year, .td-score { font-size: 17px; font-weight: 800; }
+.td-gold, .td-silver, .td-bronze, .td-total { font-size: 18px; font-weight: 700; color: var(--text); }
+.td-total { color: var(--accent); }
+.nin-card, .m-card, .ath-card, .mob-card, .wc-card, .winner-card, .stat-card, .leg-card, .promena-card, .figure-card, .sport-card, .club-card, .record-card, .league-header, .city-card, .card { border-color: transparent !important; border-radius: 28px !important; }
+.m-card.highlight, .m-card.nasi, .mob-card.highlight, .mob-card.nasi, .winner-card.nasi-card, .nin-card.highlight, .ath-card.highlight { background: var(--accent-tint) !important; }
+.nin-card-winner, .m-winner, .m-champ, .m-name, .mob-winner, .ath-name { font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -1.1px; color: var(--accent); }
+.nin-card-year, .m-season, .mob-year { font-size: 17px; font-weight: 700; color: var(--text); }
+.nin-card-roman { font-size: 18px; font-weight: 700; }
+.nin-card-meta, .m-runner, .m-mvp, .m-scorer, .m-fact, .mob-detail, .mob-fact, .card-fact, .card-athletes { font-size: 16px; }
+.m-score, .ath-sport { font-size: 18px; font-weight: 700; color: var(--text); }
+.ath-desc { font-size: 16px; }
+.wc-name { font-size: 17px; }
+.wc-count, .stat-card .stat-value { font-size: 48px; line-height: 1; font-weight: 800; letter-spacing: -1px; }
+.section-title { font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -1.1px; color: var(--text); border: 0; }
+.note { font-size: 16px; border: 0; padding-inline: 0; }
+.cat-badge, .era-tag, .season-tag, .pos-tag, .tag-season, .status-tag, .promena-tag, .figure-tag, .tag, .region-tag { background: var(--tint) !important; border: 0 !important; border-radius: 14px !important; padding: 3px 10px !important; color: var(--text) !important; font-weight: 500; }
+.year-badge { background: none; border: 0; padding: 0; font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -1.6px; color: var(--text); }
+.card-list { gap: 10px !important; }
+.tab-btn, .cat-tab { color: var(--text); }
+.no-results, .empty { color: var(--text); }
+.wrap h2, .main h2 { font-size: 32px; line-height: 1.1; font-weight: 800; letter-spacing: -1.1px; color: var(--text); }
+.empty { grid-column: 1 / -1; }
+.btn[aria-pressed="true"], .btn.active, .btn.on { background: var(--accent); color: #fff; }
+/* ── ALBUMI I PESME ──────────────────────────────────── */
+.wrap h2 { margin-bottom: 14px; }
+.wrap h2 + .uvod { font-size: 18px; line-height: 1.5; max-width: 68ch; margin: -6px 0 14px; }
+.albumi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; margin-bottom: 34px; }
+.album { background: var(--surface); border-radius: 28px; padding: 22px 24px 24px; }
+.album-broj { font-size: 16px; font-weight: 500; color: var(--muted); }
+.album h3 { font-size: 32px; line-height: 1.05; font-weight: 800; letter-spacing: -1.1px; margin: 6px 0 5px; }
+.album-godina { font-size: 19px; font-weight: 700; }
+.album-opis { font-size: 17px; line-height: 1.4; margin-top: 8px; }
+.album dl { margin-top: 14px; }
+.album dl div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; padding: 7px 0; border-top: 1px solid var(--border); font-size: 16px; line-height: 1.35; }
+.album dt { color: var(--muted); }
+.album dd { font-weight: 700; }
+.album details { margin-top: 12px; background: var(--tint); border-radius: 20px; padding: 0 16px; }
+.album summary { display: flex; align-items: center; justify-content: space-between; list-style: none; min-height: 48px; font-size: 17px; font-weight: 700; cursor: pointer; }
+.album summary::-webkit-details-marker { display: none; }
+.album summary::after { content: ''; width: 9px; height: 9px; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+.album details[open] summary::after { transform: rotate(225deg); }
+.album ul { list-style: none; padding-bottom: 14px; font-size: 16px; line-height: 1.6; }
+.pesme { list-style: none; background: var(--surface); border-radius: 28px; padding: 8px 24px; margin-bottom: 34px; }
+.pesme li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) auto; gap: 4px 24px; align-items: center; padding: 16px 0; border-top: 1px solid var(--border); }
+.pesme li:first-child { border-top: 0; }
+.pesma-ime { font-size: 28px; line-height: 1.08; font-weight: 800; letter-spacing: -0.9px; }
+.pesma-ko { display: block; margin-top: 4px; font-size: 16px; line-height: 1.35; font-weight: 500; letter-spacing: 0; color: var(--muted); }
+.pesma-znak { font-size: 17px; line-height: 1.45; }
+.pusti { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 22px; background: var(--tint); color: var(--text); font-size: 16px; font-weight: 700; text-decoration: none; }
+.pusti:hover { background: var(--accent); color: #fff; }
+.vezba { display: flex; align-items: center; justify-content: center; min-height: 60px; padding: 0 30px; margin-bottom: 28px; background: var(--accent); color: #fff; border-radius: 30px; font-size: 20px; font-weight: 700; text-decoration: none; width: fit-content; }
+.vezba:hover { background: var(--accent-dark); }
+@media (max-width: 1000px) { .albumi { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .albumi { grid-template-columns: minmax(0, 1fr); gap: 10px; } .vezba { width: auto; } .pesme { padding: 4px 20px; } .pesme li { grid-template-columns: minmax(0, 1fr); gap: 8px; } .pusti { justify-self: start; } }
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Navigacija">
+  <a href="../../index.html" class="header-back">&#8592; Pub Quiz</a>
+  <a href="../../index.html#muzika">Muzika</a>
+</nav>
+<header class="page-head">
+  <div>
+    <h1>The Clash</h1>
+    <p>Londonski pank bend, 1976–1986.</p>
+  </div>
+  <img src="../../assets/img/crtezi/muzika.svg" alt="" width="124" height="124">
+</header>
+
+<main class="wrap">
+  <p class="intro">Četiri člana, šest albuma i pesme koje svi znaju iz filmova i reklama. Upamti postavu: Džo Stramer peva, Mik Džouns svira gitaru, Pol Simonon bas, a Toper Hidon bubnjeve. Pa albumi po redu, pa pesme, ako ih na kvizu puste.</p>
+  <a class="vezba" href="../../kviz/index.html?k=clash">Vežbaj pitanja o grupi</a>
+  <h2>Šest albuma</h2>
+  <div class="albumi" id="albumi"></div>
+  <h2>Pesme koje treba prepoznati</h2>
+  <p class="uvod">Od najpoznatijih ka manje poznatim. „Poslušaj“ otvara pretragu na YouTube-u.</p>
+  <ol class="pesme" id="pesme"></ol>
+  <h2>Pitanja i odgovori</h2>
+  <div class="controls" id="controls">
+    <input type="search" class="search" id="search" placeholder="Pretraži ime, album ili pesmu" aria-label="Pretraži ime, album ili pesmu">
+    <button class="btn active" data-f="">Sve</button>
+    <button class="btn" data-f="clanovi">Članovi</button>
+    <button class="btn" data-f="albumi">Albumi</button>
+    <button class="btn" data-f="pesme">Pesme</button>
+    <button class="btn" data-f="istorija">Istorija benda</button>
+    <button class="btn" data-f="posle">Posle raspada</button>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="karte" id="list"></div>
+</main>
+
+<footer><a href="../../kviz/index.html?k=clash">Vežbaj pitanja o grupi</a></footer>
+
+<script>
+var ALBUMI = [
+  {
+    broj: 'Prvi', godina: '1977.', naslov: 'The Clash',
+    opis: 'Sirov i brz pank, snimljen za tri vikenda. Tu je i prvi rege: „Police &amp; Thieves“.',
+    red: [['Producent', 'Miki Fut'], ['Britanija', '12. mesto'], ['Singlovi', 'White Riot, Remote Control']],
+    pesme: ['Janie Jones', 'I’m So Bored with the USA', 'White Riot', 'London’s Burning', 'Career Opportunities', 'Police &amp; Thieves', 'Garageland']
+  },
+  {
+    broj: 'Drugi', godina: '1978.', naslov: 'Give ’Em Enough Rope',
+    opis: 'Čistiji zvuk, da se dopadne Americi. Prvi album sa Toperom Hidonom za bubnjevima.',
+    red: [['Producent', 'Sendi Perlman'], ['Britanija', '2. mesto'], ['Singlovi', 'Tommy Gun, English Civil War']],
+    pesme: ['Safe European Home', 'English Civil War', 'Tommy Gun', 'Julie’s Been Working for the Drug Squad', 'Stay Free', 'All the Young Punks']
+  },
+  {
+    broj: 'Treći', godina: '1979.', naslov: 'London Calling',
+    opis: 'Dvostruki album i njihovo remek-delo. Na omotu Pol Simonon razbija bas.',
+    red: [['Producent', 'Gaj Stivens'], ['Britanija', '9. mesto'], ['Singlovi', 'London Calling, Train in Vain']],
+    pesme: ['London Calling', 'Brand New Cadillac', 'Rudie Can’t Fail', 'Spanish Bombs', 'Lost in the Supermarket', 'Clampdown', 'The Guns of Brixton', 'Death or Glory', 'Revolution Rock', 'Train in Vain']
+  },
+  {
+    broj: 'Četvrti', godina: '1980.', naslov: 'Sandinista!',
+    opis: 'Trostruki album sa 36 pesama: rege, dab, rep, gospel, kalipso, pa čak i valcer.',
+    red: [['Producent', 'The Clash'], ['Britanija', '19. mesto'], ['Singlovi', 'The Call Up, Hitsville UK, The Magnificent Seven']],
+    pesme: ['The Magnificent Seven', 'Hitsville UK', 'Ivan Meets G.I. Joe', 'Somebody Got Murdered', 'Police on My Back', 'The Call Up', 'Washington Bullets', 'Charlie Don’t Surf']
+  },
+  {
+    broj: 'Peti', godina: '1982.', naslov: 'Combat Rock',
+    opis: 'Najprodavaniji album, sa dva najveća hita. Poslednji sa Džounsom i Hidonom.',
+    red: [['Producent', 'The Clash i Glin Džons'], ['Britanija', '2. mesto'], ['Singlovi', 'Know Your Rights, Rock the Casbah, Should I Stay or Should I Go']],
+    pesme: ['Know Your Rights', 'Should I Stay or Should I Go', 'Rock the Casbah', 'Red Angel Dragnet', 'Straight to Hell', 'Ghetto Defendant']
+  },
+  {
+    broj: 'Šesti', godina: '1985.', naslov: 'Cut the Crap',
+    opis: 'Snimljen bez Džounsa i Hidona, sa ritam mašinom. Bend se posle njega raspao.',
+    red: [['Producent', 'Berni Rouds'], ['Britanija', '16. mesto'], ['Singl', 'This Is England']],
+    pesme: ['Dirty Punk', 'This Is England', 'Three Card Trick', 'North and South']
+  }
+];
+
+// ime, godina, ko peva, po čemu se poznaje
+var PESME = [
+  ['London Calling', '1979.', 'Stramer', 'Oštri, odsečni akordi i glas koji kao da čita vanredne vesti. Na kraju gitara kuca SOS Morzeovom azbukom.'],
+  ['Should I Stay or Should I Go', '1982.', 'Džouns', 'Čuveni gitarski rif, pa naslov u refrenu. Prateći glasovi viču na španskom.'],
+  ['Rock the Casbah', '1982.', 'Stramer', 'Plesni ritam i klavir. U sredini zapišti alarm ručnog sata.'],
+  ['Train in Vain', '1979.', 'Džouns', 'Ritam kao voz, uz usnu harmoniku. U refrenu se čuje „stand by me“, a naslov se ne peva nijednom.'],
+  ['I Fought the Law', '1979.', 'Stramer', 'Refren kaže da je zakon pobedio. Obrada pesme grupe Crickets, a proslavio ju je Bobi Fuler.'],
+  ['The Guns of Brixton', '1979.', 'Simonon', 'Tamni rege sa basom u prvom planu, koji je kasnije poslužio za hit „Dub Be Good to Me“.'],
+  ['White Riot', '1977.', 'Stramer', 'Manje od dva minuta čistog panka. Singl počinje policijskom sirenom, a verzija sa albuma brojanjem do četiri.'],
+  ['(White Man) In Hammersmith Palais', '1978.', 'Stramer', 'Jak uvod na gitari, pa odjednom spori ska. Priča o koncertu koji ga je razočarao.'],
+  ['Police &amp; Thieves', '1977.', 'Stramer', 'Šest minuta regea na pank ploči. Obrada pesme Džuniora Mervina.'],
+  ['Bankrobber', '1980.', 'Stramer', 'Spori, teški rege o tati koji je pljačkao banke, ali nikog nije povredio. Nije ni na jednom studijskom albumu.'],
+  ['The Magnificent Seven', '1980.', 'Stramer', 'Fank bas koji se vrti u krug, a Stramer preko njega repuje.'],
+  ['Know Your Rights', '1982.', 'Stramer', 'Počinje kao saopštenje za javnost „sa gitarom“, pa nabraja tri prava.'],
+  ['Straight to Hell', '1982.', 'Stramer', 'Tiha i setna, u ritmu bosa nove. Njen uvod je u hitu „Paper Planes“ pevačice M.I.A.'],
+  ['Tommy Gun', '1978.', 'Stramer', 'Doboš puca kao mitraljez, po kome se pesma i zove.'],
+  ['English Civil War', '1979.', 'Stramer', 'Melodija američke pesme iz građanskog rata „When Johnny Comes Marching Home“, ali kao pank.'],
+  ['Police on My Back', '1980.', 'Džouns', 'Gitara zavija kao sirena, a on nabraja dane u nedelji. Obrada grupe Equals, napisao ju je Edi Grant.'],
+  ['Spanish Bombs', '1979.', 'Stramer i Džouns', 'Vedra melodija o Španskom građanskom ratu, sa refrenom na lošem španskom.'],
+  ['Lost in the Supermarket', '1979.', 'Džouns', 'Mekana, skoro disko. Stramer ju je napisao zamišljajući Džounsovo detinjstvo.'],
+  ['Rudie Can’t Fail', '1979.', 'Stramer i Džouns', 'Vesela, sa duvačima, u jamajčanskom ritmu.'],
+  ['Brand New Cadillac', '1979.', 'Stramer', 'Rokabili o devojci koja odlazi u novom kadilaku. Obrada pesme Vinsa Tejlora iz 1959.'],
+  ['Complete Control', '1977.', 'Stramer', 'Besna pesma protiv sopstvene izdavačke kuće. Pominje „Remote Control“ već u prvom stihu.'],
+  ['This Is England', '1985.', 'Stramer', 'Ritam mašina i sintisajzeri. Počinje glasom prodavca sa pijace.']
+];
+
+var DATA = [
+  {
+    tag: '1976.', q: 'U kom gradu je nastao The Clash?', title: 'London', sub: 'Raspali su se početkom 1986.', f: 'istorija',
+    info: 'Prvi nastup: 4. jul 1976, Šefild, kao predgrupa Sex Pistolsa',
+    desc: 'Mik Džouns i Pol Simonon su skupljali bend, a menadžer Berni Rouds im je doveo pevača. Džo Stramer je tada pevao u grupi 101ers, i kad je pred njima zasvirao tada nepoznati Sex Pistols, shvatio je da je njegova muzika već juče. Dobio je 48 sati da odluči. Pristao je za manje od jednog dana.',
+    fact: 'Vežbali su manje od mesec dana pre prvog nastupa. Žurilo im se da na binu izađu pre suparnika, grupe The Damned, i uspeli su: za dva dana.'
+  },
+  {
+    tag: '1976.', q: 'Ko je smislio ime The Clash?', title: 'Pol Simonon', sub: 'Našao ga je u novinama', f: 'istorija',
+    desc: 'Čitao je novine i primetio da se stalno ponavlja jedna reč: „clash“, sukob. Predložio ju je ostalima i odmah je prošla. Pre toga su se kratko zvali Weak Heartdrops, pa Psychotic Negatives.',
+    fact: 'Simonon je bio zadužen i za izgled benda: odeću, scenu i pozadine na bini. Hteo je da bude slikar, i danas se time bavi.'
+  },
+  {
+    tag: '1979.', q: 'Koji je bio slogan grupe The Clash?', title: '„Jedini bend koji je važan“', sub: 'The Only Band That Matters', f: 'istorija',
+    desc: 'Smislio ga je, kako sam kaže, muzičar Geri Lukas, koji je radio u izdavačkoj kući CBS. Novinari i publika su ga odmah prihvatili, a ide uz ime benda i danas.'
+  },
+  {
+    tag: '1977.', q: 'Za koju izdavačku kuću su potpisali 1977?', title: 'CBS', sub: 'Ugovor od 100.000 funti', f: 'istorija',
+    desc: 'Za bend sa tridesetak nastupa to je bila ogromna suma, pa su ih pankeri optužili da su se prodali. Jedan fanzin je napisao da je pank umro onog dana kad su potpisali. Novac je bio varljiv: iz njega su sami plaćali turneje i snimanja, i godinama su dugovali izdavaču.',
+    fact: 'Tražili su da se dvostruki „London Calling“ prodaje po ceni jedne ploče. Za trostruki „Sandinista!“ su se zbog niske cene odrekli zarade od prvih 200.000 primeraka.'
+  },
+  {
+    tag: '1976.', q: 'Koji događaj je inspirisao „White Riot“?', title: 'Neredi na karnevalu', sub: 'Noting Hil, London, avgust 1976.', f: 'istorija',
+    desc: 'Na karnevalu karipske zajednice sukobili su se crni mladići i policija, a Stramer i Simonon su se našli usred nereda. Pesma poziva bele mladiće da se i oni pobune protiv nepravde. Neki su je shvatili kao rasističku, što je Stramera razbesnelo: poruka je bila suprotna.',
+    fact: 'Fotografija policije u jurišu sa tog karnevala je na zadnjoj strani njihovog prvog albuma.'
+  },
+  {
+    tag: '1978.', q: 'Na kom velikom koncertu protiv rasizma su svirali 1978?', title: 'Rock Against Racism', sub: 'Viktorija park, London, 30. april', f: 'istorija',
+    desc: 'U Britaniji je tada jačala krajnja desnica, pa su muzičari uzvratili koncertom na koji je došlo, prema proceni, i do 100.000 ljudi. Clash je bio najpolitičkiji bend svoje generacije: pevali su o nezaposlenosti, policiji i ratovima, a Stramer je sebe zvao socijalistom.'
+  },
+  {
+    tag: '1978.', q: 'U šta su Simonon i Hidon pucali sa krova studija?', title: 'U golubove', sub: 'I to u tuđe, trkačke', f: 'istorija',
+    desc: 'Isprobavali su vazdušnu pušku na krovu zgrade u Kamdenu. Umesto komšija stigla je policija za borbu protiv terorizma. Platili su kaznu od 750 funti.',
+    fact: 'Tako je nastala pesma „Guns on the Roof“, puške na krovu.'
+  },
+  {
+    tag: '1980.', q: 'U kom filmu bend igra samog sebe?', title: '„Rude Boy“', sub: 'Pola igrani, pola dokumentarni', f: 'istorija',
+    desc: 'Mladić daje otkaz u seks-šopu u Sohou i postaje pomoćnik benda na turneji. Igra ga Rej Gejndž. Koncertni snimci su sjajni, ali bendu se film nije dopao: smetalo im je kako su u njemu prikazani crnci.',
+    fact: 'Pred premijeru su dali da se naprave bedževi sa natpisom „Neću film Rude Boy“.'
+  },
+  {
+    tag: '1982.', q: 'Kom bendu su bili predgrupa na stadionu Šej u Njujorku?', title: 'The Who', sub: 'Oktobar 1982.', f: 'istorija',
+    info: 'Snimak je izašao kao „Live at Shea Stadium“, 2008.',
+    desc: 'Bili su na vrhuncu slave, a iznutra su se već raspadali. Hidona više nije bilo, pa je bubnjeve svirao Teri Čajms. Na tom koncertu je snimljen i spot za „Should I Stay or Should I Go“, u kome Stramer nosi šubaru od rakuna, kao Dejvi Kroket.'
+  },
+  {
+    tag: '1983.', q: 'Ko je iz benda izbačen u septembru 1983?', title: 'Mik Džouns', sub: 'Izbacili su ga Stramer i Simonon', f: 'istorija',
+    desc: 'Džouns je hteo pauzu, druga dvojica turneju. Kasnio je na probe ili nije dolazio, a sa Simononom više nije ni razgovarao. Stramer je rekao da se ponašao kao „Elizabet Tejlor u lošem raspoloženju“. Bez njega su snimili samo „Cut the Crap“ i raspali se.',
+    fact: 'Stramer se kasnije kajao. Već 1986. je sa Džounsom pisao pesme za njegov novi bend.'
+  },
+  {
+    tag: '2003.', q: 'U koju dvoranu slavnih su primljeni 2003?', title: 'Dvorana slavnih rokenrola', sub: 'Samo tri meseca posle Stramerove smrti', f: 'istorija',
+    desc: 'Primljeni su Stramer, Džouns, Simonon, Hidon i Čajms. Stramer je želeo da za tu priliku ponovo zasviraju zajedno, ali Simonon nije: ulaznice su bile preskupe za bend kao što je Clash.'
+  },
+  {
+    tag: 'Kod nas', q: 'Koji pank bend iz Jugoslavije zovu „ju-Clash“?', title: 'Pankrti', sub: 'Iz Ljubljane', f: 'istorija',
+    desc: 'Tako ih je u nedeljniku „Vreme“ opisao Teofil Pančić, u tekstu povodom Stramerove smrti. Po njegovom sećanju, prvi album grupe The Clash bio je i prva važna pank ploča objavljena u SFRJ.',
+    fact: 'U Rijeci postoji grafit posvećen Džou Strameru.'
+  },
+  {
+    tag: '1952–2002.', q: 'Ko je bio pevač grupe The Clash?', title: 'Džo Stramer', sub: 'Joe Strummer, glas i ritam gitara', f: 'clanovi',
+    info: 'Pravo ime: Džon Grejam Melor. Rođen u Ankari, u Turskoj',
+    desc: 'Otac mu je bio britanski diplomatski službenik, pa je detinjstvo proveo po svetu i u internatu. Pre muzike je bio i grobar i baštovan u Hajd parku. Prvi nadimak mu je bio Vudi, po Vudiju Gatriju. „Strummer“ znači „onaj koji drnda po žicama“: podsmevao se sopstvenom sviranju.',
+    fact: 'Pred album „Combat Rock“ menadžer je hteo da odglumi nestanak, zbog reklame. Stramer je onda stvarno nestao, u Francusku, i niko nije znao gde je. U to vreme je istrčao i maraton, a po sopstvenoj priči spremao se tako što je veče ranije popio deset piva.'
+  },
+  {
+    tag: '1955.', q: 'Ko je bio solo gitarista i drugi pevač?', title: 'Mik Džouns', sub: 'Mick Jones, u bendu do 1983.', f: 'clanovi',
+    info: 'Peva „Should I Stay or Should I Go“ i „Train in Vain“',
+    desc: 'Stramer je pisao većinu tekstova, a Džouns muziku. Odrastao je uz baku, u soliteru u Londonu, i tamo je nastao veći deo prvog albuma. Posle je osnovao Big Audio Dynamite, a bio je i producent grupe The Libertines.',
+    fact: 'Ne mešaj ga sa Mikom Džounsom iz grupe Foreigner. Isto ime, dva različita gitarista.'
+  },
+  {
+    tag: '1955.', q: 'Ko je svirao bas?', title: 'Pol Simonon', sub: 'Paul Simonon, od početka do kraja', f: 'clanovi',
+    info: 'Napisao je i peva „The Guns of Brixton“',
+    desc: 'Kad je primljen, nije umeo da svira ništa. Džouns je probao da ga nauči gitaru, odustao posle nekoliko sati i dao mu bas, jer ima manje žica. Simonon je note ispisao po vratu instrumenta. Odrastao je među Jamajčanima u južnom Londonu, i od njega potiče rege u zvuku benda.',
+    fact: 'Godine 2011. se kao pomoćni kuvar, bez pravog identiteta, ukrcao na brod Grinpisa. Popeli su se na naftnu platformu kod Grenlanda i dve nedelje je proveo u zatvoru.'
+  },
+  {
+    tag: '1955.', q: 'Kako se zove bubnjar sa albuma „London Calling“?', title: 'Toper Hidon', sub: 'Topper Headon, u bendu 1977–1982.', f: 'clanovi',
+    info: 'Pravo ime: Nikolas, zvani Niki. Napisao je muziku za „Rock the Casbah“',
+    desc: 'Pre njega su, kaže Stramer, probali preko 200 bubnjara. Hidon je znao džez, fank i rege, i bez njega bend ne bi mogao da ode dalje od panka. Izbačen je 1982. zbog heroina, a publici je rečeno da je iscrpljen.',
+    fact: 'Nadimak mu je dao Simonon, jer ga je podsetio na majmuna Mikija iz dečjeg stripa „Topper“.'
+  },
+  {
+    tag: '1956.', q: 'Ko je bio bubnjar na prvom albumu?', title: 'Teri Čajms', sub: 'Terry Chimes, vratio se 1982.', f: 'clanovi',
+    desc: 'Odsvirao je prvi album i otišao, a kad je Hidon izbačen, pozvali su ga nazad. Zato je baš on u spotu za „Rock the Casbah“, pesmu koju je napisao Hidon. Kasnije je svirao i sa grupom Black Sabbath, a onda postao kiropraktičar.',
+    fact: 'Na omotu prvog albuma je potpisan kao „Tory Crimes“, što zvuči kao njegovo ime, a znači „zločini torijevaca“. Na slici ga nema, jer je već odlučio da ode.'
+  },
+  {
+    tag: '1957–2022.', q: 'Koji gitarista je napustio bend pre prvog albuma?', title: 'Kit Levin', sub: 'Keith Levene, jedan od osnivača', f: 'clanovi',
+    desc: 'Otišao je u septembru 1976, posle svega nekoliko nastupa. Na prvom albumu je potpisan kao koautor jedne pesme, „What’s My Name“. Posle je sa Džonom Lajdonom iz Sex Pistolsa osnovao Public Image Ltd.'
+  },
+  {
+    tag: '1976.', q: 'Ko je bio menadžer koji je sastavio The Clash?', title: 'Berni Rouds', sub: 'Bernie Rhodes, saradnik Malkolma Meklarena', f: 'clanovi',
+    desc: 'Govorio im je da ne pišu o ljubavi nego o onome što ih muči. Otpustili su ga 1978, vratili 1981, a na kraju je producirao „Cut the Crap“. Njegova rečenica da hoće „potpunu kontrolu“ dala je naslov pesmi „Complete Control“.',
+    fact: 'Na „Cut the Crap“ se potpisao izmišljenim imenom „Jose Unidos“.'
+  },
+  {
+    tag: '1979.', q: 'Ko je fotografisao omot za „London Calling“?', title: 'Peni Smit', sub: 'Pennie Smith, Paladijum u Njujorku', f: 'albumi',
+    info: 'Snimljeno 20. septembra 1979.',
+    desc: 'Simonon je razbio bas jer obezbeđenje nije dalo publici da ustane sa sedišta. Fotografkinja nije htela da se slika koristi, jer je mutna: uzmicala je pred njim dok je slikala. Stramer i dizajner Rej Louri su je ubedili. Časopis „Q“ ju je kasnije proglasio za najbolju rokenrol fotografiju svih vremena.',
+    fact: 'Simonon kaže da se nije ljutio na bas, on ništa nije bio kriv. Razbijeni fender je danas u Londonskom muzeju.'
+  },
+  {
+    tag: '1979.', q: 'Čiji omot imitira „London Calling“?', title: 'Elvisa Prislija', sub: 'Njegov prvi album, iz 1956.', f: 'albumi',
+    desc: 'Ista roze slova sa leve strane i zelena pri dnu. Elvis na slici svira gitaru, a Simonon svoju razbija, i u tome je cela šala. Kraljevska pošta je 2010. omot stavila na poštansku marku.'
+  },
+  {
+    tag: '1980.', q: 'Po čemu je album „Sandinista!“ dobio ime?', title: 'Po pobunjenicima iz Nikaragve', sub: 'Sandinisti su 1979. oborili Somozu', f: 'albumi',
+    info: 'Tri ploče, 36 pesama, po šest na svakoj strani',
+    desc: 'To je album na kome ima svega, pa se kritičari i danas svađaju da li je genijalan ili dvostruko predugačak. Jedini je na kome svaki od četvorice peva bar jednu pesmu glavnim glasom. Hidonova je „Ivan Meets G.I. Joe“.',
+    fact: 'Kataloški broj ploče je FSLN1, a to je skraćenica Sandinističkog fronta.'
+  },
+  {
+    tag: '1989.', q: 'Koji album je Rolling Stone proglasio najboljim albumom osamdesetih?', title: '„London Calling“', sub: 'Iako je izašao u decembru 1979.', f: 'albumi',
+    desc: 'U Britaniji je objavljen 14. decembra 1979, ali u Americi tek u januaru 1980, pa ga američki časopis računa u osamdesete. Trik pitanje na svakom kvizu.',
+    fact: 'Producent Gaj Stivens je tokom snimanja mahao merdevinama i bacao stolice, da napravi atmosferu. Jednom je prosuo i flašu vina po klaviru.'
+  },
+  {
+    tag: '1982.', q: 'Koji album grupe The Clash je najprodavaniji?', title: '„Combat Rock“', sub: 'Dvostruki platinasti u SAD', f: 'albumi',
+    desc: 'Radni naslov je bio „Rat Patrol from Fort Bragg“, a Džouns je hteo dvostruki album sa dugim pesmama. Ostali su ga nadglasali, pa je skraćen sa 77 na 46 minuta. Mnoge pesme se bave Vijetnamskim ratom i njegovim posledicama.',
+    fact: 'U pesmi „Ghetto Defendant“ gostuje pesnik Alen Ginzberg.'
+  },
+  {
+    tag: '1985.', q: 'Kog albuma se Stramer odrekao?', title: '„Cut the Crap“', sub: 'Obično ga preskaču i zbirke benda', f: 'albumi',
+    desc: 'Bez Džounsa i Hidona, sa ritam mašinom umesto bubnjara, a bas je svirao Norman Vot-Roj. Bend se ubrzo raspao. Jedina pesma koju skoro svi hvale je „This Is England“, i Stramer ju je zvao svojom poslednjom velikom pesmom za Clash.',
+    fact: 'Naslov je rečenica iz filma „Pobesneli Maks 2“.'
+  },
+  {
+    tag: '1977.', q: 'Zašto prvi album u Americi nije odmah objavljen?', title: 'Zvučao je previše sirovo', sub: 'Izašao je tek 1979, sa drugim spiskom pesama', f: 'albumi',
+    desc: 'Izdavač je mislio da ga Amerikanci neće kupovati. Oni su ga ipak kupovali, uvezenog iz Britanije, toliko da je postao najprodavaniji uvozni album godine. Tek onda je izašlo i američko izdanje, sa dodatim singlovima kao što je „I Fought the Law“.'
+  },
+  {
+    tag: '1991.', q: 'Koja pesma im je jedina bila broj jedan u Britaniji?', title: '„Should I Stay or Should I Go“', sub: 'Zahvaljujući reklami za Levi’s', f: 'pesme',
+    desc: 'Kad je izašla 1982, stigla je do 17. mesta. Devet godina kasnije Levi’s ju je stavio u reklamu za farmerke, i ponovljeni singl je u martu 1991. došao na vrh. Benda tada već pet godina nije bilo. Nova generacija ju je upoznala iz serije „Stranger Things“.',
+    fact: 'Španski u pratećim glasovima je Stramerova ideja u poslednjem trenutku. Prevela ih je, telefonom, majka tonskog tehničara, poreklom iz Ekvadora.'
+  },
+  {
+    tag: '1982.', q: 'Koja pesma im je najveći hit u Americi?', title: '„Rock the Casbah“', sub: 'Osmo mesto, jedina u prvih deset', f: 'pesme',
+    desc: 'Hidon je sam u studiju snimio bubnjeve, klavir i bas, dok je čekao ostale. Uz to je dao i tekst o devojci koja mu nedostaje, a Stramer ga je zgužvao i bacio. Napisao je novi: kralj zabrani rok, narod svira uprkos njemu, a piloti umesto da bombarduju puste muziku.',
+    fact: 'Za vreme Zalivskog rata neko je naslov ispisao na američkoj bombi. Stramer je, po priči prijatelja, zaplakao kad je to čuo.'
+  },
+  {
+    tag: '1979.', q: 'Odakle je naslov „London Calling“?', title: 'Sa radija BBC', sub: '„This is London calling“, Drugi svetski rat', f: 'pesme',
+    desc: 'Tako su počinjale emisije za okupiranu Evropu. Stramer je napisao svoje vanredne vesti: poplava Temze, glad, nuklearna nesreća. Ta poslednja je bila stvarna, u elektrani Ostrvo Tri milje u Americi, u martu 1979.',
+    fact: 'Spot je snimljen na brodu na Temzi, po kiši i hladnoći, u decembru. Režirao ga je Don Lets, koji je kasnije sa Džounsom svirao u Big Audio Dynamite.'
+  },
+  {
+    tag: '1979.', q: 'Koje pesme nema na spisku na omotu albuma „London Calling“?', title: '„Train in Vain“', sub: 'Dodata kad je omot već bio u štampi', f: 'pesme',
+    info: 'Njihov prvi hit u Americi: 23. mesto',
+    desc: 'Trebalo je da bude poklon uz časopis NME, ali je dogovor propao, pa je u poslednjem trenutku stigla na kraj albuma. Zato mnogi misle da se zove „Stand by Me“. Naslov se u tekstu ne pominje: ritam je Džounsa podsetio na voz.',
+    fact: 'Smatra se da je o Viv Albertin, gitaristkinji grupe The Slits, sa kojom je Džouns upravo raskinuo. Ona kaže da je dolazio vozom, a ona ga nije puštala u stan.'
+  },
+  {
+    tag: '1979.', q: 'Koju pesmu je napisao i otpevao basista?', title: '„The Guns of Brixton“', sub: 'Simononova prva pesma za bend', f: 'pesme',
+    desc: 'Shvatio je da se plaćaju pesme, a ne plakati i odeća, pa je i on napisao jednu. Junak je sin jamajčanskih doseljenika koji se oseća kao Ivan iz filma „The Harder They Come“. Na koncertu je Simonon uzimao gitaru, a Stramer bas, jer nije mogao da peva i svira bas istovremeno.',
+    fact: 'Bas iz ove pesme je 1990. uzeo Norman Kuk, poznatiji kao Fatboy Slim, za „Dub Be Good to Me“, i sa grupom Beats International bio prvi u Britaniji.'
+  },
+  {
+    tag: '1979.', q: 'Čija je pesma „I Fought the Law“?', title: 'Soni Kertis', sub: 'Iz grupe Crickets, napisao ju je 1958.', f: 'pesme',
+    desc: 'Proslavio ju je Bobi Fuler 1966. Stramer i Džouns su je prvi put čuli na džuboksu u studiju u San Francisku i odmah je naučili. Izašla je na EP ploči „The Cost of Living“ i bila njihov prvi singl u Americi.',
+    fact: 'Bobi Fuler je nađen mrtav u automobilu pola godine posle svog hita. Slučaj nikad nije do kraja razjašnjen.'
+  },
+  {
+    tag: '1979.', q: 'Kog španskog pesnika pominje „Spanish Bombs“?', title: 'Federiko Garsija Lorka', sub: 'Ubijen 1936, na početku građanskog rata', f: 'pesme',
+    desc: 'Stramer je na radiju čuo za bombe grupe ETA u turističkim hotelima i setio se Španskog građanskog rata. Pesma meša te dve Španije: rovove pune pesnika i avione pune turista.',
+    fact: 'U Granadi, Lorkinom gradu, od 2013. postoji trg Džoa Stramera.'
+  },
+  {
+    tag: '2007.', q: 'Koji svetski hit koristi muziku iz „Straight to Hell“?', title: '„Paper Planes“', sub: 'M.I.A.', f: 'pesme',
+    desc: '„Straight to Hell“ govori o ljudima koje niko neće: doseljenicima u Britaniji i deci američkih vojnika ostavljenoj u Vijetnamu. I „Paper Planes“ je o doseljenicima, pa pozajmica nije slučajna.',
+    fact: 'Neobičan ritam je bosa nova. Stramer je po velikom bubnju udarao flašom limunade umotanom u peškir.'
+  },
+  {
+    tag: '1984.', q: 'Koji bend je Mik Džouns osnovao posle izbacivanja?', title: 'Big Audio Dynamite', sub: 'Sa rediteljem Donom Letsom', f: 'posle',
+    info: 'Najveći hit: „Rush“, 1991.',
+    desc: 'Mešali su rok, hip-hop i odlomke iz filmova pre nego što je to postalo uobičajeno. Drugi album je 1986. sa Džounsom producirao i pisao Stramer. Džouns od 2002. ima i bend Carbon/Silicon.'
+  },
+  {
+    tag: '1999.', q: 'Kako se zvao poslednji Stramerov bend?', title: 'The Mescaleros', sub: 'Tri albuma', f: 'posle',
+    info: 'Rock Art and the X-Ray Style, Global a Go-Go, Streetcore',
+    desc: 'Pre njih je imao prazne godine: glumio je kod Džima Džarmuša u filmu „Mystery Train“ i pevao sa grupom The Pogues kad je otišao Šejn Makgauan. Sa Mescalerosima se vratio, i na koncertima ponovo svirao pesme Clasha. „Streetcore“ je izašao posle njegove smrti.'
+  },
+  {
+    tag: '22. decembar 2002.', q: 'Od čega je umro Džo Stramer?', title: 'Od srčane mane', sub: 'Sa 50 godina. Nije znao da je ima', f: 'posle',
+    desc: 'Umro je kod kuće, u Samersetu. Mesec dana ranije, na dobrotvornom koncertu za vatrogasce u štrajku, na binu mu se popeo Mik Džouns i odsvirali su tri pesme Clasha. Bilo je to prvi put posle skoro dvadeset godina, i poslednji.',
+    fact: 'Na dodeli Gremija 2003. „London Calling“ su mu u čast svirali Brus Springstin, Elvis Kostelo, Dejv Grol i Litl Stiven.'
+  },
+  {
+    tag: '2010.', q: 'U kom bendu su Džouns i Simonon ponovo svirali zajedno?', title: 'Gorillaz', sub: 'Pesma i turneja „Plastic Beach“', f: 'posle',
+    desc: 'Pozvao ih je Dejmon Albarn iz grupe Blur. Simonon je sa njim već imao bend The Good, the Bad &amp; the Queen. Njih dvojica nisu radila zajedno više od dvadeset godina.'
+  },
+  {
+    tag: '2007.', q: 'Kako se zove dokumentarac o Džou Strameru?', title: '„The Future Is Unwritten“', sub: 'Režija Džulijen Templ', f: 'posle',
+    info: 'Budućnost je nenapisana',
+    desc: 'O celom bendu je „Westway to the World“, koji je snimio Don Lets. „London Town“ iz 2016. je igrani film o dečaku koji slučajno upozna Stramera.'
+  }
+];
+
+// Uloge po filmovima: glumac, uloga
+
+// "Šopen" i "sopen" treba da nađu isto
+function bezKvacica(s) {
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'dj');
+}
+
+var filter = '';
+
+function buildItem(d) {
+  return '<details class="item"><summary>' +
+    '<span class="item-q">' + d.q + '</span>' +
+    '<span class="item-title' + (d.title.length > 12 ? ' duze' : '') + '">' + d.title + '</span>' +
+    '<span class="item-sub">' + d.tag + ' ' + d.sub + '</span></summary>' +
+    '<div class="item-body">' +
+      (d.info ? '<p class="item-info">' + d.info + '</p>' : '') +
+      '<p>' + d.desc + '</p>' +
+      (d.fact ? '<p class="item-fact">' + d.fact + '</p>' : '') +
+    '</div></details>';
+}
+
+function render() {
+  var q = bezKvacica(document.getElementById('search').value.trim());
+  var found = DATA.filter(function(d) {
+    var text = bezKvacica([d.q, d.tag, d.title, d.sub, d.info || '', d.desc, d.fact || ''].join(' '));
+    return (!filter || d.f === filter) && text.indexOf(q) >= 0;
+  });
+  document.getElementById('count').textContent = 'Pitanja: ' + found.length;
+  document.getElementById('list').innerHTML = found.map(buildItem).join('') || '<p class="empty">Nema rezultata. Probaj kraću reč.</p>';
+}
+
+document.getElementById('search').addEventListener('input', render);
+document.getElementById('controls').addEventListener('click', function(e) {
+  var btn = e.target.closest('.btn');
+  if (!btn) return;
+  this.querySelectorAll('.btn').forEach(function(b) { b.classList.toggle('active', b === btn); });
+  filter = btn.dataset.f;
+  render();
+});
+render();
+
+function spisak(red) {
+  return '<dl>' + red.map(function(r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl>';
+}
+document.getElementById('albumi').innerHTML = ALBUMI.map(function(a) {
+  return '<section class="album"><p class="album-broj">' + a.broj + ' album</p><h3>' + a.naslov + '</h3>' +
+    '<p class="album-godina">' + a.godina + '</p><p class="album-opis">' + a.opis + '</p>' + spisak(a.red) +
+    '<details><summary>Važne pesme</summary><ul>' + a.pesme.map(function(p) { return '<li>' + p + '</li>'; }).join('') + '</ul></details></section>';
+}).join('');
+
+document.getElementById('pesme').innerHTML = PESME.map(function(p) {
+  var trazi = encodeURIComponent('The Clash ' + p[0].replace('&amp;', '&'));
+  return '<li><div class="pesma-ime">' + p[0] + '<span class="pesma-ko">' + p[1] + ' Peva' + (p[2].indexOf(' i ') > 0 ? 'ju ' : ' ') + p[2] + '</span></div>' +
+    '<p class="pesma-znak">' + p[3] + '</p>' +
+    '<a class="pusti" href="https://www.youtube.com/results?search_query=' + trazi + '" target="_blank" rel="noopener" aria-label="Poslušaj ' + p[0] + ' na YouTube-u">Poslušaj</a></li>';
+}).join('');
+</script>
+</body>
+</html>

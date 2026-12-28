@@ -1,5 +1,5 @@
 // Povećaj broj verzije kad dodaš novu stranicu na spisak ili promeniš ovaj fajl.
-var CACHE = 'pubquiz-v16';
+var CACHE = 'pubquiz-v17';
 var PRECACHE = [
   './',
   'manifest.json',
@@ -22,9 +22,11 @@ var PRECACHE = [
   'assets/img/icon-180.png',
   'film/citati/index.html',
   'film/detalji/index.html',
+  'film/cari/index.html',
   'film/hajdeDaSeVolimo/index.html',
   'film/oskarovci/index.html',
   'film/reditelji/index.html',
+  'film/sitkomi/index.html',
   'geografija/okruzi/index.html',
   'geografija/planineReke/index.html',
   'geografija/slepeMape/index.html',
@@ -53,8 +55,10 @@ var PRECACHE = [
   'plan/index.html',
   'assets/img/crtezi/plan.svg',
   'muzika/dizni/index.html',
+  'muzika/clash/index.html',
   'muzika/evrovizija/index.html',
   'muzika/kompozitori/index.html',
+  'muzika/domaciRok/index.html',
   'sport/domacini/index.html',
   'sport/evropskelige/index.html',
   'sport/fiba/index.html',
@@ -67,6 +71,7 @@ var PRECACHE = [
   'sport/sportovi/index.html',
   'sport/svetskikup/index.html',
   'istorija/hladnirat/index.html',
+  'istorija/predsednici/index.html',
   'istorija/novivek/srbija/index.html',
   'istorija/novivek/svet/index.html',
   'istorija/prvisvetski/index.html',
