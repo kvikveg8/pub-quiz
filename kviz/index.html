@@ -1292,13 +1292,24 @@ var QB = {
 
   // Vesti, sport i nagrade, najnovije prvo; d je datum događaja. Posle svake dopune promeni AKTUELNO_DO.
   aktuelnosti: [
+    {q:'Ko diriguje <em>novogodišnjim koncertom Bečke filharmonije</em> 1. januara 2027?', a:'Tugan Sohijev', w:['Rikardo Muti','Kristijan Tileman','Franc Velzer-Mest'], d:'2027-01-01'},
+    {q:'Koja zemlja od 1. januara 2027. <em>predsedava Savetom Evropske unije</em>?', a:'Litvanija', w:['Irska','Letonija','Grčka'], d:'2027-01-01'},
+    {q:'Koji grad u Portugalu je <em>evropska prestonica kulture 2027</em>?', a:'Evora', w:['Porto','Koimbra','Braga'], d:'2027-01-01'},
+    {q:'Ko je <em>novi predsednik Srbije</em>, izabran 27. decembra 2026?', a:'Radomir Saičić', w:['Dejan Šoškić','Aleksandar Čupić','Ivica Dačić'], d:'2026-12-27'},
+    {q:'Kojom naukom se bavi akademik Radomir Saičić, <em>novoizabrani predsednik Srbije</em>?', a:'Hemijom', w:['Fizikom','Istorijom','Matematikom'], d:'2026-12-27'},
+    {q:'Ko je bio <em>drugi na predsedničkim izborima</em> u Srbiji u decembru 2026?', a:'Ivica Dačić', w:['Bogoljub Karić','Miloš Vučević','Ana Brnabić'], d:'2026-12-27'},
+    {q:'Ko je izabran za <em>najboljeg sportistu Evrope 2026</em>, u anketi novinskih agencija?', a:'Tadej Pogačar', w:['Kimi Antoneli','Hari Kejn','Armand Duplantis'], d:'2026-12-26'},
+    {q:'Koja pesma je 2026. rekordni treći put bila <em>božićni broj jedan u Britaniji</em>?', a:'Last Christmas', w:['All I Want for Christmas Is You','Fairytale of New York','Step Into Christmas'], d:'2026-12-25'},
     {q:'Kog profesora ekonomije je Studentska lista u decembru 2026. <em>izabrala za mandatara</em> nove vlade?', a:'Dejan Šoškić', w:['Jugoslav Gašić','Radomir Saičić','Aleksandar Čupić'], d:'2026-12-23'},
     {q:'Ko od 1. januara 2027. <em>privremeno vodi Ujedinjene nacije</em>, kao prva žena na tom mestu?', a:'Ketrin Polard', w:['Mišel Bačelet','Rebeka Grinspan','Amina Mohamed'], d:'2026-12-23'},
     {q:'Iz koje zemlje je Ketrin Polard, <em>privremena generalna sekretarka UN</em>?', a:'Gvajana', w:['Jamajka','Kostarika','Kanada'], d:'2026-12-23'},
     {q:'Koji glumac i reditelj, <em>zvezda „Prljavog Harija“</em>, je preminuo u decembru 2026?', a:'Klint Istvud', w:['Robert Redford','Džin Hekmen','Robert Duval'], d:'2026-12-22'},
+    {q:'Koje dve reči je društvo „Reči“ izabralo za srpsku <em>reč 2026. godine</em>?', a:'Studenti pobeđuju', w:['Raspišite izbore','Sloboda pobeđuje','Generalni štrajk'], d:'2026-12-20'},
+    {q:'Kojoj reči, nastaloj kao politička etiketa, je pripala titula <em>„lažireč“ 2026. godine</em> u Srbiji?', a:'Blokaderi', w:['Ćaci','Pumpaj','Plenum'], d:'2026-12-20'},
     {q:'Koju reč, preuzetu iz rada sa veštačkom inteligencijom, je društvo „Reči“ izabralo za <em>novu srpsku reč 2026. godine</em>?', a:'Promptovanje', w:['Halucinacija','Četbot','Algoritam'], d:'2026-12-20'},
     {q:'Koji film je u decembru 2026. oborio rekord za <em>najbolje otvaranje u SAD</em>, sa oko 365 miliona dolara?', a:'Avengers: Doomsday', w:['Dune: Part Three','The Odyssey','Avengers: Endgame'], d:'2026-12-20'},
     {q:'Ko je u decembru 2026. postao <em>evropski prvak u rukometu za žene</em>?', a:'Francuska', w:['Nemačka','Norveška','Mađarska'], d:'2026-12-20'},
+    {q:'Kom rvaču je u decembru 2026. zvanično <em>oduzeta olimpijska bronza</em>, koju je u Tokiju osvojio za Srbiju?', a:'Zurabu Datunašviliju', w:['Davoru Štefaneku','Matu Nemešu','Aleksandru Komarovu'], d:'2026-12-16'},
     {q:'Koji klub je u decembru 2026. osvojio <em>Interkontinentalni kup</em> u fudbalu?', a:'Pari Sen Žermen', w:['Mamelodi Sandauns','Flamengo','Real Madrid'], d:'2026-12-16'},
     {q:'U kom američkom gradu je održan <em>samit G20</em> u decembru 2026?', a:'Majami', w:['Njujork','Vašington','Los Anđeles'], d:'2026-12-14'},
     {q:'Koja reprezentacija je u decembru 2026. postala <em>svetski prvak u fudbalu do 17 godina</em>?', a:'Italija', w:['Španija','Portugal','Brazil'], d:'2026-12-13'},
@@ -1980,7 +1991,7 @@ var TEME_KVIZA = [
 
   { id: 'dizni', name: 'Muzika iz Diznijevih filmova', runda: 'muzika', stranica: '../muzika/dizni/index.html' }
 ].filter(function(t) { return QB[t.id].length; });
-var AKTUELNO_DO = '25. decembra';
+var AKTUELNO_DO = '28. decembra';
 
 // ── PITANJA SA SLIKOM ─────────────────────────────────
 // r: runda, img: fajl u assets/img/kviz/ (bez .jpg), opis: rečenica posle odgovora,
