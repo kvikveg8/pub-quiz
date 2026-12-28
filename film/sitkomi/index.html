@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sitkomi — Pub Quiz</title>
+<link rel="manifest" href="../../manifest.json">
+<meta name="theme-color" content="#ffc9b8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pub Quiz">
+<link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 800; font-display: swap; src: url(../../assets/font/libre-franklin-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+:root {
+  --bg: #ffc9b8;
+  --tint: #fff0eb;
+  --tamnija: #f29c82;
+  --surface: #ffffff;
+  --surface2: #fff0eb;
+  --surface3: #fff0eb;
+  --accent: #2b2340;
+  --accent-dark: #15102a;
+  --accent-tint: #fff0eb;
+  --text: #1f1830;
+  --muted: #564e66;
+  --border: rgba(43, 35, 64, 0.14);
+  --border2: rgba(43, 35, 64, 0.26);
+  --hover: #fff0eb;
+  --sirina: 1180px;
+}
+body { background: var(--bg); color: var(--text); font-family: 'Libre Franklin', system-ui, sans-serif; min-height: 100vh; line-height: 1.5; }
+button, input { font-family: inherit; }
+
+.wrap { max-width: var(--sirina); margin: 0 auto; padding: 24px 20px 60px; }
+.intro { font-size: 16px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; max-width: 65ch; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+.search { flex: 1 1 220px; background: var(--surface); border: 1px solid var(--border2); border-radius: 6px; padding: 10px 14px; color: var(--text); font-size: 16px; }
+.search::placeholder { color: var(--muted); }
+.btn { background: none; border: 1px solid var(--border2); border-radius: 6px; color: var(--muted); padding: 9px 13px; font-size: 15px; cursor: pointer; }
+.btn:hover { color: var(--text); border-color: var(--accent); }
+.btn.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.count { font-size: 15px; color: var(--muted); margin-bottom: 12px; }
+.empty { color: var(--muted); padding: 40px 0; text-align: center; }
+footer { text-align: center; padding: 24px; border-top: 1px solid var(--border2); font-size: 15px; color: var(--muted); }
+footer a { color: var(--accent); }
+
+@media (max-width: 600px) {
+
+  .wrap { padding: 18px 14px 48px; }
+  .search { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ── ZAJEDNIČKO: zaglavlje, dugmad, fokus ── */
+body { line-height: 1.5; background: var(--bg); color: var(--text); }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.topbar, .page-head { padding-inline: max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.topbar { position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; min-height: 54px; background: var(--bg); }
+.topbar a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; font-weight: 600; }
+.topbar a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 6px; padding-bottom: 20px; }
+.page-head h1 { font-size: 60px; line-height: 1.02; font-weight: 800; letter-spacing: -2.4px; text-wrap: balance; }
+.page-head p { font-size: 20px; line-height: 1.35; margin-top: 8px; }
+.page-head img { width: 124px; height: 124px; flex-shrink: 0; }
+@media (max-width: 600px) { .page-head { gap: 14px; padding-bottom: 14px; } .page-head h1 { font-size: 36px; letter-spacing: -1.4px; } .page-head p { font-size: 17px; } .page-head img { width: 88px; height: 88px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.karte { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; gap: 14px; align-items: start; }
+.item { background: var(--surface); border-radius: 28px; }
+.item[open] { grid-column: 1 / -1; }
+.item summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) 14px; gap: 0 14px; padding: 22px 24px 24px; border-radius: 28px; }
+.item summary::-webkit-details-marker { display: none; }
+.item summary::after { content: ''; grid-column: 2; grid-row: 1 / span 4; align-self: center; width: 10px; height: 10px; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform 0.15s; }
+.item[open] summary::after { transform: rotate(225deg); }
+.item-q { grid-column: 1; color: var(--muted); font-size: 16px; line-height: 1.35; font-weight: 500; }
+.item-title { grid-column: 1; font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -1.8px; margin: 6px 0 5px; overflow-wrap: break-word; }
+.item-title.duze { font-size: 32px; line-height: 1.05; letter-spacing: -1.1px; }
+.item-sub { grid-column: 1; font-size: 19px; line-height: 1.3; font-weight: 700; }
+.item-tag { grid-column: 1; color: var(--muted); font-size: 16px; margin-top: 2px; }
+.item-body { padding: 0 24px 26px; }
+.item-body p { font-size: 18px; line-height: 1.6; max-width: 68ch; }
+.item-info { font-weight: 600; margin-bottom: 8px; }
+.item-fact { background: var(--tint); border-radius: 20px; padding: 16px 20px; margin-top: 16px; }
+@media (max-width: 1000px) { .karte { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .karte { grid-template-columns: minmax(0, 1fr); gap: 10px; } .item-title.duze { font-size: 34px; } .item-body p { font-size: 17px; } }
+/* ── ZAJEDNIČKO: raspored, filteri, oznake ── */
+.wrap, .main, .main-wrap, .intro-wrap, .stats-bar { padding-inline: 20px !important; }
+.wrap, .main { padding-top: 14px !important; }
+.controls, .filters-wrap, .cat-tabs, .tabs, .tab-bar { background: none; border: 0; padding: 4px max(20px, calc((100% - var(--sirina)) / 2 + 20px)); }
+.wrap .controls { padding: 0; margin-bottom: 14px; }
+.intro, .intro-text { font-size: 18px; line-height: 1.6; color: var(--text); text-align: left; border: 0; padding: 0; max-width: 68ch; }
+.intro { margin-bottom: 18px; }
+.search-box, .search { min-height: 50px; padding: 0 20px; background: var(--surface); border: 1px solid transparent; border-radius: 24px; font-size: 17px; }
+.filter-btn, .fbtn, .filter button, .filters button { min-height: 44px; padding: 0 16px; background: var(--surface); border: 0; border-radius: 22px; color: var(--text); font-size: 16px; font-weight: 600; }
+.filter-btn:hover, .fbtn:hover { background: var(--accent-tint); }
+.filter-btn.active, .fbtn.active, .filter-btn[aria-pressed="true"] { background: var(--accent) !important; color: #fff !important; font-weight: 600; }
+.filter-label { font-size: 16px; }
+.results-count, .stats-count, .count { font-size: 16px; color: var(--text); }
+th { color: var(--text); }
+thead tr { background: none; border-bottom: 2px solid var(--text); }
+tr.highlight td, tr.nasi td { background: var(--accent-tint) !important; }
+.filter-label, .results-count, .count { color: var(--text); }
+footer { color: var(--text) !important; border: 0 !important; background: none !important; }
+footer a { color: inherit; font-weight: 600; }
+/* Tabele su na beloj ploči */
+table { background: var(--surface); border-collapse: separate !important; border-spacing: 0; border-radius: 28px; overflow: hidden; }
+th { padding-block: 16px !important; }
+thead tr { border: 0; }
+td { border-bottom: 1px solid var(--border); }
+tbody tr { border: 0 !important; }
+tbody tr:last-child td { border-bottom: 0; }
+th:first-child, td:first-child { padding-left: 24px !important; }
+/* Podaci: ime i broj su najveći */
+.btn { min-height: 44px; border-radius: 22px !important; padding: 0 16px; background: var(--surface); border: 0; color: var(--text); font-size: 16px; font-weight: 600; }
+.tab-nav { background: none; border-bottom: 2px solid var(--border); padding: 0 max(4px, calc((100% - var(--sirina)) / 2 + 4px)); }
+.cat-tabs { border-bottom: 2px solid var(--border); padding-block: 0; }
+.tab-btn, .cat-tab { font-size: 16px; font-weight: 600; }
+td { font-size: 16px; }
+td.winner, td.film-title, .td-winner, .td-champ, .td-country { font-size: 21px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; }
+td.year, .td-season, .td-year, .td-score { font-size: 17px; font-weight: 800; }
+.td-gold, .td-silver, .td-bronze, .td-total { font-size: 18px; font-weight: 700; color: var(--text); }
+.td-total { color: var(--accent); }
+.nin-card, .m-card, .ath-card, .mob-card, .wc-card, .winner-card, .stat-card, .leg-card, .promena-card, .figure-card, .sport-card, .club-card, .record-card, .league-header, .city-card, .card { border-color: transparent !important; border-radius: 28px !important; }
+.m-card.highlight, .m-card.nasi, .mob-card.highlight, .mob-card.nasi, .winner-card.nasi-card, .nin-card.highlight, .ath-card.highlight { background: var(--accent-tint) !important; }
+.nin-card-winner, .m-winner, .m-champ, .m-name, .mob-winner, .ath-name { font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -1.1px; color: var(--accent); }
+.nin-card-year, .m-season, .mob-year { font-size: 17px; font-weight: 700; color: var(--text); }
+.nin-card-roman { font-size: 18px; font-weight: 700; }
+.nin-card-meta, .m-runner, .m-mvp, .m-scorer, .m-fact, .mob-detail, .mob-fact, .card-fact, .card-athletes { font-size: 16px; }
+.m-score, .ath-sport { font-size: 18px; font-weight: 700; color: var(--text); }
+.ath-desc { font-size: 16px; }
+.wc-name { font-size: 17px; }
+.wc-count, .stat-card .stat-value { font-size: 48px; line-height: 1; font-weight: 800; letter-spacing: -1px; }
+.section-title { font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -1.1px; color: var(--text); border: 0; }
+.note { font-size: 16px; border: 0; padding-inline: 0; }
+.cat-badge, .era-tag, .season-tag, .pos-tag, .tag-season, .status-tag, .promena-tag, .figure-tag, .tag, .region-tag { background: var(--tint) !important; border: 0 !important; border-radius: 14px !important; padding: 3px 10px !important; color: var(--text) !important; font-weight: 500; }
+.year-badge { background: none; border: 0; padding: 0; font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -1.6px; color: var(--text); }
+.card-list { gap: 10px !important; }
+.tab-btn, .cat-tab { color: var(--text); }
+.no-results, .empty { color: var(--text); }
+.wrap h2, .main h2 { font-size: 32px; line-height: 1.1; font-weight: 800; letter-spacing: -1.1px; color: var(--text); }
+.empty { grid-column: 1 / -1; }
+.btn[aria-pressed="true"], .btn.active, .btn.on { background: var(--accent); color: #fff; }
+/* ── NAJPOZNATIJE SERIJE ───────────────────────────────────────── */
+.item-title.duze { font-size: 32px; line-height: 1.05; letter-spacing: -1.1px; }
+.filmovi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; margin-bottom: 34px; }
+.film { background: var(--surface); border-radius: 28px; padding: 22px 24px 24px; }
+.film .film-broj { margin: 0; font-size: 16px; font-weight: 500; color: var(--muted); }
+.film .film-godina { font-size: 48px; line-height: 1; font-weight: 800; letter-spacing: -1.8px; margin: 6px 0; }
+.film h3 { font-size: 24px; line-height: 1.1; font-weight: 800; letter-spacing: -0.7px; }
+.film > p { font-size: 17px; line-height: 1.4; margin-top: 6px; }
+.film dl { margin-top: 14px; }
+.film dl div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; padding: 7px 0; border-top: 1px solid var(--border); font-size: 16px; line-height: 1.35; }
+.film dt { color: var(--muted); }
+.film dd { font-weight: 700; }
+.film details { margin-top: 12px; background: var(--tint); border-radius: 20px; padding: 0 16px; }
+.film summary { display: flex; align-items: center; justify-content: space-between; list-style: none; min-height: 48px; font-size: 17px; font-weight: 700; cursor: pointer; }
+.film summary::-webkit-details-marker { display: none; }
+.film summary::after { content: ''; width: 9px; height: 9px; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+.film details[open] summary::after { transform: rotate(225deg); }
+.film details dl { margin: 0 0 12px; }
+.film details dl div { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.film details dt { color: var(--text); font-weight: 700; }
+.film details dd { font-weight: 400; }
+.wrap h2 { margin-bottom: 14px; }
+.vezba { display: flex; align-items: center; justify-content: center; min-height: 60px; padding: 0 30px; margin-bottom: 28px; background: var(--accent); color: #fff; border-radius: 30px; font-size: 20px; font-weight: 700; text-decoration: none; width: fit-content; }
+.vezba:hover { background: var(--accent-dark); }
+@media (max-width: 900px) { .filmovi { grid-template-columns: minmax(0, 1fr); gap: 10px; } .vezba { width: auto; } }
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Navigacija">
+  <a href="../../index.html" class="header-back">&#8592; Pub Quiz</a>
+  <a href="../../index.html#film">Film</a>
+</nav>
+<header class="page-head">
+  <div>
+    <h1>Sitkomi</h1>
+    <p>Od „Prijatelja“ i „Mućki“ do „Državnog posla“.</p>
+  </div>
+  <img src="../../assets/img/crtezi/film.svg" alt="" width="124" height="124">
+</header>
+
+<main class="wrap">
+  <p class="intro">Sitkom je komedija u kojoj isti likovi u svakoj epizodi upadnu u novu nevolju. Prvo upamti gde se koja serija događa i ko koga igra, pa pređi na sitnice, jer kviz najviše voli njih.</p>
+  <a class="vezba" href="../../kviz/index.html?k=sitkomi">Vežbaj pitanja o sitkomima</a>
+  <h2>Najpoznatije serije</h2>
+  <div class="filmovi" id="serije"></div>
+  <h2>Pitanja i odgovori</h2>
+  <div class="controls" id="controls">
+    <input type="search" class="search" id="search" placeholder="Pretraži seriju, lik ili glumca" aria-label="Pretraži seriju, lik ili glumca">
+    <button class="btn active" data-f="">Sve</button>
+    <button class="btn" data-f="prijatelji">Prijatelji</button>
+    <button class="btn" data-f="sajnfeld">Sajnfeld</button>
+    <button class="btn" data-f="bigbang">The Big Bang Theory</button>
+    <button class="btn" data-f="majka">Kako sam upoznao vašu majku</button>
+    <button class="btn" data-f="office">The Office</button>
+    <button class="btn" data-f="mucke">Mućke</button>
+    <button class="btn" data-f="alo">Alo, alo</button>
+    <button class="btn" data-f="britanski">Drugi britanski</button>
+    <button class="btn" data-f="americki">Drugi američki</button>
+    <button class="btn" data-f="domaci">Domaći i istorija</button>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="karte" id="list"></div>
+</main>
+
+<footer><a href="../../kviz/index.html?k=sitkomi">Vežbaj pitanja o sitkomima</a></footer>
+
+<script>
+var DATA = [
+  // ── PRIJATELJI ──
+  { tag: 'Prijatelji.', q: 'Kako se zove kafić u kom sede Prijatelji?', title: 'Central Perk', sub: 'Konobar je Ginter', f: 'prijatelji',
+    desc: 'Ime je igra reči sa Central parkom i kafom. Rejčel je tu na početku konobarica, i to vrlo loša, a za šankom je Ginter, potajno zaljubljen u nju.',
+    fact: 'Ginter ume i holandski, a pre kafića je bio glumac u sapunici. Glumio ga je Džejms Majkl Tajler.' },
+  { tag: 'Prijatelji.', q: 'Koji je bio prvi radni naslov „Prijatelja“?', title: 'Insomnia Cafe', sub: 'Kafić „Nesanica“, krajem 1993.', f: 'prijatelji',
+    info: 'Autori: Marta Kaufman i Dejvid Krejn',
+    desc: 'Pod tim naslovom su autori televiziji NBC predali predlog na sedam strana. Posle su probali i „Friends Like Us“ i „Six of One“, pa se na kraju sve svelo na jednu reč. Serija je trajala od 1994. do 2004, deset sezona.',
+    fact: 'Uvodna špica u fontani snimana je u četiri ujutru, i to u studiju u Kaliforniji, a ne u Njujorku.' },
+  { tag: 'Prijatelji.', q: 'Ko peva „I\'ll Be There for You“?', title: 'The Rembrandts', sub: 'Uvodna pesma „Prijatelja“', f: 'prijatelji',
+    desc: 'Duo čine Fil Solem i Deni Vajld. Pesma je trebalo da zvuči kao R.E.M, i njima je prvo i ponuđena, ali su odbili. Rembrantsi takođe nisu bili oduševljeni idejom, ali su bili jedini slobodan bend izdavačke kuće.',
+    fact: 'Čuveni pljesak posle prvog stiha dodat je u poslednjem trenutku.' },
+  { tag: 'Prijatelji.', q: 'Čime se bavi Čendler?', title: 'Statističkom analizom', sub: 'I „preuređivanjem podataka“', f: 'prijatelji',
+    info: 'Metju Peri. Posle prelazi u reklamnu agenciju',
+    desc: 'Čendler mrzi svoj posao, a prijatelji ne umeju da kažu šta je. U čuvenom kvizu, gde Rejčel i Monika igraju protiv Čendlera i Džoija, baš na tom pitanju devojke izgube stan. Rejčel u panici pokuša sa „transponster“, rečju koja ne postoji.',
+    fact: 'Srednje ime mu je Mjuriel, a to je žensko ime.' },
+  { tag: 'Prijatelji.', q: 'Koliko sestara ima Džoi?', title: 'Sedam', sub: 'On je jedini sin', f: 'prijatelji',
+    info: 'Met Leblank',
+    desc: 'Džoi Tribijani je glumac bez posla, obožava sendviče i ima jedno pravilo: „Joey doesn\'t share food“, Džoi ne deli hranu. U sapunici „Dani naših života“ igra neurohirurga, doktora Drejka Ramoreja.',
+    fact: 'Posle „Prijatelja“ je dobio svoju seriju, „Joey“ (2004–2006). Preselio se u Los Anđeles, ali je serija ugašena posle dve sezone.' },
+  { tag: 'Prijatelji.', q: 'Koliko puta se Ros razveo?', title: 'Tri puta', sub: 'Kerol, Emili i Rejčel', f: 'prijatelji',
+    info: 'Dejvid Švimer. Ros je paleontolog',
+    desc: 'Prva žena Kerol ga je ostavila zbog žene, Suzan, i sa njom Ros ima sina Bena. Na venčanju sa Emili u Londonu kaže pogrešno ime: „Ja, Ros, uzimam tebe, Rejčel“. Sa Rejčel se venča pijan u Las Vegasu, pa se razvedu. Njihova ćerka je Ema.',
+    fact: 'Majmun Marsel iz prve sezone je po priči mužjak, a igrala ga je ženka po imenu Kejti.' },
+  { tag: 'Prijatelji.', q: 'Kako se zove Fibina bliznakinja?', title: 'Uršula', sub: 'Obe igra Lisa Kudrou', f: 'prijatelji',
+    desc: 'Fibi je maserka i peva svoje pesme uz gitaru, a najpoznatija je „Smelly Cat“ o smrdljivoj mački. Rodila je trojke za svog polubrata Frenka i njegovu ženu Alis. Na kraju se udaje za Majka, kog igra Pol Rad.',
+    fact: 'Uršula je konobarica iz druge serije, „Mad About You“. Pošto je Lisa Kudrou igrala u obe, scenaristi su ih proglasili za sestre. Fibino lažno ime je Regina Falange.' },
+  { tag: 'Prijatelji.', q: 'Šta je po zanimanju Ričard, Monikin stariji dečko?', title: 'Očni lekar', sub: 'Igra ga Tom Selek', f: 'prijatelji',
+    desc: 'Ričard Berk je dvadeset jednu godinu stariji od Monike i prijatelj njenog oca. Raskinu jer on ne želi još dece. Monika je kuvarica, opsednuta čistoćom, i na kraju se udaje za Čendlera. Usvajaju blizance Džeka i Eriku.' },
+  { tag: 'Prijatelji.', q: 'Od koga Rejčel pobegne u prvoj epizodi?', title: 'Od Berija', sub: 'Ostavi ga pred oltarom', f: 'prijatelji',
+    info: 'Dženifer Aniston',
+    desc: 'Rejčel ulazi u kafić u venčanici i počinje život ispočetka, kao konobarica. Posle radi u modi, u Blumingdejlsu i kod Ralfa Lorena. Na kraju odustaje od posla u Parizu i ostaje sa Rosom.',
+    fact: 'Njena frizura iz prve dve sezone dobila je ime „The Rachel“ i žene su je tražile po frizerskim salonima širom sveta.' },
+  { tag: 'Prijatelji.', q: 'Kako se završava poslednja epizoda?', title: 'Ostavljaju ključeve', sub: 'I odlaze na poslednju kafu', f: 'prijatelji',
+    info: '6. maj 2004, 52,5 miliona gledalaca u SAD',
+    desc: 'Svih šestoro ostave ključeve Monikinog stana na pult. Predlog je da odu na još jednu kafu, a Čendler pita: „Gde?“ To je poslednja šala u seriji. Kamera ostaje u praznom stanu.',
+    fact: 'Ponovo su se okupili 2021, u emisiji „Friends: The Reunion“, gde je Lejdi Gaga sa Fibi pevala „Smelly Cat“.' },
+
+  // ── SAJNFELD ──
+  { tag: 'Sajnfeld.', q: 'O čemu je „Sajnfeld“, po čuvenom opisu?', title: 'Ni o čemu', sub: '„A show about nothing“', f: 'sajnfeld',
+    info: '1989–1998, 180 epizoda. Autori: Leri Dejvid i Džeri Sajnfeld',
+    desc: 'Četvoro prijatelja u Njujorku čeka sto u restoranu, traži auto u garaži i svađa se oko sitnica. Džeri igra samog sebe, komičara. Tu su Džordž, Ilejn i komšija Krejmer. U seriji nema zagrljaja ni pouke, i zato je i danas sveža.',
+    fact: 'Pilot se zvao „The Seinfeld Chronicles“ i publici na probnom prikazivanju se nije dopao.' },
+  { tag: 'Sajnfeld.', q: 'Kako se zove kafe-restoran gde sede junaci „Sajnfelda“?', title: 'Monk\'s', sub: 'Spolja je to pravi Tom\'s Restaurant', f: 'sajnfeld',
+    desc: 'Spoljašnji kadar je pravi restoran na uglu Brodveja i 112. ulice, na Menhetnu. Na snimku se vidi samo reč „Restaurant“, da se ne čita ime.',
+    fact: 'O istom restoranu je Suzan Vega otpevala „Tom\'s Diner“.' },
+  { tag: 'Sajnfeld.', q: 'Kako je Krejmerovo ime?', title: 'Kosmo', sub: 'Otkriva ga majka, Babs', f: 'sajnfeld',
+    info: 'Majkl Ričards',
+    desc: 'Krejmer u Džerijev stan ne ulazi, nego uleti. Napisao je knjigu za stočić o stočićima za kafu, a knjiga ima nogice, pa se i sama pretvori u stočić. Nastao je po pravom komšiji Lerija Dejvida, Keniju Krejmeru.' },
+  { tag: 'Sajnfeld.', q: 'Šta je po zanimanju Njumen?', title: 'Poštar', sub: '„Hello, Newman“', f: 'sajnfeld',
+    info: 'Vejn Najt',
+    desc: 'Džerijev najveći neprijatelj živi u istoj zgradi. Džeri ga svaki put pozdravi istim, ledenim „Hello, Newman“, i to je postalo jedna od najpoznatijih fraza serije.' },
+  { tag: 'Sajnfeld.', q: 'Kako umire Džordžova verenica Suzan?', title: 'Od lepka na kovertama', sub: 'Lizala je pozivnice za svadbu', f: 'sajnfeld',
+    info: 'Džordža Kostancu igra Džejson Aleksander',
+    desc: 'Džordž je birao najjeftinije pozivnice, a lepak je bio otrovan. Kad čuje vest, više mu lakne nego što tuguje. Lik je Leri Dejvid napisao po sebi. Džordžov izmišljeni poslovni čovek zove se Art Vandelej, a firma se bavi lateksom.',
+    fact: 'Džordž jedno vreme radi za bejzbol klub Njujork Jenkis. Posao dobije tako što uradi sve suprotno od onoga što bi inače uradio.' },
+  { tag: 'Sajnfeld.', q: 'Šta više „Nacista sa supom“?', title: '„No soup for you!“', sub: 'Nema supe za tebe!', f: 'sajnfeld',
+    desc: 'Kuvar pravi najbolju supu u gradu, ali ko pogreši pri naručivanju, ostaje bez nje. Lik je nastao po pravom prodavcu supe u Njujorku, Aliju Jeganehu.' },
+  { tag: 'Sajnfeld.', q: 'Kog dana se slavi Festivus?', title: '23. decembra', sub: 'Praznik „za nas ostale“', f: 'sajnfeld',
+    info: 'Epizoda „The Strike“, 1997',
+    desc: 'Praznik je smislio Frenk, Džordžov otac, jer mu se smučila božićna kupovina. Umesto jelke stoji gola aluminijumska šipka, za večerom svako kaže čime su ga drugi razočarali, a onda se rvu sa domaćinom.',
+    fact: 'Praznik postoji i van serije. Smislio ga je otac scenariste Dena O\'Kifa, i porodica ga je zaista slavila.' },
+  { tag: 'Sajnfeld.', q: 'Šta Ilejn radi užasno, a misli da joj ide?', title: 'Pleše', sub: 'Džulija Luj-Drajfus', f: 'sajnfeld',
+    desc: 'Na firminoj zabavi zaigra tako da Džordž to opiše kao „povraćanje celim telom uz muziku“. Ilejn radi za katalog Dž. Petermana, koji svaki komad odeće opisuje kao avanturu.' },
+
+  // ── BIG BANG ──
+  { tag: 'The Big Bang Theory.', q: 'Koliko puta Šeldon kuca na vrata?', title: 'Tri puta', sub: 'I svaki put kaže ime: „Peni!“', f: 'bigbang',
+    info: 'Džim Parsons',
+    desc: 'Tri kucanja, pa ime, i to sve tri puta. Šeldon Kuper je fizičar iz Teksasa, ima bliznakinju Misi, svoje mesto na kauču i uzrečicu „Bazinga!“ posle svake šale. Zabranu prilaska su mu izrekli, između ostalih, Lenard Nimoj i Sten Li.',
+    fact: 'Šeldon i Lenard su dobili imena po producentu Šeldonu Lenardu.' },
+  { tag: 'The Big Bang Theory.', q: 'U kom gradu žive Šeldon i Lenard?', title: 'Pasadena', sub: 'Kalifornija. Rade na Kalteku', f: 'bigbang',
+    info: '2007–2019, 12 sezona, 279 epizoda',
+    desc: 'Lenard (Džoni Galeki) je eksperimentalni fizičar koji ne podnosi laktozu, Šeldon teorijski, Hauard inženjer, a Radž astrofizičar. Preko puta se useli Peni i sve počne.',
+    fact: 'Lift u zgradi ne radi skoro celu seriju, jer je u njemu eksplodiralo Lenardovo raketno gorivo. Popravljen je tek pred kraj.' },
+  { tag: 'The Big Bang Theory.', q: 'Koji bend peva uvodnu pesmu „The Big Bang Theory“?', title: 'Barenaked Ladies', sub: 'Kanadski rok bend', f: 'bigbang',
+    desc: 'Pesma za manje od pola minuta prepriča istoriju svemira od Velikog praska do danas. Uprkos imenu, u bendu su samo muškarci.' },
+  { tag: 'The Big Bang Theory.', q: 'Čije devojačko prezime nikad ne saznamo?', title: 'Penino', sub: 'Kejli Kuoko', f: 'bigbang',
+    desc: 'Peni je iz okoline Omahe, u Nebraski. Došla je da postane glumica, a radi kao konobarica u lancu The Cheesecake Factory. Kasnije prodaje lekove i udaje se za Lenarda.',
+    fact: 'U prvom, neprikazanom pilotu nije bilo Peni. Devojka se zvala Kejti.' },
+  { tag: 'The Big Bang Theory.', q: 'Koji nadimak Hauard dobije kao astronaut?', title: 'Froot Loops', sub: 'Po šarenim pahuljicama za doručak', f: 'bigbang',
+    info: 'Sajmon Helberg',
+    desc: 'Hteo je da ga zovu „Rocket Man“, pa je i pesmu Eltona Džona stavio za zvono, ali nije upalilo. Hauard Volovic je jedini u društvu koji nema doktorat, a jedini je bio u svemiru. Živi sa majkom, koju samo čujemo, i oženi se Bernadet.' },
+  { tag: 'The Big Bang Theory.', q: 'Šta Radžu treba da bi pričao sa ženama?', title: 'Alkohol', sub: 'Sve do kraja šeste sezone', f: 'bigbang',
+    info: 'Kunal Najar',
+    desc: 'Radžeš Kutrapali je iz Nju Delhija, a mrzi indijsku hranu. Trezan pred ženama ne može da izusti reč. Ima malu jorkširsku terijerku po imenu Sinamon (Cimet).' },
+  { tag: 'The Big Bang Theory.', q: 'Koju nagradu Šeldon dobije na kraju?', title: 'Nobelovu', sub: 'Za fiziku, zajedno sa Ejmi', f: 'bigbang',
+    desc: 'Ejmi Fara Fauler je neurobiološkinja i svira harfu, a otkriće je superasimetrija. Igra je Majim Bjalik, koja i u stvarnosti ima doktorat iz neuronauke.',
+    fact: 'Šeldonovo detinjstvo je posebna serija, „Mladi Šeldon“ (Young Sheldon). Dečaka igra Ijan Armitidž, a priča je Džim Parsons.' },
+
+  // ── KAKO SAM UPOZNAO VAŠU MAJKU ──
+  { tag: 'Kako sam upoznao vašu majku.', q: 'Kako se zove majka iz naslova?', title: 'Trejsi', sub: 'Trejsi Makonel, igra je Kristin Milioti', f: 'majka',
+    info: '2005–2014, 9 sezona, 208 epizoda',
+    desc: 'Ted Mozbi 2030. svojoj deci, Peni i Luku, priča kako je upoznao njihovu majku, i treba mu devet godina. Lice joj vidimo tek na kraju osme sezone, a ime čujemo u poslednjoj epizodi. Sretnu se na železničkoj stanici, pod žutim kišobranom.',
+    fact: 'Tada saznamo i da je majka umrla šest godina ranije, a Ted odlazi kod Robin. Taj kraj je naljutio mnoge gledaoce, a na DVD-u postoji i drugi, srećniji.' },
+  { tag: 'Kako sam upoznao vašu majku.', q: 'Šta Ted ukrade za Robin u prvoj epizodi?', title: 'Plavi francuski rog', sub: 'Iz restorana, posle prvog sastanka', f: 'majka',
+    info: 'Teda igra Džoš Rednor. Ted je arhitekta',
+    desc: 'Francuski rog (horna) je duvački instrument. Sa istim plavim rogom Ted stoji pod njenim prozorom i u poslednjoj sceni serije.' },
+  { tag: 'Kako sam upoznao vašu majku.', q: 'Kako se zove bar u kom sedi društvo?', title: 'MacLaren\'s', sub: 'Irski pab na Menhetnu', f: 'majka',
+    desc: 'Bar je izmišljen, ali su autori mislili na nekoliko pravih, najviše na McGee\'s. Ime je dobio po asistentu jednog od autora, Karlu Maklarenu, a i konobar se u seriji zove Karl.' },
+  { tag: 'Kako sam upoznao vašu majku.', q: 'Koja je Barnijeva uzrečica?', title: '„Legendary!“', sub: 'I „Suit up!“, obuci odelo', f: 'majka',
+    info: 'Nil Patrik Haris',
+    desc: 'Barni Stinson uvek je u odelu, voli laser tag i ima knjigu trikova za zavođenje, „Playbook“. „Legen... wait for it... dary!“ je izgovorio bezbroj puta. Šta radi, niko ne zna do devete sezone: posao se zove PLEASE, a on samo potpisuje sve što firma ne bi smela.',
+    fact: 'Kao dečak je verovao da mu je otac Bob Barker, voditelj američke „Pogodi cenu“ (The Price Is Right).' },
+  { tag: 'Kako sam upoznao vašu majku.', q: 'Pod kojim imenom je Robin bila tinejdžerska zvezda?', title: 'Robin Sparkles', sub: 'Hit „Let\'s Go to the Mall“', f: 'majka',
+    info: 'Kobi Smalders. Robin je iz Vankuvera',
+    desc: 'Robin Šerbacki krije da je u Kanadi bila pop zvezda i zato mrzi tržne centre. Zbog te tajne Maršal i Barni sklope opkladu u šamare. Maršal pobedi i dobije pravo da Barnija ošamari pet puta, kad god poželi.' },
+  { tag: 'Kako sam upoznao vašu majku.', q: 'Iz koje američke države je Maršal?', title: 'Minesota', sub: 'Džejson Sigel', f: 'majka',
+    desc: 'Maršal Eriksen je pravnik i na kraju sudija, a veruje u jetija i čudovište iz Loh Nesa. Oženjen je Lili (Alison Henigen), vaspitačicom koja slika. Sin im se zove Marvin, a srednje ime mu je Waitforit.' },
+
+  // ── KANCELARIJA ──
+  { tag: 'The Office.', q: 'U kom gradu je kancelarija firme Dunder Miflin?', title: 'Skrenton', sub: 'Pensilvanija. Prodaju papir', f: 'office',
+    info: 'Američka verzija: 2005–2013, 201 epizoda',
+    desc: 'Lažni dokumentarac o najdosadnijem poslu na svetu. Likovi gledaju u kameru i ispovedaju joj se. Šef Majkl Skot (Stiv Karel) misli da je najbolji šef na svetu, pa je sam sebi kupio šolju na kojoj to piše.',
+    fact: 'Kadrove Skrentona u špici snimio je Džon Krasinski, koji igra Džima, dok se spremao za ulogu.' },
+  { tag: 'The Office.', q: 'Ko je autor i zvezda originalne, britanske serije?', title: 'Riki Džervejs', sub: 'Sa Stivenom Merčantom', f: 'office',
+    info: 'Lik: Dejvid Brent, firma Wernham Hogg, grad Slou',
+    desc: 'Britanska „Kancelarija“ ima samo dve kratke sezone i božićni nastavak, a po njoj su snimane verzije širom sveta. Tima, britanskog Džima, igra Martin Friman, kasnije Bilbo Bagins i doktor Votson.' },
+  { tag: 'The Office.', q: 'Šta Dvajt Šrut gaji na farmi?', title: 'Cveklu', sub: 'Sa rođakom Mozom', f: 'office',
+    info: 'Rejn Vilson',
+    desc: 'Dvajt je „pomoćnik regionalnog menadžera“, a svima govori da je „pomoćni regionalni menadžer“. Ima crni pojas u karateu, voli „Battlestar Galacticu“ i bio je dobrovoljni zamenik šerifa. Na kraju se ženi Andželom.' },
+  { tag: 'The Office.', q: 'Kako se zove film koji Majkl godinama snima?', title: 'Threat Level Midnight', sub: 'Agent Majkl Skarn', f: 'office',
+    desc: 'Snimao ga je deset godina, sa kolegama iz kancelarije u svim ulogama. Majkl odlazi u sedmoj sezoni, kad se zaruči sa Holi i preseli u Kolorado.' },
+  { tag: 'The Office.', q: 'Kako Endi zove Džima?', title: 'Big Tuna', sub: 'Velika tuna', f: 'office',
+    desc: 'Nadimak je dobio jer je prvog dana u novoj kancelariji jeo sendvič sa tunom. Džim (Džon Krasinski) voli Pem (Džena Fišer), sekretaricu na prijemu, koja je na početku verena za Roja iz magacina.' },
+
+  // ── MUĆKE ──
+  { tag: 'Mućke.', q: 'Kako je originalni naslov „Mućki“?', title: 'Only Fools and Horses', sub: 'Rade samo budale i konji', f: 'mucke',
+    info: 'BBC, od 1981. do 2003. Autor: Džon Salivan',
+    desc: 'Naslov je deo izreke: samo budale i konji rade za platu. Del Boj (Dejvid Džejson) i mlađi polubrat Rodni (Nikolas Lindherst) prodaju sve što im padne u ruke u Pekamu, u Londonu. Vetar u leđa im daje rečenica „Dogodine u ovo vreme bićemo milioneri“.',
+    fact: 'Radni naslov je bio „Readies“, žargon za gotovinu.' },
+  { tag: 'Mućke.', q: 'Kakav auto vozi Del Boj?', title: 'Žuti Reliant Regal', sub: 'Kombi na tri točka', f: 'mucke',
+    desc: 'Mnogi ga zovu „Robin“, ali Reliant Robin je naslednik ovog modela. Na kombiju piše „Trotters Independent Traders“, New York, Paris, Peckham.',
+    fact: 'Skoro isti kombi, samo svetloplav, stalno strada i u „Mister Binu“.' },
+  { tag: 'Mućke.', q: 'U kojoj zgradi žive Troterovi?', title: 'Nelson Mandela House', sub: 'Pekam, jugoistočni London', f: 'mucke',
+    desc: 'Stan je na dvanaestom spratu. Prvo tu živi i Deda, a kad je glumac Lenard Pirs umro 1984, u seriju ulazi njegov brat, ujka Albert, stari mornar koji svaku priču počinje sa „During the war...“, za vreme rata.' },
+  { tag: 'Mućke.', q: 'Kako Triger zove Rodnija?', title: 'Dejv', sub: 'Uvek, bez izuzetka', f: 'mucke',
+    info: 'Rodžer Lojd-Pak',
+    desc: 'Triger je čistač ulica i ponosan je što mu ista metla traje 20 godina. Samo je promenio 17 glava i 14 drški. Nadimak nije dobio po obaraču, nego zato što liči na konja.',
+    fact: 'U Britaniji se „Trigerova metla“ koristi kad neko pita da li je stvar još ista ako joj zameniš sve delove, kao Tezejev brod.' },
+  { tag: 'Mućke.', q: 'Šta Troterovi razbiju u epizodi „A Touch of Glass“?', title: 'Kristalni luster', sub: 'Deda odvrne pogrešan', f: 'mucke',
+    desc: 'Del i Rodni drže čaršav ispod jednog lustera, a na drugom kraju sobe padne drugi. Druga najpoznatija scena je kad se Del u baru nonšalantno nasloni na pult koji je u međuvremenu podignut, i nestane iz kadra.' },
+  { tag: 'Mućke.', q: 'Šta Troterove na kraju učini milionerima?', title: 'Stari sat', sub: 'Ležao im je u garaži', f: 'mucke',
+    info: 'Epizoda „Time on Our Hands“, 1996',
+    desc: 'Sat je godinama bio u gomili starudije, a pokaže se da je dragocen. Epizodu je gledalo 24,3 miliona ljudi, rekord za jedan britanski sitkom. U istom božićnom nizu Del i Rodni trče kroz maglu obučeni kao Betmen i Robin.' },
+  { tag: 'Mućke.', q: 'Kako se zove pab iz „Mućki“?', title: 'Nag\'s Head', sub: 'Vlasnik je Majk', f: 'mucke',
+    desc: 'Tu su još i Bojsi, prodavac polovnih automobila, njegova žena Marlin i kamiondžija Denzil. Bojsi i Marlin su dobili i svoju seriju, „The Green Green Grass“.' },
+
+  // ── ALO, ALO ──
+  { tag: 'Alo, alo.', q: 'U kom gradu je Reneov kafić?', title: 'Nuvion', sub: 'Okupirana Francuska', f: 'alo',
+    info: 'BBC, 1982–1992, 85 epizoda. Rene: Gorden Kej',
+    desc: 'Rene Artoa mora da krije britanske pilote za pokret otpora, ukradene slike za Nemce, i ljubavnice od žene Edit. Kad ga Edit uhvati u zagrljaju, odgovor je uvek isti: „You stupid woman!“, glupa ženo! Šifra mu je „Noćni jastreb“ (Nighthawk).',
+    fact: 'Serija je parodija na ozbiljnu dramu „Secret Army“ o pokretu otpora, takođe sa BBC-ja.' },
+  { tag: 'Alo, alo.', q: 'Kako Mišel uvek počinje svoja uputstva?', title: '„Slušajte pažljivo“', sub: '„Reći ću ovo samo jednom“', f: 'alo',
+    info: 'Listen very carefully, I shall say this only once',
+    desc: 'Mišel je iz pokreta otpora. Uz nju ide i stari Lekler, „majstor prerušavanja“, koji uvek podigne naočare i šapne: „It is I, Leclerc“, kao da ga neko nije prepoznao.' },
+  { tag: 'Alo, alo.', q: 'Šta kaže policajac Krebtri umesto „good morning“?', title: '„Good moaning“', sub: 'Britanski špijun sa lošim francuskim', f: 'alo',
+    desc: 'Svi u seriji govore engleski, a naglasak pokazuje čiji je ko. Krebtri misli da govori francuski, pa mu se izvrne svaki samoglasnik.' },
+  { tag: 'Alo, alo.', q: 'Koju sliku svi kriju i traže?', title: 'Pala Madona', sub: '„...sa velikim sisama“, delo Van Klompa', f: 'alo',
+    desc: 'Pukovnik fon Štrom je ukrao sliku iz dvorca da je proda posle rata, a hoće je i Gestapo, za Hitlera. Zbog kopija niko ne zna koja je prava. Slikar Van Klomp je izmišljen.' },
+  { tag: 'Alo, alo.', q: 'Šta gosti rade kad Edit zapeva?', title: 'Stave sir u uši', sub: 'Edit: Karmen Silvera', f: 'alo',
+    desc: 'Edit misli da je zvezda kabarea. Njena majka Fani leži na tavanu, gde su i radio i britanski piloti, i štapom lupa o pod. U Edit je zaljubljen pogrebnik Alfons, sa slabim srcem.' },
+  { tag: 'Alo, alo.', q: 'Ko u seriji hramlje i nosi crni kožni mantil?', title: 'Her Flik', sub: 'Gestapo. Igra ga Ričard Gibson', f: 'alo',
+    desc: 'Oto Flik je zaljubljen u Helgu i svaku stvar zove „gestapovska“: moj gestapovski dvogled, moj gestapovski auto. Poručnik Gruber, koji više gleda Renea, vozi mali tenk.' },
+
+  // ── BRITANSKI ──
+  { tag: 'Fawlty Towers.', q: 'U kom gradu je hotel Bazila Foltija?', title: 'Torki', sub: 'Primorje na jugu Engleske', f: 'britanski',
+    info: 'BBC, 1975. i 1979. Samo 12 epizoda',
+    desc: 'Džon Kliz igra najgoreg hotelijera na svetu. Seriju je pisao sa Koni But, svojom tadašnjom ženom, koja igra sobaricu Poli. Bazil je nastao po pravom vlasniku hotela u Torkiju, gde su Pajtonovci odseli 1970.',
+    fact: 'Konobar Manuel je iz Barselone. Ali u španskoj sinhronizaciji je Italijan iz Napulja po imenu Paolo.' },
+  { tag: 'Fawlty Towers.', q: 'Šta je Manuelov ljubimac Bazil?', title: 'Pacov', sub: 'On misli da je sibirski hrčak', f: 'britanski',
+    info: 'Manuela igra Endru Saks',
+    desc: 'Dao mu je ime po gazdi, a sanitarna inspekcija upravo stiže. U drugoj čuvenoj epizodi Bazil pred nemačkim gostima ponavlja da ne sme da se pomene rat, i onda ne priča ni o čemu drugom.' },
+  { tag: 'Mister Bin.', q: 'Koje boje je automobil Mister Bina?', title: 'Limun zelene', sub: 'Mini 1000 sa crnom haubom', f: 'britanski',
+    info: 'Rouan Atkinson, 1990–1995',
+    desc: 'Zaključava ga katancem, a za svaki slučaj izvadi i volan. Neprijatelj mu je svetloplavi kombi na tri točka. Najbolji prijatelj je plišani meda Tedi, a devojka Irma Gob.',
+    fact: 'Ime je birano među povrćem: mogao je da bude i Mister Karfiol (Mr. Cauliflower).' },
+  { tag: 'Crna Guja.', q: 'Kako se zove sluga Crne Guje?', title: 'Boldrik', sub: 'Uvek ima „lukav plan“', f: 'britanski',
+    info: 'Blackadder, 1983–1989. Autori: Ričard Kertis i Rouan Atkinson, posle Ben Elton',
+    desc: 'Svaka od četiri sezone je u drugom vremenu: srednji vek, dvor Elizabete I, doba regentstva i rovovi Prvog svetskog rata. U ekipi su i Hju Lori i Stiven Fraj.',
+    fact: 'Komedija se završava tako što junaci izlaze iz rova u juriš, a slika se pretopi u polje bulki. Scena nema nijednu šalu.' },
+  { tag: 'Pokondirena tikva.', q: 'Kako Hijacint izgovara svoje prezime Bucket?', title: '„Buke“', sub: 'Kao buket, a znači kofa', f: 'britanski',
+    info: 'Keeping Up Appearances, 1990–1995. Patriša Rutlidž',
+    desc: 'Hijacint priređuje večere uz sveće od kojih svi beže, i krije rodbinu, naročito zeta Onslova u potkošulji. Muž Ričard trpi, a sina Šeridana, koji zove samo kad mu treba novac, nikad ne vidimo.' },
+  { tag: 'The IT Crowd.', q: 'Kojim pitanjem Roj odgovara na svaki poziv?', title: '„Probali ste da ga ugasite i upalite?“', sub: 'Have you tried turning it off and on again?', f: 'britanski',
+    info: 'Kris O\'Daud, Ričard Ajoadi i Ketrin Parkinson',
+    desc: 'Informatičari Roj i Mos rade u podrumu firme Rejnholm, a šefica Džen o računarima ne zna ništa.' },
+
+  // ── AMERIČKI ──
+  { tag: 'Bračne vode.', q: 'Koliko tačdauna je Al Bandi dao na jednoj utakmici?', title: 'Četiri', sub: 'Za srednju školu Polk', f: 'americki',
+    info: 'Married... with Children, 1987–1997. Al: Ed O\'Nil',
+    desc: 'To mu je bio vrhunac života. Od tada prodaje ženske cipele u Čikagu i živi sa Pegi, Keli i Badom, koje ne podnosi. Uvodna pesma je „Love and Marriage“ Frenka Sinatre.',
+    fact: 'Radni naslov je bio „Not the Cosbys“, dakle „Nisu Kozbijevi“, u inat uzornim televizijskim porodicama.' },
+  { tag: 'Dva i po muškarca.', q: 'Od čega živi Čarli Harper?', title: 'Piše džinglove', sub: 'Za reklame', f: 'americki',
+    info: '2003–2015, 262 epizode',
+    desc: 'Čarli (Čarli Šin) ima kuću na plaži u Malibuu, a u nju se posle razvoda useli brat Alan (Džon Krajer) sa sinom Džejkom. Kad je Šin otpušten 2011, zamenio ga je Ešton Kučer kao milijarder Volden.',
+    fact: 'U poslednjoj epizodi se Čarli navodno vraća, a onda mu iz helikoptera na glavu padne klavir. Šin se nije pojavio.' },
+  { tag: 'Alf.', q: 'Sa koje planete je Alf?', title: 'Melmak', sub: 'Pravo ime: Gordon Šamvej', f: 'americki',
+    info: '1986–1990',
+    desc: 'ALF je skraćenica od „Alien Life Form“, vanzemaljski oblik života. Udario je brodom u garažu porodice Taner i ostao. Najviše bi voleo da pojede njihovu mačku, Lakija.',
+    fact: 'Četvrta sezona se prekida na najgorem mestu, kad Alfa hvata vojska. Kraj priče je stigao tek u filmu iz 1996.' },
+  { tag: 'Cheers.', q: 'U kom gradu je bar „Cheers“?', title: 'Boston', sub: 'Pesma: „Where Everybody Knows Your Name“', f: 'americki',
+    info: '1982–1993, 275 epizoda',
+    desc: 'Vlasnik je Sem Maloun (Ted Denson), bivši bacač Boston Red Soksa. Kad uđe stalni gost, ceo bar viče „Norm!“. Bar je rađen po pravom pabu Bull & Finch.' },
+  { tag: 'Frejžer.', q: 'U kom gradu Frejžer vodi radio-emisiju?', title: 'Sijetl', sub: 'Stanica KACL', f: 'americki',
+    info: '1993–2004, 264 epizode. Kelsi Gramer',
+    desc: 'Psihijatar Frejžer Krejn je lik iz „Cheersa“ koji se posle razvoda preselio. Živi sa ocem Martinom i njegovim psom Edijem, a kafu pije u kafiću Nervosa. Brat mu je Najls, čiju ženu Meris nikad ne vidimo.' },
+  { tag: 'Dadilja.', q: 'Iz kog dela Njujorka je dadilja Fren Fajn?', title: 'Kvins', sub: 'Tačnije Flašing. Fren Drešer', f: 'americki',
+    info: '1993–1999, 146 epizoda',
+    desc: 'Došla je da proda kozmetiku, a gospodin Šefild, brodvejski producent, zaposlio ju je da čuva Megi, Brajtona i Grejsi. Batler se zove Najls, a protivnica Si-Si Babkok.' },
+  { tag: 'Princ sa Bel-Era.', q: 'Iz kog grada Vil dolazi u Bel-Er?', title: 'Filadelfija', sub: 'Zapadni deo, piše u pesmi', f: 'americki',
+    info: '1990–1996, 148 epizoda. Vil Smit',
+    desc: 'Majka ga posle tuče pošalje bogatom teči Filu i tetki Vivijan. Rođaci su Karlton, Hilari i Ešli, a batler Džefri. Karltonov ples uz Toma Džonsa poznaju i oni koji seriju nisu gledali.',
+    fact: 'Tetku Vivijan su igrale dve glumice: Dženet Hjubert i, posle treće sezone, Dafni Maksvel Rid.' },
+  { tag: 'M*A*S*H.', q: 'U kom ratu se događa „M*A*S*H“?', title: 'Korejski rat', sub: '4077. pokretna bolnica', f: 'americki',
+    info: '1972–1983, 256 epizoda',
+    desc: 'Glavni lik je hirurg Hokaj Pirs (Alan Alda). Serija je trajala 11 godina, a rat samo tri. Televizija je tražila nasnimljen smeh, ali su autori izborili da ga nema u operacionoj sali.',
+    fact: 'Poslednju epizodu gledalo je oko 106 miliona ljudi u SAD. To je i danas najgledaniji kraj jedne serije.' },
+  { tag: 'Malkolm u sredini.', q: 'Ko igra Malkolmovog oca Hala?', title: 'Brajan Krenston', sub: 'Kasnije Volter Vajt', f: 'americki',
+    info: '2000–2006. Malkolm: Frenki Mjuniz',
+    desc: 'Malkolm je genije u haotičnoj porodici i priča pravo u kameru. Serija nema nasnimljen smeh. Uvodnu pesmu „Boss of Me“ peva They Might Be Giants, a prezime porodice se u seriji ne izgovara.',
+    fact: 'U aprilu 2026. izašao je nastavak od četiri epizode, „Life\'s Still Unfair“.' },
+  { tag: 'Moderna porodica.', q: 'Čime se bavi firma Džeja Pričeta?', title: 'Ormarima', sub: 'Pritchett\'s Closets & Blinds', f: 'americki',
+    info: '2009–2020, 250 epizoda',
+    desc: 'Džeja igra Ed O\'Nil, isti glumac koji je bio Al Bandi. Tri porodice: Džej i Glorija (Sofija Vergara), Kler i Fil Danfi, i Mičel i Kameron. Snimano je kao lažni dokumentarac.' },
+  { tag: 'Sabrina.', q: 'Kako se zove mačak u „Sabrini“?', title: 'Sejlem', sub: 'Crni mačak koji govori', f: 'americki',
+    info: '1996–2003. Melisa Džoan Hart',
+    desc: 'Sejlem je bivši čarobnjak, pretvoren u mačku jer je hteo da zavlada svetom. Sabrina na 16. rođendan sazna da je veštica, a živi sa tetkama Hildom i Zeldom.' },
+  { tag: 'Svi vole Rejmonda.', q: 'O čemu piše Rejmond Baron?', title: 'O sportu', sub: 'Novinar lista „Njuzdej“', f: 'americki',
+    info: '1996–2005, 210 epizoda. Rej Romano',
+    desc: 'Nevolja je što roditelji Mari i Frenk žive preko puta. Tu je i brat Robert, visok preko dva metra i večito ljubomoran. Slična serija iz istog vremena je „Kralj Kvinsa“, gde Dag raznosi pakete za firmu IPS.' },
+  { tag: 'Bruklin 99.', q: 'Kako se zove korgi kapetana Holta?', title: 'Čedar', sub: 'Kao sir', f: 'americki',
+    info: '2013–2021. Endi Samberg je Džejk Peralta',
+    desc: 'Policijska stanica u Bruklinu. Fox je seriju otkazao 2018, a NBC ju je preuzeo već sutradan. Isti autor, Majkl Šur, radio je i „Parks and Recreation“, o opštini Poni u Indijani, gde Lesli Noup igra Ejmi Poler.' },
+  { tag: '2 Broke Girls.', q: 'Šta Maks i Karolajn hoće da prave?', title: 'Kapkejkove', sub: 'Skupljaju 250.000 dolara', f: 'americki',
+    info: '2011–2017. Ket Denings i Bet Bers',
+    desc: 'Rade kao konobarice u Vilijamsburgu, u Bruklinu. Na kraju svake epizode piše koliko su uštedele. Karolajn je nekad bila bogata, a od tog života joj je ostao konj Čestnat (Kesten).' },
+
+  // ── DOMAĆI I ISTORIJA ──
+  { tag: 'Lud, zbunjen, normalan.', q: 'Ko je u naslovu lud, ko zbunjen, a ko normalan?', title: 'Izet, Faruk i Damir', sub: 'Deda, otac i sin Fazlinović', f: 'domaci',
+    info: '2007–2021, 309 epizoda. Autori: Feđa Isović i Elmir Jukić',
+    desc: 'Tri generacije u jednom sarajevskom stanu. Izeta igra Mustafa Nadarević, Faruka Senad Bašić, Damira Moamer Kasumović. Faruk ima muzički studio, a Izet čuva svoju rakiju „maksuziju“.',
+    fact: 'Serija je prekinuta posle smrti Mustafe Nadarevića, u novembru 2020. Mariju, sa prezimenom Šarafova, igra Tatjana Šojić.' },
+  { tag: 'Državni posao.', q: 'U kom odeljenju rade junaci „Državnog posla“?', title: 'U arhivi', sub: 'Državna firma u Novom Sadu', f: 'domaci',
+    info: 'RTV, od septembra 2012, 2.545 epizoda',
+    desc: 'Čvarkov (Dimitrije Banjac), Torbica (Nikola Škorić) i Boškić (Dejan Ćirjaković) sede u istoj kancelariji i pričaju. Njih trojica su i autori. Šef je Čvarkov, ponosni Bačvanin.',
+    fact: 'Emitovanje je stalo u proleće 2026, kad ugovor sa RTV-om nije produžen.' },
+  { tag: 'Istorija.', q: 'Od koje dve reči je nastala reč „sitcom“?', title: 'Situation comedy', sub: 'Komedija situacije', f: 'domaci',
+    desc: 'Isti likovi, isto mesto, nova nevolja u svakoj epizodi. Prvi televizijski sitkom na svetu je britanski „Pinwright\'s Progress“ iz 1946, o maloj prodavnici. Prvi američki je „Mary Kay and Johnny“ iz 1947.' },
+  { tag: 'Istorija.', q: 'Koji sitkom iz pedesetih je snimanje sa tri kamere učinio pravilom?', title: 'I Love Lucy', sub: 'Lusil Bol i Desi Arnaz', f: 'domaci',
+    info: '1951–1957, 180 epizoda',
+    desc: 'Snimali su na filmskoj traci, sa tri kamere odjednom, pred publikom u studiju. Tako su sitkomi snimani i pola veka kasnije, uključujući „Prijatelje“.' },
+  { tag: 'Istorija.', q: 'Koji je prvi crtani sitkom?', title: 'Porodica Kremenko', sub: 'The Flintstones, 1960–1966', f: 'domaci',
+    info: 'Grad Bedrok',
+    desc: 'Fred i Vilma, Barni i Beti prvi su crtani junaci sa serijom u udarnom večernjem terminu. Njihov naslednik su „Simpsonovi“, koji su počeli 1987. kao kratki skečevi u emisiji „The Tracey Ullman Show“, a kao serija se prikazuju od 17. decembra 1989.',
+    fact: 'Homerovo „D\'oh!“ je ušlo u rečnike engleskog jezika.' },
+  { tag: 'Istorija.', q: 'Šta je napravio Čarls Daglas?', title: 'Nasnimljeni smeh', sub: 'Inženjer zvuka', f: 'domaci',
+    desc: 'Imao je mašinu koja pušta razne vrste smeha i njome je „doterivao“ emisije. Prvi američki sitkom sa nasnimljenim smehom bio je „The Hank McCune Show“, 1950. „The Office“ i „Moderna porodica“ ga nemaju.' }
+];
+
+// Najpoznatije serije: osnovni podaci i ko koga igra
+var SERIJE = [
+  { god: '1994–2004', naslov: 'Prijatelji', orig: 'Friends', red: [['Mesto', 'Njujork'], ['Kafić', 'Central Perk'], ['Epizoda', '236']],
+    uloge: [['Dženifer Aniston', 'Rejčel Grin'], ['Kortni Koks', 'Monika Geler'], ['Lisa Kudrou', 'Fibi Bufe'], ['Met Leblank', 'Džoi Tribijani'], ['Metju Peri', 'Čendler Bing'], ['Dejvid Švimer', 'Ros Geler'], ['Džejms Majkl Tajler', 'Ginter'], ['Megi Viler', 'Dženis'], ['Tom Selek', 'Ričard'], ['Pol Rad', 'Majk']] },
+  { god: '1989–1998', naslov: 'Sajnfeld', orig: 'Seinfeld', red: [['Mesto', 'Njujork'], ['Restoran', 'Monk\'s'], ['Epizoda', '180']],
+    uloge: [['Džeri Sajnfeld', 'Džeri'], ['Džejson Aleksander', 'Džordž Kostanca'], ['Džulija Luj-Drajfus', 'Ilejn Benes'], ['Majkl Ričards', 'Kosmo Krejmer'], ['Vejn Najt', 'Njumen']] },
+  { god: '2007–2019', naslov: 'The Big Bang Theory', orig: 'Teorija velikog praska', red: [['Mesto', 'Pasadena'], ['Posao', 'Univerzitet Kaltek'], ['Epizoda', '279']],
+    uloge: [['Džim Parsons', 'Šeldon Kuper'], ['Džoni Galeki', 'Lenard Hofstater'], ['Kejli Kuoko', 'Peni'], ['Sajmon Helberg', 'Hauard Volovic'], ['Kunal Najar', 'Radž Kutrapali'], ['Majim Bjalik', 'Ejmi Fara Fauler'], ['Melisa Rauh', 'Bernadet'], ['Kevin Sasmen', 'Stjuart, prodavac stripova']] },
+  { god: '2005–2014', naslov: 'Kako sam upoznao vašu majku', orig: 'How I Met Your Mother', red: [['Mesto', 'Njujork'], ['Bar', 'MacLaren\'s'], ['Epizoda', '208']],
+    uloge: [['Džoš Rednor', 'Ted Mozbi'], ['Nil Patrik Haris', 'Barni Stinson'], ['Džejson Sigel', 'Maršal Eriksen'], ['Alison Henigen', 'Lili Oldrin'], ['Kobi Smalders', 'Robin Šerbacki'], ['Kristin Milioti', 'Trejsi, majka'], ['Bob Saget', 'glas starijeg Teda']] },
+  { god: '2005–2013', naslov: 'The Office', orig: 'Kancelarija, američka verzija', red: [['Mesto', 'Skrenton'], ['Firma', 'Dunder Miflin'], ['Epizoda', '201']],
+    uloge: [['Stiv Karel', 'Majkl Skot'], ['Rejn Vilson', 'Dvajt Šrut'], ['Džon Krasinski', 'Džim Halpert'], ['Džena Fišer', 'Pem Bizli'], ['Ed Helms', 'Endi Bernard'], ['Mindi Kaling', 'Keli Kapur']] },
+  { god: '1981–2003', naslov: 'Mućke', orig: 'Only Fools and Horses', red: [['Mesto', 'Pekam, London'], ['Pab', 'Nag\'s Head'], ['Epizoda', '64']],
+    uloge: [['Dejvid Džejson', 'Del Boj'], ['Nikolas Lindherst', 'Rodni'], ['Lenard Pirs', 'Deda'], ['Baster Merifild', 'ujka Albert'], ['Rodžer Lojd-Pak', 'Triger'], ['Džon Čalis', 'Bojsi'], ['Su Holdernes', 'Marlin'], ['Pol Barber', 'Denzil']] },
+  { god: '1982–1992', naslov: 'Alo, alo', orig: '\'Allo \'Allo!', red: [['Mesto', 'Nuvion, Francuska'], ['Šifra', 'Nighthawk'], ['Epizoda', '85']],
+    uloge: [['Gorden Kej', 'Rene Artoa'], ['Karmen Silvera', 'Edit'], ['Viki Mišel', 'Ivet'], ['Kirsten Kuk', 'Mišel'], ['Ričard Gibson', 'her Flik'], ['Kim Hartman', 'Helga'], ['Gaj Sajner', 'poručnik Gruber'], ['Ričard Marner', 'pukovnik fon Štrom'], ['Artur Bostrom', 'policajac Krebtri'], ['Džek Hejg', 'Lekler']] },
+  { god: '1987–1997', naslov: 'Bračne vode', orig: 'Married... with Children', red: [['Mesto', 'Čikago'], ['Posao', 'Prodavnica cipela'], ['Epizoda', '259']],
+    uloge: [['Ed O\'Nil', 'Al Bandi'], ['Kejti Segal', 'Pegi'], ['Kristina Eplgejt', 'Keli'], ['Dejvid Fostino', 'Bad'], ['Amanda Bers', 'Marsi']] },
+  { god: '1975. i 1979.', naslov: 'Fawlty Towers', orig: 'Hotel Bazila Foltija', red: [['Mesto', 'Torki, Engleska'], ['Autori', 'Džon Kliz i Koni But'], ['Epizoda', '12']],
+    uloge: [['Džon Kliz', 'Bazil Folti'], ['Prunela Skejls', 'Sibil'], ['Endru Saks', 'Manuel'], ['Koni But', 'Poli']] }
+];
+
+// "Šopen" i "sopen" treba da nađu isto
+function bezKvacica(s) {
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'dj');
+}
+
+var filter = '';
+
+function buildItem(d) {
+  return '<details class="item"><summary>' +
+    '<span class="item-q">' + d.q + '</span>' +
+    '<span class="item-title' + (d.title.length > 12 ? ' duze' : '') + '">' + d.title + '</span>' +
+    '<span class="item-sub">' + d.tag + ' ' + d.sub + '</span></summary>' +
+    '<div class="item-body">' +
+      (d.info ? '<p class="item-info">' + d.info + '</p>' : '') +
+      '<p>' + d.desc + '</p>' +
+      (d.fact ? '<p class="item-fact">' + d.fact + '</p>' : '') +
+    '</div></details>';
+}
+
+function render() {
+  var q = bezKvacica(document.getElementById('search').value.trim());
+  var found = DATA.filter(function(d) {
+    var text = bezKvacica([d.q, d.tag, d.title, d.sub, d.info || '', d.desc, d.fact || ''].join(' '));
+    return (!filter || d.f === filter) && text.indexOf(q) >= 0;
+  });
+  document.getElementById('count').textContent = 'Pitanja: ' + found.length;
+  document.getElementById('list').innerHTML = found.map(buildItem).join('') || '<p class="empty">Nema rezultata. Probaj kraću reč.</p>';
+}
+
+document.getElementById('search').addEventListener('input', render);
+document.getElementById('controls').addEventListener('click', function(e) {
+  var btn = e.target.closest('.btn');
+  if (!btn) return;
+  this.querySelectorAll('.btn').forEach(function(b) { b.classList.toggle('active', b === btn); });
+  filter = btn.dataset.f;
+  render();
+});
+render();
+
+function spisak(red) {
+  return '<dl>' + red.map(function(r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl>';
+}
+document.getElementById('serije').innerHTML = SERIJE.map(function(m) {
+  return '<section class="film"><p class="film-broj">' + m.god + '</p><h3>' + m.naslov + '</h3><p>' + m.orig + '</p>' + spisak(m.red) +
+    '<details><summary>Ko koga igra</summary>' + spisak(m.uloge) + '</details></section>';
+}).join('');
+</script>
+</body>
+</html>
