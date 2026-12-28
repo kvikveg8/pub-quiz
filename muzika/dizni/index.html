@@ -169,7 +169,7 @@ td.year, .td-season, .td-year, .td-score { font-size: 17px; font-weight: 800; }
 .slusaj a + a { background: var(--tint); color: var(--text); }
 .slusaj a + a:hover { background: var(--bg); }
 .pesma details { margin-top: 12px; background: var(--tint); border-radius: 20px; padding: 0 16px; }
-.pesma summary { display: flex; align-items: center; justify-content: space-between; list-style: none; min-height: 48px; font-size: 17px; font-weight: 700; cursor: pointer; }
+.pesma summary { padding: 0; display: flex; align-items: center; justify-content: space-between; list-style: none; min-height: 48px; font-size: 17px; font-weight: 700; cursor: pointer; }
 .pesma summary::-webkit-details-marker { display: none; }
 .pesma summary::after { content: ''; width: 9px; height: 9px; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
 .pesma details[open] summary::after { transform: rotate(225deg); }
@@ -192,7 +192,7 @@ td.year, .td-season, .td-year, .td-score { font-size: 17px; font-weight: 800; }
 </header>
 
 <main class="wrap">
-  <p class="intro">Na kvizu puste pesmu, a mogu da puste i originalnu i srpsku verziju. Zato uz svaku piše po čemu se prepoznaje, a srpski naslov stoji tamo gde je potvrđen. Dugmad otvaraju pretragu na YouTube-u.</p>
+  <p class="intro">Na kvizu puste pesmu, a mogu da puste i originalnu i srpsku verziju. Zato uz svaku piše po čemu se prepoznaje, a srpski naslov i snimak stoje tamo gde su nađeni. Dugmad otvaraju pretragu na YouTube-u, a prava pesma je obično pri vrhu.</p>
   <a class="vezba" href="../../kviz/index.html?k=dizni">Vežbaj pitanja</a>
 
   <section class="naslepo" aria-labelledby="naslepoNaslov">
@@ -220,14 +220,14 @@ td.year, .td-season, .td-year, .td-score { font-size: 17px; font-weight: 800; }
 <footer><a href="../../kviz/index.html?k=dizni">Vežbaj pitanja o Diznijevoj muzici</a></footer>
 
 <script>
-// t: naslov, sr: srpski naslov (samo ako je potvrđen u izvoru), org: naslov filma na engleskom, q: po čemu se prepoznaje
+// t: naslov, sr: srpski naslov (samo ako je potvrđen u izvoru), bezSrpske: na YouTube-u nije nađena srpska verzija, org: naslov filma na engleskom, q: po čemu se prepoznaje
 var DATA = [
   { f: 'klasici', t: 'Heigh-Ho', film: 'Snežana i sedam patuljaka', org: 'Snow White and the Seven Dwarfs', g: 1937,
     q: 'Muški hor na poslu, koračnica',
     peva: 'Patuljci, svi osim Ćutka, koji ne govori',
     desc: 'Patuljci je pevaju dok se vraćaju iz rudnika. Muziku je napisao Frenk Čerčil, a tekst Lari Mori. Iz istog filma su „Whistle While You Work“ i „Someday My Prince Will Come“, obe peva Snežana.',
     fact: 'Snežana je prvi američki film čija je muzika izašla i na ploči.' },
-  { f: 'klasici', t: 'Someday My Prince Will Come', film: 'Snežana i sedam patuljaka', org: 'Snow White and the Seven Dwarfs', g: 1937,
+  { f: 'klasici', t: 'Someday My Prince Will Come', bezSrpske: 1, film: 'Snežana i sedam patuljaka', org: 'Snow White and the Seven Dwarfs', g: 1937,
     q: 'Visok, starinski ženski glas, spor valcer',
     peva: 'Snežana (Adrijana Kazeloti)',
     desc: 'Snežana je peva patuljcima pred spavanje. Melodija je kasnije postala džez standard, pa može da se pusti i bez reči: najpoznatije je snimanje Majlsa Dejvisa iz 1961.' },
@@ -248,11 +248,11 @@ var DATA = [
     q: 'Nežna balada, ženski glas, uz ptičice i miševe',
     peva: 'Pepeljuga (Ilin Vuds)',
     desc: 'Pepeljuga je peva ujutru, kad se probudi. Na koncertu u Beogradu pevala ju je Nevena Božović.' },
-  { f: 'klasici', t: 'You Can Fly!', film: 'Petar Pan', org: 'Peter Pan', g: 1953,
+  { f: 'klasici', t: 'You Can Fly!', bezSrpske: 1, film: 'Petar Pan', org: 'Peter Pan', g: 1953,
     q: 'Hor, sve brže, kao da poleće',
     peva: 'Hor Džada Konlona i The Mellomen',
     desc: 'Petar, Vendi, Džon i Majkl poleću iznad Londona. Napisali su je Semi Kan i Semi Fejn. Iz istog filma je i „The Second Star to the Right“.' },
-  { f: 'klasici', t: 'He’s a Tramp', film: 'Maza i Lunja', org: 'Lady and the Tramp', g: 1955,
+  { f: 'klasici', t: 'He’s a Tramp', bezSrpske: 1, film: 'Maza i Lunja', org: 'Lady and the Tramp', g: 1955,
     q: 'Zavodljiv džez, ženski glas, a psi zavijaju kao pratnja',
     peva: 'Pegi Li',
     desc: 'Peva je Peg, keruša iz šinteraja, o Lunji. Pegi Li je sa Sonijem Berkom napisala pesme za film i dala glas za četiri lika, među njima i sijamskim mačkama u „The Siamese Cat Song“.' },
@@ -266,7 +266,7 @@ var DATA = [
     pop: 'Lana Del Rej, za film „Grdana“ (Maleficent, 2014), sporo i mračno',
     desc: 'Aurora u šumi igra sa životinjama i sreće princa. Muzika filma je prerađena iz baleta „Uspavana lepotica“ Petra Iljiča Čajkovskog.',
     fact: 'Ako u muzičkoj rundi pitaju ko je komponovao ovu melodiju, odgovor je Čajkovski.' },
-  { f: 'klasici', t: 'Cruella De Vil', film: '101 dalmatinac', org: 'One Hundred and One Dalmatians', g: 1961,
+  { f: 'klasici', t: 'Cruella De Vil', bezSrpske: 1, film: '101 dalmatinac', org: 'One Hundred and One Dalmatians', g: 1961,
     q: 'Klavir i bluz, muškarac se podsmeva zloj ženi',
     peva: 'Rodžer, vlasnik dalmatinaca',
     desc: 'Rodžer je kompozitor i pesmu smisli za svojim klavirom, dok Kruela ulazi u kuću. Na kraju filma ta pesma postane hit na radiju. Napisao ju je Mel Leven.' },
@@ -280,21 +280,21 @@ var DATA = [
     peva: 'Kralj Luj (Luj Prima)',
     desc: 'Orangutan hoće da postane čovek i traži od Moglija tajnu vatre. Luj Prima je bio pevač i trubač iz Nju Orleansa. Pesma je delo braće Šerman.',
     fact: 'Lešinari iz istog filma liče na Bitlse. Trebalo je da im Bitlsi pozajme glasove, ali je Džon Lenon to odbio.' },
-  { f: 'klasici', t: 'Ev’rybody Wants to Be a Cat', film: 'Mačke iz visokog društva', org: 'The Aristocats', g: 1970,
+  { f: 'klasici', t: 'Ev’rybody Wants to Be a Cat', bezSrpske: 1, film: 'Mačke iz visokog društva', org: 'The Aristocats', g: 1970,
     q: 'Džez džem-sešn, više glasova, na kraju ludnica',
     peva: 'Džez mačor (Sketmen Kroters), Tomas O’Mali (Fil Haris) i Vojvotkinja (Robi Lester)',
     desc: 'Mačke u Parizu sviraju dok se ne provali pod. Fil Haris je isti glas kao Balu iz „Knjige o džungli“. Naslovnu pesmu filma peva Moris Ševalije.' },
-  { f: 'klasici', t: 'Oo-De-Lally', film: 'Robin Hud', org: 'Robin Hood', g: 1973,
+  { f: 'klasici', t: 'Oo-De-Lally', bezSrpske: 1, film: 'Robin Hud', org: 'Robin Hood', g: 1973,
     q: 'Kantri, muški glas i gitara, neko pripoveda priču',
     peva: 'Petao trubadur Alan-a-Dejl (Rodžer Miler)',
     desc: 'Otvara priču o Robinu Hudu, ovog puta liscu. Rodžer Miler je kantri pevač, poznat po „King of the Road“. Iz istog filma je i „Love“, koju peva Nensi Adams, nominovana za Oskara.',
     fact: 'Ubrzana melodija iz ovog filma, „Whistle Stop“, postala je „Hampster Dance“, jedna od prvih internet šala, sa hrčcima koji igraju.' },
-  { f: 'klasici', t: 'Winnie the Pooh', film: 'Vini Pu', org: 'The Many Adventures of Winnie the Pooh', g: 1977,
+  { f: 'klasici', t: 'Winnie the Pooh', bezSrpske: 1, film: 'Vini Pu', org: 'The Many Adventures of Winnie the Pooh', g: 1977,
     q: 'Nežan hor, dečja pesmica o medvedu',
     peva: 'Diznijev studijski hor',
     desc: 'Braća Šerman, isti autori kao za „Knjigu o džungli“ i „Meri Popins“. Iz filma je i „The Wonderful Thing About Tiggers“, koju peva Tigar.' },
 
-  { f: 'devedesete', t: 'Why Should I Worry?', film: 'Oliver i družina', org: 'Oliver & Company', g: 1988,
+  { f: 'devedesete', t: 'Why Should I Worry?', bezSrpske: 1, film: 'Oliver i družina', org: 'Oliver & Company', g: 1988,
     q: 'Pop-rok osamdesetih, poznat muški glas sa klavirom',
     peva: 'Pas Dodžer (Bili Džoel)',
     desc: '„Oliver Tvist“ sa mačetom i psima u Njujorku. Bili Džoel pozajmljuje glas i peva. Uvodnu pesmu „Once Upon a Time in New York City“ peva Hjui Luis, a „Perfect Isn’t Easy“ Bet Midler, kao pudlica Džordžet.' },
@@ -337,7 +337,7 @@ var DATA = [
     pop: 'Pibo Brajson i Redžina Bel (1992); Zejn i Zavija Vord (2019)',
     desc: 'Muzika Alan Menken, tekst Tim Rajs. Lea Salonga kasnije peva i kao Mulan.',
     fact: 'Verzija Piba Brajsona i Redžine Bel je sa prvog mesta u Americi skinula „I Will Always Love You“ Vitni Hjuston, posle rekordnih 14 nedelja.' },
-  { f: 'devedesete', t: 'Friend Like Me', sr: 'Vakog druga nećeš imati', film: 'Aladin', org: 'Aladdin', g: 1992,
+  { f: 'devedesete', t: 'Friend Like Me', sr: 'Prijatelja dva (crtać), Vakog druga nećeš imati (na koncertu)', film: 'Aladin', org: 'Aladdin', g: 1992,
     q: 'Brz sving, muškarac stalno menja glasove',
     peva: 'Duh iz lampe (Robin Vilijams)',
     pop: 'Vil Smit, igrani film iz 2019.',
@@ -377,11 +377,11 @@ var DATA = [
     peva: 'Rendi Njuman',
     pop: 'Džipsi Kings, na španskom, u trećem filmu',
     desc: 'Pixarov film u Diznijevoj distribuciji, pa može da se pojavi u ovoj temi. Pesma je bila nominovana za Oskara, ali ga nije dobila.' },
-  { f: 'devedesete', t: 'Someday', film: 'Zvonar Bogorodičine crkve', org: 'The Hunchback of Notre Dame', g: 1996,
+  { f: 'devedesete', t: 'Someday', bezSrpske: 1, film: 'Zvonar Bogorodičine crkve', org: 'The Hunchback of Notre Dame', g: 1996,
     q: 'Pop balada na odjavi, muška ili ženska vokalna grupa',
     peva: 'Na odjavi: All-4-One u Americi, Eternal u Britaniji',
     desc: 'Iz istog filma su „Hellfire“, koju peva zli Frolo (Toni Džej), „Out There“ (Tom Hals kao Kvazimodo) i „God Help the Outcasts“ (Hajdi Molenhauer kao Esmeralda, a Bet Midler na albumu). Autori su Menken i Švarc.' },
-  { f: 'devedesete', t: 'Go the Distance', film: 'Herkules', org: 'Hercules', g: 1997,
+  { f: 'devedesete', t: 'Go the Distance', bezSrpske: 1, film: 'Herkules', org: 'Hercules', g: 1997,
     q: 'Mladić sanja da nađe gde pripada, sve jače',
     peva: 'Mladi Herkules (Rodžer Bart)',
     pop: 'Majkl Bolton; na španskom Riki Martin',
@@ -390,17 +390,17 @@ var DATA = [
     q: 'Gospel, pet ženskih glasova, brzo',
     peva: 'Muze',
     desc: 'Muze, kao grčki hor koji peva gospel, prepričavaju kako je Herkules postao slavan. Iste pevačice pevaju i „The Gospel Truth“ na početku.' },
-  { f: 'devedesete', t: 'I Won’t Say (I’m in Love)', film: 'Herkules', org: 'Hercules', g: 1997,
+  { f: 'devedesete', t: 'I Won’t Say (I’m in Love)', bezSrpske: 1, film: 'Herkules', org: 'Hercules', g: 1997,
     q: 'Zvuči kao ženske grupe iz šezdesetih, žena poriče da je zaljubljena',
     peva: 'Meg (Suzan Igan), sa Muzama',
     desc: 'Meg tvrdi da nije zaljubljena, a Muze joj ne veruju.' },
-  { f: 'devedesete', t: 'I’ll Make a Man Out of You', film: 'Mulan', org: 'Mulan', g: 1998,
+  { f: 'devedesete', t: 'I’ll Make a Man Out of You', bezSrpske: 1, film: 'Mulan', org: 'Mulan', g: 1998,
     q: 'Vojnička obuka, bubnjevi i muški hor',
     peva: 'Kapetan Šang (Doni Ozmond)',
     pop: 'Džeki Čen, na kineskom',
     desc: 'Šang od nespretnih regruta pravi vojsku, a Mulan se među njima krije kao muškarac. Napisali su je Metju Vajlder i Dejvid Zipel.',
     fact: 'Metju Vajlder je onaj isti pevač koji je 1983. imao hit „Break My Stride“.' },
-  { f: 'devedesete', t: 'Reflection', film: 'Mulan', org: 'Mulan', g: 1998,
+  { f: 'devedesete', t: 'Reflection', bezSrpske: 1, film: 'Mulan', org: 'Mulan', g: 1998,
     q: 'Devojka gleda svoj odraz, tiha balada',
     peva: 'Mulan (Lea Salonga)',
     pop: 'Kristina Agilera, njen prvi solo singl',
@@ -411,33 +411,33 @@ var DATA = [
     peva: 'Glen Klouz (majka Kala) i Fil Kolins',
     pop: 'Fil Kolins, na odjavi filma',
     desc: 'Kala uspavljuje malog Tarzana. Kolins je napisao i otpevao pesme u filmu, i to još na francuskom, nemačkom, italijanskom i španskom.' },
-  { f: 'devedesete', t: 'Strangers Like Me', film: 'Tarzan', org: 'Tarzan', g: 1999,
+  { f: 'devedesete', t: 'Strangers Like Me', bezSrpske: 1, film: 'Tarzan', org: 'Tarzan', g: 1999,
     q: 'Fil Kolins, brža, radoznala',
     peva: 'Fil Kolins',
     desc: 'Tarzan upoznaje Džejn i uči o ljudima. Kolins peva i „Two Worlds“ i „Son of Man“, pa kad čuješ njegov glas prvo pomisli na „Tarzana“, a onda na „Brata medveda“.' },
 
-  { f: 'dvehiljadite', t: 'My Funny Friend and Me', film: 'The Emperor’s New Groove', org: 'The Emperor’s New Groove', g: 2000,
+  { f: 'dvehiljadite', t: 'My Funny Friend and Me', bezSrpske: 1, film: 'The Emperor’s New Groove', org: 'The Emperor’s New Groove', g: 2000,
     q: 'Sting, mirna pop pesma o prijateljstvu',
     peva: 'Sting, na odjavi filma',
     desc: 'Film o caru Kusku koga pretvore u lamu. Uvodnu „Perfect World“ peva Tom Džons. Iz ranije verzije filma ostala je samo na albumu „Snuff Out the Light“, koju peva Erta Kit.' },
-  { f: 'dvehiljadite', t: 'If I Didn’t Have You', film: 'Čudovišta iz ormana', org: 'Monsters, Inc.', g: 2001, oskar: 1,
+  { f: 'dvehiljadite', t: 'If I Didn’t Have You', bezSrpske: 1, film: 'Čudovišta iz ormana', org: 'Monsters, Inc.', g: 2001, oskar: 1,
     q: 'Dva drugara, kao stari mjuzikl',
     peva: 'Sali (Džon Gudman) i Majk (Bili Kristal)',
     desc: 'Pixarov film. Rendi Njuman je za ovu pesmu dobio svog prvog Oskara, posle petnaest nominacija bez pobede.' },
-  { f: 'dvehiljadite', t: 'Hawaiian Roller Coaster Ride', film: 'Lilo i Stič', org: 'Lilo & Stitch', g: 2002,
+  { f: 'dvehiljadite', t: 'Hawaiian Roller Coaster Ride', bezSrpske: 1, film: 'Lilo i Stič', org: 'Lilo & Stitch', g: 2002,
     q: 'Havajska muzika i dečji hor, surfovanje',
     peva: 'Mark Keali’i Ho’omalu i dečji hor škole Kamehameha',
     desc: 'Lilo obožava Elvisa, pa se u filmu čuju njegove „Suspicious Minds“, „Heartbreak Hotel“, „Hound Dog“, „Stuck on You“ i „Devil in Disguise“. „Burning Love“ peva Vinona Džad, a „Can’t Help Falling in Love“ A-Teens.',
     fact: 'Ako puste Elvisa u ovoj rundi, film je „Lilo i Stič“.' },
-  { f: 'dvehiljadite', t: 'I’m Still Here', film: 'Planeta s blagom', org: 'Treasure Planet', g: 2002,
+  { f: 'dvehiljadite', t: 'I’m Still Here', bezSrpske: 1, film: 'Planeta s blagom', org: 'Treasure Planet', g: 2002,
     q: 'Rok sa akustičnom gitarom, buntovan mladić',
     peva: 'Džon Režnik iz grupe Goo Goo Dolls',
     desc: '„Ostrvo s blagom“ u svemiru. Pesma ide uz sećanja na oca koji je otišao.' },
-  { f: 'dvehiljadite', t: 'Look Through My Eyes', film: 'Brat medved', org: 'Brother Bear', g: 2003,
+  { f: 'dvehiljadite', t: 'Look Through My Eyes', bezSrpske: 1, film: 'Brat medved', org: 'Brother Bear', g: 2003,
     q: 'Fil Kolins, umereni pop',
     peva: 'Fil Kolins',
     desc: 'Mladić Kenai se pretvori u medveda. Kolins peva i „On My Way“, a „Great Spirits“ na početku peva Tina Tarner.' },
-  { f: 'dvehiljadite', t: 'Almost There', film: 'Princeza i žabac', org: 'The Princess and the Frog', g: 2009,
+  { f: 'dvehiljadite', t: 'Almost There', bezSrpske: 1, film: 'Princeza i žabac', org: 'The Princess and the Frog', g: 2009,
     q: 'Džez iz Nju Orleansa, žena mašta o svom restoranu',
     peva: 'Tijana (Anika Noni Rouz)',
     desc: 'Pesme je napisao Rendi Njuman. Za Oskara su bile nominovane dve: ova i „Down in New Orleans“, koju peva Dr. John. Zlikovac doktor Fasilije (Kit Dejvid) peva „Friends on the Other Side“.' },
@@ -456,11 +456,11 @@ var DATA = [
     peva: 'Ana (Kristen Bel, a kao dete Ejgata Li Mon i Kejti Lopez)',
     desc: 'Ana godinama zove Elzu da se igraju. U filmu su i „For the First Time in Forever“, duet „Love Is an Open Door“ (Ana i Hans) i „In Summer“, koju peva Sneško Olaf (Džoš Gad).',
     fact: 'Kejti Lopez, koja peva malu Anu, ćerka je autora pesama.' },
-  { f: 'novi', t: 'Immortals', film: 'Big Hero 6', org: 'Big Hero 6', g: 2014,
+  { f: 'novi', t: 'Immortals', bezSrpske: 1, film: 'Big Hero 6', org: 'Big Hero 6', g: 2014,
     q: 'Pop-pank, muški glas, himna',
     peva: 'Fall Out Boy',
     desc: 'Pesma ide dok Hiro i drugari prave opremu i postaju tim. U filmu niko od likova ne peva. Robot se zove Bejmaks.' },
-  { f: 'novi', t: 'Try Everything', film: 'Zootropola', org: 'Zootopia', g: 2016,
+  { f: 'novi', t: 'Try Everything', bezSrpske: 1, film: 'Zootropola', org: 'Zootopia', g: 2016,
     q: 'Šakira, vedar pop o tome da se ne odustaje',
     peva: 'Gazela, pop zvezda (Šakira)',
     desc: 'Među autorima je i Sia. Za drugi film iz 2025. Šakira je snimila „Zoo“, koju je napisala sa Edom Širanom i Blejkom Slatkinom.' },
@@ -487,7 +487,7 @@ var DATA = [
     q: 'Glas iz daljine doziva sa četiri tona, a žena odgovara',
     peva: 'Elza (Idina Menzel), a doziva norveška pevačica Aurora',
     pop: 'Panic! at the Disco, na odjavi filma',
-    desc: 'Nominovana za Oskara. Iz istog filma su i „Show Yourself“ (Idina Menzel i Evan Rejčel Vud) i uspavanka „All Is Found“ („Tajna se zna“), a „Lost in the Woods“ peva Kristof (Džonatan Grof).' },
+    desc: 'Nominovana za Oskara. Iz istog filma su i „Show Yourself“ („Otkrij se“, Idina Menzel i Evan Rejčel Vud) i uspavanka „All Is Found“ („Tajna se zna“), a „Lost in the Woods“ peva Kristof (Džonatan Grof).' },
   { f: 'novi', t: 'We Don’t Talk About Bruno', sr: 'Nema priče o Brunu', film: 'Enkanto', org: 'Encanto', g: 2021,
     q: 'Latino ritam, svaki član porodice ima svoju strofu',
     peva: 'Porodica Madrigal: Pepa, Feliks, Dolores, Kamilo, Izabela i Mirabel',
@@ -515,11 +515,11 @@ function jutjub(tekst) {
   return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(tekst.replace(/’/g, "'"));
 }
 function original(d) { return jutjub(d.t + ' ' + d.org + ' Disney song'); }
-function srpska(d) { return jutjub(d.sr ? d.sr + ' ' + d.film + ' Dizni srpski' : d.t + ' Disney Serbian srpski'); }
+function srpska(d) { return jutjub(d.t + ' ' + d.org + ' Serbian'); }
 
 function dugmadZaSlusanje(d) {
   return '<div class="slusaj"><a href="' + original(d) + '" target="_blank" rel="noopener">Slušaj original</a>' +
-    '<a href="' + srpska(d) + '" target="_blank" rel="noopener">Potraži srpsku</a></div>';
+    (d.bezSrpske ? '' : '<a href="' + srpska(d) + '" target="_blank" rel="noopener">Slušaj na srpskom</a>') + '</div>';
 }
 
 var filter = '';
