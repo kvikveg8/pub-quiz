@@ -69,6 +69,7 @@ var PRECACHE = [
   'sport/sportovi/index.html',
   'sport/svetskikup/index.html',
   'istorija/hladnirat/index.html',
+  'istorija/predsednici/index.html',
   'istorija/novivek/srbija/index.html',
   'istorija/novivek/svet/index.html',
   'istorija/prvisvetski/index.html',
