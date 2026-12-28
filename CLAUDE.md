@@ -77,6 +77,7 @@ pub-quiz/
 │   └── stilskeFigure/ glasovnePromene/
 │
 ├── istorija/
+│   ├── predsednici/              # US presidents: short lists, question cards, all 47 in order
 │   ├── nemanjici/                # Nemanjić dynasty tree
 │   ├── jugoslavija/ wwii/        # Savremeno
 │   ├── prvisvetski/ hladnirat/   # Savremeno, ista vremenska linija kao starivek
@@ -315,7 +316,7 @@ Stoje u `var SLIKE` u `kviz/index.html`, odvojeno od `QB`, i sama se dodaju svoj
 
 ## Stranice sa karticama
 
-`film/reditelji`, `film/citati`, `film/detalji`, `film/hajdeDaSeVolimo` (uz to i `FILMOVI` na vrhu), `knjizevnost/srpskiPisci`, `muzika/kompozitori`, `svastara1/zivotinje`, `svastara1/hrana`, `svastara1/mitologija`, `svastara1/brendovi`, `svastara1/rekordi`, `svastara1/jezici`, `svastara2/pronalasci`, `svastara2/bogovi`, `sport/tenis`, `sport/formula1`, `sport/evropskoprvenstvo`, `sport/zlatneekipe` i `sport/pravila` imaju isti kod: `DATA` sa poljima `q` (pitanje), `tag`, `title` (odgovor), `sub`, `f` (filter), `info`, `desc`, `fact`, a prikaz je `<details>`. Nova stavka je samo nov objekat u `DATA`. Kartica izgleda kao pitanje i odgovor: `q` je manje i sivo, `title` najveći, ispod je `sub`. Pitanje ne sme da sadrži odgovor i mora imati samo jedan tačan. U `film/detalji` su ista pitanja kao na početku liste `film` u kvizu, pa ispravku uneti na oba mesta. U `film/citati` nema `q`, jer je naslov sam citat. U `film/citati` film sme da stoji samo u `info`, `desc` i `fact`, jer se oni vide tek kad se kartica otvori.
+`film/reditelji`, `film/citati`, `film/detalji`, `film/hajdeDaSeVolimo` (uz to i `FILMOVI` na vrhu), `knjizevnost/srpskiPisci`, `muzika/kompozitori`, `svastara1/zivotinje`, `svastara1/hrana`, `svastara1/mitologija`, `svastara1/brendovi`, `svastara1/rekordi`, `svastara1/jezici`, `svastara2/pronalasci`, `svastara2/bogovi`, `sport/tenis`, `sport/formula1`, `sport/evropskoprvenstvo`, `sport/zlatneekipe`, `sport/pravila` i `istorija/predsednici` (uz to `SPISKOVI` na vrhu i `PREDSEDNICI` na dnu) imaju isti kod: `DATA` sa poljima `q` (pitanje), `tag`, `title` (odgovor), `sub`, `f` (filter), `info`, `desc`, `fact`, a prikaz je `<details>`. Nova stavka je samo nov objekat u `DATA`. Kartica izgleda kao pitanje i odgovor: `q` je manje i sivo, `title` najveći, ispod je `sub`. Pitanje ne sme da sadrži odgovor i mora imati samo jedan tačan. U `film/detalji` su ista pitanja kao na početku liste `film` u kvizu, pa ispravku uneti na oba mesta. U `film/citati` nema `q`, jer je naslov sam citat. U `film/citati` film sme da stoji samo u `info`, `desc` i `fact`, jer se oni vide tek kad se kartica otvori.
 
 U `muzika/evrovizija` posle svakog takmičenja dodati red u `POBEDNICI` i `NASI` i proveriti karticu Rekordi.
 
@@ -462,7 +463,7 @@ Za svaku: ~10–13 događaja, lokalno hostovane slike, mapa na vrhu, "pametan pr
 
 ## Podaci koji zastarevaju
 
-Proveriti jednom godišnje: NBA, Liga šampiona, evropske lige, FIBA, Nobel, NIN, Oskari (i u `film/reditelji`), Evrovizija, `sport/tenis` i `sport/formula1` (i spisak šampiona na dnu), `sport/zlatneekipe`, olimpijske medalje (`medalje`, `nasi`), broj meseca u `suncevSistem`, `svastara1/rekordi`, broj govornika i evrozona u `svastara1/jezici`, stanovništvo, glavni gradovi, valute i zastave u `zastave`. Poslednja provera: decembar 2026. Rezultate uvek potvrditi u izvoru, nikad po sećanju.
+Proveriti jednom godišnje: NBA, Liga šampiona, evropske lige, FIBA, Nobel, NIN, Oskari (i u `film/reditelji`), Evrovizija, `sport/tenis` i `sport/formula1` (i spisak šampiona na dnu), `sport/zlatneekipe`, olimpijske medalje (`medalje`, `nasi`), broj meseca u `suncevSistem`, `svastara1/rekordi`, najstariji i živi predsednici u `istorija/predsednici`, broj govornika i evrozona u `svastara1/jezici`, stanovništvo, glavni gradovi, valute i zastave u `zastave`. Poslednja provera: decembar 2026. Rezultate uvek potvrditi u izvoru, nikad po sećanju.
 
 ---
 

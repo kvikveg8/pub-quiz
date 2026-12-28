@@ -1,5 +1,5 @@
 // Povećaj broj verzije kad dodaš novu stranicu na spisak ili promeniš ovaj fajl.
-var CACHE = 'pubquiz-v15';
+var CACHE = 'pubquiz-v16';
 var PRECACHE = [
   './',
   'manifest.json',
@@ -66,6 +66,7 @@ var PRECACHE = [
   'sport/sportovi/index.html',
   'sport/svetskikup/index.html',
   'istorija/hladnirat/index.html',
+  'istorija/predsednici/index.html',
   'istorija/novivek/srbija/index.html',
   'istorija/novivek/svet/index.html',
   'istorija/prvisvetski/index.html',
