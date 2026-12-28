@@ -35,7 +35,6 @@
 [data-round="muzika"] { --bg: #c3cdfb; --tint: #eef1fe; --tamnija: #98a8f2; }
 [data-round="svastara2"] { --bg: #f9c3dc; --tint: #fdeef5; --tamnija: #ee94bd; }
 [data-round="aktuelnosti"] { --bg: #b3e4df; --tint: #e8f7f5; --tamnija: #7fcac3; }
-[data-round="tema"] { --bg: #ffc9b8; --tint: #fff0eb; --tamnija: #f29c82; }
 
 /* ── ZAJEDNIČKO: zaglavlje, dugmad, fokus ── */
 body { line-height: 1.5; background: var(--bg); color: var(--text); }
@@ -69,8 +68,9 @@ button { font-family: inherit; color: inherit; }
 .cat-mix { grid-column: span 3; min-height: 96px; justify-content: center; background: var(--surface); }
 .cat-mix img { top: 22px; }
 .cat-mix .cat-name { max-width: 75%; }
-.cat-card[data-round="aktuelnosti"], .cat-card[data-round="tema"] { grid-column: 1 / -1; min-height: 96px; justify-content: center; }
-.cat-card[data-round="aktuelnosti"] img, .cat-card[data-round="tema"] img { bottom: 22px; }
+.cat-card[data-cat="aktuelnosti"] { grid-column: 1 / -1; min-height: 96px; justify-content: center; }
+.cat-card[data-cat="aktuelnosti"] img { bottom: 22px; }
+.cat-naslov { grid-column: 1 / -1; font-size: 24px; line-height: 1.1; font-weight: 800; letter-spacing: -0.7px; margin-top: 14px; }
 #teamCats .cat-mix { grid-column: 1 / -1; }
 .num-row { display: flex; gap: 8px; align-items: center; margin-bottom: 20px; }
 .section-label { font-size: 18px; font-weight: 700; margin-right: auto; }
@@ -202,8 +202,8 @@ button { font-family: inherit; color: inherit; }
   .cat-name { font-size: 20px; }
   .cat-mix { grid-column: 1 / -1; min-height: 76px; }
   .cat-mix img { top: 14px; }
-  .cat-card[data-round="aktuelnosti"], .cat-card[data-round="tema"] { min-height: 76px; }
-  .cat-card[data-round="aktuelnosti"] img, .cat-card[data-round="tema"] img { bottom: 16px; }
+  .cat-card[data-cat="aktuelnosti"] { min-height: 76px; }
+  .cat-card[data-cat="aktuelnosti"] img { bottom: 16px; }
 }
 @media (max-width: 600px) {
   .home-wrap, .quiz-wrap, .result-wrap { padding: 8px 20px 32px; }
@@ -1338,7 +1338,7 @@ var QB = {
     {q:'Koja zemlja je pobedila na <em>Dečjoj Evroviziji 2026</em>?', a:'Jermenija', w:['Gruzija','Malta','Francuska'], d:'2026-10-24'}
   ],
 
-  // Tema koju je naša ekipa izabrala za sledeći kviz; stranica za učenje je u TEMA
+  // Teme sledećeg kviza, spisak je u TEME_KVIZA. Prva je tema naše ekipe
   tema: [
     {q:'Koje godine je snimljen <em>prvi film „Hajde da se volimo“</em>?', a:'1987.', w:['1985.','1989.','1990.']},
     {q:'Koje godine je izašao <em>drugi deo</em> filma „Hajde da se volimo“?', a:'1989.', w:['1988.','1990.','1991.']},
@@ -1396,10 +1396,49 @@ var QB = {
     {q:'Koliko je otprilike ljudi u bioskopu videlo <em>„Hajde da se volimo 2“</em>?', a:'1,2 miliona', w:['120.000','400.000','5 miliona']},
     {q:'Koliko dugo posle premijere je RTS <em>prvi put prikazao</em> film „Hajde da se volimo“?', a:'21 godinu', w:['5 godina','11 godina','30 godina']},
     {q:'Koje vozilo u trećem filmu vozi <em>Mima Karadžić</em>?', a:'Tenk', w:['Autobus','Kamion','Traktor']}
+  ],
+  clash: [
+    // The Clash
+  ],
+  predsednici: [
+    // Američki predsednici
+  ],
+  sitkomi: [
+    // Sitkomi
+  ],
+  cari: [
+    // Serija „Čari“
+  ],
+  doomsday: [
+    // Avengers: Doomsday
+  ],
+  domacirok: [
+    // Domaći rok osamdesetih
+  ],
+  dizni: [
+    // Muzika iz Diznijevih filmova
   ]
 };
 
-var TEMA = { ime: 'Hajde da se volimo', stranica: '../film/hajdeDaSeVolimo/index.html' };
+// Teme koje su ekipe izabrale za kviz 30. decembra 2026. id je ime liste u QB, runda daje boju i crtež.
+// Tema bez pitanja se ne prikazuje.
+var TEME_KVIZA = [
+  { id: 'tema', name: 'Hajde da se volimo', runda: 'film', crtez: 'tema', stranica: '../film/hajdeDaSeVolimo/index.html' },
+
+  { id: 'clash', name: 'The Clash', runda: 'muzika', stranica: '../index.html#muzika' },
+
+  { id: 'predsednici', name: 'Američki predsednici', runda: 'istorija', stranica: '../istorija/predsednici/index.html' },
+
+  { id: 'sitkomi', name: 'Sitkomi', runda: 'film', stranica: '../index.html#film' },
+
+  { id: 'cari', name: 'Čari', runda: 'film', stranica: '../index.html#film' },
+
+  { id: 'doomsday', name: 'Avengers: Doomsday', runda: 'film', stranica: '../index.html#film' },
+
+  { id: 'domacirok', name: 'Domaći rok osamdesetih', runda: 'muzika', stranica: '../index.html#muzika' },
+
+  { id: 'dizni', name: 'Muzika iz Diznijevih filmova', runda: 'muzika', stranica: '../index.html#muzika' }
+].filter(function(t) { return QB[t.id].length; });
 var AKTUELNO_DO = '25. decembra';
 
 // ── PITANJA SA SLIKOM ─────────────────────────────────
@@ -1621,15 +1660,15 @@ var CATS = [
   { id: 'muzika', name: 'Muzika' },
   { id: 'svastara2', name: 'Svaštara II' },
   { id: 'aktuelnosti', name: 'Aktuelnosti' },
-  { id: 'tema', name: TEMA.ime },
   { id: 'mix', name: 'Sve runde pomešano' },
   { id: 'slike', name: 'Pitanja sa slikom' },
   { id: 'prosli', name: 'Sa prošlih kvizova' },
-  { id: 'greske', name: 'Moje greške' }
-];
+  { id: 'greske', name: 'Moje greške' },
+  { id: 'teme', name: 'Sve teme pomešano' }
+].concat(TEME_KVIZA);
 var RUNDE = CATS.slice(0, 9);
-// Ekipa može da doda i temu, rundu samo sa slikama i pitanja sa prošlih kvizova; nisu uključene dok ih neko ne izabere
-var RUNDE_EKIPA = RUNDE.concat(catOf('tema'), catOf('slike'), catOf('prosli'));
+// Ekipa može da doda i teme, rundu samo sa slikama i pitanja sa prošlih kvizova; nisu uključene dok ih neko ne izabere
+var RUNDE_EKIPA = RUNDE.concat(TEME_KVIZA, catOf('slike'), catOf('prosli'));
 var TIME = 20;
 var RING = 213.6; // obim kruga u tajmeru
 
@@ -1643,6 +1682,9 @@ var state = {
 
 function el(id) { return document.getElementById(id); }
 function catOf(id) { return CATS.filter(function(c) { return c.id === id; })[0]; }
+function jeTema(id) { return TEME_KVIZA.some(function(t) { return t.id === id; }); }
+function bojaZa(id) { return (catOf(id) || {}).runda || id; }
+function crtez(id) { var c = catOf(id); return '../assets/img/crtezi/' + (id === 'teme' ? 'mix' : c.crtez || c.runda || id) + '.svg'; }
 
 function citaj(kljuc) {
   try { return JSON.parse(localStorage.getItem(kljuc)); } catch (e) { return null; }
@@ -1658,6 +1700,7 @@ var greske = citaj('pq-greske') || {};
 var PLAN_BILO = 'pq-plan-bilo'; // pitanja koja su već bila u dnevnoj vežbi
 
 function pitanja(cat) {
+  if (cat === 'teme') return svaPitanja().filter(function(q) { return jeTema(q._cat); });
   if (cat === 'slike') return svaPitanja().filter(function(q) { return q.img; });
   if (cat === 'prosli') return svaPitanja().filter(function(q) { return q.l; });
   return QB[cat].map(function(q) { return Object.assign({}, q, { _cat: cat }); });
@@ -1702,10 +1745,14 @@ function renderHome() {
   var best = loadBest();
   var n = mojeGreske().length;
   if (state.cat === 'greske' && !n) state.cat = 'mix';
-  el('catGrid').innerHTML = CATS.map(function(c) {
+  // Posle rundi idu teme sledećeg kviza, pod svojim naslovom
+  var karte = CATS.filter(function(c) { return c.id !== 'teme' && !jeTema(c.id); });
+  if (TEME_KVIZA.length) karte = karte.concat({ naslov: 'Teme za kviz 30. decembra' }, TEME_KVIZA, TEME_KVIZA.length > 1 ? catOf('teme') : []);
+  el('catGrid').innerHTML = karte.map(function(c) {
+    if (c.naslov) return '<h2 class="cat-naslov">' + c.naslov + '</h2>';
     var on = c.id === state.cat, g = c.id === 'greske';
-    return '<button class="cat-card' + (!QB[c.id] ? ' cat-mix' : '') + (on ? ' selected' : '') + '" data-round="' + c.id + '" aria-pressed="' + on + '"' + (g && !n ? ' disabled' : '') + '>' +
-      '<img src="../assets/img/crtezi/' + c.id + '.svg" alt="" width="52" height="52">' +
+    return '<button class="cat-card' + (!QB[c.id] ? ' cat-mix' : '') + (on ? ' selected' : '') + '" data-cat="' + c.id + '" data-round="' + bojaZa(c.id) + '" aria-pressed="' + on + '"' + (g && !n ? ' disabled' : '') + '>' +
+      '<img src="' + crtez(c.id) + '" alt="" width="52" height="52">' +
       '<span class="cat-name">' + c.name + '</span>' +
       (g ? '<span class="cat-best">' + (n ? brojPitanja(n) + ' za ponavljanje' : 'Ovde stižu pitanja koja promašiš') + '</span>' : '') +
       (c.id === 'tema' ? '<span class="cat-best">Tema naše ekipe</span>' : '') +
@@ -1717,7 +1764,7 @@ function renderHome() {
 el('catGrid').addEventListener('click', function(e) {
   var card = e.target.closest('.cat-card');
   if (!card) return;
-  state.cat = card.dataset.round;
+  state.cat = card.dataset.cat;
   el('catGrid').querySelectorAll('.cat-card').forEach(function(c) {
     c.classList.toggle('selected', c === card);
     c.setAttribute('aria-pressed', c === card);
@@ -1755,7 +1802,7 @@ function startQuiz() {
     state.questions = shuffle(mojeGreske()).slice(0, state.numQ);
   } else {
     // Do trećine kviza su ranije promašena pitanja iz iste runde, ostalo je nasumično
-    var pool = shuffle(state.cat === 'mix' ? svaPitanja().filter(function(q) { return q._cat !== 'tema'; }) : pitanja(state.cat)).filter(mozeSada(state.cat));
+    var pool = shuffle(state.cat === 'mix' ? svaPitanja().filter(function(q) { return !jeTema(q._cat); }) : pitanja(state.cat)).filter(mozeSada(state.cat));
     var stara = pool.filter(jeGreska).slice(0, Math.ceil(state.numQ / 3));
     var ostala = pool.filter(function(q) { return stara.indexOf(q) < 0; });
     state.questions = shuffle(stara.concat(ostala.slice(0, state.numQ - stara.length)));
@@ -1797,7 +1844,7 @@ function renderQuestion() {
   el('qProgress').textContent = 'Pitanje ' + (state.current + 1) + ' od ' + state.questions.length;
   el('qScore').textContent = bodova(state.score);
   el('qCat').textContent = catOf(q._cat).name + (jeGreska(q) ? ' · ponavljanje' : '');
-  el('qSlika').src = '../assets/img/crtezi/' + q._cat + '.svg';
+  el('qSlika').src = crtez(q._cat);
   oboji(q._cat);
   el('qBox').classList.toggle('sa-slikom', !!q.img);
   el('qOpis').innerHTML = '';
@@ -1945,7 +1992,7 @@ function showResults() {
     (record && hadBest ? '. Novi lični rekord!' : '');
   el('otherBtn').style.display = plan ? 'none' : '';
   el('studyBtn').textContent = plan ? 'Nazad na plan' : 'Obnovi gradivo';
-  el('studyBtn').href = plan ? '../plan/index.html' : state.cat === 'tema' ? TEMA.stranica : '../index.html' + (QB[state.cat] ? '#' + state.cat : '');
+  el('studyBtn').href = plan ? '../plan/index.html' : jeTema(state.cat) ? catOf(state.cat).stranica : '../index.html' + (QB[state.cat] ? '#' + state.cat : '');
 
   el('breakdown').innerHTML = state.answers.map(function(a) {
     return '<div class="breakdown-item">' +
@@ -1998,7 +2045,7 @@ function renderPriprema() {
   if (g) el('resumeBtn').addEventListener('click', renderIgra);
   renderEkipe();
   el('teamCats').innerHTML = RUNDE_EKIPA.map(function(c) {
-    return '<button class="cat-card' + (QB[c.id] ? '' : ' cat-mix') + '" data-round="' + c.id + '"><img src="../assets/img/crtezi/' + c.id + '.svg" alt="" width="52" height="52">' +
+    return '<button class="cat-card' + (QB[c.id] ? '' : ' cat-mix') + '" data-cat="' + c.id + '" data-round="' + bojaZa(c.id) + '"><img src="' + crtez(c.id) + '" alt="" width="52" height="52">' +
       '<span class="cat-name">' + c.name + '</span></button>';
   }).join('');
   renderIzborRundi();
@@ -2013,7 +2060,7 @@ function renderEkipe() {
 }
 function renderIzborRundi() {
   el('teamCats').querySelectorAll('.cat-card').forEach(function(c) {
-    var on = priprema.runde.indexOf(c.dataset.round) >= 0;
+    var on = priprema.runde.indexOf(c.dataset.cat) >= 0;
     c.classList.toggle('selected', on);
     c.setAttribute('aria-pressed', on);
   });
@@ -2036,7 +2083,7 @@ el('addTeam').addEventListener('click', function() {
 el('teamCats').addEventListener('click', function(e) {
   var card = e.target.closest('.cat-card');
   if (!card) return;
-  var r = card.dataset.round, i = priprema.runde.indexOf(r);
+  var r = card.dataset.cat, i = priprema.runde.indexOf(r);
   if (i < 0) priprema.runde.push(r); else priprema.runde.splice(i, 1);
   renderIzborRundi();
 });
@@ -2102,7 +2149,7 @@ function renderTimPitanje() {
     '<div class="question-box tim' + (q.img ? ' sa-slikom' : '') + '"><div class="pq-foto" id="timFoto"></div><div><div class="question-cat">' + catOf(q.cat).name + '</div>' +
       '<h2 class="question-text' + (plain(q.q).length > 60 ? ' duze' : '') + '">' + q.q + '</h2>' +
       (igra.opcije ? '<ul class="tim-opcije">' + q.o.map(function(o, i) { return '<li>' + 'ABCD'[i] + ') ' + esc(o) + '</li>'; }).join('') + '</ul>' : '') +
-      '</div>' + (q.img ? '' : '<img src="../assets/img/crtezi/' + q.cat + '.svg" alt="" width="96" height="96">') + '</div>' +
+      '</div>' + (q.img ? '' : '<img src="' + crtez(q.cat) + '" alt="" width="96" height="96">') + '</div>' +
     (igra.otkriveno
       ? '<div class="answer-box" role="status">Odgovor<strong>' + esc(q.a) + '</strong>' + opisSlike(q) + '</div>' +
         '<h3>Ko je pogodio?</h3><div class="team-btns">' + igra.ekipe.map(function(e, t) {
@@ -2188,7 +2235,7 @@ el('igra').addEventListener('click', function(e) {
 // ── POMOĆNE ───────────────────────────────────────────
 // Boja strane prati rundu; bez runde je žuta kao početna
 function oboji(runda) {
-  document.body.dataset.round = runda || '';
+  document.body.dataset.round = bojaZa(runda) || '';
   document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.body).getPropertyValue('--bg').trim();
 }
 
@@ -2204,7 +2251,7 @@ function otvori(id) {
   if (id === 'ekipa') renderPriprema(); else renderHome();
   showScreen(id);
   // Na telefonu su ove karte ispod ivice ekrana
-  if (id === 'home' && (['aktuelnosti', 'tema', 'slike', 'prosli'].indexOf(state.cat) >= 0)) document.querySelector('#catGrid .selected').scrollIntoView({ block: 'center' });
+  if (id === 'home' && (['aktuelnosti', 'teme', 'slike', 'prosli'].indexOf(state.cat) >= 0 || jeTema(state.cat))) document.querySelector('#catGrid .selected').scrollIntoView({ block: 'center' });
 }
 document.querySelectorAll('.mode-btn').forEach(function(btn) {
   btn.addEventListener('click', function() { otvori(btn.dataset.mode); });
@@ -2246,7 +2293,7 @@ if (izAdrese === 'plan') {
   startQuiz();
 } else otvori(izAdrese === 'ekipa' ? 'ekipa' : 'home');
 // Na telefonu je ova karta ispod ivice ekrana
-if (izAdrese === 'greske') document.querySelector('.cat-card[data-round="greske"]').scrollIntoView({ block: 'center' });
+if (izAdrese === 'greske') document.querySelector('.cat-card[data-cat="greske"]').scrollIntoView({ block: 'center' });
 </script>
 </body>
 </html>
