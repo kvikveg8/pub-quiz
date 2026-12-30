@@ -164,8 +164,10 @@ td.year, .td-season, .td-year, .td-score { font-size: 17px; font-weight: 800; }
 .spojler .vezba:hover { background: var(--tint); }
 .vezba { border: 0; cursor: pointer; }
 #radnjaNaslov:focus { outline: none; }
+.svetovi dt { color: var(--text); font-weight: 700; }
+.svetovi dd { font-weight: 400; }
 .koraci { list-style: none; counter-reset: korak; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
-.koraci li { counter-increment: korak; display: grid; grid-template-columns: 62px minmax(0, 1fr); background: var(--surface); border-radius: 28px; padding: 20px 24px; }
+.koraci li { counter-increment: korak; display: grid; grid-template-columns: 62px minmax(0, 1fr); align-content: start; background: var(--surface); border-radius: 28px; padding: 20px 24px; }
 .koraci li::before { content: counter(korak); grid-row: 1 / span 2; font-size: 40px; line-height: 1; font-weight: 800; letter-spacing: -1.6px; }
 .koraci h3 { font-size: 24px; line-height: 1.1; font-weight: 800; letter-spacing: -0.7px; }
 .koraci p { font-size: 17px; line-height: 1.5; margin-top: 6px; }
@@ -197,8 +199,11 @@ td.year, .td-season, .td-year, .td-score { font-size: 17px; font-weight: 800; }
     <button class="vezba" id="otkrij">Prikaži radnju i kraj</button>
   </section>
   <section id="radnja" hidden>
-    <h2 id="radnjaNaslov" tabindex="-1">Radnja u deset koraka</h2>
+    <h2 id="radnjaNaslov" tabindex="-1">Radnja u dvanaest koraka</h2>
     <ol class="koraci" id="koraci"></ol>
+    <h2>Ko je iz kog univerzuma</h2>
+    <p class="intro">Pored imena piše šta se sa likom desi. Za Profesora X i Sentrija izvori se ne slažu da li su sigurno poginuli.</p>
+    <div class="filmovi svetovi" id="svetovi"></div>
     <a class="vezba" href="../../kviz/index.html?k=doomsday">Vežbaj pitanja o filmu</a>
   </section>
   <h2>Pitanja i odgovori</h2>
@@ -359,16 +364,34 @@ var UVOD = [
 ];
 
 var RADNJA = [
-  ['Bomba', 'Svet X-Men i Spajdermenov svet se približavaju. Vulverin i Dedpul nose bombu, Magneto je baci, i Spajdermenov svet nestaje.'],
-  ['Rid zove Duma', 'Ostala su tri sveta koja će se sudariti. Rid moli starog prijatelja Duma za pomoć: tri topa koja će razmaknuti planete.'],
-  ['Stiv', 'U svetu Fantastične četvorke krije se Stiv Rodžers sa Pegi i sinom Džejmsom. Pristaje da pomogne.'],
-  ['Podela', 'Svaki svet dobija jedan top i jednu ekipu. Tor i Stiv idu po Lokija.'],
-  ['Istina', 'Loki je mrtav, a Srce sveta ukradeno. U ruševinama TVA Stiv vidi Dumova sećanja: on je uzrok svega.'],
-  ['Izdaja', 'Dum preuzima topove. Ant-Man gine u jednom, Su i Nejmor potapaju drugi, a trećim Dum uništi svet X-Men.'],
-  ['Napad na Dumštat', 'Preživeli kreću na Dumovu tvrđavu u Latveriji. On ih jednog po jednog zarobljava i zamrzava.'],
-  ['Tor i maska', 'Tor skine Dumu masku, ugleda Starkovo lice, zastane, i Dum ga ubije.'],
-  ['Žrtva', 'Dum žrtvuje Džejmsa, poslednje dve planete se sudaraju, i nastaje Battleworld.'],
-  ['Kraj', 'Dum vlada, Stiv je gladijator, a iz neba pada kapsula sa drugim Tonijem Starkom.']
+  ['Sudari svetova', 'Univerzumi se približavaju jedan drugom i oba propadnu. To se zove inkurzija. U prvoj sceni iz takvog sudara pobegne mala kapsula, a ne vidimo ko je u njoj.'],
+  ['Bomba', 'Svet X-Men treba da se sudari sa Spajdermenovim. Kiklop šalje Vulverina i Dedpula da tamo aktiviraju bombu od antimaterije. Spajdermen ih zaustavi i traži da spasu oba sveta, ali Magneto podigne bombu i baci je. Spajdermenov svet nestaje.'],
+  ['Tri topa', 'Ostala su tri sveta: Osvetnici, Fantastična četvorka i X-Men. Rid Ričards ide kod starog prijatelja Duma u Latveriju. Plan je da po jedan plazma top sa svake Zemlje puca u istu tačku i razmakne planete. Dum pristaje.'],
+  ['Stiv Rodžers', 'U svetu Fantastične četvorke krije se Stiv sa Pegi i sinom Džejmsom. Tu ih je sklonio Loki, da ih ne nađe TVA. Stiv vodi Rida i Duma kod Osvetnika, da se svi dogovore.'],
+  ['Podela', 'Ant-Man, Džoni Storm i Crveni čuvar idu na top kod Fantastične četvorke. Su, Ben i Šuri su kod Nejmora, u podvodnom Talokanu. Rid, Dum, Sem Vilson, Jelena i Šang-Či idu u svet X-Men, gde se prvo potuku, pa udruže. Tor i Stiv traže Lokija.'],
+  ['Istina o Dumu', 'Loki je mrtav, a iz grudi mu je iščupano Srce sveta. TVA je razrušena. Stiv tamo vidi Dumova sećanja: kad su on i Pegi stigli u Dumov svet, eksplozija je ubila Dumovu ženu Valeriju i sina Malahija. Dum hoće da sruši sve svetove i napravi svoj.'],
+  ['Izdaja', 'Tor i Stiv napadnu Duma, a on okrene topove na svet X-Men. Su i Nejmor unište top u Talokanu. Ant-Man isključi top kod Fantastične četvorke i pogine. Dum onda pusti Sentinele i treći top uperi u samu planetu. Zveri slomi vrat, Najtkroler umire u letelici, Mistik nestane, a Kiklop ostane da ostali pobegnu.'],
+  ['Otmica', 'Preživeli se okupe u Stivovoj kući i shvate da je Dum odveo Pegi i Džejmsa. Jedni idu na Dumovu tvrđavu. Drugi, Šang-Či, Magneto, Nejmor i Bob, zvani Sentri, drže poslednje dve planete razmaknute.'],
+  ['Tvrđava', 'U Dumštatu Dum heroje jednog po jednog odnese zelenom magijom. Su postane nevidljiva i nađe podrum sa zamrznutim junacima iz raznih svetova. Skoro savlada Duma, ali je veštice zarobe.'],
+  ['Maska', 'Tor se pomoli Odinu, dobije njegovu snagu i nadjača Duma. Skine mu masku, ugleda lice Tonija Starka, izgovori „Stark“ i zastane. Dum ga ubije.'],
+  ['Žrtva', 'Veštica preko Profesora X slomi Boba, i planete ponovo krenu jedna ka drugoj. Stiv zove Torov čekić, ali on ostane na zemlji. Dum pred njim žrtvuje Džejmsa, i poslednja dva sveta se sudare.'],
+  ['Kraj', 'Od komada nastaje Battleworld, a Dum vlada kao Bog car. Fantastična četvorka mu služi, zarobljeni imaju nova sećanja, a Stiv se bori u areni, gde mu viču „Nomad“. Onda padne kapsula sa početka, sa natpisom „Stark Solutions“, a u njoj je drugi Toni Stark.']
+];
+
+// Likovi po univerzumu iz kog potiču: lik i šta se sa njim desi
+var SVETOVI = [
+  { broj: '616', naslov: 'Osvetnici', opis: 'Sudari se sa svetom 828',
+    red: [['Stiv Rodžers', 'gladijator Nomad'], ['Pegi Karter', 'Dum je otme'], ['Tor', 'ubije ga Dum'], ['Ant-Man, Skot Leng', 'žrtvuje se u topu'], ['Kesi Leng', 'Skotova ćerka'], ['Sem Vilson', 'zarobljen u tvrđavi'], ['Falkon, Hoakin Tores', 'zarobljen u tvrđavi'], ['Šuri', 'zarobljena u tvrđavi'], ['Jelena Belova', 'probode je veštica'], ['Bob, Sentri', 'padne kad ga veštica slomi'], ['Šang-Či', 'drži planete razmaknute'], ['Nejmor', 'drži planete razmaknute'], ['Crveni čuvar', 'na topu sa Ant-Manom'], ['Baki, Džon Voker, Gost', 'na topu u Talokanu'], ['M\'Baku', 'Vakanda'], ['Kejt Bišop, Mis Marvel', 'mladi Osvetnici']] },
+  { broj: '828', naslov: 'Fantastična četvorka', opis: 'Sudari se sa svetom 616',
+    red: [['Doktor Dum', 'Bog car novog sveta'], ['Rid Ričards', 'propoveda za Duma'], ['Su Storm', 'služi Dumu'], ['Džoni Storm', 'služi Dumu'], ['Ben Grim, Stvar', 'služi Dumu'], ['Frenklin', 'sin Rida i Su, zarobljen'], ['Valerija i Malahi', 'Dumova žena i sin, ranije poginuli'], ['Džejms Rodžers', 'tu živi sa Stivom i Pegi, žrtvovan']] },
+  { broj: '10005', naslov: 'X-Men', opis: 'Uništi ga Dum',
+    red: [['Kiklop', 'ostaje na planeti i gine'], ['Zver', 'Dum mu slomi vrat'], ['Najtkroler', 'umire od rana'], ['Mistik', 'nestane'], ['Profesor X', 'napadne ga veštica'], ['Magneto', 'drži planete razmaknute'], ['Gambit', 'brani Boba'], ['Vulverin i Dedpul', 'u Dumovoj kolekciji']] },
+  { broj: '1127', naslov: 'Spajdermenov svet', opis: 'Uništi ga bomba na početku',
+    red: [['Spajdermen, Tobi Megvajer', 'gine sa svojim svetom']] },
+  { broj: '1438', naslov: 'Svet iz prve scene', opis: 'Uništen u prvom sudaru',
+    red: [['Toni Stark', 'pobegne u kapsuli']] },
+  { broj: 'Van svetova', naslov: 'Kraj vremena i TVA', opis: 'Uništi ga Dum pre radnje',
+    red: [['Loki', 'Dum mu uzme Srce sveta'], ['Mobijus', 'sretnu ga, ali je to veštica']] }
 ];
 
 // "Šopen" i "sopen" treba da nađu isto
@@ -417,6 +440,11 @@ function spisak(red) {
 document.getElementById('filmovi').innerHTML = UVOD.map(function(m) {
   return '<section class="film"><p class="film-broj">' + m.broj + '</p><p class="film-godina">' + m.godina + '</p>' +
     '<h3>' + m.naslov + '</h3>' + spisak(m.red) + '</section>';
+}).join('');
+
+document.getElementById('svetovi').innerHTML = SVETOVI.map(function(m) {
+  return '<section class="film"><p class="film-broj">' + (/^\d/.test(m.broj) ? 'Zemlja' : 'Mesto') + '</p><p class="film-godina">' + m.broj + '</p>' +
+    '<h3>' + m.naslov + '</h3><p>' + m.opis + '</p>' + spisak(m.red) + '</section>';
 }).join('');
 
 document.getElementById('koraci').innerHTML = RADNJA.map(function(r) {
