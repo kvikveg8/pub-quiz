@@ -1,5 +1,5 @@
 // Povećaj broj verzije kad dodaš novu stranicu na spisak ili promeniš ovaj fajl.
-var CACHE = 'pubquiz-v21';
+var CACHE = 'pubquiz-v22';
 var PRECACHE = [
   './',
   'manifest.json',
@@ -144,7 +144,8 @@ self.addEventListener('fetch', function(e) {
   if (e.request.mode === 'navigate') {
     // Stranice: prvo mreža, da se izmene odmah vide; keš kad nema interneta
     e.respondWith(
-      fetch(e.request).then(function(r) { return saveCopy(e.request, r); }).catch(function() {
+      // no-cache: GitHub Pages inače dozvoljava da stara verzija stoji još deset minuta
+      fetch(e.request, { cache: 'no-cache' }).then(function(r) { return saveCopy(e.request, r); }).catch(function() {
         return caches.match(e.request, { ignoreSearch: true }).then(function(cached) {
           return cached || caches.match('./');
         });
