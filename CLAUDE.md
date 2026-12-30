@@ -328,7 +328,7 @@ Stoje u `var SLIKE` u `kviz/index.html`, odvojeno od `QB`, i sama se dodaju svoj
 
 `muzika/dizni` ima svoj oblik: `t` (naslov), `sr` (srpski naslov, samo ako je potvrđen u izvoru), `film`, `q` (po čemu se prepoznaje), `peva`, `pop`, `bezSrpske` (nema srpske verzije na YouTube-u, pa nema ni dugmeta). Dugmad za slušanje su pretraga na YouTube-u, sastavljena od tih polja.
 
-U `film/doomsday` kartice sa `f: 'osnovno'` ne smeju da otkriju radnju: samo one se vide dok se ne pritisne „Prikaži radnju i kraj“. Radnja je u `RADNJA`, a likovi po univerzumu u `SVETOVI`.
+U `film/doomsday` kartice sa `f: 'osnovno'` ne smeju da otkriju radnju: samo one se vide dok se ne pritisne „Prikaži radnju i kraj“. Radnja je u `RADNJA`, a likovi po univerzumu u `SVETOVI`. `POJMOVI` i `LIKOVI` su za one koji ne prate superheroje i stoje iznad, pa ni oni ne smeju da otkriju radnju. `#radnja` u adresi odmah otvara radnju.
 
 U `muzika/evrovizija` posle svakog takmičenja dodati red u `POBEDNICI` i `NASI` i proveriti karticu Rekordi.
 
