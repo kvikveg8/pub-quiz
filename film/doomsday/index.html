@@ -142,41 +142,31 @@ td.year, .td-season, .td-year, .td-score { font-size: 17px; font-weight: 800; }
 .wrap h2, .main h2 { font-size: 32px; line-height: 1.1; font-weight: 800; letter-spacing: -1.1px; color: var(--text); }
 .empty { grid-column: 1 / -1; }
 .btn[aria-pressed="true"], .btn.active, .btn.on { background: var(--accent); color: #fff; }
-/* ── FILM I ULOGE ───────────────────────────────────────── */
-.item-title.duze { font-size: 32px; line-height: 1.05; letter-spacing: -1.1px; }
-.filmovi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; margin-bottom: 34px; }
-.film { background: var(--surface); border-radius: 28px; padding: 22px 24px 24px; }
-.film .film-broj { margin: 0; font-size: 16px; font-weight: 500; color: var(--muted); }
-.film .film-godina { font-size: 48px; line-height: 1; font-weight: 800; letter-spacing: -1.8px; margin: 6px 0; }
-.film h3 { font-size: 24px; line-height: 1.1; font-weight: 800; letter-spacing: -0.7px; }
-.film > p { font-size: 17px; line-height: 1.4; margin-top: 6px; }
-.film dl { margin-top: 14px; }
-.film dl div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 10px; padding: 7px 0; border-top: 1px solid var(--border); font-size: 16px; line-height: 1.35; }
-.film dt { color: var(--muted); }
-.film dd { font-weight: 700; }
-.wrap h2 { margin-bottom: 14px; }
-.vezba { display: flex; align-items: center; justify-content: center; min-height: 60px; padding: 0 30px; margin-bottom: 28px; background: var(--accent); color: #fff; border-radius: 30px; font-size: 20px; font-weight: 700; text-decoration: none; width: fit-content; }
-.vezba:hover { background: var(--accent-dark); }
-.spojler { background: var(--accent); color: #fff; border-radius: 28px; padding: 26px 28px 28px; margin-bottom: 34px; }
-.wrap .spojler h2 { color: #fff; }
-.spojler p { font-size: 18px; line-height: 1.5; max-width: 60ch; margin-bottom: 20px; }
-.spojler .vezba { background: var(--surface); color: var(--text); margin-bottom: 0; }
-.spojler .vezba:hover { background: var(--tint); }
-.vezba { border: 0; cursor: pointer; }
-#radnjaNaslov:focus { outline: none; }
-.svetovi dt { color: var(--text); font-weight: 700; }
-.svetovi dd { font-weight: 400; }
+/* ── POJMOVI, LIKOVI, RADNJA ─────────────────────────── */
+.wrap h2 { margin-bottom: 14px; scroll-margin-top: 70px; }
+.skok { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.skok a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; background: var(--surface); color: var(--text); border-radius: 22px; font-size: 16px; font-weight: 600; text-decoration: none; }
+.skok a:hover { background: var(--tint); }
 .koraci { list-style: none; counter-reset: korak; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
 .koraci li { counter-increment: korak; display: grid; grid-template-columns: 62px minmax(0, 1fr); align-content: start; background: var(--surface); border-radius: 28px; padding: 20px 24px; }
 .koraci li::before { content: counter(korak); grid-row: 1 / span 2; font-size: 40px; line-height: 1; font-weight: 800; letter-spacing: -1.6px; }
+.koraci h3 { font-size: 24px; line-height: 1.1; font-weight: 800; letter-spacing: -0.7px; }
+.koraci p { font-size: 17px; line-height: 1.5; margin-top: 6px; }
 .pojmovi { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 34px; }
 .pojmovi li { display: block; }
 .pojmovi li::before { content: none; }
-.koraci h3 { font-size: 24px; line-height: 1.1; font-weight: 800; letter-spacing: -0.7px; }
-.koraci p { font-size: 17px; line-height: 1.5; margin-top: 6px; }
-#radnja, #radnjaNaslov { scroll-margin-top: 70px; }
-@media (max-width: 900px) { .koraci { grid-template-columns: minmax(0, 1fr); gap: 10px; } }
-@media (max-width: 900px) { .filmovi { grid-template-columns: minmax(0, 1fr); gap: 10px; } .vezba { width: auto; } }
+.svetovi { display: grid; gap: 14px; margin-bottom: 34px; }
+.svet { background: var(--surface); border-radius: 28px; padding: 22px 24px 24px; }
+.svet-broj { font-size: 16px; font-weight: 500; color: var(--muted); }
+.svet h3 { font-size: 32px; line-height: 1.05; font-weight: 800; letter-spacing: -1.1px; margin: 4px 0 6px; }
+.svet ul { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px; margin-top: 16px; }
+.svet li { border-top: 1px solid var(--border); padding: 14px 0; font-size: 16px; line-height: 1.4; }
+.svet h4 { font-size: 21px; line-height: 1.15; font-weight: 800; letter-spacing: -0.5px; }
+.svet .glumac { color: var(--muted); margin-bottom: 4px; }
+.svet .sudbina { font-weight: 700; margin-top: 4px; }
+.vezba { display: flex; align-items: center; justify-content: center; min-height: 60px; padding: 0 30px; margin-bottom: 34px; background: var(--accent); color: #fff; border-radius: 30px; font-size: 20px; font-weight: 700; text-decoration: none; width: fit-content; }
+.vezba:hover { background: var(--accent-dark); }
+@media (max-width: 900px) { .koraci { grid-template-columns: minmax(0, 1fr); gap: 10px; } .svet ul { grid-template-columns: minmax(0, 1fr); } .svet { padding: 20px 20px 10px; } .vezba { width: auto; } }
 </style>
 </head>
 <body>
@@ -194,233 +184,192 @@ td.year, .td-season, .td-year, .td-score { font-size: 17px; font-weight: 800; }
 </header>
 
 <main class="wrap">
-  <p class="intro">Ne moraš da znaš ništa o superherojima: prvo idu glumci, osnovni pojmovi i ko je ko. Radnja je skrivena dok je ne otvoriš.</p>
-  <h2>Film i uloge</h2>
-  <div class="filmovi" id="filmovi"></div>
-  <h2>Za one koji ne prate superheroje</h2>
-  <p class="intro">Ovo je dovoljno da radnja ispod ima smisla.</p>
-  <ol class="koraci pojmovi" id="pojmovi"></ol>
-  <h2>Ko je ko i šta ume</h2>
-  <div class="filmovi svetovi" id="likovi"></div>
-  <section class="spojler" id="spojler">
-    <h2>Pažnja, spojleri</h2>
-    <p>Ispod je cela radnja: ko gine, šta je ispod maske i kako se film završava. I pitanja za vežbu otkrivaju kraj.</p>
-    <button class="vezba" id="otkrij">Prikaži radnju i kraj</button>
-  </section>
-  <section id="radnja" hidden>
-    <h2 id="radnjaNaslov" tabindex="-1">Radnja u dvanaest koraka</h2>
-    <ol class="koraci" id="koraci"></ol>
-    <h2>Ko je iz kog univerzuma</h2>
-    <p class="intro">Pored imena piše šta se sa likom desi. Za Profesora X i Sentrija izvori se ne slažu da li su sigurno poginuli.</p>
-    <div class="filmovi svetovi" id="svetovi"></div>
-    <a class="vezba" href="../../kviz/index.html?k=doomsday">Vežbaj pitanja o filmu</a>
-  </section>
-  <h2>Pitanja i odgovori</h2>
+  <p class="intro">Ne moraš da znaš ništa o superherojima. Prvo pročitaj pojmove i ko je ko, pa radnju, pa pitanja za kviz. <strong>Pažnja: stranica otkriva ceo film, i kraj.</strong></p>
+  <nav class="skok" aria-label="Delovi stranice"><a href="#radnja">Radnja</a><a href="#likovi">Ko je ko</a><a href="#pitanja">Pitanja</a></nav>
+  <h2>Osnovni pojmovi</h2>
+  <ul class="koraci pojmovi" id="pojmovi"></ul>
+  <h2 id="likovi">Ko je ko, po svetovima</h2>
+  <div class="svetovi" id="svetovi"></div>
+  <h2 id="radnja">Radnja u dvanaest koraka</h2>
+  <ol class="koraci" id="koraci"></ol>
+  <a class="vezba" href="../../kviz/index.html?k=doomsday">Vežbaj pitanja o filmu</a>
+  <h2 id="pitanja">Još pitanja i odgovora</h2>
   <div class="controls" id="controls">
     <input type="search" class="search" id="search" placeholder="Pretraži lik, glumca ili detalj" aria-label="Pretraži lik, glumca ili detalj">
     <button class="btn active" data-f="">Sve</button>
-    <button class="btn" data-f="osnovno">O filmu</button>
-    <button class="btn" data-f="radnja" data-spojler hidden>Radnja</button>
-    <button class="btn" data-f="kraj" data-spojler hidden>Kraj</button>
-    <button class="btn" data-f="sitnice" data-spojler hidden>Sitnice i muzika</button>
+    <button class="btn" data-f="film">O filmu</button>
+    <button class="btn" data-f="sitnice">Sitnice i muzika</button>
   </div>
   <p class="count" id="count" aria-live="polite"></p>
   <div class="karte" id="list"></div>
 </main>
 
-<footer><a href="../../kviz/index.html?k=doomsday">Vežbaj pitanja o filmu (otkrivaju kraj)</a></footer>
+<footer><a href="../../index.html#film">Još tema iz runde Film</a></footer>
 
 <script>
-var DATA = [
-  // ── Bez spojlera ──
-  { tag: '2026.', f: 'osnovno', q: 'Kako se film zove u našim bioskopima?', title: 'Osvetnici: Uspon Doktora Duma', sub: 'Original: „Avengers: Doomsday“',
-    info: 'U Srbiji od 16. decembra, u Americi od 18. decembra 2026.',
-    desc: 'Domaći distributer nije preveo „Doomsday“ kao „Sudnji dan“, nego je u naslov stavio negativca. Original je igra reči: „doomsday“ je sudnji dan, a unutra je i ime Doktora Duma. U Crnoj Gori i Republici Srpskoj novine film zovu „Osvetnici: Sudnji dan“, pa znaj oba naslova.',
-    fact: 'Radni naslov na snimanju bio je „Apple Pie 1“, pita od jabuka.' },
-  { tag: '2026.', f: 'osnovno', q: 'Ko glumi Doktora Duma?', title: 'Robert Dauni Mlađi', sub: 'Ranije Toni Stark, Ajronmen',
-    info: 'Lik se zove Viktor fon Dum i vlada Latverijom',
-    desc: 'Dauni je 2008. filmom „Ajronmen“ pokrenuo ceo Marvelov filmski svet, a 2019. se u „Kraju igre“ sa njim oprostio. Vratio se kao najveći negativac. Šef Marvela Kevin Fajgi je to objasnio ovako: igrao je najpoznatijeg heroja, pa neka igra i najpoznatijeg negativca.',
-    fact: 'Dauni je pristao samo pod uslovom da film režiraju braća Ruso.' },
-  { tag: '2026.', f: 'osnovno', q: 'Ko je režirao film?', title: 'Entoni i Džo Ruso', sub: 'Braća, reditelji „Kraja igre“',
-    info: 'Scenario: Stiven Makfili i Majkl Voldron',
-    desc: 'Braća Ruso su za Marvel snimila „Zimskog vojnika“, „Građanski rat“, „Rat beskraja“ i „Kraj igre“. Posle toga su otišli, a vratili su se tek za ovaj film i njegov nastavak.' },
-  { tag: '2026.', f: 'osnovno', q: 'Ko je napisao muziku za film?', title: 'Alan Silvestri', sub: 'I tema iz prvih „Osvetnika“ je njegova',
-    desc: 'Silvestri je pisao muziku i za „Osvetnike“ iz 2012, „Rat beskraja“ i „Kraj igre“. Stariji ga znaju po „Povratku u budućnost“ i „Forestu Gampu“.' },
-  { tag: '2026.', f: 'osnovno', q: 'Koji je ovo po redu film o Osvetnicima?', title: 'Peti', sub: 'Prvi je bio 2012.',
-    info: '2012, 2015, 2018, 2019, 2026',
-    desc: 'Redom: „Osvetnici“, „Osvetnici: Era Ultrona“, „Osvetnici: Rat beskraja“, „Osvetnici: Kraj igre“ i sada „Uspon Doktora Duma“. Film pripada Šestoj fazi Marvelovog filmskog sveta, delu koji se zove Saga o multiverzumu.' },
-  { tag: '2022.', f: 'osnovno', q: 'Kako je film trebalo da se zove?', title: 'The Kang Dynasty', sub: '„Kangova dinastija“, sa drugim negativcem',
-    info: 'Kanga je igrao Džonatan Mejdžors',
-    desc: 'Marvel je 2022. najavio film o Kangu Osvajaču. Mejdžors je u decembru 2023. osuđen za napad i Marvel ga je odmah otpustio. Tako je ostao film bez negativca, pa je u julu 2024. stigao novi naslov, novi reditelji i Doktor Dum.',
-    fact: 'Prvobitni datum premijere bio je 2. maj 2025, pa 1. maj 2026, i na kraju 18. decembar 2026.' },
-  { tag: '2024.', f: 'osnovno', q: 'Gde je objavljeno da Dauni igra Duma?', title: 'Komik-kon u San Dijegu', sub: 'U julu 2024.',
-    desc: 'Dauni je na sceni skinuo masku Doktora Duma pred punom salom. Istog dana je objavljen i novi naslov filma i povratak braće Ruso.' },
-  { tag: '2025.', f: 'osnovno', q: 'Čime je Marvel objavio glumce u filmu?', title: 'Prenosom sa stolicama', sub: 'Skoro pet i po sati, u martu 2025.',
-    info: '27 imena, poslednji je bio Dauni',
-    desc: 'Na internetu je uživo išao prenos u kom se polako pojavljuju stolice sa imenima glumaca, jedna po jedna. Prenos je imao 275 miliona pregleda. Neki veliki povratnici na stolicama namerno nisu pomenuti.' },
-  { tag: '2025.', f: 'osnovno', q: 'Gde je film sniman?', title: 'Engleska', sub: 'Studio Pajnvud, od aprila do septembra 2025.',
-    desc: 'Pajnvud je kod Londona, i to je isti studio u kom se decenijama snima Džejms Bond. Snimalo se i u velikom parku kod Vindzora i u Bahreinu.' },
-  { tag: '2026.', f: 'osnovno', q: 'Gde je održana svetska premijera?', title: 'Los Anđeles', sub: '14. decembra 2026, dvorana Intuit doum',
-    desc: 'Umesto u bioskopu, premijera je bila u ogromnoj sportskoj dvorani. Intuit doum je teren košarkaškog kluba Los Anđeles Klipers.' },
-  { tag: '2026.', f: 'osnovno', q: 'Koliko je film zaradio za prvi vikend?', title: '977 miliona dolara', sub: 'Drugi najveći početak u istoriji',
-    info: 'Ispred je samo „Kraj igre“',
-    desc: 'U Americi je zaradio 365 miliona, što je tamo rekord svih vremena. Milijardu je prešao za šest dana, a do 27. decembra je stigao do oko 1,5 milijardi. Broj raste, pa na kvizu računaj na prvi vikend.',
-    fact: 'Uz to ima najgoru ocenu od svih Marvelovih filmova na sajtu Roten tomejtous, samo 39 odsto pozitivnih kritika.' },
-  { tag: '2026.', f: 'osnovno', q: 'Koji film je u Americi izašao istog dana?', title: '„Dina: Treći deo“', sub: '18. decembra 2026.',
-    desc: 'Dva ogromna filma istog vikenda, kao nekad „Barbi“ i „Openhajmer“. Zajedno su, po rečima Kevina Fajgija, napravili najveći vikend u istoriji bioskopa.',
-    fact: '„Dina“ je zauzela sve američke IMAX sale na tri nedelje, pa „Osvetnici“ tamo nisu mogli u IMAX.' },
-  { tag: '2027.', f: 'osnovno', q: 'Kako se zove nastavak?', title: 'Secret Wars', sub: '„Tajni ratovi“, 17. decembra 2027.',
-    desc: '„Uspon Doktora Duma“ je prva polovina priče i završava se otvoreno. Nastavak zatvara celu Sagu o multiverzumu, a režiraju ga opet braća Ruso.' },
-  { tag: '2026.', f: 'osnovno', q: 'Kome je film posvećen?', title: 'Patrik Stjuart', sub: 'Profesor X, preminuo u oktobru 2026.',
-    info: 'Na ekranu piše „Ovaj film je posvećen našem Profesoru“',
-    desc: 'Stjuart je Čarlsa Zavijera prvi put zaigrao 2000. u filmu „X-Men“. Ovo je njegova poslednja uloga. Posveta se vidi usred odjavne špice.' },
-  { tag: '2026.', f: 'osnovno', q: 'Ko igra Magneta?', title: 'Ijan Makelen', sub: 'Isti glumac kao u prvim „X-Men“ filmovima',
-    desc: 'Uz njega i Stjuarta vraćaju se i Džejms Marsden kao Kiklop, Rebeka Romajn kao Mistik, Alan Kaming kao Najtkroler i Kelsi Gramer kao Zver. Čening Tejtum je Gambit.',
-    fact: 'Makelen je i Gandalf iz „Gospodara prstenova“, i film se sa tim šali.' },
-  { tag: '1962.', f: 'osnovno', q: 'Čiji je neprijatelj Doktor Dum u stripovima?', title: 'Fantastična četvorka', sub: 'Pojavio se 1962, u petom broju',
-    info: 'Smislili su ga Sten Li i Džek Kirbi',
-    desc: 'Dum je genije nauke i magije, vladar izmišljene države Latverije, u oklopu i zelenom ogrtaču. Sa Ridom Ričardsom, vođom Fantastične četvorke, studirao je na istom fakultetu, i to rivalstvo ga prati ceo život. Voli o sebi da govori u trećem licu.' },
-
-  // ── Radnja ──
-  { tag: 'Radnja.', f: 'radnja', q: 'Kako se zove sudar dva univerzuma?', title: 'Inkurzija', sub: 'Engleski „incursion“',
-    desc: 'Kad se dva univerzuma približe, na nebu se vidi druga Zemlja, i na kraju oba propadnu. Zato svetovi počinju da ruše jedni druge da bi preživeli. Na početku filma ostalo ih je četiri, a posle prvog sukoba tri: svet Osvetnika, svet Fantastične četvorke i svet X-Men.' },
-  { tag: 'Radnja.', f: 'radnja', q: 'Koji Spajdermen gine na početku filma?', title: 'Tobi Megvajer', sub: 'Kaže da se bliži pedesetoj',
-    info: 'Njegov svet je Zemlja 1127',
-    desc: 'Vulverin i Dedpul stižu u Njujork sa bombom od antimaterije, da njegov svet unište pre nego što se sudari sa njihovim. Spajdermen ih zaustavi i traži da spasu oba. Onda Magneto podigne bombu i baci je, i taj svet nestane.',
-    fact: 'Na zgradi piše „Weekly Bugle“ umesto „Daily Bugle“, pa mnogi misle da ovo nije baš onaj Spajdermen iz starih filmova.' },
-  { tag: 'Radnja.', f: 'radnja', q: 'Na čijoj utakmici je Rid Ričards kad se nebo otvori?', title: 'Bruklin Dodžersi', sub: 'Stadion Ebets fild',
-    desc: 'U svetu Fantastične četvorke bejzbol klub Dodžersi nikad nije napustio Bruklin. U našem svetu su 1957. otišli u Los Anđeles, a Ebets fild je srušen.',
-    fact: 'Isti stadion je važan i za Stiva Rodžersa: na utakmici koju mu puštaju kad se probudi u prvom „Kapetanu Americi“ on je zaista bio, 1941.' },
-  { tag: 'Radnja.', f: 'radnja', q: 'Šta su Rid i Dum zajedno napravili?', title: 'Plazma topove', sub: 'Po jedan za svaku od tri Zemlje',
-    desc: 'Plan je da sva tri topa istovremeno pucaju u istu tačku u svemiru i razmaknu planete. Svaki od njih dvojice ima pola ključeva. Rid Dumu veruje jer su nekad bili prijatelji, i to je greška koja košta ceo multiverzum.',
-    fact: 'Studirali su zajedno na MIT-u, gde je studirao i Toni Stark.' },
-  { tag: 'Radnja.', f: 'radnja', q: 'Kako se zove sin Stiva Rodžersa i Pegi Karter?', title: 'Džejms', sub: 'Po Bakiju, Džejmsu Barnsu',
-    desc: 'Stiv je na kraju „Kraja igre“ ostao u prošlosti sa Pegi. Loki ih je sklonio u svet Fantastične četvorke, da ih ne nađe vremenska policija TVA, i tu žive mirno. Dok im na vrata ne pokucaju Fantastična četvorka i Dum.',
-    fact: 'Džejms pita oca ume li da se zapali. To je šala za upućene: Kris Evans je 2005. i 2007. igrao Ljudsku buktinju.' },
-  { tag: 'Radnja.', f: 'radnja', q: 'Zašto se Dum sveti Stivu Rodžersu?', title: 'Zbog žene i sina', sub: 'Valerija i Malahi',
-    info: 'Valeriju igra Sandra Hiler',
-    desc: 'Kad su Stiv i Pegi stigli u njegov svet, energija njihovog dolaska izazvala je eksploziju u Dumovoj laboratoriji. Žena i sin su poginuli, a on je ostao unakažen. Od tada mrzi ceo multiverzum i hoće da ga zameni jednim svetom po svojoj meri.',
-    fact: 'Sandra Hiler je zvezda „Anatomije pada“ i „Zone interesa“, a ovde nema nijednu rečenicu.' },
-  { tag: 'Radnja.', f: 'radnja', q: 'Šta je Dum oteo iz drveta Igdrasil?', title: 'Srce sveta', sub: 'Engleski „World Heart“',
-    desc: 'Loki je na kraju svoje serije ostao da drži na okupu sve grane vremena, spletene u drvo. Dum ga je ubio i uzeo Srce sveta, seme iz kog može da se napravi nov svet. Tor i Stiv Lokija nalaze mrtvog, sa rupom u grudima.' },
-  { tag: 'Radnja.', f: 'radnja', q: 'Koji heroj se žrtvuje u topu Fantastične četvorke?', title: 'Ant-Man', sub: 'Skot Leng, Pol Rad',
-    desc: 'Dum prevari sve i okrene topove na pogrešnu stranu. Skot se smanji, uđe u top, isključi ga i pogine u eksploziji. Pre toga se oprosti sa ćerkom Kesi.',
-    fact: 'Savet koji ostaje iza njega: tortu uvek pojedi, ne čuvaj je u frižideru.' },
-  { tag: 'Radnja.', f: 'radnja', q: 'Ko uništi top kod Nejmorovog podvodnog kraljevstva?', title: 'Su Storm i Nejmor', sub: 'Potope ga',
-    desc: 'Top na Zemlji Osvetnika napaja Talokan, Nejmorovo kraljevstvo. Su oko topa napravi mehur od polja sile i on se sam raznese.',
-    fact: 'Su i Nejmor se u filmu značajno gledaju i rukuju. U stripovima je on godinama zaljubljen u nju.' },
-  { tag: 'Radnja.', f: 'radnja', q: 'Čime se napaja top u svetu X-Men?', title: 'Cerebro', sub: 'Mašina Profesora X',
-    desc: 'Cerebro inače pojačava njegovu telepatiju. Baš taj top Dum na kraju okrene ka samoj planeti. Na heroje pošalje i Sentinele, robote koji love mutante, i svet X-Men propada.' },
-  { tag: 'Radnja.', f: 'radnja', q: 'Koji heroj ostaje na planeti da bi se ostali spasli?', title: 'Kiklop', sub: 'Skot Samers, Džejms Marsden',
-    desc: 'Kiklop zrakom iz očiju drži Sentinele dok ostali beže letelicom, i nestaje sa planetom. Najtkroler u letelici umire od rana, Zveri Dum slomi vrat, a Mistik ostaje i sudbina joj se ne vidi.',
-    fact: 'Pre bitke vikne „K meni, moji X-Men“, čuveni poklič iz stripa. Prvi put je izgovoren u filmu.' },
-  { tag: 'Radnja.', f: 'radnja', q: 'Šta Dum drži zamrznuto u svojoj tvrđavi?', title: 'Zarobljene heroje', sub: 'Kolekcija iz raznih svetova',
-    info: 'Vanda, Hulk, Kapetan Marvel, Doktor Strejndž, Vong, Monika Rambo...',
-    desc: 'Su Storm nađe podrum u Dumštatu, glavnom gradu Latverije, i u njemu nestale heroje. Tu su i Spajdermen Toma Holanda, Vulverin i Dedpul. Dum joj objasni da je on i potop i barka: uništiće sve, a najbolje će poneti u novi svet.' },
-  { tag: 'Radnja.', f: 'radnja', q: 'Kako se zove Dumov verni trio?', title: 'Hazaretske veštice', sub: 'Maskirane, iz zemlje mrtvih',
-    desc: 'Zovu se po dragom kamenju: Smaragd, Ametist i Heliodor. Prerušavaju se u druge, pa je i Mobijus kog Tor i Stiv sretnu u razrušenoj TVA u stvari veštica. Jedna od njih kroz um Profesora X slomi Boba, Sentrija, koji je držao planete razmaknute. Da li je Profesor tu i poginuo, o tome se tekstovi o filmu ne slažu.' },
-  { tag: 'Radnja.', f: 'radnja', q: 'Šta Tor izgovori kad Dumu skine masku?', title: '„Stark“', sub: 'I to ga košta života',
-    desc: 'Tor pred bitku dobije Odinovu snagu i jedini je blizu pobede. Otkine masku i ugleda lice Tonija Starka. Zastane na sekund, i Dum ga ubije.',
-    fact: 'Odina čujemo, ali ga ne vidimo. Glas mu je opet dao Entoni Hopkins.' },
-  { tag: 'Radnja.', f: 'radnja', q: 'Koga Dum žrtvuje da bi napravio novi svet?', title: 'Džejmsa Rodžersa', sub: 'Pred Stivovim očima',
-    desc: 'Za čin mu trebaju tri stvari: sudar planeta kao varnica, Srce sveta kao seme i krv kao voda. Stiv pokuša da pozove Torov čekić, ali Mjolnir ostane na zemlji. Poslednja dva sveta se sudare.' },
-  { tag: 'Kraj.', f: 'kraj', q: 'Kako se zove svet koji Dum napravi?', title: 'Battleworld', sub: 'Sastavljen od komada raznih univerzuma',
-    desc: 'Dum u belom odelu vlada kao „Bog car Dum“, a preživeli su dobili nova sećanja. Rid Ričards propoveda u njegovo ime. Zli do sada nikad nisu ovako čisto pobedili, čak ni Tanos.',
-    fact: 'Belo odelo i ime su iz stripa „Secret Wars“ iz 2015, koji je napisao Džonatan Hikman.' },
-  { tag: 'Kraj.', f: 'kraj', q: 'Šta je Stiv Rodžers na kraju filma?', title: 'Gladijator', sub: 'Publika mu viče „Nomad“',
-    desc: 'Šišaju ga i teraju da se bori u areni. Nomad je ime koje je Stiv u stripu uzeo 1974, kad se razočarao u državu i odbacio štit Kapetana Amerike.',
-    fact: 'Neki tekstovi pišu da se zove Maksimus. To je samo poređenje sa „Gladijatorom“ Rasela Kroua, u filmu se viče „Nomad“.' },
-  { tag: 'Kraj.', f: 'kraj', q: 'Ko se srušio na novi svet u kapsuli?', title: 'Toni Stark', sub: 'Iz drugog univerzuma, opet Dauni',
-    info: 'Na kapsuli piše „Stark Solutions“',
-    desc: 'To je ista kapsula koja na samom početku pobegne iz sudara dve planete, samo tada ne vidimo ko je unutra. On dolazi sa Zemlje 1438. Dakle Dauni u filmu ima dve uloge.',
-    fact: 'Pazi na natpis: nije „Stark Industries“, kako se zove firma iz „Ajronmena“.' },
-  { tag: 'Kraj.', f: 'kraj', q: 'Šta se vidi posle odjavne špice?', title: 'Crveni Hulkovi na dinosaurusima', sub: 'Samo nekoliko sekundi',
-    desc: 'Prvo oko gmizavca izbliza, pa crveni Hulk koji jaše tiranosaurusa, a za njim još njih. To je Divlja zemlja, deo Dumovog sveta. Po izveštajima, scena se prikazuje samo u formatu Infinity Vision, pa je većina gledalaca nije ni videla.' },
-
-  // ── Sitnice ──
-  { tag: 'Sitnica.', f: 'sitnice', q: 'Koliko pokazuje Mobijusov zaustavljeni sat?', title: '12:28', sub: 'Rođendan Stena Lija, 28. decembar',
-    desc: 'Sten Li je rođen 28. decembra 1922, a Amerikanci prvo pišu mesec. U filmu je 12:28 i šifra kojom se otvara poslednji snimak iz TVA.' },
-  { tag: 'Sitnica.', f: 'sitnice', q: 'Po kome su brojevi 828 i 1127?', title: 'Kirbi i Ditko', sub: 'Tvorci junaka iz tih svetova',
-    info: '828 je svet Fantastične četvorke, 1127 Spajdermenov',
-    desc: 'Džek Kirbi je rođen 28. avgusta, a Stiv Ditko u novembru 1927. Svet Osvetnika je 616, a svet X-Men 10005.' },
-  { tag: 'Sitnica.', f: 'sitnice', q: 'Čiji slomljen šlem stoji u Dumovoj prestonoj sali?', title: 'Kangov', sub: 'Trag otpisanog negativca',
-    desc: 'Tako film u jednom kadru kaže da je Dum rešio Kanga, i u priči i u stvarnosti. U sali su još knjiga nalik Darkholdu, polomljen Konšuov štap iz serije „Moon Knight“ i maketa sveta koji će Dum napraviti.' },
-  { tag: 'Sitnica.', f: 'sitnice', q: 'Sa kojim filmskim čarobnjakom porede Duma?', title: 'Gandalf', sub: 'Pita Ben Grim, Stvar',
-    desc: 'Pa se povede rasprava u kojim svetovima postoji „Gospodar prstenova“. Šala je što Ijan Makelen, pravi Gandalf, u istom filmu igra Magneta.' },
-  { tag: 'Sitnica.', f: 'sitnice', q: 'Na koga Ant-Mana podseća Zver?', title: 'Keks čudovište', sub: 'Cookie Monster iz „Ulice Sezam“',
-    desc: 'Oba su plava i čupava. Takvih šala ima još: Crveni čuvar bi top isključio iz struje „kao u Uvodu u anatomiju“, a Ben jednog Nejmorovog ratnika zove Marlon Brando.' },
-  { tag: 'Sitnica.', f: 'sitnice', q: 'U koga se Mistik pretvori usred borbe?', title: 'Jelena Belova', sub: 'Pa se Jelena bije sama sa sobom',
-    desc: 'Jelenu igra Florens Pju. U prvom filmu „X-Men“ iz 2000. Mistik je isto to uradila Vulverinu.' },
-  { tag: 'Muzika.', f: 'sitnice', q: 'Koja pesma ide preko početka filma?', title: '„The End of the World“', sub: 'Pevačica Sijena Spajro',
-    info: 'Original: Skiter Dejvis, 1962.',
-    desc: 'Tužna ljubavna pesma čiji naslov znači „Kraj sveta“, a ovde je to bukvalno. Obrada je izašla kao singl 4. decembra 2026.' },
-  { tag: 'Muzika.', f: 'sitnice', q: 'Kojom pesmom počinje odjavna špica?', title: '„Back in Black“', sub: 'AC/DC',
-    desc: 'Istom pesmom je 2008. počeo prvi „Ajronmen“, dok se Toni Stark vozi kroz Avganistan. Krug se tako zatvara odmah pošto ugledamo novog Tonija.',
-    fact: 'Druga pesma u špici je „All Caps“ repera MF Duma, koji je ime i masku uzeo baš po Doktoru Dumu.' },
-  { tag: 'Sitnica.', f: 'sitnice', q: 'Zašto se Dumov sin zove Malahi?', title: 'Po sinu MF Duma', sub: 'Tako se tumači, nije zvanično',
-    desc: 'Reper MF Dum je celu karijeru nosio masku nalik Dumovoj. Njegov sin Malahi umro je 2017, sa 14 godina.' },
-  { tag: 'Sitnica.', f: 'sitnice', q: 'Koga je Marvel izbrisao iz trejlera?', title: 'Doktora Duma', sub: 'Iz dva kadra',
-    desc: 'Dum u filmu stoji sa Fantastičnom četvorkom na Stivovim vratima, i sa Osvetnicima u kuli. U trejleru je na tim mestima prazno, da se ne otkrije da na početku glumi saveznika.' }
-];
-
-var UVOD = [
-  { broj: 'Novogodišnja tema', godina: '2026.', naslov: 'O filmu',
-    red: [['U Srbiji', '16. decembar 2026.'], ['Trajanje', 'oko 150 minuta'], ['Režija', 'Entoni i Džo Ruso'], ['Scenario', 'Stiven Makfili, Majkl Voldron'], ['Muzika', 'Alan Silvestri'], ['Prethodni', '„Kraj igre“, 2019.'], ['Sledeći', '„Secret Wars“, 17. decembar 2027.']] },
-  { broj: 'Ko koga igra', godina: '616 i 828', naslov: 'Osvetnici i Fantastična četvorka',
-    red: [['Robert Dauni Mlađi', 'Viktor fon Dum'], ['Kris Evans', 'Stiv Rodžers'], ['Kris Hemsvort', 'Tor'], ['Tom Hidlston', 'Loki'], ['Entoni Maki', 'Sem Vilson, novi Kapetan Amerika'], ['Florens Pju', 'Jelena Belova'], ['Sebastijan Sten', 'Baki Barns'], ['Pol Rad', 'Skot Leng, Ant-Man'], ['Dejvid Harbor', 'Crveni čuvar'], ['Luis Pulman', 'Bob, Sentri'], ['Simu Liju', 'Šang-Či'], ['Letiša Rajt', 'Šuri, Crni panter'], ['Tenoč Uerta', 'Nejmor'], ['Hejli Atvel', 'Pegi Karter'], ['Pedro Paskal', 'Rid Ričards'], ['Vanesa Kirbi', 'Su Storm'], ['Džozef Kvin', 'Džoni Storm'], ['Ibon Mos-Bakrak', 'Ben Grim, Stvar']] },
-  { broj: 'Ko koga igra', godina: '10005', naslov: 'X-Men',
-    red: [['Patrik Stjuart', 'Profesor X'], ['Ijan Makelen', 'Magneto'], ['Džejms Marsden', 'Kiklop'], ['Rebeka Romajn', 'Mistik'], ['Alan Kaming', 'Najtkroler'], ['Kelsi Gramer', 'Zver'], ['Čening Tejtum', 'Gambit'], ['Hju Džekmen', 'Vulverin'], ['Rajan Rejnolds', 'Dedpul']] }
-];
-
-// Za one koji nikad nisu gledali filmove o superherojima
+// Osnovni pojmovi, za one koji ne prate superheroje
 var POJMOVI = [
-  ['Osvetnici', 'Tim superheroja koji brani Zemlju. Engleski „Avengers“. Ovo je peti film o njima.'],
-  ['Multiverzum', 'Postoji mnogo paralelnih svetova, svaki sa svojom Zemljom i svojim herojima. Zato svetovi imaju brojeve, a isti čovek može da postoji u više njih.'],
-  ['Inkurzija', 'Dva sveta se sudare i oba propadnu. To je glavna opasnost u filmu.'],
+  ['Osvetnici', 'Tim superheroja koji brani Zemlju, engleski „Avengers“.'],
+  ['Multiverzum', 'Mnogo paralelnih svetova, svaki sa svojom Zemljom i svojim herojima. Svetovi imaju brojeve, a isti čovek može da postoji u više njih.'],
+  ['Inkurzija', 'Sudar dva sveta, posle kog oba propadnu. To je glavna opasnost u filmu.'],
   ['TVA', 'Služba van vremena, neka vrsta policije koja pazi da se istorija odvija kako treba.'],
-  ['Srce sveta', 'Moćan predmet, seme iz kog može da nastane nov svet. Ko ga ima, može da pravi svet po svojoj meri.'],
-  ['Mutanti', 'Ljudi koji su rođeni sa moćima. Takvi su svi X-Men. Ostali heroji su moći dobili kasnije, imaju posebnu opremu ili su bogovi.']
+  ['Srce sveta', 'Engleski „World Heart“. Seme iz kog može da nastane nov svet, a čuva se u drvetu Igdrasil.'],
+  ['Mutanti', 'Ljudi koji su rođeni sa moćima. Takvi su X-Men. Ostali su moći dobili kasnije, imaju posebnu opremu ili su bogovi.']
 ];
 
-// Ko je ko, bez otkrivanja radnje
-var LIKOVI = [
-  { broj: 'Zemlja 616', naslov: 'Osvetnici',
-    red: [['Stiv Rodžers', 'prvi Kapetan Amerika, vojnik iz Drugog svetskog rata sa nadljudskom snagom; povukao se'], ['Sem Vilson', 'novi Kapetan Amerika, nasledio je Stivov štit'], ['Tor', 'nordijski bog groma; njegov čekić Mjolnir podiže samo ko je dostojan'], ['Loki', 'Torov brat, bog prevare; na kraju je postao čuvar vremena'], ['Toni Stark', 'Ajronmen, genije u metalnom oklopu; poginuo u prethodnom filmu'], ['Ant-Man', 'može da se smanji na veličinu mrava'], ['Jelena Belova', 'bivša ruska špijunka'], ['Crveni čuvar', 'ruski odgovor na Kapetana Ameriku, najviše za smeh'], ['Baki Barns', 'Stivov prijatelj iz detinjstva, ima metalnu ruku'], ['Bob, Sentri', 'ogromna snaga, ali i mračna strana'], ['Šang-Či', 'majstor borilačkih veština sa deset čarobnih prstenova'], ['Šuri', 'Crni panter, zaštitnica afričke države Vakande'], ['Nejmor', 'kralj podvodnog carstva Talokan']] },
-  { broj: 'Zemlja 828', naslov: 'Fantastična četvorka i Dum',
-    red: [['Rid Ričards', 'genije, telo mu se rasteže kao guma'], ['Su Storm', 'Ridova žena, postaje nevidljiva i pravi štitove'], ['Džoni Storm', 'njen brat, pretvara se u vatru i leti'], ['Ben Grim, Stvar', 'ogroman i jak, od kamena'], ['Doktor Dum', 'Ridov bivši prijatelj, vladar države Latverije; nosi masku, spaja nauku i magiju']] },
-  { broj: 'Zemlja 10005', naslov: 'X-Men, mutanti',
-    red: [['Profesor X', 'čita misli i upravlja tuđim umom, osnivač X-Men'], ['Magneto', 'upravlja metalom, Profesorov stari prijatelj i protivnik'], ['Kiklop', 'puca zrake iz očiju, vodi tim'], ['Mistik', 'uzima lik bilo koga'], ['Najtkroler', 'teleportuje se, plav je i ima rep'], ['Zver', 'plav i krznat, a vrlo pametan'], ['Gambit', 'baca karte koje eksplodiraju'], ['Vulverin', 'metalne kandže, rane mu same zarastaju'], ['Dedpul', 'i njemu rane zarastaju, a stalno se šali']] }
+// Jedini spisak likova na stranici: ime, glumac, ko je i šta ume, šta mu se desi u filmu
+var SVETOVI = [
+  { broj: '616', naslov: 'Osvetnici', opis: 'Na kraju se sudari sa svetom 828.', likovi: [
+    ['Stiv Rodžers', 'Kris Evans', 'Prvi Kapetan Amerika, vojnik iz Drugog svetskog rata sa nadljudskom snagom. Povukao se.', 'Izgubi sina i završi kao gladijator.'],
+    ['Pegi Karter', 'Hejli Atvel', 'Stivova žena, nekadašnja agentkinja.', 'Dum je otme.'],
+    ['Tor', 'Kris Hemsvort', 'Nordijski bog groma. Čekić Mjolnir podiže samo ko je dostojan.', 'Skoro pobedi, pa ga Dum ubije.'],
+    ['Sem Vilson', 'Entoni Maki', 'Novi Kapetan Amerika, nasledio je Stivov štit. Leti.', 'Zarobljen u Dumovoj tvrđavi.'],
+    ['Ant-Man', 'Pol Rad', 'Skot Leng. Smanji se na veličinu mrava. Ima ćerku Kesi.', 'Žrtvuje se da uništi top.'],
+    ['Jelena Belova', 'Florens Pju', 'Bivša ruska špijunka, vodi Nove osvetnike.', 'Probode je veštica.'],
+    ['Bob, Sentri', 'Luis Pulman', 'Ogromna snaga, ali i mračna strana.', 'Drži planete razmaknute dok ga veštica ne slomi.'],
+    ['Šang-Či', 'Simu Liju', 'Majstor borilačkih veština sa deset čarobnih prstenova.', 'Drži planete razmaknute.'],
+    ['Nejmor', 'Tenoč Uerta', 'Kralj podvodnog carstva Talokan.', 'Sa Su uništi top, pa drži planete razmaknute.'],
+    ['Šuri', 'Letiša Rajt', 'Crni panter, zaštitnica afričke države Vakande.', 'Zarobljena u Dumovoj tvrđavi.'],
+    ['Baki Barns', 'Sebastijan Sten', 'Stivov prijatelj iz detinjstva, ima metalnu ruku.', 'Ide na top u Talokanu.'],
+    ['Crveni čuvar', 'Dejvid Harbor', 'Ruski odgovor na Kapetana Ameriku, najviše za smeh.', 'Ide na top sa Ant-Manom.']
+  ] },
+  { broj: '828', naslov: 'Fantastična četvorka i Dum', opis: 'Na kraju se sudari sa svetom 616. Četvorka posle toga služi Dumu.', likovi: [
+    ['Doktor Dum', 'Robert Dauni Mlađi', 'Viktor fon Dum, vladar države Latverije. Nosi masku, spaja nauku i magiju.', 'Pobedi i postane Bog car.'],
+    ['Rid Ričards', 'Pedro Paskal', 'Genije, telo mu se rasteže kao guma. Dumov stari prijatelj.', 'Propoveda u Dumovo ime.'],
+    ['Su Storm', 'Vanesa Kirbi', 'Ridova žena, postaje nevidljiva i pravi štitove.', 'Nađe zarobljene heroje, pa i nju zarobe.'],
+    ['Džoni Storm', 'Džozef Kvin', 'Suin brat, pretvara se u vatru i leti.', 'Ide na top sa Ant-Manom.'],
+    ['Ben Grim, Stvar', 'Ibon Mos-Bakrak', 'Ogroman i jak, od kamena.', 'Ide na top u Talokanu.'],
+    ['Džejms Rodžers', 'Vesli Holovej', 'Sin Stiva i Pegi. Sa roditeljima živi u ovom svetu.', 'Dum ga žrtvuje.']
+  ] },
+  { broj: '10005', naslov: 'X-Men, mutanti', opis: 'Dum ga uništi topom.', likovi: [
+    ['Profesor X', 'Patrik Stjuart', 'Čita misli, osnivač X-Men.', 'Napadne ga veštica. Izvori se ne slažu da li pogine.'],
+    ['Magneto', 'Ijan Makelen', 'Upravlja metalom. Profesorov stari prijatelj i protivnik.', 'Baci bombu na početku, na kraju drži planete razmaknute.'],
+    ['Kiklop', 'Džejms Marsden', 'Skot Samers, vođa tima. Puca zrake iz očiju.', 'Ostane na planeti i pogine.'],
+    ['Zver', 'Kelsi Gramer', 'Plav i krznat, a vrlo pametan.', 'Dum mu slomi vrat.'],
+    ['Najtkroler', 'Alan Kaming', 'Plav, ima rep i teleportuje se.', 'Umre od rana.'],
+    ['Mistik', 'Rebeka Romajn', 'Uzima lik bilo koga.', 'Nestane.'],
+    ['Gambit', 'Čening Tejtum', 'Baca karte koje eksplodiraju.', 'Brani Boba od veštice.'],
+    ['Vulverin', 'Hju Džekmen', 'Metalne kandže, rane mu same zarastaju.', 'Završi u Dumovoj kolekciji.'],
+    ['Dedpul', 'Rajan Rejnolds', 'I njemu rane zarastaju, a stalno se šali.', 'Završi u Dumovoj kolekciji.']
+  ] },
+  { broj: '', naslov: 'Ostali svetovi', opis: 'Oba sveta su uništena već na početku filma.', likovi: [
+    ['Spajdermen', 'Tobi Megvajer', 'Svet 1127. Čovek-pauk iz filmova od pre dvadesetak godina.', 'Nestane sa svojim svetom na početku.'],
+    ['Toni Stark', 'Robert Dauni Mlađi', 'Svet 1438. Genije u metalnom oklopu, Ajronmen. Onaj iz sveta 616 poginuo je u prethodnom filmu.', 'Pobegne u kapsuli i stigne na kraju.'],
+    ['Loki', 'Tom Hidlston', 'Van svetova. Torov brat, bog prevare, postao je čuvar vremena.', 'Dum ga ubije pre početka radnje.']
+  ] }
 ];
 
 var RADNJA = [
-  ['Sudari svetova', 'Paralelni svetovi se sudaraju i oba propadnu, to je inkurzija. U prvoj sceni iz takvog sudara pobegne mala kapsula, a ne vidimo ko je u njoj.'],
-  ['Bomba', 'Svet X-Men treba da se sudari sa Spajdermenovim. Kiklop šalje Vulverina i Dedpula da tamo aktiviraju bombu od antimaterije. Spajdermen ih zaustavi i traži da spasu oba sveta, ali Magneto podigne bombu i baci je. Spajdermenov svet nestaje.'],
-  ['Tri topa', 'Ostala su tri sveta: Osvetnici, Fantastična četvorka i X-Men. Rid Ričards ide kod starog prijatelja Duma u Latveriju. Plan je da po jedan plazma top sa svake Zemlje puca u istu tačku i razmakne planete. Dum pristaje.'],
-  ['Stiv Rodžers', 'U svetu Fantastične četvorke krije se Stiv sa Pegi i sinom Džejmsom. Tu ih je sklonio Loki, da ih ne nađe TVA. Stiv vodi Rida i Duma kod Osvetnika, da se svi dogovore.'],
-  ['Podela', 'Ant-Man, Džoni Storm i Crveni čuvar idu na top kod Fantastične četvorke. Su, Ben i Šuri su kod Nejmora, u podvodnom Talokanu. Rid, Dum, Sem Vilson, Jelena i Šang-Či idu u svet X-Men, gde se prvo potuku, pa udruže. Tor i Stiv traže Lokija.'],
-  ['Istina o Dumu', 'Loki je mrtav, a iz grudi mu je iščupano Srce sveta. TVA je razrušena. Stiv tamo vidi Dumova sećanja: kad su on i Pegi stigli u Dumov svet, eksplozija je ubila Dumovu ženu Valeriju i sina Malahija. Dum hoće da sruši sve svetove i napravi svoj.'],
-  ['Izdaja', 'Tor i Stiv napadnu Duma, a on okrene topove na svet X-Men. Su i Nejmor unište top u Talokanu. Ant-Man isključi top kod Fantastične četvorke i pogine. Dum onda pusti Sentinele i treći top uperi u samu planetu. Zveri slomi vrat, Najtkroler umire u letelici, Mistik nestane, a Kiklop ostane da ostali pobegnu.'],
-  ['Otmica', 'Preživeli se okupe u Stivovoj kući i shvate da je Dum odveo Pegi i Džejmsa. Jedni idu na Dumovu tvrđavu. Drugi, Šang-Či, Magneto, Nejmor i Bob, zvani Sentri, drže poslednje dve planete razmaknute.'],
-  ['Tvrđava', 'U Dumštatu Dum heroje jednog po jednog odnese zelenom magijom. Su postane nevidljiva i nađe podrum sa zamrznutim junacima iz raznih svetova. Skoro savlada Duma, ali je veštice zarobe.'],
-  ['Maska', 'Tor se pomoli Odinu, dobije njegovu snagu i nadjača Duma. Skine mu masku i ugleda lice Tonija Starka, svog poginulog prijatelja. Izgovori „Stark“ i zastane. Dum ga ubije.'],
-  ['Žrtva', 'Veštica preko Profesora X slomi Boba, i planete ponovo krenu jedna ka drugoj. Stiv zove Torov čekić, ali on ostane na zemlji. Dum pred njim žrtvuje Džejmsa, i poslednja dva sveta se sudare.'],
-  ['Kraj', 'Od komada nastaje Battleworld, a Dum vlada kao Bog car. Fantastična četvorka mu služi, zarobljeni imaju nova sećanja, a Stiv se bori u areni, gde mu viču „Nomad“. Onda padne kapsula sa početka, sa natpisom „Stark Solutions“, a u njoj je Toni Stark iz drugog sveta. Negativac je pobedio, a priča se nastavlja u „Secret Wars“.']
+  ['Kapsula', 'U prvoj sceni dva sveta se sudaraju, a iz sudara pobegne mala kapsula. Ne vidimo ko je u njoj.'],
+  ['Bomba', 'Svet X-Men treba da se sudari sa Spajdermenovim. Kiklop tamo šalje Vulverina i Dedpula sa bombom od antimaterije. Spajdermen ih zaustavi i traži da spasu oba sveta, ali Magneto podigne bombu i baci je.'],
+  ['Tri topa', 'Ostala su samo tri sveta, i sva tri idu u sudar. Rid moli Duma za pomoć: po jedan plazma top sa svake Zemlje treba da puca u istu tačku i razmakne planete. Dum pristaje.'],
+  ['Stiv Rodžers', 'U Ridovom svetu krije se Stiv sa Pegi i Džejmsom. Tu ih je sklonio Loki, da ih ne nađe TVA. Stiv povede Rida i Duma kod Osvetnika, da se svi dogovore.'],
+  ['Podela', 'Ant-Man, Džoni i Crveni čuvar idu na top u Ridovom svetu. Su, Ben i Šuri idu kod Nejmora. Rid, Dum, Sem, Jelena i Šang-Či idu kod X-Men, gde se prvo potuku, pa udruže. Tor i Stiv traže Lokija.'],
+  ['Istina o Dumu', 'Loki je mrtav, a Srce sveta ukradeno. U ruševinama TVA Stiv vidi Dumova sećanja: kad su on i Pegi stigli u Dumov svet, eksplozija je ubila Dumovu ženu Valeriju i sina Malahija. Dum zato hoće da sruši sve i napravi svoj svet.'],
+  ['Izdaja', 'Dum okrene topove na svet X-Men. Dva heroji unište, jedan od njih po cenu Ant-Manovog života. Dum pusti Sentinele, robote koji love mutante, i trećim topom razori planetu. Kiklop ostane da ostali pobegnu.'],
+  ['Otmica', 'Preživeli shvate da je Dum odveo Pegi i Džejmsa. Jedni krenu na njegovu tvrđavu. Drugi ostanu da drže poslednje dve planete razmaknute.'],
+  ['Tvrđava', 'Dum heroje jednog po jednog odnese zelenom magijom. Su postane nevidljiva i nađe podrum sa zamrznutim junacima iz raznih svetova. Skoro savlada Duma, ali je zarobe veštice koje mu služe.'],
+  ['Maska', 'Tor se pomoli ocu Odinu, dobije njegovu snagu i nadjača Duma. Skine mu masku i ugleda lice Tonija Starka, svog poginulog prijatelja. Izgovori „Stark“ i zastane, a Dum ga ubije.'],
+  ['Žrtva', 'Veštica preko Profesora X slomi Boba, i planete ponovo krenu jedna ka drugoj. Stiv zove Torov čekić, ali on ostane na zemlji. Dum pred njim žrtvuje Džejmsa.'],
+  ['Kraj', 'Od sudarenih svetova nastaje novi, Battleworld, a Dum njime vlada. Zarobljeni imaju nova sećanja. Stiv se bori u areni, gde mu viču „Nomad“. Onda padne kapsula sa početka, a u njoj je drugi Toni Stark.']
 ];
 
-// Likovi po univerzumu iz kog potiču: lik i šta se sa njim desi
-var SVETOVI = [
-  { broj: '616', naslov: 'Osvetnici', opis: 'Sudari se sa svetom 828',
-    red: [['Stiv Rodžers', 'gladijator Nomad'], ['Pegi Karter', 'Dum je otme'], ['Tor', 'ubije ga Dum'], ['Ant-Man, Skot Leng', 'žrtvuje se u topu'], ['Kesi Leng', 'Skotova ćerka'], ['Sem Vilson', 'zarobljen u tvrđavi'], ['Falkon, Hoakin Tores', 'zarobljen u tvrđavi'], ['Šuri', 'zarobljena u tvrđavi'], ['Jelena Belova', 'probode je veštica'], ['Bob, Sentri', 'padne kad ga veštica slomi'], ['Šang-Či', 'drži planete razmaknute'], ['Nejmor', 'drži planete razmaknute'], ['Crveni čuvar', 'na topu sa Ant-Manom'], ['Baki, Džon Voker, Gost', 'na topu u Talokanu'], ['M\'Baku', 'Vakanda'], ['Kejt Bišop, Mis Marvel', 'mladi Osvetnici']] },
-  { broj: '828', naslov: 'Fantastična četvorka', opis: 'Sudari se sa svetom 616',
-    red: [['Doktor Dum', 'Bog car novog sveta'], ['Rid Ričards', 'propoveda za Duma'], ['Su Storm', 'služi Dumu'], ['Džoni Storm', 'služi Dumu'], ['Ben Grim, Stvar', 'služi Dumu'], ['Frenklin', 'sin Rida i Su, zarobljen'], ['Valerija i Malahi', 'Dumova žena i sin, ranije poginuli'], ['Džejms Rodžers', 'tu živi sa Stivom i Pegi, žrtvovan']] },
-  { broj: '10005', naslov: 'X-Men', opis: 'Uništi ga Dum',
-    red: [['Kiklop', 'ostaje na planeti i gine'], ['Zver', 'Dum mu slomi vrat'], ['Najtkroler', 'umire od rana'], ['Mistik', 'nestane'], ['Profesor X', 'napadne ga veštica'], ['Magneto', 'drži planete razmaknute'], ['Gambit', 'brani Boba'], ['Vulverin i Dedpul', 'u Dumovoj kolekciji']] },
-  { broj: '1127', naslov: 'Spajdermenov svet', opis: 'Uništi ga bomba na početku',
-    red: [['Spajdermen, Tobi Megvajer', 'gine sa svojim svetom']] },
-  { broj: '1438', naslov: 'Svet iz prve scene', opis: 'Uništen u prvom sudaru',
-    red: [['Toni Stark', 'pobegne u kapsuli']] },
-  { broj: 'Van svetova', naslov: 'Kraj vremena i TVA', opis: 'Uništi ga Dum pre radnje',
-    red: [['Loki', 'Dum mu uzme Srce sveta'], ['Mobijus', 'sretnu ga, ali je to veštica']] }
+// Kartice nose samo ono čega nema u pojmovima, likovima i radnji iznad
+var DATA = [
+  { f: 'film', q: 'Kako se film zove u našim bioskopima?', title: 'Osvetnici: Uspon Doktora Duma', sub: 'Od 16. decembra 2026.',
+    info: 'Traje oko 150 minuta',
+    desc: 'Domaći distributer nije preveo „Doomsday“ kao „Sudnji dan“, nego je u naslov stavio negativca. Original je igra reči: „doomsday“ je sudnji dan, a unutra je i Dumovo ime. U Crnoj Gori i Republici Srpskoj novine film zovu „Osvetnici: Sudnji dan“, pa znaj oba naslova.',
+    fact: 'Radni naslov na snimanju bio je „Apple Pie 1“, pita od jabuka.' },
+  { f: 'film', q: 'Ko je režirao film?', title: 'Entoni i Džo Ruso', sub: 'Braća, reditelji „Kraja igre“',
+    info: 'Scenario: Stiven Makfili i Majkl Voldron',
+    desc: 'Za Marvel su snimili i „Zimskog vojnika“, „Građanski rat“ i „Rat beskraja“. Posle „Kraja igre“ su otišli, pa se vratili za ovaj film i nastavak.' },
+  { f: 'film', q: 'Zašto je baš Dauni Mlađi dobio ulogu Duma?', title: 'Jer je bio Ajronmen', sub: 'Najpoznatiji heroj sada je najpoznatiji negativac',
+    info: 'Objavljeno na Komik-konu u San Dijegu, u julu 2024.',
+    desc: 'Dauni je 2008. filmom „Ajronmen“ pokrenuo ceo Marvelov filmski svet, a 2019. se oprostio. Na Komik-konu je pred punom salom skinuo Dumovu masku. Ideju je ovako objasnio šef Marvela Kevin Fajgi.',
+    fact: 'Pristao je samo pod uslovom da film režiraju braća Ruso.' },
+  { f: 'film', q: 'Ko je napisao muziku za film?', title: 'Alan Silvestri', sub: 'I tema iz prvih „Osvetnika“ je njegova',
+    desc: 'Stariji ga znaju po „Povratku u budućnost“ i „Forestu Gampu“.' },
+  { f: 'film', q: 'Koji je ovo po redu film o Osvetnicima?', title: 'Peti', sub: 'Prvi je bio 2012.',
+    desc: 'Redom: „Osvetnici“ (2012), „Era Ultrona“ (2015), „Rat beskraja“ (2018), „Kraj igre“ (2019) i sada „Uspon Doktora Duma“. Film pripada Šestoj fazi Marvelovog filmskog sveta, delu koji se zove Saga o multiverzumu.' },
+  { f: 'film', q: 'Kako se zove nastavak?', title: 'Secret Wars', sub: '„Tajni ratovi“, 17. decembra 2027.',
+    desc: 'Nastavak zatvara celu Sagu o multiverzumu.' },
+  { f: 'film', q: 'Kako je film prvobitno trebalo da se zove?', title: 'The Kang Dynasty', sub: '„Kangova dinastija“, najavljena 2022.',
+    info: 'Kanga je igrao Džonatan Mejdžors',
+    desc: 'Mejdžors je u decembru 2023. osuđen za napad i Marvel ga je odmah otpustio. Film je ostao bez negativca, pa je smišljen Dum.',
+    fact: 'Prvi datum premijere bio je 2. maj 2025, pa 1. maj 2026.' },
+  { f: 'film', q: 'Kako je Marvel objavio ko sve glumi?', title: 'Prenosom sa stolicama', sub: 'Skoro pet i po sati, u martu 2025.',
+    info: '27 imena, poslednji je bio Dauni',
+    desc: 'Na internetu je uživo išao prenos u kom se polako pojavljuju stolice sa imenima glumaca, jedna po jedna. Imao je 275 miliona pregleda.' },
+  { f: 'film', q: 'Gde je film sniman?', title: 'Engleska', sub: 'Studio Pajnvud, od aprila do septembra 2025.',
+    desc: 'Pajnvud je kod Londona, i u njemu se decenijama snima Džejms Bond. Snimalo se i u velikom parku kod Vindzora i u Bahreinu.' },
+  { f: 'film', q: 'Gde je održana svetska premijera?', title: 'Los Anđeles', sub: '14. decembra 2026, dvorana Intuit doum',
+    desc: 'Umesto u bioskopu, premijera je bila u sportskoj dvorani u kojoj igra košarkaški klub Los Anđeles Klipers.' },
+  { f: 'film', q: 'Koliko je film zaradio za prvi vikend?', title: '977 miliona dolara', sub: 'Drugi najveći početak, iza „Kraja igre“',
+    desc: 'U Americi je zaradio 365 miliona, što je tamo rekord svih vremena. Milijardu je prešao za šest dana.',
+    fact: 'Uz to ima najgoru ocenu od svih Marvelovih filmova na sajtu Roten tomejtous, samo 39 odsto pozitivnih kritika.' },
+  { f: 'film', q: 'Koji veliki film je u Americi izašao istog dana?', title: '„Dina: Treći deo“', sub: '18. decembra 2026.',
+    desc: 'Kao nekad „Barbi“ i „Openhajmer“. Zajedno su, po rečima Kevina Fajgija, napravili najveći vikend u istoriji bioskopa.',
+    fact: '„Dina“ je zauzela sve američke IMAX sale na tri nedelje, pa „Osvetnici“ tamo nisu mogli u IMAX.' },
+  { f: 'film', q: 'Kome je film posvećen?', title: 'Patrik Stjuart', sub: 'Preminuo u oktobru 2026.',
+    info: 'Na ekranu piše „Ovaj film je posvećen našem Profesoru“',
+    desc: 'Profesora X je prvi put zaigrao 2000. u filmu „X-Men“, a ovo mu je poslednja uloga. Posveta se vidi usred odjavne špice.' },
+  { f: 'film', q: 'Kad se Doktor Dum prvi put pojavio u stripu?', title: '1962.', sub: 'U petom broju „Fantastične četvorke“',
+    desc: 'Smislili su ga Sten Li i Džek Kirbi. Nosi oklop i zeleni ogrtač, i voli o sebi da govori u trećem licu.' },
+
+  { f: 'sitnice', q: 'Šta piše na zgradi novina u Spajdermenovom svetu?', title: 'Weekly Bugle', sub: 'A ne „Daily Bugle“, kako se list inače zove',
+    desc: 'Zato mnogi misle da ovo nije baš onaj Spajdermen iz starih filmova. Kaže i da se bliži pedesetoj, a Tobi Megvajer je u toj dobi.' },
+  { f: 'sitnice', q: 'Koji klub igra utakmicu koju gleda Rid Ričards?', title: 'Bruklin Dodžersi', sub: 'Stadion Ebets fild',
+    desc: 'U njegovom svetu bejzbol klub Dodžersi nikad nije napustio Bruklin. U našem su posle 1957. otišli u Los Anđeles, a stadion je srušen.' },
+  { f: 'sitnice', q: 'Na kom fakultetu su zajedno studirali Rid i Dum?', title: 'MIT', sub: 'Tamo je studirao i Toni Stark',
+    desc: 'Topove su napravili zajedno, i svaki ima pola ključeva.' },
+  { f: 'sitnice', q: 'Po kome se zove Stivov sin Džejms?', title: 'Baki Barns', sub: 'Bakiju je pravo ime Džejms',
+    desc: 'Dečak pita oca ume li da se zapali. To je šala za upućene: Kris Evans je 2005. i 2007. igrao Džonija Storma, koji se pretvara u vatru.' },
+  { f: 'sitnice', q: 'Ko igra Dumovu ženu Valeriju?', title: 'Sandra Hiler', sub: 'Zvezda „Anatomije pada“ i „Zone interesa“',
+    desc: 'Pojavljuje se samo u sećanju i nema nijednu rečenicu.' },
+  { f: 'sitnice', q: 'Zašto se Dumov sin zove Malahi?', title: 'Po sinu MF Duma', sub: 'Tako se tumači, nije zvanično',
+    desc: 'Reper MF Dum je ime i masku uzeo po Doktoru Dumu. Njegov sin Malahi umro je 2017, sa 14 godina.' },
+  { f: 'sitnice', q: 'Koliko pokazuje Mobijusov zaustavljeni sat?', title: '12:28', sub: 'Rođendan Stena Lija, 28. decembar',
+    info: 'Mobijus je službenik TVA, igra ga Oven Vilson',
+    desc: 'Sten Li je smislio mnoge Marvelove junake, a Amerikanci u datumu prvo pišu mesec. 12:28 je i šifra kojom se otvara poslednji snimak iz TVA. Mobijus kog Tor i Stiv sretnu u stvari je prerušena veštica.' },
+  { f: 'sitnice', q: 'Po kome su svetovi dobili brojeve 828 i 1127?', title: 'Kirbi i Ditko', sub: 'Crtači koji su stvorili junake iz tih svetova',
+    desc: 'Džek Kirbi je rođen 28. avgusta, a Stiv Ditko, koautor Spajdermena, u novembru 1927.' },
+  { f: 'sitnice', q: 'Čiji slomljen šlem stoji u Dumovoj prestonoj sali?', title: 'Kangov', sub: 'Negativca koji je otpao iz filma',
+    desc: 'U sali su još knjiga nalik Darkholdu, polomljen Konšuov štap iz serije „Moon Knight“ i maketa sveta koji će Dum napraviti.' },
+  { f: 'sitnice', q: 'Sa kojim čarobnjakom porede Duma?', title: 'Gandalf', sub: 'Pita Ben Grim, Stvar',
+    desc: 'Pa se povede rasprava u kojim svetovima postoji „Gospodar prstenova“. Šala je što je Ijan Makelen, koji ovde igra Magneta, u tim filmovima bio Gandalf.' },
+  { f: 'sitnice', q: 'Na koga Ant-Mana podseća Zver?', title: 'Keks čudovište', sub: 'Cookie Monster iz „Ulice Sezam“',
+    desc: 'Takvih šala ima još: Crveni čuvar bi top isključio iz struje „kao u Uvodu u anatomiju“, a Ben jednog Nejmorovog ratnika zove Marlon Brando.' },
+  { f: 'sitnice', q: 'Šta Ant-Man savetuje za tortu?', title: 'Pojedi je odmah', sub: 'Ne čuvaj je u frižideru',
+    desc: 'To je njegov životni savet, i posebno zaboli kad se zna šta mu se desi.' },
+  { f: 'sitnice', q: 'U koga se Mistik pretvori usred borbe?', title: 'Jelena Belova', sub: 'Pa se Jelena bije sama sa sobom',
+    desc: 'U prvom filmu „X-Men“ iz 2000. Mistik je isto to uradila Vulverinu.' },
+  { f: 'sitnice', q: 'Ko viče „K meni, moji X-Men“?', title: 'Kiklop', sub: 'Čuveni poklič iz stripa',
+    desc: 'U filmovima ga pre ovoga niko nije izgovorio.' },
+  { f: 'sitnice', q: 'Čime se napaja top u svetu X-Men?', title: 'Cerebro', sub: 'Mašina koja pojačava telepatiju Profesora X',
+    desc: 'Rid i Zver pokušaju da je preopterete, da top otkaže.' },
+  { f: 'sitnice', q: 'Kako se zove Dumov grad?', title: 'Dumštat', sub: 'Engleski „Doomstadt“, glavni grad Latverije',
+    desc: 'Tu je tvrđava sa zamrznutim junacima. Među njima su Vanda, Hulk, Kapetan Marvel, Doktor Strejndž, Vong, Monika Rambo i Spajdermen Toma Holanda.',
+    fact: 'Dum za sebe kaže da je i potop i barka: uništiće sve, a najbolje će poneti u novi svet.' },
+  { f: 'sitnice', q: 'Kako se zovu veštice koje služe Dumu?', title: 'Hazaretske', sub: 'Smaragd, Ametist i Heliodor',
+    desc: 'Zovu se po dragom kamenju, nikad ne skidaju maske i umeju da uzmu tuđi lik.' },
+  { f: 'sitnice', q: 'Ko daje glas Odinu?', title: 'Entoni Hopkins', sub: 'Igrao ga je i u ranijim filmovima',
+    desc: 'Ovog puta ga samo čujemo.' },
+  { f: 'sitnice', q: 'Koju titulu Dum uzme na kraju?', title: 'Bog car', sub: 'Engleski „God Emperor Doom“',
+    desc: 'I titula i belo odelo su iz stripa „Secret Wars“ iz 2015, koji je napisao Džonatan Hikman.' },
+  { f: 'sitnice', q: 'Odakle ime „Nomad“?', title: 'Iz stripa iz 1974.', sub: 'Stiv ga uzme kad odbaci štit',
+    desc: 'U stripu se razočarao u državu i neko vreme nije hteo da bude Kapetan Amerika.',
+    fact: 'Neki tekstovi pišu da se u areni zove Maksimus, ali to je samo poređenje sa „Gladijatorom“ Rasela Kroua.' },
+  { f: 'sitnice', q: 'Šta piše na kapsuli Tonija Starka?', title: 'Stark Solutions', sub: 'A ne „Stark Industries“',
+    desc: '„Stark Industries“ je njegova firma iz filmova o Ajronmenu. Drugo ime je znak da dolazi iz drugog sveta.' },
+  { f: 'sitnice', q: 'Koga je Marvel izbrisao iz trejlera?', title: 'Doktora Duma', sub: 'Iz dva kadra',
+    desc: 'U filmu stoji sa Fantastičnom četvorkom na Stivovim vratima i sa Osvetnicima u kuli. U trejleru je tu prazno, da se ne otkrije da na početku glumi saveznika.' },
+  { f: 'sitnice', q: 'Koja pesma ide preko početka filma?', title: '„The End of the World“', sub: 'Peva Sijena Spajro',
+    info: 'Original: Skiter Dejvis, 1962.',
+    desc: 'Tužna ljubavna pesma čiji naslov znači „Kraj sveta“, a ovde je to bukvalno.' },
+  { f: 'sitnice', q: 'Kojom pesmom počinje odjavna špica?', title: '„Back in Black“', sub: 'AC/DC',
+    desc: 'Istom pesmom je 2008. počeo prvi „Ajronmen“. Kasnije u špici ide i „All Caps“ repera MF Duma.' },
+  { f: 'sitnice', q: 'Šta se vidi posle odjavne špice?', title: 'Crveni Hulkovi na dinosaurusima', sub: 'Samo nekoliko sekundi',
+    desc: 'Prvo oko gmizavca izbliza, pa crveni Hulk koji jaše tiranosaurusa, a za njim još njih. Po izveštajima, scena se prikazuje samo u formatu Infinity Vision, pa je većina gledalaca nije ni videla.' }
 ];
 
 // "Šopen" i "sopen" treba da nađu isto
@@ -429,7 +378,6 @@ function bezKvacica(s) {
 }
 
 var filter = '';
-var otkriveno = false; // dok se ne otkrije radnja, vide se samo kartice 'osnovno'
 
 function buildItem(d) {
   return '<details class="item"><summary>' +
@@ -446,8 +394,8 @@ function buildItem(d) {
 function render() {
   var q = bezKvacica(document.getElementById('search').value.trim());
   var found = DATA.filter(function(d) {
-    var text = bezKvacica([d.q, d.tag, d.title, d.sub, d.info || '', d.desc, d.fact || ''].join(' '));
-    return (otkriveno || d.f === 'osnovno') && (!filter || d.f === filter) && text.indexOf(q) >= 0;
+    var text = bezKvacica([d.q, d.title, d.sub, d.info || '', d.desc, d.fact || ''].join(' '));
+    return (!filter || d.f === filter) && text.indexOf(q) >= 0;
   });
   document.getElementById('count').textContent = 'Pitanja: ' + found.length;
   document.getElementById('list').innerHTML = found.map(buildItem).join('') || '<p class="empty">Nema rezultata. Probaj kraću reč.</p>';
@@ -463,42 +411,23 @@ document.getElementById('controls').addEventListener('click', function(e) {
 });
 render();
 
-function spisak(red) {
-  return '<dl>' + red.map(function(r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl>';
-}
-document.getElementById('filmovi').innerHTML = UVOD.map(function(m) {
-  return '<section class="film"><p class="film-broj">' + m.broj + '</p><p class="film-godina">' + m.godina + '</p>' +
-    '<h3>' + m.naslov + '</h3>' + spisak(m.red) + '</section>';
+document.getElementById('pojmovi').innerHTML = POJMOVI.map(function(r) {
+  return '<li><h3>' + r[0] + '</h3><p>' + r[1] + '</p></li>';
 }).join('');
 
 document.getElementById('svetovi').innerHTML = SVETOVI.map(function(m) {
-  return '<section class="film"><p class="film-broj">' + (/^\d/.test(m.broj) ? 'Zemlja' : 'Mesto') + '</p><p class="film-godina">' + m.broj + '</p>' +
-    '<h3>' + m.naslov + '</h3><p>' + m.opis + '</p>' + spisak(m.red) + '</section>';
-}).join('');
-
-document.getElementById('likovi').innerHTML = LIKOVI.map(function(m) {
-  return '<section class="film"><p class="film-broj">' + m.broj + '</p><h3>' + m.naslov + '</h3>' + spisak(m.red) + '</section>';
-}).join('');
-
-document.getElementById('pojmovi').innerHTML = POJMOVI.map(function(r) {
-  return '<li><h3>' + r[0] + '</h3><p>' + r[1] + '</p></li>';
+  return '<section class="svet"><p class="svet-broj">' + (/^\d+$/.test(m.broj) ? 'Zemlja ' + m.broj : 'Zemlje 1127 i 1438, i jedno mesto van vremena') + '</p>' +
+    '<h3>' + m.naslov + '</h3><p>' + m.opis + '</p><ul>' + m.likovi.map(function(l) {
+      return '<li><h4>' + l[0] + '</h4><p class="glumac">' + l[1] + '</p><p>' + l[2] + '</p><p class="sudbina">' + l[3] + '</p></li>';
+    }).join('') + '</ul></section>';
 }).join('');
 
 document.getElementById('koraci').innerHTML = RADNJA.map(function(r) {
   return '<li><h3>' + r[0] + '</h3><p>' + r[1] + '</p></li>';
 }).join('');
 
-function otkrijRadnju() {
-  otkriveno = true;
-  document.getElementById('spojler').hidden = true;
-  document.getElementById('radnja').hidden = false;
-  document.querySelectorAll('[data-spojler]').forEach(function(b) { b.hidden = false; });
-  render();
-  document.getElementById('radnjaNaslov').focus();
-}
-document.getElementById('otkrij').addEventListener('click', otkrijRadnju);
-// Link sa #radnja odmah otvara radnju
-if (location.hash === '#radnja') otkrijRadnju();
+// Delovi se prave u skripti, pa se na #radnja iz adrese skače tek sada
+if (location.hash && document.getElementById(location.hash.slice(1))) document.getElementById(location.hash.slice(1)).scrollIntoView();
 </script>
 </body>
 </html>
