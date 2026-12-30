@@ -160,6 +160,8 @@ td.year, .td-season, .td-year, .td-score { font-size: 17px; font-weight: 800; }
 .film summary::after { content: ''; width: 9px; height: 9px; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
 .film details[open] summary::after { transform: rotate(225deg); }
 .film details ul { list-style: none; margin: 0 0 12px; }
+.film-album { font-size: 16px; line-height: 1.35; margin-bottom: 10px; }
+.film li small { display: block; font-size: 15px; font-weight: 400; }
 .film li { padding: 7px 0; border-top: 1px solid var(--border); font-size: 17px; line-height: 1.35; font-weight: 700; }
 .film details dl { margin: 0 0 12px; }
 .film details dl div { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -403,7 +405,7 @@ var DATA = [
     sub: 'Tekst Marina Tucaković',
     f: 'pesme',
     info: 'Album „Hajde da se volimo“, oktobar 1987, Diskoton',
-    desc: 'U filmu su i „Hej Šeki, Šeki“, „Hajde da se volimo“, „Golube“, „Sanjam“, „Udri, Mujo“ i „Učenici“. Pazi, film i album nisu isto: „Zbog tebe“ i „Suze brišu sve“ su na albumu, ali ne i u filmu, a „Hej Šeki, Šeki“ je u filmu, ali ne i na albumu. Scene iz filma su posle korišćene kao spotovi. Album je prodat u oko 850.000 primeraka.',
+    desc: 'U filmu su i „Hej Šeki, Šeki“, „Hajde da se volimo“, „Golube“, „Sanjam“, „Udri, Mujo“ i „Učenici“. Pazi, film i album nisu isto: „Zbog tebe“ i „Suze brišu sve“ su na albumu, ali ne i u filmu, a „Hej Šeki, Šeki“ je u filmu, ali je sa starijeg albuma „Pile moje“ iz 1984, gde se zove „Šeik“. Scene iz filma su posle korišćene kao spotovi. Album je prodat u oko 850.000 primeraka.',
     fact: 'Spot za naslovnu pesmu ima dve verzije: jednu snimljenu u Dubrovniku i jednu u Londonu, na engleskom, „Let\'s Fall in Love“.'
   },
   {
@@ -484,16 +486,19 @@ var FILMOVI = [
   { broj: 'Prvi', godina: '1987.', naslov: 'Hajde da se volimo',
     red: [['Premijera', '20. novembar 1987.'], ['Trajanje', '87 minuta'], ['Režija', 'Aleksandar Đorđević'], ['Scenario', 'Jovan Marković'], ['Muzika', 'Kornelije Kovač'], ['Mesto', 'Dubrovnik, Mostar, Užice, Kosjerić']],
     radnja: 'Turneja, otmičari i put u Dubrovnik.',
-    pesme: ['Hej Šeki, Šeki', 'Evo, zima će', 'Hajde da se volimo', 'Golube', 'Sanjam', 'Udri, Mujo', 'Učenici'],
+    album: '„Hajde da se volimo“, 1987.',
+    pesme: ['Hej Šeki, Šeki<small>Album „Pile moje“, 1984, tamo se zove „Šeik“</small>', 'Evo, zima će', 'Hajde da se volimo', 'Golube', 'Sanjam', 'Udri, Mujo', 'Učenici'],
     uloge: [['Dragomir Bojanić Gidra', 'šofer Gile'], ['Svetislav Goncić', 'Bale, flautista'], ['Mima Karadžić', 'menadžer Svetislav'], ['Bata Živojinović', 'komandir Milanović'], ['Boro Stjepanović', 'komandirov pomoćnik'], ['Miodrag Andrić (Ljuba Moljac)', 'milicioner Milivoje'], ['Kole Angelovski', 'milicioner Gaga'], ['Milan Štrljić', 'šef bande'], ['Danica Maksimović', 'šefica recepcije'], ['Tatjana Pujin', 'Tanja'], ['Mihajlo Viktorović', 'Tanjin otac'], ['Bata Paskaljević', 'upravnik hotela'], ['Milan Srdoč', 'čika Milija']] },
   { broj: 'Drugi', godina: '1989.', naslov: 'Još jednom',
     red: [['Premijera', '17. oktobar 1989.'], ['Trajanje', '95 minuta'], ['Režija', 'Stanko Crnobrnja'], ['Scenario', 'Jovan Marković'], ['Muzika', 'Laza Ristovski'], ['Mesto', 'Ostrvo Lopud']],
     radnja: 'Odmor na ostrvu, lažni oglas i vatrogasci.',
-    pesme: ['Čuvala me mama', 'Jugoslovenka', 'Imam pesmu da vam pevam', 'Četiri godine', 'Robinja', 'Ja pripadam uvek tebi', 'Poželi sreću drugima', 'Slažeš li se ti (peva Džej)'],
+    album: '„Četiri godine“, 1989.',
+    pesme: ['Čuvala me mama', 'Jugoslovenka', 'Imam pesmu da vam pevam', 'Četiri godine', 'Robinja', 'Ja pripadam uvek tebi', 'Poželi sreću drugima', 'Slažeš li se ti<small>Peva Džej Ramadanovski, album „Ljubio sam, nisam znao“, 1988</small>'],
     uloge: [['Dragomir Bojanić Gidra', 'šofer Gile'], ['Bata Živojinović', 'doktor'], ['Saša Petrović', 'Čaki'], ['Josif Tatić', 'profesor Slobodan Mihajlović'], ['Predrag Ejdus', 'profesor Bernard Drah'], ['Mladen Nelević', 'komandir vatrogasaca'], ['Senad Bašić', 'zamenik komandira'], ['Jasmin Geljo, Željko Ninčić, Željko Kecojević', 'vatrogasci'], ['Admir Glamočak', 'predsednik opštine'], ['Emir Hadžihafizbegović', 'konobar iz Bosanskog Grahova'], ['Enver Petrovci', 'Omer'], ['Džej Ramadanovski', 'šibicar'], ['Milenko Pavlov', 'pacijent sa zavojima']] },
   { broj: 'Treći', godina: '1990.', naslov: 'Udaje se Lepa Brena',
     red: [['Premijera', '19. novembar 1990.'], ['Trajanje', '92 minuta'], ['Režija', 'Stanko Crnobrnja'], ['Scenario', 'Radoslav Pavlović'], ['Muzika', 'Laza Ristovski'], ['Mesto', 'Srbija, Crna Gora, Kenija']],
     radnja: 'Bogati Australijanac i lažna Brena.',
+    album: '„Boli me uvo za sve“, 1990.',
     pesme: ['Čik pogodi', 'Tamba lamba', 'Boli me uvo za sve', 'Biće belaja', 'Kazni ga, bože'],
     uloge: [['Lazar Ristovski', 'Miloje, zvani Mili'], ['Emir Hadžihafizbegović', 'Amer'], ['Semka Sokolović-Bertok', 'Amerova majka'], ['Dragan Bjelogrlić', 'Vanja'], ['Nikola Kojo', 'Željko'], ['Ivana Žigon', 'Lora'], ['Jovan Radovanović', 'novinar Jova'], ['Bogdan Diklić', 'trener lažne Brene'], ['Olja Bećković', 'glas lažne Brene'], ['Predrag Ejdus', 'sudija Rade'], ['Josif Tatić', 'Đura'], ['Ivan Bekjarev', 'urednik novina'], ['Mima Karadžić', 'vozač tenka'], ['Milan Štrljić', 'mornar'], ['Rahela Ferari', 'putnica u avionu'], ['Eva Ras', 'žena na splavu'], ['Gorica Popović', 'policajka']] }
 ];
@@ -543,7 +548,7 @@ function spisak(red) {
 document.getElementById('filmovi').innerHTML = FILMOVI.map(function(m) {
   return '<section class="film"><p class="film-broj">' + m.broj + ' film</p><p class="film-godina">' + m.godina + '</p>' +
     '<h3>' + m.naslov + '</h3><p>' + m.radnja + '</p>' + spisak(m.red) +
-    '<details open><summary>Pesme u filmu</summary><ul><li>' + m.pesme.join('</li><li>') + '</li></ul></details>' +
+    '<details open><summary>Pesme u filmu</summary><p class="film-album">Album ' + m.album + '</p><ul><li>' + m.pesme.join('</li><li>') + '</li></ul></details>' +
     '<details><summary>Ko koga igra</summary>' + spisak(m.uloge) + '</details></section>';
 }).join('');
 </script>
